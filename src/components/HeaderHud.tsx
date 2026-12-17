@@ -1,4 +1,13 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import { Popover } from '@base-ui/react/popover';
+import NumberFlow from '@number-flow/react';
 import {
   BookOpen,
   Check,
@@ -7,6 +16,7 @@ import {
   Gauge,
   Image as ImageIcon,
   Map as MapIcon,
+  Search,
   Sparkles,
   Volume2,
   VolumeX,
@@ -16,12 +26,13 @@ import type { AppMode, ChapterId, Lang, ScriptLevel } from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
 import { getSpeechState, subscribeSpeechState } from '../utils/speech';
 
-interface HeaderHudProps {
+export interface HeaderHudProps {
   mode: AppMode;
   onModeChange: (mode: AppMode) => void;
   activeChapter: ChapterId;
   currentChapter: ChapterId;
   onOpenChapterMap: () => void;
+  onOpenCommandPalette: () => void;
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   scriptLevel: ScriptLevel;
@@ -45,12 +56,23 @@ const SCRIPT_OPTIONS: {
   { value: 'kanji', glyph: '語', labelKey: 'scriptKanji' },
 ];
 
+function prefersReducedMotion(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export const HeaderHud: React.FC<HeaderHudProps> = ({
   mode,
   onModeChange,
   activeChapter,
   currentChapter,
   onOpenChapterMap,
+  onOpenCommandPalette,
   lang,
   onLangChange,
   scriptLevel,
@@ -63,8 +85,23 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   dueSrsCount,
 }) => {
   const [scriptMenuOpen, setScriptMenuOpen] = useState(false);
-  const popoverWrapRef = useRef<HTMLDivElement | null>(null);
-  const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const navBtnRefs = useRef<Record<AppMode, HTMLButtonElement | null>>({
+    story: null,
+    visual: null,
+    arcade: null,
+    notebook: null,
+  });
+  const hasMeasuredNavRef = useRef(false);
+  const prevModeRef = useRef<AppMode>(mode);
+
+  const [navIndicator, setNavIndicator] = useState<{
+    left: number;
+    width: number;
+    ready: boolean;
+    animated: boolean;
+  }>({ left: 0, width: 0, ready: false, animated: false });
 
   const speechState = useSyncExternalStore(
     subscribeSpeechState,
@@ -72,32 +109,87 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
     getSpeechState
   );
 
+  const measureNavIndicator = useCallback(
+    (targetMode: AppMode, allowAnimate: boolean) => {
+      const navEl = navRef.current;
+      const activeBtn = navBtnRefs.current[targetMode];
+      if (!navEl || !activeBtn) return;
+
+      const navRect = navEl.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (btnRect.width <= 0) return;
+
+      const scaleX =
+        navEl.offsetWidth > 0 && navRect.width > 0
+          ? navRect.width / navEl.offsetWidth
+          : 1;
+      const left = Number(
+        ((btnRect.left - navRect.left) / scaleX - navEl.clientLeft).toFixed(2)
+      );
+      const width = Number((btnRect.width / scaleX).toFixed(2));
+
+      const nextAnimated =
+        allowAnimate && hasMeasuredNavRef.current && !prefersReducedMotion();
+      hasMeasuredNavRef.current = true;
+
+      setNavIndicator((prev) => {
+        if (
+          prev.ready &&
+          Math.abs(prev.left - left) < 0.25 &&
+          Math.abs(prev.width - width) < 0.25
+        ) {
+          return prev;
+        }
+        return {
+          left,
+          width,
+          ready: true,
+          animated: nextAnimated,
+        };
+      });
+    },
+    []
+  );
+
+  useLayoutEffect(() => {
+    const modeChanged = prevModeRef.current !== mode;
+    prevModeRef.current = mode;
+    measureNavIndicator(mode, modeChanged);
+  }, [mode, lang, dueSrsCount, measureNavIndicator]);
+
   useEffect(() => {
-    if (!scriptMenuOpen) return;
+    const navEl = navRef.current;
+    if (!navEl) return;
 
-    const handlePointerDown = (e: MouseEvent) => {
-      if (
-        popoverWrapRef.current &&
-        !popoverWrapRef.current.contains(e.target as Node)
-      ) {
-        setScriptMenuOpen(false);
+    let cancelled = false;
+    const handleRelayout = () => {
+      if (!cancelled) {
+        measureNavIndicator(prevModeRef.current, false);
       }
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setScriptMenuOpen(false);
-        triggerBtnRef.current?.focus();
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleRelayout);
+      observer.observe(navEl);
+      for (const btn of Object.values(navBtnRefs.current)) {
+        if (btn) observer.observe(btn);
       }
-    };
+    }
 
-    document.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleRelayout);
+
+    const fontSet = document.fonts;
+    if (fontSet && typeof fontSet.ready?.then === 'function') {
+      void fontSet.ready.then(handleRelayout);
+    }
+
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      window.removeEventListener('keydown', handleKeyDown);
+      cancelled = true;
+      observer?.disconnect();
+      window.removeEventListener('resize', handleRelayout);
     };
-  }, [scriptMenuOpen]);
+  }, [measureNavIndicator]);
 
   const activeScriptOption =
     SCRIPT_OPTIONS.find((opt) => opt.value === scriptLevel) ??
@@ -139,6 +231,15 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
   const chapterPillTitle = `${t(UI_TEXT.chapterMapTitle, lang)} · ${t(UI_TEXT.currentClassBadge, lang)} ${currentChapter}`;
 
+  const indicatorStyle: React.CSSProperties = navIndicator.ready
+    ? {
+        transform: `translateX(${navIndicator.left}px)`,
+        width: `${navIndicator.width}px`,
+        opacity: 1,
+        ...(navIndicator.animated ? {} : { transition: 'none' }),
+      }
+    : { opacity: 0, transition: 'none' };
+
   return (
     <header className="hud-header">
       <div className="hud-inner">
@@ -165,8 +266,21 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
           </button>
         </div>
 
-        <nav className="hud-nav" aria-label={t(UI_TEXT.ariaPrimaryNav, lang)}>
+        <nav
+          ref={navRef}
+          className="hud-nav"
+          aria-label={t(UI_TEXT.ariaPrimaryNav, lang)}
+        >
+          <span
+            className="hud-nav-indicator"
+            aria-hidden="true"
+            data-ready={navIndicator.ready ? 'true' : undefined}
+            style={indicatorStyle}
+          />
           <button
+            ref={(el) => {
+              navBtnRefs.current.story = el;
+            }}
             id="nav-story"
             type="button"
             className={`hud-nav-btn ${mode === 'story' ? 'is-active' : ''}`}
@@ -177,6 +291,9 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             <span>{t(UI_TEXT.navStory, lang)}</span>
           </button>
           <button
+            ref={(el) => {
+              navBtnRefs.current.visual = el;
+            }}
             id="nav-visual"
             type="button"
             className={`hud-nav-btn ${mode === 'visual' ? 'is-active' : ''}`}
@@ -192,6 +309,9 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             </span>
           </button>
           <button
+            ref={(el) => {
+              navBtnRefs.current.arcade = el;
+            }}
             id="nav-arcade"
             type="button"
             className={`hud-nav-btn ${mode === 'arcade' ? 'is-active' : ''}`}
@@ -202,6 +322,9 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             <span>{lang === 'es' ? 'Repaso' : 'Review'}</span>
           </button>
           <button
+            ref={(el) => {
+              navBtnRefs.current.notebook = el;
+            }}
             id="nav-notebook"
             type="button"
             className={`hud-nav-btn ${mode === 'notebook' ? 'is-active' : ''}`}
@@ -222,106 +345,140 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
         </nav>
 
         <div className="hud-controls hud-controls-row">
-          <div className="hud-popover-wrap" ref={popoverWrapRef}>
-            <button
-              ref={triggerBtnRef}
-              id="btn-script-menu"
-              type="button"
-              className={`hud-script-trigger ${scriptMenuOpen ? 'is-open' : ''}`}
-              aria-expanded={scriptMenuOpen}
-              aria-haspopup="true"
-              aria-controls="hud-script-popover"
-              aria-label={t(UI_TEXT.ariaScriptSelector, lang)}
-              onClick={() => setScriptMenuOpen((prev) => !prev)}
-            >
-              <span className="hud-script-glyph" aria-hidden="true">
-                あ
-              </span>
-              <span className="hud-script-current">
-                {t(UI_TEXT[activeScriptOption.labelKey], lang)}
-              </span>
-              {audioEnabled && slowAudio && (
-                <span className="hud-speed-dot" aria-hidden="true">
-                  0.75×
-                </span>
-              )}
-              <ChevronDown
-                size={13}
-                aria-hidden="true"
-                className={`hud-popover-chevron ${scriptMenuOpen ? 'is-open' : ''}`}
-              />
-            </button>
+          <button
+            id="btn-open-cmdk"
+            type="button"
+            className="cmdk-trigger-btn"
+            aria-label={t(UI_TEXT.ariaSearchOpen, lang)}
+            aria-keyshortcuts="Meta+K Control+K"
+            title={`${t(UI_TEXT.cmdkTitle, lang)} (⌘K / Ctrl+K)`}
+            onClick={onOpenCommandPalette}
+          >
+            <Search size={13} aria-hidden="true" className="cmdk-trigger-icon" />
+            <span className="cmdk-trigger-label">
+              {t(UI_TEXT.searchButton, lang)}
+            </span>
+            <kbd className="cmdk-kbd" aria-hidden="true">
+              ⌘K
+            </kbd>
+          </button>
 
-            <div
-              id="hud-script-popover"
-              className={`hud-popover-panel ${scriptMenuOpen ? 'is-open' : ''}`}
-              hidden={!scriptMenuOpen}
+          <div className="hud-popover-wrap">
+            <Popover.Root
+              open={scriptMenuOpen}
+              onOpenChange={(nextOpen) => setScriptMenuOpen(nextOpen)}
             >
-              <div className="hud-popover-section">
-                <span className="hud-popover-label">
-                  {t(UI_TEXT.scriptLabel, lang)}
+              <Popover.Trigger
+                id="btn-script-menu"
+                type="button"
+                className={`hud-script-trigger ${scriptMenuOpen ? 'is-open' : ''}`}
+                aria-label={t(UI_TEXT.ariaScriptSelector, lang)}
+              >
+                <span className="hud-script-glyph" aria-hidden="true">
+                  あ
                 </span>
-                <div
-                  className="hud-script-grid"
-                  role="group"
-                  aria-label={t(UI_TEXT.ariaScriptSelector, lang)}
+                <span className="hud-script-current">
+                  {t(UI_TEXT[activeScriptOption.labelKey], lang)}
+                </span>
+                {audioEnabled && slowAudio && (
+                  <span className="hud-speed-dot" aria-hidden="true">
+                    0.75×
+                  </span>
+                )}
+                <ChevronDown
+                  size={13}
+                  aria-hidden="true"
+                  className={`hud-popover-chevron ${scriptMenuOpen ? 'is-open' : ''}`}
+                />
+              </Popover.Trigger>
+
+              <Popover.Portal>
+                <Popover.Positioner
+                  side="bottom"
+                  sideOffset={8}
+                  align="end"
+                  collisionPadding={12}
+                  className="base-popover-positioner"
+                  style={{ zIndex: 55 }}
                 >
-                  {SCRIPT_OPTIONS.map((opt) => {
-                    const active = scriptLevel === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        id={`script-${opt.value}`}
-                        type="button"
-                        aria-pressed={active}
-                        className={`hud-script-option ${active ? 'is-active' : ''}`}
-                        onClick={() => {
-                          onScriptChange(opt.value);
-                          setScriptMenuOpen(false);
-                        }}
+                  <Popover.Popup
+                    id="hud-script-popover"
+                    className="script-popover base-popover-popup"
+                  >
+                    <div className="hud-popover-section">
+                      <Popover.Title
+                        className="hud-popover-label"
+                        style={{ margin: 0 }}
                       >
-                        <span className="hud-script-opt-glyph" aria-hidden="true">
-                          {opt.glyph}
-                        </span>
-                        <span className="hud-script-opt-label">
-                          {t(UI_TEXT[opt.labelKey], lang)}
-                        </span>
-                        {active && (
-                          <Check
-                            size={12}
-                            aria-hidden="true"
-                            className="hud-script-opt-check"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                        {t(UI_TEXT.scriptLabel, lang)}
+                      </Popover.Title>
+                      <div
+                        className="hud-script-grid"
+                        role="group"
+                        aria-label={t(UI_TEXT.ariaScriptSelector, lang)}
+                      >
+                        {SCRIPT_OPTIONS.map((opt) => {
+                          const active = scriptLevel === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              id={`script-${opt.value}`}
+                              type="button"
+                              aria-pressed={active}
+                              className={`hud-script-option ${active ? 'is-active' : ''}`}
+                              onClick={() => {
+                                onScriptChange(opt.value);
+                                setScriptMenuOpen(false);
+                              }}
+                            >
+                              <span
+                                className="hud-script-opt-glyph"
+                                aria-hidden="true"
+                              >
+                                {opt.glyph}
+                              </span>
+                              <span className="hud-script-opt-label">
+                                {t(UI_TEXT[opt.labelKey], lang)}
+                              </span>
+                              {active && (
+                                <Check
+                                  size={12}
+                                  aria-hidden="true"
+                                  className="hud-script-opt-check"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-              {audioEnabled && (
-                <div className="hud-popover-section hud-popover-divider">
-                  <div className="hud-popover-speed-row">
-                    <span className="hud-popover-speed-title">
-                      <Gauge size={13} aria-hidden="true" />
-                      {t(UI_TEXT.ariaToggleSpeed, lang)}
-                    </span>
-                    <button
-                      id="toggle-speed"
-                      type="button"
-                      aria-pressed={slowAudio}
-                      aria-label={t(UI_TEXT.ariaToggleSpeed, lang)}
-                      className={`hud-speed-toggle ${slowAudio ? 'is-slow' : ''}`}
-                      onClick={onToggleSlow}
-                    >
-                      {slowAudio
-                        ? t(UI_TEXT.speedSlow, lang)
-                        : t(UI_TEXT.speedNormal, lang)}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+                    {audioEnabled && (
+                      <div className="hud-popover-section hud-popover-divider">
+                        <div className="hud-popover-speed-row">
+                          <span className="hud-popover-speed-title">
+                            <Gauge size={13} aria-hidden="true" />
+                            {t(UI_TEXT.voiceSpeedLabel, lang)}
+                          </span>
+                          <button
+                            id="toggle-speed"
+                            type="button"
+                            aria-pressed={slowAudio}
+                            aria-label={t(UI_TEXT.ariaToggleSpeed, lang)}
+                            className={`hud-speed-toggle ${slowAudio ? 'is-slow' : ''}`}
+                            onClick={onToggleSlow}
+                          >
+                            {slowAudio
+                              ? t(UI_TEXT.speedSlow, lang)
+                              : t(UI_TEXT.speedNormal, lang)}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </Popover.Popup>
+                </Popover.Positioner>
+              </Popover.Portal>
+            </Popover.Root>
           </div>
 
           <div
@@ -376,10 +533,13 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             title={t(UI_TEXT.ariaProgress, lang)}
           >
             <Sparkles size={12} aria-hidden="true" />
-            <span>{xp} XP</span>
+            <span className="xp-pill-value">
+              <NumberFlow value={xp} suffix=" XP" />
+            </span>
           </div>
         </div>
       </div>
     </header>
   );
 };
+

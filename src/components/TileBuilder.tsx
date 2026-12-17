@@ -305,6 +305,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const [earnedGoldHanko, setEarnedGoldHanko] = useState(false);
   const [shake, setShake] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const trayRef = useRef<HTMLDivElement | null>(null);
   const trayTileRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const ghostRef = useRef<HTMLDivElement | null>(null);
@@ -313,6 +314,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const dragDropIndexRef = useRef<number | null>(null);
   const suppressClickRef = useRef(false);
   const suppressClickTimerRef = useRef<number | null>(null);
+  const shakeTimerRef = useRef<number | null>(null);
   const pendingFocusTileIdRef = useRef<string | null>(null);
 
   const selectedIdsRef = useRef<string[]>(selectedIds);
@@ -349,6 +351,11 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       : selectedIds.length > 0);
 
   const clearWrongState = useCallback(() => {
+    if (shakeTimerRef.current !== null) {
+      window.clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = null;
+    }
+    setShake(false);
     setStatus('idle');
     setRevealedAnswer(false);
   }, []);
@@ -544,6 +551,9 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       if (suppressClickTimerRef.current !== null) {
         window.clearTimeout(suppressClickTimerRef.current);
       }
+      if (shakeTimerRef.current !== null) {
+        window.clearTimeout(shakeTimerRef.current);
+      }
     };
   }, []);
 
@@ -553,8 +563,9 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     tileId: string,
     fromIndex: number | null
   ) => {
-    if (status === 'correct') return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.stopPropagation();
+    if (status === 'correct') return;
     if (source === 'bank' && selectedIds.includes(tileId)) return;
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -774,8 +785,14 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       setHadWrongAttempt(true);
       setStatus('wrong');
       setRevealedAnswer(false);
+      if (shakeTimerRef.current !== null) {
+        window.clearTimeout(shakeTimerRef.current);
+      }
       setShake(true);
-      window.setTimeout(() => setShake(false), 400);
+      shakeTimerRef.current = window.setTimeout(() => {
+        shakeTimerRef.current = null;
+        setShake(false);
+      }, 400);
 
       onToggleSaveSrs(challenge, true);
       onResult(challenge, false, { goldHanko: false });
@@ -803,15 +820,43 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   // and Backspace to delete the tile immediately before insertIndex (or the last tile)
   useEffect(() => {
     const handleWindowKeyDown = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      ) {
+        return;
+      }
 
-      const targetTag = (e.target as HTMLElement | null)?.tagName;
-      const isInteractiveTarget =
+      const container = rootRef.current;
+      if (
+        container?.closest(
+          '[data-ending-style], [data-closed], [data-state="closed"]'
+        )
+      ) {
+        return;
+      }
+
+      const openOverlays = document.querySelectorAll<HTMLElement>(
+        '[role="dialog"][data-open], [data-vaul-drawer][data-state="open"], .cmdk-dialog'
+      );
+      for (const overlay of openOverlays) {
+        if (!container || !overlay.contains(container)) {
+          return;
+        }
+      }
+
+      const targetEl = e.target as HTMLElement | null;
+      const targetTag = targetEl?.tagName;
+      const isEditableTarget =
         targetTag === 'INPUT' ||
         targetTag === 'TEXTAREA' ||
         targetTag === 'SELECT' ||
-        targetTag === 'BUTTON' ||
-        targetTag === 'A';
+        Boolean(targetEl?.isContentEditable);
+      const isInteractiveTarget =
+        isEditableTarget || targetTag === 'BUTTON' || targetTag === 'A';
 
       if (e.key === 'Escape') {
         if (activeDragRef.current) {
@@ -827,7 +872,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       }
 
       if (status === 'correct' && e.key === 'Enter') {
-        if (targetTag === 'BUTTON' || targetTag === 'A') return;
+        if (isInteractiveTarget) return;
         e.preventDefault();
         onNext();
         return;
@@ -842,8 +887,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
         if (
           e.key === 'Backspace' &&
           selectedIds.length > 0 &&
-          targetTag !== 'INPUT' &&
-          targetTag !== 'TEXTAREA'
+          !isEditableTarget
         ) {
           e.preventDefault();
           if (insertIndex === null) {
@@ -869,8 +913,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           e.key === 'Delete' &&
           insertIndex !== null &&
           insertIndex < selectedIds.length &&
-          targetTag !== 'INPUT' &&
-          targetTag !== 'TEXTAREA'
+          !isEditableTarget
         ) {
           e.preventDefault();
           const removeAt = insertIndex;
@@ -942,7 +985,11 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   };
 
   return (
-    <div className={`challenge-card ${shake ? 'is-shake' : ''}`}>
+    <div
+      ref={rootRef}
+      className={`challenge-card ${shake ? 'is-shake' : ''}`}
+      data-vaul-no-drag=""
+    >
       <div className="challenge-top">
         <div className="action-group" style={{ gap: 7 }}>
           <span className="grammar-tag">{challenge.grammarTag}</span>
@@ -1043,6 +1090,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
               }
             }}
             onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
               if (e.key === 'Enter' && canCheck) {
                 e.preventDefault();
                 handleCheck();
@@ -1057,6 +1105,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
         <>
           <div
             ref={trayRef}
+            data-vaul-no-drag=""
             className={`sentence-tray ${selectedTiles.length > 0 ? 'has-items' : ''} ${
               isTrayEditable ? 'is-editable' : ''
             } ${activeDrag ? 'is-drag-active' : ''} ${
@@ -1201,7 +1250,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
             </div>
           )}
 
-          <div className="tile-bank">
+          <div className="tile-bank" data-vaul-no-drag="">
             {shuffledTiles.map((tile) => {
               const isUsed = selectedIds.includes(tile.id);
               const isDraggingThis =
@@ -1466,7 +1515,6 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                 ? t(UI_TEXT.hideAnswerBanner, lang)
                 : t(UI_TEXT.showAnswer, lang)}
             </button>
-            <span className="feedback-meta">{t(UI_TEXT.addedToSrs, lang)}</span>
           </div>
 
           {revealedAnswer && (

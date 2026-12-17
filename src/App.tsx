@@ -1,4 +1,11 @@
-import { useEffect, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import { Toaster, toast } from 'sonner';
 import type {
   AppMode,
   ChapterId,
@@ -23,15 +30,61 @@ import { VisualCardsView } from './components/VisualCardsView';
 import { ReviewArcade } from './components/ReviewArcade';
 import { NotebookView } from './components/NotebookView';
 import { ChapterMapModal } from './components/ChapterMapModal';
+import { CommandPalette } from './components/CommandPalette';
 import { stopJapaneseSpeech } from './utils/speech';
+import { triggerCelebrationBurst } from './utils/celebration';
+import { UI_TEXT, t } from './i18n/ui';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const SMALL_MOBILE_MEDIA_QUERY = '(max-width: 639px)';
+
+function subscribeSmallMobileQuery(callback: () => void): () => void {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return () => {};
+  }
+  const mql = window.matchMedia(SMALL_MOBILE_MEDIA_QUERY);
+  mql.addEventListener('change', callback);
+  return () => {
+    mql.removeEventListener('change', callback);
+  };
+}
+
+function getSmallMobileSnapshot(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return false;
+  }
+  return window.matchMedia(SMALL_MOBILE_MEDIA_QUERY).matches;
+}
+
+function getSmallMobileServerSnapshot(): boolean {
+  return false;
+}
 
 export function App() {
+  const isSmallMobile = useSyncExternalStore(
+    subscribeSmallMobileQuery,
+    getSmallMobileSnapshot,
+    getSmallMobileServerSnapshot
+  );
   const [mode, setMode] = useState<AppMode>('story');
   const [chapterMapOpen, setChapterMapOpen] = useState(false);
+  const [cmdkOpen, setCmdkOpen] = useState(false);
+  const [notebookFocusChapter, setNotebookFocusChapter] =
+    useState<ChapterId | null>(null);
+  const [visualSpotlightCardId, setVisualSpotlightCardId] = useState<
+    string | null
+  >(null);
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
+
+  // Prevent repeated mistake toasts on the same challenge in a row
+  const lastMistakeToastIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     saveSettings(settings);
@@ -49,6 +102,14 @@ export function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
+  const handleConsumeFocusChapter = useCallback(() => {
+    setNotebookFocusChapter(null);
+  }, []);
+
+  const handleConsumeSpotlightCard = useCallback(() => {
+    setVisualSpotlightCardId(null);
+  }, []);
+
   const handleDiscoverHotspot = (hotspotId: string) => {
     setProgress((prev) => {
       if (prev.discoveredHotspotIds.includes(hotspotId)) return prev;
@@ -64,19 +125,44 @@ export function App() {
     challenge: GrammarChallenge,
     wasMistake: boolean
   ) => {
+    const existing = progress.srsItems[challenge.id];
+
+    if (wasMistake) {
+      const shouldToast =
+        (!existing || existing.mastered) &&
+        lastMistakeToastIdRef.current !== challenge.id;
+      if (shouldToast) {
+        lastMistakeToastIdRef.current = challenge.id;
+        toast(t(UI_TEXT.toastAddedSrs, settings.lang), {
+          id: `srs-mistake-${challenge.id}`,
+        });
+      }
+    } else if (existing) {
+      if (lastMistakeToastIdRef.current === challenge.id) {
+        lastMistakeToastIdRef.current = null;
+      }
+      toast(t(UI_TEXT.toastRemovedSrs, settings.lang), {
+        id: `srs-toggle-${challenge.id}`,
+      });
+    } else {
+      toast(t(UI_TEXT.toastAddedSrs, settings.lang), {
+        id: `srs-toggle-${challenge.id}`,
+      });
+    }
+
     setProgress((prev) => {
-      const existing = prev.srsItems[challenge.id];
+      const prevExisting = prev.srsItems[challenge.id];
       if (wasMistake) {
         return {
           ...prev,
           srsItems: {
             ...prev.srsItems,
-            [challenge.id]: upsertSrsItem(existing, challenge, true),
+            [challenge.id]: upsertSrsItem(prevExisting, challenge, true),
           },
         };
       }
 
-      if (existing) {
+      if (prevExisting) {
         const rest = { ...prev.srsItems };
         delete rest[challenge.id];
         return {
@@ -100,6 +186,28 @@ export function App() {
     isCorrect: boolean,
     meta?: { goldHanko?: boolean }
   ) => {
+    if (isCorrect) {
+      if (lastMistakeToastIdRef.current === challenge.id) {
+        lastMistakeToastIdRef.current = null;
+      }
+      if (meta?.goldHanko) {
+        const alreadyDone = progress.completedChallengeIds.includes(
+          challenge.id
+        );
+        const earnedXp = (alreadyDone ? 10 : 25) * 2;
+        toast.success(
+          t(UI_TEXT.toastGoldHanko, settings.lang).replace(
+            '{xp}',
+            String(earnedXp)
+          ),
+          {
+            id: `gold-hanko-${challenge.id}`,
+          }
+        );
+        triggerCelebrationBurst('gold');
+      }
+    }
+
     setProgress((prev) => {
       if (!isCorrect) {
         return {
@@ -191,6 +299,14 @@ export function App() {
   };
 
   const handleSolvePuzzle = (puzzleId: string, stampId?: string) => {
+    const isNewStamp = Boolean(stampId && !progress.stamps.includes(stampId));
+    if (isNewStamp && stampId) {
+      toast.success(t(UI_TEXT.toastStampUnlocked, settings.lang), {
+        id: `stamp-${stampId}`,
+      });
+      triggerCelebrationBurst('sakura');
+    }
+
     setProgress((prev) => {
       const alreadySolved = prev.solvedPuzzleIds.includes(puzzleId);
       const hasStamp = stampId ? prev.stamps.includes(stampId) : true;
@@ -219,6 +335,17 @@ export function App() {
   };
 
   const handleEarnStamp = (stampId: string) => {
+    const isNewStamp = !progress.stamps.includes(stampId);
+    if (isNewStamp) {
+      toast.success(t(UI_TEXT.toastStampUnlocked, settings.lang), {
+        id: `stamp-${stampId}`,
+      });
+      // StoryMode owns the single act-clear 'sakura'/'graduation' burst (including replays).
+      if (!stampId.startsWith('act')) {
+        triggerCelebrationBurst('sakura');
+      }
+    }
+
     setProgress((prev) => {
       if (prev.stamps.includes(stampId)) return prev;
       return {
@@ -264,11 +391,18 @@ export function App() {
   };
 
   const handleToggleMasteredVisual = (cardId: string) => {
+    const exists = progress.masteredVisualIds.includes(cardId);
+    if (!exists) {
+      toast.success(t(UI_TEXT.toastVisualMastered, settings.lang), {
+        id: 'visual-mastered',
+      });
+    }
+
     setProgress((prev) => {
-      const exists = prev.masteredVisualIds.includes(cardId);
+      const prevExists = prev.masteredVisualIds.includes(cardId);
       return {
         ...prev,
-        masteredVisualIds: exists
+        masteredVisualIds: prevExists
           ? prev.masteredVisualIds.filter((id) => id !== cardId)
           : [...prev.masteredVisualIds, cardId],
       };
@@ -295,6 +429,7 @@ export function App() {
   };
 
   const handleResetProgress = () => {
+    lastMistakeToastIdRef.current = null;
     setProgress({ ...DEFAULT_PROGRESS });
   };
 
@@ -303,131 +438,146 @@ export function App() {
   ).length;
 
   return (
-    <div className="app-shell">
-      <HeaderHud
-        mode={mode}
-        onModeChange={(nextMode) => {
-          stopJapaneseSpeech();
-          setMode(nextMode);
-        }}
-        activeChapter={settings.activeChapter}
-        currentChapter={settings.currentChapter}
-        onOpenChapterMap={() => setChapterMapOpen(true)}
-        lang={settings.lang}
-        onLangChange={(lang) => updateSettings({ lang })}
-        scriptLevel={settings.scriptLevel}
-        onScriptChange={(scriptLevel) => updateSettings({ scriptLevel })}
-        audioEnabled={settings.audioEnabled}
-        onToggleAudio={() => {
-          const next = !settings.audioEnabled;
-          if (!next) {
+    <>
+      <div className="app-shell">
+        <HeaderHud
+          mode={mode}
+          onModeChange={(nextMode) => {
             stopJapaneseSpeech();
+            setMode(nextMode);
+          }}
+          activeChapter={settings.activeChapter}
+          currentChapter={settings.currentChapter}
+          onOpenChapterMap={() => setChapterMapOpen(true)}
+          onOpenCommandPalette={() => setCmdkOpen(true)}
+          lang={settings.lang}
+          onLangChange={(lang) => updateSettings({ lang })}
+          scriptLevel={settings.scriptLevel}
+          onScriptChange={(scriptLevel) => updateSettings({ scriptLevel })}
+          audioEnabled={settings.audioEnabled}
+          onToggleAudio={() => {
+            const next = !settings.audioEnabled;
+            if (!next) {
+              stopJapaneseSpeech();
+            }
+            updateSettings({ audioEnabled: next });
+          }}
+          slowAudio={settings.slowAudio}
+          onToggleSlow={() =>
+            updateSettings({ slowAudio: !settings.slowAudio })
           }
-          updateSettings({ audioEnabled: next });
-        }}
-        slowAudio={settings.slowAudio}
-        onToggleSlow={() => updateSettings({ slowAudio: !settings.slowAudio })}
-        xp={progress.xp}
-        dueSrsCount={dueSrsCount}
-      />
+          xp={progress.xp}
+          dueSrsCount={dueSrsCount}
+        />
 
-      <main className="main-content">
-        {mode === 'story' && (
-          <StoryMode
-            key={settings.activeChapter}
-            activeChapter={settings.activeChapter}
-            currentChapter={settings.currentChapter}
-            onChapterChange={handleActiveChapterChange}
-            onSetCurrentChapter={handleCurrentChapterChange}
-            onOpenChapterMap={() => setChapterMapOpen(true)}
-            lang={settings.lang}
-            scriptLevel={settings.scriptLevel}
-            audioEnabled={settings.audioEnabled}
-            slowAudio={settings.slowAudio}
-            answerMode={settings.answerMode}
-            onAnswerModeChange={(answerMode) => updateSettings({ answerMode })}
-            hideTranslation={settings.hideTranslation}
-            onToggleHideTranslation={() =>
-              updateSettings({ hideTranslation: !settings.hideTranslation })
-            }
-            showTileGlosses={settings.showTileGlosses}
-            onToggleTileGlosses={() =>
-              updateSettings({ showTileGlosses: !settings.showTileGlosses })
-            }
-            progress={progress}
-            onDiscoverHotspot={handleDiscoverHotspot}
-            onSolvePuzzle={handleSolvePuzzle}
-            onChooseDesire={handleChooseDesire}
-            onEarnStamp={handleEarnStamp}
-            onToggleSaveSrs={handleToggleSaveSrs}
-            onChallengeResult={handleChallengeResult}
-            onGoToArcade={() => setMode('arcade')}
-          />
-        )}
+        <main className="main-content">
+          {mode === 'story' && (
+            <StoryMode
+              key={settings.activeChapter}
+              activeChapter={settings.activeChapter}
+              currentChapter={settings.currentChapter}
+              onChapterChange={handleActiveChapterChange}
+              onSetCurrentChapter={handleCurrentChapterChange}
+              onOpenChapterMap={() => setChapterMapOpen(true)}
+              lang={settings.lang}
+              scriptLevel={settings.scriptLevel}
+              audioEnabled={settings.audioEnabled}
+              slowAudio={settings.slowAudio}
+              answerMode={settings.answerMode}
+              onAnswerModeChange={(answerMode) =>
+                updateSettings({ answerMode })
+              }
+              hideTranslation={settings.hideTranslation}
+              onToggleHideTranslation={() =>
+                updateSettings({ hideTranslation: !settings.hideTranslation })
+              }
+              showTileGlosses={settings.showTileGlosses}
+              onToggleTileGlosses={() =>
+                updateSettings({ showTileGlosses: !settings.showTileGlosses })
+              }
+              progress={progress}
+              onDiscoverHotspot={handleDiscoverHotspot}
+              onSolvePuzzle={handleSolvePuzzle}
+              onChooseDesire={handleChooseDesire}
+              onEarnStamp={handleEarnStamp}
+              onToggleSaveSrs={handleToggleSaveSrs}
+              onChallengeResult={handleChallengeResult}
+              onGoToArcade={() => setMode('arcade')}
+            />
+          )}
 
-        {mode === 'visual' && (
-          <VisualCardsView
-            lang={settings.lang}
-            scriptLevel={settings.scriptLevel}
-            audioEnabled={settings.audioEnabled}
-            slowAudio={settings.slowAudio}
-            currentChapter={settings.currentChapter}
-            activeChapter={settings.activeChapter}
-            masteredVisualIds={progress.masteredVisualIds}
-            bestVisualStreak={progress.bestVisualStreak}
-            onToggleMastered={handleToggleMasteredVisual}
-            onQuizAnswer={handleVisualQuizAnswer}
-            onOpenChapterMap={() => setChapterMapOpen(true)}
-          />
-        )}
+          {mode === 'visual' && (
+            <VisualCardsView
+              lang={settings.lang}
+              scriptLevel={settings.scriptLevel}
+              audioEnabled={settings.audioEnabled}
+              slowAudio={settings.slowAudio}
+              currentChapter={settings.currentChapter}
+              activeChapter={settings.activeChapter}
+              masteredVisualIds={progress.masteredVisualIds}
+              bestVisualStreak={progress.bestVisualStreak}
+              onToggleMastered={handleToggleMasteredVisual}
+              onQuizAnswer={handleVisualQuizAnswer}
+              onOpenChapterMap={() => setChapterMapOpen(true)}
+              spotlightCardId={visualSpotlightCardId}
+              onConsumeSpotlightCard={handleConsumeSpotlightCard}
+            />
+          )}
 
-        {mode === 'arcade' && (
-          <ReviewArcade
-            currentChapter={settings.currentChapter}
-            onOpenChapterMap={() => setChapterMapOpen(true)}
-            lang={settings.lang}
-            scriptLevel={settings.scriptLevel}
-            audioEnabled={settings.audioEnabled}
-            slowAudio={settings.slowAudio}
-            answerMode={settings.answerMode}
-            onAnswerModeChange={(answerMode) => updateSettings({ answerMode })}
-            showTileGlosses={settings.showTileGlosses}
-            onToggleTileGlosses={() =>
-              updateSettings({ showTileGlosses: !settings.showTileGlosses })
-            }
-            progress={progress}
-            onToggleSaveSrs={handleToggleSaveSrs}
-            onChallengeResult={handleChallengeResult}
-            onCompleteStem={handleCompleteStem}
-            onFinishBlitz={handleFinishBlitz}
-          />
-        )}
+          {mode === 'arcade' && (
+            <ReviewArcade
+              currentChapter={settings.currentChapter}
+              onOpenChapterMap={() => setChapterMapOpen(true)}
+              lang={settings.lang}
+              scriptLevel={settings.scriptLevel}
+              audioEnabled={settings.audioEnabled}
+              slowAudio={settings.slowAudio}
+              answerMode={settings.answerMode}
+              onAnswerModeChange={(answerMode) =>
+                updateSettings({ answerMode })
+              }
+              showTileGlosses={settings.showTileGlosses}
+              onToggleTileGlosses={() =>
+                updateSettings({ showTileGlosses: !settings.showTileGlosses })
+              }
+              progress={progress}
+              onToggleSaveSrs={handleToggleSaveSrs}
+              onChallengeResult={handleChallengeResult}
+              onCompleteStem={handleCompleteStem}
+              onFinishBlitz={handleFinishBlitz}
+            />
+          )}
 
-        {mode === 'notebook' && (
-          <NotebookView
-            activeChapter={settings.activeChapter}
-            currentChapter={settings.currentChapter}
-            onOpenChapterMap={() => setChapterMapOpen(true)}
-            lang={settings.lang}
-            scriptLevel={settings.scriptLevel}
-            audioEnabled={settings.audioEnabled}
-            slowAudio={settings.slowAudio}
-            answerMode={settings.answerMode}
-            onAnswerModeChange={(answerMode) => updateSettings({ answerMode })}
-            showTileGlosses={settings.showTileGlosses}
-            onToggleTileGlosses={() =>
-              updateSettings({ showTileGlosses: !settings.showTileGlosses })
-            }
-            progress={progress}
-            onToggleSaveSrs={handleToggleSaveSrs}
-            onGradeSrs={handleGradeSrs}
-            onToggleSrsMastered={handleToggleSrsMastered}
-            onChallengeResult={handleChallengeResult}
-            onImportProgress={(next) => setProgress(next)}
-            onResetProgress={handleResetProgress}
-          />
-        )}
-      </main>
+          {mode === 'notebook' && (
+            <NotebookView
+              activeChapter={settings.activeChapter}
+              currentChapter={settings.currentChapter}
+              onOpenChapterMap={() => setChapterMapOpen(true)}
+              lang={settings.lang}
+              scriptLevel={settings.scriptLevel}
+              audioEnabled={settings.audioEnabled}
+              slowAudio={settings.slowAudio}
+              answerMode={settings.answerMode}
+              onAnswerModeChange={(answerMode) =>
+                updateSettings({ answerMode })
+              }
+              showTileGlosses={settings.showTileGlosses}
+              onToggleTileGlosses={() =>
+                updateSettings({ showTileGlosses: !settings.showTileGlosses })
+              }
+              progress={progress}
+              onToggleSaveSrs={handleToggleSaveSrs}
+              onGradeSrs={handleGradeSrs}
+              onToggleSrsMastered={handleToggleSrsMastered}
+              onChallengeResult={handleChallengeResult}
+              onImportProgress={(next) => setProgress(next)}
+              onResetProgress={handleResetProgress}
+              focusChapter={notebookFocusChapter}
+              onConsumeFocusChapter={handleConsumeFocusChapter}
+            />
+          )}
+        </main>
+      </div>
 
       <ChapterMapModal
         open={chapterMapOpen}
@@ -442,8 +592,52 @@ export function App() {
         }}
         onSetCurrentChapter={handleCurrentChapterChange}
       />
-    </div>
+
+      <CommandPalette
+        open={cmdkOpen}
+        onOpenChange={setCmdkOpen}
+        lang={settings.lang}
+        scriptLevel={settings.scriptLevel}
+        audioEnabled={settings.audioEnabled}
+        slowAudio={settings.slowAudio}
+        currentChapter={settings.currentChapter}
+        onSelectChapter={(chapter) => {
+          setChapterMapOpen(false);
+          handleActiveChapterChange(chapter);
+          setMode('story');
+        }}
+        onJumpToGrammar={(chapter) => {
+          setChapterMapOpen(false);
+          stopJapaneseSpeech();
+          setNotebookFocusChapter(chapter);
+          setMode('notebook');
+        }}
+        onJumpToVisualCard={(cardId) => {
+          setChapterMapOpen(false);
+          stopJapaneseSpeech();
+          setVisualSpotlightCardId(cardId);
+          setMode('visual');
+        }}
+        onNavigateMode={(nextMode) => {
+          setChapterMapOpen(false);
+          stopJapaneseSpeech();
+          setMode(nextMode);
+        }}
+      />
+
+      <Toaster
+        position={isSmallMobile ? 'top-center' : 'bottom-right'}
+        containerAriaLabel={t(UI_TEXT.ariaNotifications, settings.lang)}
+        mobileOffset={{
+          top: 'calc(12px + env(safe-area-inset-top, 0px))',
+          bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
+        }}
+        toastOptions={{ className: 'matta-toast' }}
+        visibleToasts={3}
+      />
+    </>
   );
 }
 
 export default App;
+

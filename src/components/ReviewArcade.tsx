@@ -1,4 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import NumberFlow from '@number-flow/react';
 import {
   ArrowRight,
   Bookmark,
@@ -36,6 +44,7 @@ import {
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
 import { TileBuilder } from './TileBuilder';
+import { triggerCelebrationBurst } from '../utils/celebration';
 import { speakJapanese } from '../utils/speech';
 
 interface ReviewArcadeProps {
@@ -144,6 +153,22 @@ function getBlitzPool(
   return ALL_PARTICLE_BLITZ.filter((item) => item.chapter <= 5);
 }
 
+const ARCADE_SUBMODES: readonly ArcadeSubMode[] = [
+  'flashback',
+  'stem-forge',
+  'particle-rush',
+];
+
+function prefersReducedMotion(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   currentChapter,
   onOpenChapterMap,
@@ -162,6 +187,94 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   onFinishBlitz,
 }) => {
   const [subMode, setSubMode] = useState<ArcadeSubMode>('flashback');
+  const modeTabListRef = useRef<HTMLDivElement | null>(null);
+  const modeTabRefs = useRef<
+    Partial<Record<ArcadeSubMode, HTMLButtonElement | null>>
+  >({});
+  const hasMeasuredModeTabRef = useRef(false);
+  const prevSubModeRef = useRef<ArcadeSubMode>(subMode);
+  const [modeTabIndicator, setModeTabIndicator] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    animate: boolean;
+  } | null>(null);
+
+  const measureModeTabIndicator = useCallback(
+    (targetMode: ArcadeSubMode, allowAnimate: boolean) => {
+      const btn = modeTabRefs.current[targetMode];
+      if (!btn || btn.offsetWidth === 0) return;
+
+      const nextAnimate =
+        allowAnimate && hasMeasuredModeTabRef.current && !prefersReducedMotion();
+      hasMeasuredModeTabRef.current = true;
+
+      setModeTabIndicator((prev) => {
+        if (
+          prev &&
+          prev.left === btn.offsetLeft &&
+          prev.top === btn.offsetTop &&
+          prev.width === btn.offsetWidth &&
+          prev.height === btn.offsetHeight &&
+          prev.animate === nextAnimate
+        ) {
+          return prev;
+        }
+        return {
+          left: btn.offsetLeft,
+          top: btn.offsetTop,
+          width: btn.offsetWidth,
+          height: btn.offsetHeight,
+          animate: nextAnimate,
+        };
+      });
+    },
+    []
+  );
+
+  useLayoutEffect(() => {
+    const modeChanged = prevSubModeRef.current !== subMode;
+    prevSubModeRef.current = subMode;
+    measureModeTabIndicator(subMode, modeChanged);
+  }, [lang, measureModeTabIndicator, subMode]);
+
+  useEffect(() => {
+    const container = modeTabListRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+    const handleRelayout = () => {
+      if (!cancelled) {
+        measureModeTabIndicator(prevSubModeRef.current, false);
+      }
+    };
+
+    const observer =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(handleRelayout)
+        : null;
+    if (observer) {
+      observer.observe(container);
+      for (const modeKey of ARCADE_SUBMODES) {
+        const btn = modeTabRefs.current[modeKey];
+        if (btn) {
+          observer.observe(btn);
+        }
+      }
+    }
+    window.addEventListener('resize', handleRelayout);
+
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      void document.fonts.ready.then(handleRelayout);
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      window.removeEventListener('resize', handleRelayout);
+    };
+  }, [measureModeTabIndicator]);
 
   // Flashback Drills state (defaults to tailored "Up to Ch. N")
   const [category, setCategory] = useState<ArcadeCategory>('tailored');
@@ -241,12 +354,15 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
         window.clearInterval(intervalId);
         clearBlitzAdvanceTimer();
         setBlitzFeedback(null);
-        setIsNewRecord(
+        const beatPersonalBest =
           blitzScoreRef.current > 0 &&
-            blitzScoreRef.current > blitzBestBeforeRunRef.current
-        );
+          blitzScoreRef.current > blitzBestBeforeRunRef.current;
+        setIsNewRecord(beatPersonalBest);
         setBlitzPhase('finished');
         onFinishBlitzRef.current(blitzScoreRef.current);
+        if (beatPersonalBest) {
+          triggerCelebrationBurst('sakura');
+        }
       }
     }, 250);
 
@@ -416,6 +532,32 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     }, delayMs);
   };
 
+  const handleModeTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    currentMode: ArcadeSubMode
+  ) => {
+    const idx = ARCADE_SUBMODES.indexOf(currentMode);
+    if (idx === -1) return;
+
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % ARCADE_SUBMODES.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + ARCADE_SUBMODES.length) % ARCADE_SUBMODES.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = ARCADE_SUBMODES.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const nextMode = ARCADE_SUBMODES[nextIdx];
+      handleSwitchSubMode(nextMode);
+      modeTabRefs.current[nextMode]?.focus();
+    }
+  };
+
   const solvedStemEnding = currentStem?.endingOptions.find(
     (opt) => opt.id === currentStem.targetEndingId
   );
@@ -431,19 +573,36 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
 
         <div className="arcade-stats">
           <div className="stat-chip">
-            <span className="stat-chip-val">{progress.streak}</span>
+            <span
+              className="stat-chip-val"
+              style={{ fontVariantNumeric: 'tabular-nums' }}
+            >
+              <NumberFlow value={progress.streak} />
+            </span>
             <span className="stat-chip-lbl">{t(UI_TEXT.streakLabel, lang)}</span>
           </div>
           <div className="stat-chip">
-            <span className="stat-chip-val" style={{ color: 'var(--indigo)' }}>
-              {progress.bestStreak}
+            <span
+              className="stat-chip-val"
+              style={{
+                color: 'var(--indigo)',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              <NumberFlow value={progress.bestStreak} />
             </span>
             <span className="stat-chip-lbl">{t(UI_TEXT.bestLabel, lang)}</span>
           </div>
           {(subMode === 'particle-rush' || progress.bestBlitzScore > 0) && (
             <div className="stat-chip">
-              <span className="stat-chip-val" style={{ color: 'var(--ochre)' }}>
-                {progress.bestBlitzScore}
+              <span
+                className="stat-chip-val"
+                style={{
+                  color: '#8f5c10',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                <NumberFlow value={progress.bestBlitzScore} />
               </span>
               <span className="stat-chip-lbl">
                 {t(UI_TEXT.arcadeTabParticleRush, lang)}
@@ -456,38 +615,63 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
       {/* 3 Arcade Sub-Mode Tabs + Current Class Tailoring Pill */}
       <div className="arcade-top-bar">
         <div
+          ref={modeTabListRef}
           className="arcade-mode-tabs"
           role="tablist"
           aria-label={t(UI_TEXT.ariaArcadeModes, lang)}
         >
+          {modeTabIndicator && (
+            <span
+              className="arcade-mode-tab-indicator"
+              data-animated={modeTabIndicator.animate ? 'true' : 'false'}
+              aria-hidden="true"
+              style={{
+                width: modeTabIndicator.width,
+                height: modeTabIndicator.height,
+                transform: `translate3d(${modeTabIndicator.left}px, ${modeTabIndicator.top}px, 0)`,
+              }}
+            />
+          )}
           <button
+            ref={(el) => {
+              modeTabRefs.current.flashback = el;
+            }}
             id="arcade-tab-flashback"
             type="button"
             role="tab"
             aria-selected={subMode === 'flashback'}
             className={`arcade-mode-tab ${subMode === 'flashback' ? 'is-active' : ''}`}
+            onKeyDown={(e) => handleModeTabKeyDown(e, 'flashback')}
             onClick={() => handleSwitchSubMode('flashback')}
           >
             <Layers size={15} aria-hidden="true" />
             {t(UI_TEXT.arcadeTabFlashback, lang)}
           </button>
           <button
+            ref={(el) => {
+              modeTabRefs.current['stem-forge'] = el;
+            }}
             id="arcade-tab-stem-forge"
             type="button"
             role="tab"
             aria-selected={subMode === 'stem-forge'}
             className={`arcade-mode-tab ${subMode === 'stem-forge' ? 'is-active' : ''}`}
+            onKeyDown={(e) => handleModeTabKeyDown(e, 'stem-forge')}
             onClick={() => handleSwitchSubMode('stem-forge')}
           >
             <Hammer size={15} aria-hidden="true" />
             {t(UI_TEXT.arcadeTabStemForge, lang)}
           </button>
           <button
+            ref={(el) => {
+              modeTabRefs.current['particle-rush'] = el;
+            }}
             id="arcade-tab-particle-rush"
             type="button"
             role="tab"
             aria-selected={subMode === 'particle-rush'}
             className={`arcade-mode-tab ${subMode === 'particle-rush' ? 'is-active' : ''}`}
+            onKeyDown={(e) => handleModeTabKeyDown(e, 'particle-rush')}
             onClick={() => handleSwitchSubMode('particle-rush')}
           >
             <Timer size={15} aria-hidden="true" />
@@ -923,7 +1107,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
                 <p
                   style={{
                     fontWeight: 700,
-                    color: 'var(--ochre)',
+                    color: '#8f5c10',
                     marginBottom: 16,
                   }}
                 >
@@ -955,7 +1139,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
                     {lang === 'es' ? 'Cap.' : 'Ch.'} {currentBlitzItem.chapter}
                   </span>
                   <span
-                    className="grammar-tag"
+                    className="grammar-tag blitz-hud-chip blitz-timer-chip"
                     style={{
                       background:
                         timeLeft <= 10
@@ -968,22 +1152,31 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
                     }}
                   >
                     <Timer size={12} aria-hidden="true" />
-                    {t(UI_TEXT.blitzTimer, lang)}: {timeLeft}s
+                    <span>
+                      {t(UI_TEXT.blitzTimer, lang)}:{' '}
+                      <NumberFlow value={timeLeft} suffix="s" trend={-1} />
+                    </span>
                   </span>
                 </div>
 
                 <div className="action-group" style={{ gap: 10 }}>
-                  <span className="xp-pill">
-                    {t(UI_TEXT.blitzScore, lang)}: {blitzScore}
+                  <span className="xp-pill blitz-hud-chip blitz-score-chip">
+                    <span>
+                      {t(UI_TEXT.blitzScore, lang)}:{' '}
+                      <NumberFlow value={blitzScore} />
+                    </span>
                   </span>
                   <span
-                    className="keepsake-pill"
+                    className="keepsake-pill blitz-hud-chip blitz-combo-chip"
                     style={{
                       opacity: blitzCombo > 0 ? 1 : 0.65,
                     }}
                   >
                     <Flame size={13} aria-hidden="true" />
-                    {t(UI_TEXT.blitzCombo, lang)}: {blitzCombo}×
+                    <span>
+                      {t(UI_TEXT.blitzCombo, lang)}:{' '}
+                      <NumberFlow value={blitzCombo} suffix="×" />
+                    </span>
                   </span>
                 </div>
               </div>

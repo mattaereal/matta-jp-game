@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import {
   Bookmark,
   CheckCircle2,
@@ -35,6 +36,7 @@ import {
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { TileBuilder } from './TileBuilder';
 import { speakJapanese } from '../utils/speech';
 import {
@@ -66,6 +68,8 @@ interface NotebookViewProps {
   ) => void;
   onImportProgress: (next: UserProgress) => void;
   onResetProgress: () => void;
+  focusChapter?: ChapterId | null;
+  onConsumeFocusChapter?: () => void;
 }
 
 interface SrsQuizEntry {
@@ -104,11 +108,16 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   onChallengeResult,
   onImportProgress,
   onResetProgress,
+  focusChapter,
+  onConsumeFocusChapter,
 }) => {
   const [refChapterState, setRefChapterState] = useState<{
     base: ChapterId;
     chapter: ChapterId;
-  }>({ base: activeChapter, chapter: activeChapter });
+  }>(() => ({
+    base: activeChapter,
+    chapter: focusChapter ?? activeChapter,
+  }));
   const refChapter =
     refChapterState.base === activeChapter
       ? refChapterState.chapter
@@ -119,12 +128,11 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
 
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [confirmingReset, setConfirmingReset] = useState(false);
-  const [importToast, setImportToast] = useState<'success' | 'error' | null>(
-    null
-  );
   const [nowTs, setNowTs] = useState<number>(() => Date.now());
 
-  // Active-recall SRS quiz modal state
+  // Active-recall SRS quiz modal state (retain last session payload while closing so exit transitions never collapse)
+  const [quizOpen, setQuizOpen] = useState(false);
+  const [quizSessionId, setQuizSessionId] = useState(0);
   const [quizMode, setQuizMode] = useState<'due' | 'warmup' | null>(null);
   const [quizQueue, setQuizQueue] = useState<SrsQuizEntry[]>([]);
   const [quizIdx, setQuizIdx] = useState(0);
@@ -136,6 +144,55 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   const [quizFinished, setQuizFinished] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const grammarSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const [grammarScrollTick, setGrammarScrollTick] = useState<number>(() =>
+    focusChapter ? 1 : 0
+  );
+  const [prevFocusChapter, setPrevFocusChapter] = useState<ChapterId | null>(
+    focusChapter ?? null
+  );
+  if ((focusChapter ?? null) !== prevFocusChapter) {
+    setPrevFocusChapter(focusChapter ?? null);
+    if (focusChapter) {
+      setRefChapterState({ base: activeChapter, chapter: focusChapter });
+      setGrammarScrollTick((tick) => tick + 1);
+    }
+  }
+
+  // Consume focusChapter prop separately so clearing it does not cancel the scheduled grammar scroll
+  useEffect(() => {
+    if (!focusChapter) return;
+    onConsumeFocusChapter?.();
+  }, [focusChapter, onConsumeFocusChapter]);
+
+  // Smoothly scroll Grammar Reference into view after CommandPalette's exit & scroll-lock finish
+  useEffect(() => {
+    if (grammarScrollTick === 0) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delayMs = prefersReduced ? 40 : 220;
+
+    const timerId = window.setTimeout(() => {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          grammarSectionRef.current?.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      });
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timerId);
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [grammarScrollTick]);
 
   // Build master lookup of all authored GrammarChallenges across all 25 chapters + Review Arcade
   const { challengeById, allPoolChallenges } = useMemo(() => {
@@ -199,13 +256,13 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
       if (result.ok) {
         onImportProgress(result.progress);
         setNowTs(Date.now());
-        setImportToast('success');
+        toast.success(t(UI_TEXT.importSuccess, lang));
       } else {
-        setImportToast('error');
+        toast.error(t(UI_TEXT.importInvalidJson, lang));
       }
     };
     reader.onerror = () => {
-      setImportToast('error');
+      toast.error(t(UI_TEXT.importInvalidJson, lang));
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -216,6 +273,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     entries: SrsQuizEntry[]
   ) => {
     if (entries.length === 0) return;
+    setQuizSessionId((id) => id + 1);
     setQuizMode(mode);
     setQuizQueue(entries);
     setQuizIdx(0);
@@ -223,6 +281,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     setQuizFirstTryCorrect(0);
     setQuizAttemptedIds({});
     setQuizFinished(false);
+    setQuizOpen(true);
   };
 
   const handleStartDuePractice = () => {
@@ -272,22 +331,9 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   };
 
   const handleCloseQuiz = () => {
-    setQuizMode(null);
-    setQuizQueue([]);
-    setQuizFinished(false);
+    setQuizOpen(false);
     setNowTs(Date.now());
   };
-
-  React.useEffect(() => {
-    if (quizMode === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        handleCloseQuiz();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [quizMode]);
 
   const currentQuizEntry = quizQueue[quizIdx];
   const quizItemIds = useMemo(
@@ -433,7 +479,6 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                   onClick={() => {
                     onResetProgress();
                     setConfirmingReset(false);
-                    setImportToast(null);
                     setNowTs(Date.now());
                   }}
                 >
@@ -450,30 +495,6 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
               </div>
             )}
           </div>
-
-          {importToast && (
-            <div
-              className={`status-toast ${
-                importToast === 'success' ? 'is-success' : 'is-error'
-              }`}
-              role="status"
-            >
-              <span>
-                {importToast === 'success'
-                  ? t(UI_TEXT.importSuccess, lang)
-                  : t(UI_TEXT.importInvalidJson, lang)}
-              </span>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ padding: '2px 5px' }}
-                aria-label={t(UI_TEXT.closeLabel, lang)}
-                onClick={() => setImportToast(null)}
-              >
-                <X size={13} aria-hidden="true" />
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -750,7 +771,10 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
             </div>
 
             {/* Core Grammar Reference (Selected Chapter) */}
-            <div className="section-card">
+            <div
+              ref={grammarSectionRef}
+              className="section-card notebook-grammar-section"
+            >
               <div className="notebook-section-intro">
                 <h3 className="section-heading" style={{ marginBottom: 4 }}>
                   <span>
@@ -1023,18 +1047,31 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
         );
       })()}
 
-      {/* Active-Recall SRS Quiz Modal */}
-      {quizMode !== null && (
-        <div
-          className="srs-quiz-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="srs-quiz-modal-title"
-        >
-          <div className="srs-quiz-panel">
+      {/* Active-Recall SRS Quiz Overlay (Desktop Base UI Dialog + Mobile Vaul Sheet) */}
+      <ResponsiveOverlay
+        open={quizOpen && quizQueue.length > 0}
+        onOpenChange={(next) => {
+          if (!next) handleCloseQuiz();
+        }}
+        title={
+          quizMode === 'warmup'
+            ? t(UI_TEXT.srsMorningWarmup, lang)
+            : t(UI_TEXT.srsPracticeDue, lang)
+        }
+        panelClassName="srs-quiz-panel"
+        hideDefaultHeader
+        handleOnly
+        closeLabel={t(UI_TEXT.closeLabel, lang)}
+      >
+        {quizMode !== null && quizQueue.length > 0 && (
+          <>
             <div className="modal-header">
               <div>
-                <h3 id="srs-quiz-modal-title" className="modal-title">
+                <h3
+                  id="srs-quiz-modal-title"
+                  className="modal-title"
+                  aria-hidden="true"
+                >
                   {quizMode === 'warmup'
                     ? t(UI_TEXT.srsMorningWarmup, lang)
                     : t(UI_TEXT.srsPracticeDue, lang)}
@@ -1054,7 +1091,6 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                aria-label={t(UI_TEXT.closeLabel, lang)}
                 onClick={handleCloseQuiz}
               >
                 <X size={14} aria-hidden="true" />
@@ -1094,7 +1130,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
             ) : (
               currentQuizEntry && (
                 <TileBuilder
-                  key={currentQuizEntry.challenge.id}
+                  key={`${quizSessionId}:${currentQuizEntry.challenge.id}`}
                   challenge={currentQuizEntry.challenge}
                   lang={lang}
                   scriptLevel={scriptLevel}
@@ -1119,9 +1155,9 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                 />
               )
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ResponsiveOverlay>
     </section>
   );
 };

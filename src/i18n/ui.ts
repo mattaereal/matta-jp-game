@@ -81,6 +81,10 @@ export const UI_TEXT = {
     en: 'Audio error',
     es: 'Error de audio',
   },
+  voiceSpeedLabel: {
+    en: 'Voice Speed',
+    es: 'Velocidad',
+  },
   speedNormal: {
     en: '1.0×',
     es: '1.0×',
@@ -852,6 +856,128 @@ export const UI_TEXT = {
     es: 'Rango de Capítulos',
   },
 
+  // Quick Search & Instant Dictionary (Command Palette)
+  searchButton: {
+    en: 'Search',
+    es: 'Buscar',
+  },
+  cmdkTitle: {
+    en: 'Quick Jump & Instant Dictionary',
+    es: 'Búsqueda Rápida y Diccionario',
+  },
+  cmdkPlaceholder: {
+    en: 'Jump to chapter, grammar (て-form, ほしい), or word (くるま)...',
+    es: 'Ir a capítulo, gramática (て, ほしい) o palabra (くるま)...',
+  },
+  cmdkEmpty: {
+    en: 'No matching chapters, grammar, or words found.',
+    es: 'No se encontraron capítulos, gramática ni palabras.',
+  },
+  cmdkFooterNav: {
+    en: '↑↓ Navigate · ↵ Select · Esc Close',
+    es: '↑↓ Navegar · ↵ Elegir · Esc Cerrar',
+  },
+  cmdkFooterScope: {
+    en: 'Your class (Ch. 1–{n}) prioritized',
+    es: 'Tu clase (Cap. 1–{n}) primero',
+  },
+  cmdkGroupQuick: {
+    en: 'Quick Actions',
+    es: 'Accesos Rápidos',
+  },
+  cmdkGroupChapters: {
+    en: 'Chapters (Minna no Nihongo I)',
+    es: 'Capítulos (Minna no Nihongo I)',
+  },
+  cmdkGroupVocab: {
+    en: 'Vocabulary & Audio',
+    es: 'Vocabulario y Audio',
+  },
+  cmdkGroupGrammar: {
+    en: 'Grammar Patterns',
+    es: 'Patrones Gramaticales',
+  },
+  cmdkGroupVisual: {
+    en: 'Visual Match Cards',
+    es: 'Tarjetas Visuales',
+  },
+  cmdkListenBadge: {
+    en: 'Listen',
+    es: 'Escuchar',
+  },
+  cmdkOpenNotebook: {
+    en: 'Open in Notebook',
+    es: 'Abrir en Cuaderno',
+  },
+  cmdkOpenVisual: {
+    en: 'Open Visual Card',
+    es: 'Abrir Tarjeta Visual',
+  },
+  cmdkYourClassBadge: {
+    en: 'Your Class',
+    es: 'Tu Clase',
+  },
+  cmdkQuickStorySub: {
+    en: 'Interactive Tokyo episodes & dialogues',
+    es: 'Episodios y diálogos interactivos en Tokio',
+  },
+  cmdkQuickVisualSub: {
+    en: 'Watercolor flashcards & visual association',
+    es: 'Tarjetas en acuarela y asociación visual',
+  },
+  cmdkQuickArcadeSub: {
+    en: 'Flashback, Verb Stem Forge & Particle Rush',
+    es: 'Repaso clásico, Forja de Raíces y Partículas 60s',
+  },
+  cmdkQuickNotebookSub: {
+    en: 'Grammar reference, vocabulary & Leitner SRS',
+    es: 'Guía gramatical, vocabulario y repaso SRS',
+  },
+
+  // Toast Notifications (Sonner)
+  toastGoldHanko: {
+    en: 'Gold Hanko! +{xp} XP (2×)',
+    es: '¡Sello de Oro! +{xp} XP (2×)',
+  },
+  toastAddedSrs: {
+    en: 'Saved to Pocket SRS',
+    es: 'Guardado en Cuaderno SRS',
+  },
+  toastRemovedSrs: {
+    en: 'Removed from Pocket SRS',
+    es: 'Quitado del Cuaderno SRS',
+  },
+  toastStampUnlocked: {
+    en: 'Tokyo Stamp Unlocked',
+    es: '¡Nuevo Sello Desbloqueado!',
+  },
+  toastActComplete: {
+    en: 'Act Completed!',
+    es: '¡Acto Completado!',
+  },
+  toastChapterComplete: {
+    en: 'Chapter Completed!',
+    es: '¡Capítulo Completado!',
+  },
+  toastVisualMastered: {
+    en: 'Card marked as learned',
+    es: 'Tarjeta marcada como aprendida',
+  },
+
+  // Visual Flip Cards Mode
+  visualFlipMode: {
+    en: 'Flip Cards',
+    es: 'Tarjetas Giratorias',
+  },
+  visualFlipFrontHint: {
+    en: 'Tap to flip',
+    es: 'Toca para girar',
+  },
+  visualFlipBackHint: {
+    en: 'Tap to flip back',
+    es: 'Toca para volver',
+  },
+
   ariaForgeDeck: {
     en: 'Select verb forge deck',
     es: 'Seleccionar bloque de verbos',
@@ -871,6 +997,18 @@ export const UI_TEXT = {
   ariaVisualScope: {
     en: 'Visual card chapter range',
     es: 'Rango de capítulos de tarjetas visuales',
+  },
+  ariaSearchOpen: {
+    en: 'Open quick search and dictionary',
+    es: 'Abrir búsqueda rápida y diccionario',
+  },
+  ariaCloseDrawer: {
+    en: 'Close panel',
+    es: 'Cerrar panel',
+  },
+  ariaNotifications: {
+    en: 'Notifications',
+    es: 'Notificaciones',
   },
 
   roleNames: {

@@ -1,4 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import NumberFlow, { NumberFlowGroup } from '@number-flow/react';
 import {
   ArrowRight,
   BookOpen,
@@ -13,6 +21,8 @@ import {
   Image,
   Keyboard,
   Map as MapIcon,
+  Maximize2,
+  RotateCw,
   Sparkles,
   Trophy,
   Volume2,
@@ -31,6 +41,7 @@ import type {
 import { VISUAL_CARDS } from '../data/visualCards';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { resolveAssetUrl } from '../utils/assets';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import '../styles/visual.css';
@@ -47,6 +58,8 @@ export interface VisualCardsViewProps {
   onToggleMastered: (cardId: string) => void;
   onQuizAnswer: (cardId: string, isCorrect: boolean, nextStreak: number) => void;
   onOpenChapterMap: () => void;
+  spotlightCardId?: string | null;
+  onConsumeSpotlightCard?: () => void;
 }
 
 type VisualStudioMode = 'learn' | 'img-to-jp' | 'jp-to-img';
@@ -180,6 +193,10 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   correctHanko: {
     en: '正解',
     es: '正解',
+  },
+  openDetails: {
+    en: 'Open Details',
+    es: 'Ver Detalles',
   },
 };
 
@@ -411,6 +428,18 @@ interface VisualQuizStageProps {
   onOpenChapterMap: () => void;
 }
 
+function hasBlockingOverlay(container: HTMLElement | null): boolean {
+  const overlays = document.querySelectorAll<HTMLElement>(
+    '[role="dialog"][data-open], [data-vaul-drawer][data-state="open"], .cmdk-dialog'
+  );
+  for (const overlay of overlays) {
+    if (!container || !overlay.contains(container)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
   mode,
   lang,
@@ -431,6 +460,7 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
   const [quizState, setQuizState] = useState<QuizSessionState>(() =>
     createQuizSession(filteredCards, effectiveScope, currentChapter, masteredSet)
   );
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const lastAutoSpokenRef = useRef<string>('');
 
   const currentQuestion = quizState.question;
@@ -489,7 +519,17 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
     if (!currentQuestion) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (hasBlockingOverlay(stageRef.current)) return;
+
       const activeEl = document.activeElement;
       if (
         activeEl instanceof HTMLInputElement ||
@@ -609,7 +649,7 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
   ) : null;
 
   return (
-    <div className="visual-quiz-card">
+    <div ref={stageRef} className="visual-quiz-card">
       <div className="visual-quiz-top">
         <h3 className="visual-quiz-prompt-title">
           {mode === 'img-to-jp'
@@ -955,16 +995,24 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
   onToggleMastered,
   onQuizAnswer,
   onOpenChapterMap,
+  spotlightCardId: externalSpotlightCardId,
+  onConsumeSpotlightCard,
 }) => {
   const [studioMode, setStudioMode] = useState<VisualStudioMode>('learn');
   const [scope, setScope] = useState<VisualScope>('tailored');
   const [category, setCategory] = useState<VisualCategoryFilter>('all');
   const [hideMeanings, setHideMeanings] = useState(false);
-  const [spotlightCardId, setSpotlightCardId] = useState<string | null>(null);
+  const [flipMode, setFlipMode] = useState(false);
+  const [flippedCardIds, setFlippedCardIds] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [spotlightId, setSpotlightId] = useState<string | null>(() =>
+    externalSpotlightCardId &&
+    VISUAL_CARDS.some((c) => c.id === externalSpotlightCardId)
+      ? externalSpotlightCardId
+      : null
+  );
   const [sessionStreak, setSessionStreak] = useState(0);
-
-  const spotlightPanelRef = useRef<HTMLDivElement | null>(null);
-  const wasSpotlightOpenRef = useRef<boolean>(false);
 
   const masteredSet = useMemo(
     () => new Set(masteredVisualIds),
@@ -1031,47 +1079,147 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
     };
   }, []);
 
-  const spotlightIndex = useMemo(() => {
-    if (!spotlightCardId) return -1;
-    return filteredCards.findIndex((c) => c.id === spotlightCardId);
-  }, [filteredCards, spotlightCardId]);
+  const [prevExternalSpotlightId, setPrevExternalSpotlightId] = useState<
+    string | null
+  >(externalSpotlightCardId ?? null);
 
-  const spotlightCard =
-    spotlightIndex >= 0 ? filteredCards[spotlightIndex] : null;
-
-  // Move focus into spotlight dialog only when transitioning from closed to open
-  useEffect(() => {
-    const isOpen = spotlightCard !== null;
-    if (isOpen && !wasSpotlightOpenRef.current && spotlightPanelRef.current) {
-      spotlightPanelRef.current.focus();
+  if ((externalSpotlightCardId ?? null) !== prevExternalSpotlightId) {
+    setPrevExternalSpotlightId(externalSpotlightCardId ?? null);
+    if (
+      externalSpotlightCardId &&
+      VISUAL_CARDS.some((c) => c.id === externalSpotlightCardId)
+    ) {
+      setStudioMode('learn');
+      setSpotlightId(externalSpotlightCardId);
     }
-    wasSpotlightOpenRef.current = isOpen;
-  }, [spotlightCard]);
+  }
+
+  // Speak card & consume Spotlight jump triggered from the ⌘K Command Palette
+  useEffect(() => {
+    if (!externalSpotlightCardId) return;
+    const match = VISUAL_CARDS.find((c) => c.id === externalSpotlightCardId);
+    if (match && audioEnabled) {
+      speakJapanese(match.jp, { slow: slowAudio, enabled: true });
+    }
+    onConsumeSpotlightCard?.();
+  }, [
+    externalSpotlightCardId,
+    onConsumeSpotlightCard,
+    audioEnabled,
+    slowAudio,
+  ]);
+
+  // Ensure Spotlight renders cleanly even if opened card is outside active filter
+  const spotlightPool = useMemo(() => {
+    if (!spotlightId) return filteredCards;
+    const inFiltered = filteredCards.some((c) => c.id === spotlightId);
+    return inFiltered ? filteredCards : VISUAL_CARDS;
+  }, [filteredCards, spotlightId]);
+
+  const spotlightIndex = useMemo(() => {
+    if (!spotlightId) return -1;
+    return spotlightPool.findIndex((c) => c.id === spotlightId);
+  }, [spotlightPool, spotlightId]);
+
+  const activeSpotlightCard =
+    spotlightIndex >= 0 ? spotlightPool[spotlightIndex] : null;
+
+  // Retain last rendered spotlight card while closing so Base UI Dialog & Vaul Drawer exit transitions never collapse
+  const [retainedSpotlight, setRetainedSpotlight] = useState<{
+    card: VisualCard;
+    index: number;
+    poolLength: number;
+  } | null>(() =>
+    activeSpotlightCard
+      ? {
+          card: activeSpotlightCard,
+          index: spotlightIndex,
+          poolLength: spotlightPool.length,
+        }
+      : null
+  );
+
+  if (
+    activeSpotlightCard &&
+    (retainedSpotlight?.card.id !== activeSpotlightCard.id ||
+      retainedSpotlight.index !== spotlightIndex ||
+      retainedSpotlight.poolLength !== spotlightPool.length)
+  ) {
+    setRetainedSpotlight({
+      card: activeSpotlightCard,
+      index: spotlightIndex,
+      poolLength: spotlightPool.length,
+    });
+  }
+
+  const displaySpotlight = activeSpotlightCard
+    ? {
+        card: activeSpotlightCard,
+        index: spotlightIndex,
+        poolLength: spotlightPool.length,
+      }
+    : retainedSpotlight;
+
+  const spotlightRootRef = useRef<HTMLDivElement | null>(null);
+  const flipFrontBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const flipBackBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const pendingFlipFocusRef = useRef<{
+    cardId: string;
+    face: 'front' | 'back';
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const pending = pendingFlipFocusRef.current;
+    if (!pending) return;
+    pendingFlipFocusRef.current = null;
+    const targetBtn =
+      pending.face === 'back'
+        ? flipBackBtnRefs.current[pending.cardId]
+        : flipFrontBtnRefs.current[pending.cardId];
+    targetBtn?.focus({ preventScroll: true });
+  }, [flippedCardIds]);
 
   const handleSelectMode = (nextMode: VisualStudioMode) => {
     if (nextMode === studioMode) return;
     stopJapaneseSpeech();
-    setSpotlightCardId(null);
+    setSpotlightId(null);
     setStudioMode(nextMode);
   };
 
   const handleSelectScope = (nextScope: VisualScope) => {
     if (nextScope === effectiveScope) return;
     stopJapaneseSpeech();
-    setSpotlightCardId(null);
+    setSpotlightId(null);
+    setFlippedCardIds({});
     setScope(nextScope);
   };
 
   const handleSelectCategory = (nextCategory: VisualCategoryFilter) => {
     if (nextCategory === category) return;
     stopJapaneseSpeech();
-    setSpotlightCardId(null);
+    setSpotlightId(null);
+    setFlippedCardIds({});
     setCategory(nextCategory);
   };
 
+  const handleToggleFlipCard = useCallback(
+    (card: VisualCard) => {
+      const nextFlipped = !flippedCardIds[card.id];
+      pendingFlipFocusRef.current = {
+        cardId: card.id,
+        face: nextFlipped ? 'back' : 'front',
+      };
+      setFlippedCardIds((prev) => ({ ...prev, [card.id]: nextFlipped }));
+      if (nextFlipped && audioEnabled) {
+        speakJapanese(card.jp, { slow: slowAudio, enabled: true });
+      }
+    },
+    [flippedCardIds, audioEnabled, slowAudio]
+  );
+
   const handleOpenSpotlight = useCallback(
     (card: VisualCard) => {
-      setSpotlightCardId(card.id);
+      setSpotlightId(card.id);
       if (audioEnabled) {
         speakJapanese(card.jp, { slow: slowAudio, enabled: true });
       }
@@ -1081,21 +1229,21 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
 
   const handleCloseSpotlight = useCallback(() => {
     stopJapaneseSpeech();
-    setSpotlightCardId(null);
+    setSpotlightId(null);
   }, []);
 
   const handleStepSpotlight = useCallback(
     (delta: -1 | 1) => {
-      if (filteredCards.length <= 1 || spotlightIndex < 0) return;
+      if (spotlightPool.length <= 1 || spotlightIndex < 0) return;
       const nextIdx =
-        (spotlightIndex + delta + filteredCards.length) % filteredCards.length;
-      const nextCard = filteredCards[nextIdx];
-      setSpotlightCardId(nextCard.id);
+        (spotlightIndex + delta + spotlightPool.length) % spotlightPool.length;
+      const nextCard = spotlightPool[nextIdx];
+      setSpotlightId(nextCard.id);
       if (audioEnabled) {
         speakJapanese(nextCard.jp, { slow: slowAudio, enabled: true });
       }
     },
-    [filteredCards, spotlightIndex, audioEnabled, slowAudio]
+    [spotlightPool, spotlightIndex, audioEnabled, slowAudio]
   );
 
   const handleQuizStageAnswer = useCallback(
@@ -1107,12 +1255,22 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
     [sessionStreak, onQuizAnswer]
   );
 
-  // Spotlight keyboard navigation: Escape close, Left/Right browse, R replay audio
+  // Spotlight keyboard navigation: Left/Right browse, R replay audio (Esc handled by ResponsiveOverlay)
   useEffect(() => {
-    if (!spotlightCard) return;
+    if (!activeSpotlightCard) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (hasBlockingOverlay(spotlightRootRef.current)) return;
+
       const activeEl = document.activeElement;
       if (
         activeEl instanceof HTMLInputElement ||
@@ -1123,10 +1281,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
         return;
       }
 
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        handleCloseSpotlight();
-      } else if (event.key === 'ArrowLeft') {
+      if (event.key === 'ArrowLeft') {
         event.preventDefault();
         handleStepSpotlight(-1);
       } else if (event.key === 'ArrowRight') {
@@ -1134,7 +1289,10 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
         handleStepSpotlight(1);
       } else if (event.key === 'r' || event.key === 'R') {
         event.preventDefault();
-        speakJapanese(spotlightCard.jp, { slow: slowAudio, enabled: true });
+        speakJapanese(activeSpotlightCard.jp, {
+          slow: slowAudio,
+          enabled: true,
+        });
       }
     };
 
@@ -1142,7 +1300,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [spotlightCard, slowAudio, handleCloseSpotlight, handleStepSpotlight]);
+  }, [activeSpotlightCard, slowAudio, handleStepSpotlight]);
 
   const displayedBestStreak = Math.max(bestVisualStreak, sessionStreak);
   const countNoun =
@@ -1181,7 +1339,13 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
           <div className="visual-stat-chip is-mastery">
             <span className="visual-stat-val is-matcha">
               <CheckCircle2 size={15} aria-hidden="true" />
-              {masteredInScopeCount}/{scopedCards.length}
+              <NumberFlowGroup>
+                <span className="visual-stat-fraction">
+                  <NumberFlow value={masteredInScopeCount} />
+                  <span aria-hidden="true">/</span>
+                  <NumberFlow value={scopedCards.length} />
+                </span>
+              </NumberFlowGroup>
             </span>
             <span className="visual-stat-lbl">
               {t(UI_TEXT.visualMastered, lang)}
@@ -1197,7 +1361,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
           <div className="visual-stat-chip">
             <span className="visual-stat-val is-vermilion">
               <Flame size={15} aria-hidden="true" />
-              {sessionStreak}
+              <NumberFlow value={sessionStreak} />
             </span>
             <span className="visual-stat-lbl">
               {t(UI_TEXT.visualStreak, lang)}
@@ -1207,7 +1371,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
           <div className="visual-stat-chip">
             <span className="visual-stat-val is-indigo">
               <Trophy size={15} aria-hidden="true" />
-              {displayedBestStreak}
+              <NumberFlow value={displayedBestStreak} />
             </span>
             <span className="visual-stat-lbl">
               {t(UI_TEXT.visualBestStreak, lang)}
@@ -1372,23 +1536,46 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
               </span>
             </div>
 
-            <button
-              type="button"
-              className={`visual-meaning-toggle ${
-                hideMeanings ? 'is-hidden' : ''
-              }`}
-              aria-pressed={hideMeanings}
-              onClick={() => setHideMeanings((prev) => !prev)}
-            >
-              {hideMeanings ? (
-                <Eye size={14} aria-hidden="true" />
-              ) : (
-                <EyeOff size={14} aria-hidden="true" />
+            <div className="visual-learn-controls">
+              <button
+                id="btn-visual-flip-mode"
+                type="button"
+                className={`visual-flip-mode-toggle ${
+                  flipMode ? 'is-active' : ''
+                }`}
+                aria-pressed={flipMode}
+                onClick={() => {
+                  setFlipMode((prev) => {
+                    const next = !prev;
+                    if (!next) setFlippedCardIds({});
+                    return next;
+                  });
+                }}
+              >
+                <RotateCw size={14} aria-hidden="true" />
+                <span>{t(UI_TEXT.visualFlipMode, lang)}</span>
+              </button>
+
+              {!flipMode && (
+                <button
+                  type="button"
+                  className={`visual-meaning-toggle ${
+                    hideMeanings ? 'is-hidden' : ''
+                  }`}
+                  aria-pressed={hideMeanings}
+                  onClick={() => setHideMeanings((prev) => !prev)}
+                >
+                  {hideMeanings ? (
+                    <Eye size={14} aria-hidden="true" />
+                  ) : (
+                    <EyeOff size={14} aria-hidden="true" />
+                  )}
+                  {hideMeanings
+                    ? t(LOCAL_TEXT.showMeanings, lang)
+                    : t(LOCAL_TEXT.hideMeanings, lang)}
+                </button>
               )}
-              {hideMeanings
-                ? t(LOCAL_TEXT.showMeanings, lang)
-                : t(LOCAL_TEXT.hideMeanings, lang)}
-            </button>
+            </div>
           </div>
 
           {filteredCards.length === 0 ? (
@@ -1435,6 +1622,203 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             <div className="visual-gallery-grid">
               {filteredCards.map((card) => {
                 const isMastered = masteredSet.has(card.id);
+                if (flipMode) {
+                  const isFlipped = Boolean(flippedCardIds[card.id]);
+                  return (
+                    <article
+                      key={card.id}
+                      className={`visual-card-flip-scene ${
+                        isMastered ? 'is-mastered' : ''
+                      }`}
+                      data-flipped={isFlipped ? 'true' : 'false'}
+                    >
+                      <div className="visual-card-flip-inner">
+                        {/* FRONT FACE */}
+                        <div
+                          className="visual-card-flip-face visual-card-flip-front"
+                          aria-hidden={isFlipped}
+                        >
+                          <button
+                            ref={(el) => {
+                              flipFrontBtnRefs.current[card.id] = el;
+                            }}
+                            type="button"
+                            className="visual-card-trigger visual-flip-trigger"
+                            tabIndex={isFlipped ? -1 : 0}
+                            aria-pressed={isFlipped}
+                            aria-label={`${card.jp.kana} — ${t(UI_TEXT.visualFlipFrontHint, lang)}`}
+                            onClick={() => handleToggleFlipCard(card)}
+                          >
+                            <div className="visual-card-media">
+                              <img
+                                src={resolveAssetUrl(card.imageUrl)}
+                                alt={t(card.meaning, lang)}
+                                className="visual-card-img"
+                                loading="lazy"
+                              />
+                              <span className="visual-card-ch-pill">
+                                <span
+                                  className={`visual-cat-dot is-${card.category}`}
+                                  aria-hidden="true"
+                                />
+                                {formatChapterPill(card.chapter, lang)}
+                              </span>
+                              {isMastered && (
+                                <span
+                                  className="visual-card-mastered-mark"
+                                  aria-label={t(UI_TEXT.visualMastered, lang)}
+                                >
+                                  <Check size={14} aria-hidden="true" />
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="visual-card-body">
+                              <div className="visual-card-jp">
+                                <JpText
+                                  phrase={card.jp}
+                                  scriptLevel={scriptLevel}
+                                />
+                              </div>
+                              <span className="visual-flip-cue">
+                                <RotateCw size={11} aria-hidden="true" />
+                                {t(UI_TEXT.visualFlipFrontHint, lang)}
+                              </span>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            className="visual-card-quick-audio"
+                            tabIndex={isFlipped ? -1 : 0}
+                            aria-label={`${t(LOCAL_TEXT.listenWord, lang)}: ${card.jp.kana}`}
+                            onClick={() =>
+                              speakJapanese(card.jp, {
+                                slow: slowAudio,
+                                enabled: true,
+                              })
+                            }
+                          >
+                            <Volume2 size={14} aria-hidden="true" />
+                          </button>
+                        </div>
+
+                        {/* BACK FACE */}
+                        <div
+                          className="visual-card-flip-face visual-card-flip-back"
+                          aria-hidden={!isFlipped}
+                        >
+                          <button
+                            ref={(el) => {
+                              flipBackBtnRefs.current[card.id] = el;
+                            }}
+                            type="button"
+                            className="visual-flip-back-top"
+                            tabIndex={isFlipped ? 0 : -1}
+                            onClick={() => handleToggleFlipCard(card)}
+                          >
+                            <div className="visual-flip-back-head">
+                              <span className="visual-flip-ch-tag">
+                                <span
+                                  className={`visual-cat-dot is-${card.category}`}
+                                  aria-hidden="true"
+                                />
+                                {formatChapterPill(card.chapter, lang)}
+                              </span>
+                              {card.verbGroup && (
+                                <span
+                                  className={`visual-verb-pill is-group-${card.verbGroup}`}
+                                >
+                                  {formatVerbGroup(card.verbGroup, lang)}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="visual-flip-back-meaning">
+                              {t(card.meaning, lang)}
+                            </div>
+
+                            <div className="visual-flip-back-reading">
+                              <span>{card.jp.kana}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{card.jp.romaji}</span>
+                            </div>
+
+                            <span className="visual-flip-cue is-back">
+                              <RotateCw size={11} aria-hidden="true" />
+                              {t(UI_TEXT.visualFlipBackHint, lang)}
+                            </span>
+                          </button>
+
+                          <div className="visual-flip-back-example">
+                            <div className="visual-flip-example-head">
+                              <span className="visual-flip-example-lbl">
+                                {t(LOCAL_TEXT.exampleLabel, lang)}
+                              </span>
+                              <button
+                                type="button"
+                                className="visual-flip-audio-btn"
+                                tabIndex={isFlipped ? 0 : -1}
+                                aria-label={t(LOCAL_TEXT.listenExample, lang)}
+                                onClick={() =>
+                                  speakJapanese(card.example, {
+                                    slow: slowAudio,
+                                    enabled: true,
+                                  })
+                                }
+                              >
+                                <Volume2 size={12} aria-hidden="true" />
+                                <span>{t(UI_TEXT.listen, lang)}</span>
+                              </button>
+                            </div>
+                            <p className="visual-flip-example-jp">
+                              <JpText
+                                phrase={card.example}
+                                scriptLevel={scriptLevel}
+                              />
+                            </p>
+                            <p className="visual-flip-example-tr">
+                              {t(card.exampleTranslation, lang)}
+                            </p>
+                          </div>
+
+                          <div className="visual-flip-back-actions">
+                            <button
+                              type="button"
+                              className="visual-flip-action-btn"
+                              tabIndex={isFlipped ? 0 : -1}
+                              onClick={() => handleOpenSpotlight(card)}
+                            >
+                              <Maximize2 size={12} aria-hidden="true" />
+                              <span>{t(LOCAL_TEXT.openDetails, lang)}</span>
+                            </button>
+                            <button
+                              type="button"
+                              className={`visual-flip-action-btn ${
+                                isMastered ? 'is-mastered' : ''
+                              }`}
+                              tabIndex={isFlipped ? 0 : -1}
+                              aria-pressed={isMastered}
+                              onClick={() => onToggleMastered(card.id)}
+                            >
+                              {isMastered ? (
+                                <CheckCircle2 size={12} aria-hidden="true" />
+                              ) : (
+                                <Check size={12} aria-hidden="true" />
+                              )}
+                              <span>
+                                {isMastered
+                                  ? t(UI_TEXT.visualMastered, lang)
+                                  : t(UI_TEXT.visualMarkLearned, lang)}
+                              </span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                }
+
                 return (
                   <article
                     key={card.id}
@@ -1537,220 +1921,227 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
         />
       )}
 
-      {/* Association Spotlight Modal (Learn & Associate) */}
-      {spotlightCard && (
-        <div
-          className="visual-spotlight-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="visual-spotlight-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              handleCloseSpotlight();
-            }
-          }}
-        >
-          <div
-            ref={spotlightPanelRef}
-            className="visual-spotlight-panel"
-            tabIndex={-1}
-          >
-            <div className="visual-spotlight-top">
-              <div className="visual-spotlight-badges">
-                <span className="visual-ch-badge">
-                  {formatChapterPill(spotlightCard.chapter, lang)}
-                </span>
-                <span className="visual-cat-badge">
-                  <span
-                    className={`visual-cat-dot is-${spotlightCard.category}`}
-                    aria-hidden="true"
-                  />
-                  {getCategoryLabel(spotlightCard.category, lang)}
-                </span>
-                {spotlightCard.verbGroup && (
-                  <span
-                    className={`visual-verb-pill is-group-${spotlightCard.verbGroup}`}
-                  >
-                    {formatVerbGroup(spotlightCard.verbGroup, lang)}
+      {/* Association Spotlight Overlay (Desktop Base UI Dialog + Mobile Vaul Sheet) */}
+      <ResponsiveOverlay
+        open={Boolean(activeSpotlightCard)}
+        onOpenChange={(next) => {
+          if (!next) {
+            handleCloseSpotlight();
+          }
+        }}
+        title={
+          displaySpotlight
+            ? `${displaySpotlight.card.jp.kana} — ${t(displaySpotlight.card.meaning, lang)}`
+            : t(UI_TEXT.visualTitle, lang)
+        }
+        panelClassName="visual-spotlight-panel"
+        hideDefaultHeader
+        closeLabel={t(UI_TEXT.closeLabel, lang)}
+      >
+        {displaySpotlight && (() => {
+          const spotlightCard = displaySpotlight.card;
+          return (
+            <>
+              <div ref={spotlightRootRef} className="visual-spotlight-top">
+                <div className="visual-spotlight-badges">
+                  <span className="visual-ch-badge">
+                    {formatChapterPill(spotlightCard.chapter, lang)}
                   </span>
-                )}
+                  <span className="visual-cat-badge">
+                    <span
+                      className={`visual-cat-dot is-${spotlightCard.category}`}
+                      aria-hidden="true"
+                    />
+                    {getCategoryLabel(spotlightCard.category, lang)}
+                  </span>
+                  {spotlightCard.verbGroup && (
+                    <span
+                      className={`visual-verb-pill is-group-${spotlightCard.verbGroup}`}
+                    >
+                      {formatVerbGroup(spotlightCard.verbGroup, lang)}
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="visual-close-btn"
+                  aria-label={t(UI_TEXT.closeLabel, lang)}
+                  onClick={handleCloseSpotlight}
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                className="visual-close-btn"
-                aria-label={t(UI_TEXT.closeLabel, lang)}
-                onClick={handleCloseSpotlight}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="visual-spotlight-grid">
-              <button
-                type="button"
-                className="visual-art-frame"
-                aria-label={t(LOCAL_TEXT.listenWord, lang)}
-                onClick={() =>
-                  speakJapanese(spotlightCard.jp, {
-                    slow: slowAudio,
-                    enabled: true,
-                  })
-                }
-              >
-                <div className="visual-art-frame-inner">
-                  <img
-                    src={resolveAssetUrl(spotlightCard.imageUrl)}
-                    alt={t(spotlightCard.meaning, lang)}
-                  />
-                </div>
-                <span className="visual-art-caption">
-                  <Volume2 size={14} aria-hidden="true" />
-                  {t(LOCAL_TEXT.tapArtToListen, lang)}
-                </span>
-              </button>
-
-              <div className="visual-spotlight-details">
-                <div className="visual-spotlight-word-row">
-                  <h3 id="visual-spotlight-title" className="visual-spotlight-jp">
-                    <JpText
-                      phrase={spotlightCard.jp}
-                      scriptLevel={scriptLevel}
+              <div className="visual-spotlight-grid">
+                <button
+                  type="button"
+                  className="visual-art-frame"
+                  aria-label={t(LOCAL_TEXT.listenWord, lang)}
+                  onClick={() =>
+                    speakJapanese(spotlightCard.jp, {
+                      slow: slowAudio,
+                      enabled: true,
+                    })
+                  }
+                >
+                  <div className="visual-art-frame-inner">
+                    <img
+                      src={resolveAssetUrl(spotlightCard.imageUrl)}
+                      alt={t(spotlightCard.meaning, lang)}
                     />
-                  </h3>
-                  <button
-                    type="button"
-                    className="audio-btn"
-                    aria-label={t(LOCAL_TEXT.listenWord, lang)}
-                    onClick={() =>
-                      speakJapanese(spotlightCard.jp, {
-                        slow: slowAudio,
-                        enabled: true,
-                      })
-                    }
-                  >
-                    <Volume2 size={15} aria-hidden="true" />
-                    {t(UI_TEXT.listen, lang)}
-                  </button>
-                </div>
+                  </div>
+                  <span className="visual-art-caption">
+                    <Volume2 size={14} aria-hidden="true" />
+                    {t(LOCAL_TEXT.tapArtToListen, lang)}
+                  </span>
+                </button>
 
-                <div className="visual-spotlight-reading">
-                  <span>{t(LOCAL_TEXT.readingLabel, lang)}:</span>
-                  {scriptLevel !== 'kana' && (
-                    <span className="visual-reading-chip">
-                      {spotlightCard.jp.kana}
-                    </span>
-                  )}
-                  {scriptLevel !== 'romaji' && (
-                    <span className="visual-reading-chip">
-                      {spotlightCard.jp.romaji}
-                    </span>
-                  )}
-                </div>
-
-                <p className="visual-spotlight-meaning">
-                  {t(spotlightCard.meaning, lang)}
-                </p>
-
-                <div className="visual-example-box">
-                  <div className="visual-example-header">
-                    <span className="visual-example-label">
-                      {t(LOCAL_TEXT.exampleLabel, lang)}
-                    </span>
+                <div className="visual-spotlight-details">
+                  <div className="visual-spotlight-word-row">
+                    <h3
+                      id="visual-spotlight-title"
+                      className="visual-spotlight-jp"
+                    >
+                      <JpText
+                        phrase={spotlightCard.jp}
+                        scriptLevel={scriptLevel}
+                      />
+                    </h3>
                     <button
                       type="button"
                       className="audio-btn"
-                      aria-label={t(LOCAL_TEXT.listenExample, lang)}
+                      aria-label={t(LOCAL_TEXT.listenWord, lang)}
                       onClick={() =>
-                        speakJapanese(spotlightCard.example, {
+                        speakJapanese(spotlightCard.jp, {
                           slow: slowAudio,
                           enabled: true,
                         })
                       }
                     >
-                      <Volume2 size={14} aria-hidden="true" />
+                      <Volume2 size={15} aria-hidden="true" />
                       {t(UI_TEXT.listen, lang)}
                     </button>
                   </div>
-                  <p className="visual-example-jp">
-                    <JpText
-                      phrase={spotlightCard.example}
-                      scriptLevel={scriptLevel}
-                    />
-                  </p>
-                  <p className="visual-example-tr">
-                    {t(spotlightCard.exampleTranslation, lang)}
-                  </p>
-                </div>
 
-                {spotlightCard.note && (
-                  <div className="visual-note-box">
-                    <Sparkles
-                      size={16}
-                      className="visual-note-icon"
-                      aria-hidden="true"
-                    />
-                    <span>{t(spotlightCard.note, lang)}</span>
+                  <div className="visual-spotlight-reading">
+                    <span>{t(LOCAL_TEXT.readingLabel, lang)}:</span>
+                    {scriptLevel !== 'kana' && (
+                      <span className="visual-reading-chip">
+                        {spotlightCard.jp.kana}
+                      </span>
+                    )}
+                    {scriptLevel !== 'romaji' && (
+                      <span className="visual-reading-chip">
+                        {spotlightCard.jp.romaji}
+                      </span>
+                    )}
                   </div>
-                )}
+
+                  <p className="visual-spotlight-meaning">
+                    {t(spotlightCard.meaning, lang)}
+                  </p>
+
+                  <div className="visual-example-box">
+                    <div className="visual-example-header">
+                      <span className="visual-example-label">
+                        {t(LOCAL_TEXT.exampleLabel, lang)}
+                      </span>
+                      <button
+                        type="button"
+                        className="audio-btn"
+                        aria-label={t(LOCAL_TEXT.listenExample, lang)}
+                        onClick={() =>
+                          speakJapanese(spotlightCard.example, {
+                            slow: slowAudio,
+                            enabled: true,
+                          })
+                        }
+                      >
+                        <Volume2 size={14} aria-hidden="true" />
+                        {t(UI_TEXT.listen, lang)}
+                      </button>
+                    </div>
+                    <p className="visual-example-jp">
+                      <JpText
+                        phrase={spotlightCard.example}
+                        scriptLevel={scriptLevel}
+                      />
+                    </p>
+                    <p className="visual-example-tr">
+                      {t(spotlightCard.exampleTranslation, lang)}
+                    </p>
+                  </div>
+
+                  {spotlightCard.note && (
+                    <div className="visual-note-box">
+                      <Sparkles
+                        size={16}
+                        className="visual-note-icon"
+                        aria-hidden="true"
+                      />
+                      <span>{t(spotlightCard.note, lang)}</span>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
 
-            <div className="visual-spotlight-footer">
-              <button
-                type="button"
-                className={`btn ${
-                  masteredSet.has(spotlightCard.id)
-                    ? 'btn-success'
-                    : 'btn-secondary'
-                }`}
-                aria-pressed={masteredSet.has(spotlightCard.id)}
-                onClick={() => onToggleMastered(spotlightCard.id)}
-              >
-                {masteredSet.has(spotlightCard.id) ? (
-                  <CheckCircle2 size={16} aria-hidden="true" />
-                ) : (
-                  <Check size={16} aria-hidden="true" />
-                )}
-                {masteredSet.has(spotlightCard.id)
-                  ? t(UI_TEXT.visualMastered, lang)
-                  : t(UI_TEXT.visualMarkLearned, lang)}
-              </button>
-
-              <div className="visual-spotlight-nav">
+              <div className="visual-spotlight-footer">
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
-                  disabled={filteredCards.length <= 1}
-                  aria-label={t(LOCAL_TEXT.prevCard, lang)}
-                  onClick={() => handleStepSpotlight(-1)}
+                  className={`btn ${
+                    masteredSet.has(spotlightCard.id)
+                      ? 'btn-success'
+                      : 'btn-secondary'
+                  }`}
+                  aria-pressed={masteredSet.has(spotlightCard.id)}
+                  onClick={() => onToggleMastered(spotlightCard.id)}
                 >
-                  <ChevronLeft size={15} aria-hidden="true" />
-                  <span>{t(LOCAL_TEXT.prevCard, lang)}</span>
+                  {masteredSet.has(spotlightCard.id) ? (
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                  ) : (
+                    <Check size={16} aria-hidden="true" />
+                  )}
+                  {masteredSet.has(spotlightCard.id)
+                    ? t(UI_TEXT.visualMastered, lang)
+                    : t(UI_TEXT.visualMarkLearned, lang)}
                 </button>
-                <span className="visual-spotlight-counter">
-                  {spotlightIndex + 1} / {filteredCards.length}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  disabled={filteredCards.length <= 1}
-                  aria-label={t(LOCAL_TEXT.nextCardShort, lang)}
-                  onClick={() => handleStepSpotlight(1)}
-                >
-                  <span>{t(LOCAL_TEXT.nextCardShort, lang)}</span>
-                  <ChevronRight size={15} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
 
-            <div className="visual-shortcuts-hint" aria-hidden="true">
-              <Keyboard size={13} />
-              <span>{t(LOCAL_TEXT.shortcutsSpotlight, lang)}</span>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="visual-spotlight-nav">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={displaySpotlight.poolLength <= 1}
+                    aria-label={t(LOCAL_TEXT.prevCard, lang)}
+                    onClick={() => handleStepSpotlight(-1)}
+                  >
+                    <ChevronLeft size={15} aria-hidden="true" />
+                    <span>{t(LOCAL_TEXT.prevCard, lang)}</span>
+                  </button>
+                  <span className="visual-spotlight-counter">
+                    {displaySpotlight.index + 1} / {displaySpotlight.poolLength}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={displaySpotlight.poolLength <= 1}
+                    aria-label={t(LOCAL_TEXT.nextCardShort, lang)}
+                    onClick={() => handleStepSpotlight(1)}
+                  >
+                    <span>{t(LOCAL_TEXT.nextCardShort, lang)}</span>
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="visual-shortcuts-hint" aria-hidden="true">
+                <Keyboard size={13} />
+                <span>{t(LOCAL_TEXT.shortcutsSpotlight, lang)}</span>
+              </div>
+            </>
+          );
+        })()}
+      </ResponsiveOverlay>
     </section>
   );
 };

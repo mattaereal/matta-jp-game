@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
   Bookmark,
   Check,
@@ -24,6 +24,7 @@ import {
   getStoryActChallenges,
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
+import { ResponsiveOverlay } from './ResponsiveOverlay';
 
 export interface ChapterMapModalProps {
   open: boolean;
@@ -129,17 +130,6 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
   onSelectChapter,
   onSetCurrentChapter,
 }) => {
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
-
   const chapterStatsMap = useMemo(() => {
     const map = new Map<
       ChapterId,
@@ -159,30 +149,27 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
     return count;
   }, [chapterStatsMap]);
 
-  if (!open) return null;
-
   const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
   const currentModule = getChapterModule(currentChapter);
 
   return (
-    <div
-      className="chapter-map-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="chapter-map-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
+    <ResponsiveOverlay
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
       }}
+      title={t(UI_TEXT.chapterMapTitle, lang)}
+      description={t(UI_TEXT.chapterMapSubtitle, lang)}
+      panelClassName="chapter-map-panel"
+      hideDefaultHeader
+      closeLabel={t(UI_TEXT.closeLabel, lang)}
     >
-      <div className="chapter-map-panel">
-        <div className="modal-header chapter-map-header">
+      <div className="modal-header chapter-map-header">
           <div>
-            <h2 id="chapter-map-title" className="modal-title">
+            <h2 id="chapter-map-title" className="modal-title" aria-hidden="true">
               {t(UI_TEXT.chapterMapTitle, lang)}
             </h2>
-            <p className="chapter-map-subtitle">
+            <p className="chapter-map-subtitle" aria-hidden="true">
               {t(UI_TEXT.chapterMapSubtitle, lang)}
             </p>
           </div>
@@ -430,7 +417,6 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
             );
           })}
         </div>
-      </div>
-    </div>
+    </ResponsiveOverlay>
   );
 };

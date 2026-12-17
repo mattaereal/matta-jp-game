@@ -2970,6 +2970,12 @@ export const CH13_VOCAB_LIST: VocabItem[] = [
     meaning: { en: "Yes, let's do that", es: 'sí, hagamos eso / buena idea' },
     tag: { en: 'Expr', es: 'Expresión' },
   },
+  {
+    id: 'v23',
+    jp: { ruby: '車[くるま]', kana: 'くるま', romaji: 'kuruma' },
+    meaning: { en: 'car', es: 'auto' },
+    tag: { en: 'Noun', es: 'Sustantivo' },
+  },
 ];
 
 export const CH14_BRIDGE_ITEMS: Ch14BridgeItem[] = [

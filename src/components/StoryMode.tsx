@@ -41,9 +41,11 @@ import { ALL_CHAPTERS_MAP, getStoryActChallenges } from '../data/chapters';
 import { CHARACTERS } from '../data/characters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { SakuraOverlay } from './SakuraOverlay';
 import { TileBuilder } from './TileBuilder';
 import { resolveAssetUrl } from '../utils/assets';
+import { triggerCelebrationBurst } from '../utils/celebration';
 import { speakJapanese } from '../utils/speech';
 
 export interface StoryModeProps {
@@ -115,7 +117,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
     Record<string, string>
   >({});
   const [peekedLines, setPeekedLines] = useState<Record<string, boolean>>({});
-  const [showStampBook, setShowStampBook] = useState(false);
+  const [stampBookOpen, setStampBookOpen] = useState(false);
 
   const bgWrapperRef = useRef<HTMLDivElement | null>(null);
   const lastSpokenKeyRef = useRef<string | null>(null);
@@ -274,7 +276,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
 
   // Auto-speak active NPC dialogue line when entering intro, branch, new challenge, reaction, or completion
   useEffect(() => {
-    if (subMode !== 'dialogue' || showStampBook || !audioEnabled) return;
+    if (subMode !== 'dialogue' || stampBookOpen || !audioEnabled) return;
     if (lastSpokenKeyRef.current === currentLineKey) return;
     lastSpokenKeyRef.current = currentLineKey;
     speakJapanese(activeDialogueLine.jp, {
@@ -286,23 +288,11 @@ export const StoryMode: React.FC<StoryModeProps> = ({
     activeDialogueLine.jp,
     audioEnabled,
     currentLineKey,
-    showStampBook,
     slowAudio,
     speakerVoiceGender,
+    stampBookOpen,
     subMode,
   ]);
-
-  // Close Stamp Book modal with Escape
-  useEffect(() => {
-    if (!showStampBook) return;
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setShowStampBook(false);
-      }
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [showStampBook]);
 
   const handleSelectAct = (idx: number) => {
     setActIndex(idx);
@@ -373,8 +363,11 @@ export const StoryMode: React.FC<StoryModeProps> = ({
     if (safeChallengeIdx < actChallenges.length - 1) {
       setChallengeIdx(safeChallengeIdx + 1);
     } else {
+      const isFinalChapter25Act =
+        activeChapter === 25 && actIndex === acts.length - 1;
       setPhase('complete');
       onEarnStamp(act.id);
+      triggerCelebrationBurst(isFinalChapter25Act ? 'graduation' : 'sakura');
     }
   };
 
@@ -498,6 +491,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    title={t(item.location, lang)}
                     className={`act-pill ${active ? 'is-active' : ''} ${
                       done ? 'is-done' : ''
                     }`}
@@ -506,7 +500,9 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                     <span className="act-pill-num">
                       {done ? <Check size={12} /> : item.actNumber}
                     </span>
-                    <span>{t(item.location, lang)}</span>
+                    <span className="act-pill-label">
+                      {t(item.location, lang)}
+                    </span>
                   </button>
                 );
               })}
@@ -560,7 +556,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
           {acts.length > 1 && !isCurrentClassChapter && (
             <button
               type="button"
-              className="chapter-class-chip is-jump"
+              className="chapter-class-chip is-jump act-current-jump"
               title={`${t(UI_TEXT.currentClassBadge, lang)} ${currentChapter}`}
               onClick={() => onChapterChange(currentChapter)}
             >
@@ -603,7 +599,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
             id="btn-stamp-book"
             type="button"
             className="btn btn-secondary btn-sm stamp-book-trigger"
-            onClick={() => setShowStampBook(true)}
+            onClick={() => setStampBookOpen(true)}
           >
             <BookOpen size={14} />
             <span>
@@ -644,8 +640,13 @@ export const StoryMode: React.FC<StoryModeProps> = ({
               {/* Scene Top Bar: Location on left, Keepsake + Stamps on right */}
               <div className="scene-top-bar">
                 <div className="scene-location-tag">
-                  <MapPin size={13} color="var(--vermilion)" />
-                  <span>
+                  <MapPin
+                    size={13}
+                    color="var(--vermilion)"
+                    style={{ flexShrink: 0 }}
+                    aria-hidden="true"
+                  />
+                  <span className="scene-location-title">
                     <JpText phrase={act.titleJp} scriptLevel={scriptLevel} />
                   </span>
                   <span className="scene-location-sub">
@@ -684,7 +685,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                   <button
                     type="button"
                     className="scene-stamp-counter"
-                    onClick={() => setShowStampBook(true)}
+                    onClick={() => setStampBookOpen(true)}
                     aria-label={t(UI_TEXT.stampBookTitle, lang)}
                   >
                     <Stamp size={13} />
@@ -1334,7 +1335,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => setShowStampBook(true)}
+                  onClick={() => setStampBookOpen(true)}
                 >
                   <BookOpen size={14} />
                   {t(UI_TEXT.stampBookButton, lang)} ({earnedStampCount}/
@@ -1422,156 +1423,150 @@ export const StoryMode: React.FC<StoryModeProps> = ({
         </div>
       </div>
 
-      {/* Tokyo Stamp Book (スタンプ帳) Modal */}
-      {showStampBook && (
-        <div
-          className="stamp-book-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="stamp-book-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setShowStampBook(false);
-            }
-          }}
-        >
-          <div className="stamp-book-panel">
-            <div className="modal-header">
-              <div>
-                <h2 id="stamp-book-title" className="modal-title">
-                  {t(UI_TEXT.stampBookTitle, lang)}
-                </h2>
-                <p
+      {/* Tokyo Stamp Book (スタンプ帳) Modal (Desktop Base UI Dialog / Mobile Vaul Drawer) */}
+      <ResponsiveOverlay
+        open={stampBookOpen}
+        onOpenChange={setStampBookOpen}
+        title={t(UI_TEXT.stampBookTitle, lang)}
+        panelClassName="stamp-book-panel"
+        hideDefaultHeader
+        closeLabel={t(UI_TEXT.closeLabel, lang)}
+      >
+        <div className="modal-header">
+          <div>
+            <h2
+              id="stamp-book-title"
+              className="modal-title"
+              aria-hidden="true"
+            >
+              {t(UI_TEXT.stampBookTitle, lang)}
+            </h2>
+            <p
+              style={{
+                margin: '4px 0 0',
+                fontSize: 13.5,
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              {t(UI_TEXT.stampBookSubtitle, lang)}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            aria-label={t(UI_TEXT.closeLabel, lang)}
+            onClick={() => setStampBookOpen(false)}
+          >
+            <X size={17} aria-hidden="true" />
+            {t(UI_TEXT.closeLabel, lang)}
+          </button>
+        </div>
+
+        <div className="eki-stamp-grid">
+          {allStamps.map((stamp) => (
+            <div
+              key={stamp.id}
+              className={`eki-stamp-cell ${stamp.earned ? 'is-earned' : ''}`}
+            >
+              <div className="eki-stamp-seal">
+                {stamp.earned ? stamp.seal : <Lock size={18} />}
+              </div>
+              <div className="eki-stamp-label">{t(stamp.label, lang)}</div>
+              {!stamp.earned && (
+                <div
                   style={{
-                    margin: '4px 0 0',
-                    fontSize: 13.5,
-                    color: 'var(--ink-secondary)',
+                    fontSize: 11,
+                    color: 'var(--ink-muted)',
+                    lineHeight: 1.3,
                   }}
                 >
-                  {t(UI_TEXT.stampBookSubtitle, lang)}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                aria-label={t(UI_TEXT.closeLabel, lang)}
-                onClick={() => setShowStampBook(false)}
-              >
-                <X size={17} />
-                {t(UI_TEXT.closeLabel, lang)}
-              </button>
-            </div>
-
-            <div className="eki-stamp-grid">
-              {allStamps.map((stamp) => (
-                <div
-                  key={stamp.id}
-                  className={`eki-stamp-cell ${stamp.earned ? 'is-earned' : ''}`}
-                >
-                  <div className="eki-stamp-seal">
-                    {stamp.earned ? stamp.seal : <Lock size={18} />}
-                  </div>
-                  <div className="eki-stamp-label">{t(stamp.label, lang)}</div>
-                  {!stamp.earned && (
-                    <div
-                      style={{
-                        fontSize: 11,
-                        color: 'var(--ink-muted)',
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {t(UI_TEXT.stampLocked, lang)}
-                    </div>
-                  )}
+                  {t(UI_TEXT.stampLocked, lang)}
                 </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {carriedKeepsakes.length > 0 && (
+          <div style={{ marginBottom: 18 }}>
+            <div className="action-group" style={{ gap: 8 }}>
+              {carriedKeepsakes.map(({ actId, option }) => (
+                <span
+                  key={`modal-${actId}-${option.id}`}
+                  className="keepsake-pill"
+                >
+                  <span aria-hidden="true">{option.icon}</span>
+                  <span>{t(option.keepsakeNote, lang)}</span>
+                </span>
               ))}
             </div>
-
-            {carriedKeepsakes.length > 0 && (
-              <div style={{ marginBottom: 18 }}>
-                <div className="action-group" style={{ gap: 8 }}>
-                  {carriedKeepsakes.map(({ actId, option }) => (
-                    <span
-                      key={`modal-${actId}-${option.id}`}
-                      className="keepsake-pill"
-                    >
-                      <span aria-hidden="true">{option.icon}</span>
-                      <span>{t(option.keepsakeNote, lang)}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {acts.map((storyAct, idx) => {
-                if (!storyAct.diaryPostcard) return null;
-                const unlocked = isActCompleted(idx);
-                return unlocked ? (
-                  <div key={storyAct.id} className="diary-postcard">
-                    <div className="diary-postcard-header">
-                      <span style={{ fontWeight: 700, fontSize: 14 }}>
-                        {t(UI_TEXT.diaryPostcardTitle, lang)} ·{' '}
-                        {t(storyAct.diaryPostcard.title, lang)}
-                      </span>
-                      <button
-                        type="button"
-                        className="audio-btn"
-                        aria-label={t(UI_TEXT.ariaListen, lang)}
-                        onClick={() =>
-                          speakJapanese(storyAct.diaryPostcard!.jp, {
-                            slow: slowAudio,
-                            enabled: true,
-                          })
-                        }
-                      >
-                        <Volume2 size={14} />
-                        {t(UI_TEXT.listen, lang)}
-                      </button>
-                    </div>
-                    <p className="diary-postcard-jp">
-                      <JpText
-                        phrase={storyAct.diaryPostcard.jp}
-                        scriptLevel={scriptLevel}
-                      />
-                    </p>
-                    <p className="diary-postcard-tr">
-                      {t(storyAct.diaryPostcard.translation, lang)}
-                    </p>
-                  </div>
-                ) : (
-                  <div
-                    key={storyAct.id}
-                    className="diary-postcard"
-                    style={{ opacity: 0.65, borderStyle: 'dashed' }}
-                  >
-                    <div className="diary-postcard-header">
-                      <span
-                        style={{
-                          fontWeight: 700,
-                          fontSize: 14,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 6,
-                        }}
-                      >
-                        <Lock size={14} />
-                        {t(storyAct.diaryPostcard.title, lang)}
-                      </span>
-                    </div>
-                    <p
-                      className="diary-postcard-tr"
-                      style={{ marginTop: 0 }}
-                    >
-                      {t(UI_TEXT.stampLocked, lang)}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
           </div>
+        )}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {acts.map((storyAct, idx) => {
+            if (!storyAct.diaryPostcard) return null;
+            const unlocked = isActCompleted(idx);
+            return unlocked ? (
+              <div key={storyAct.id} className="diary-postcard">
+                <div className="diary-postcard-header">
+                  <span style={{ fontWeight: 700, fontSize: 14 }}>
+                    {t(UI_TEXT.diaryPostcardTitle, lang)} ·{' '}
+                    {t(storyAct.diaryPostcard.title, lang)}
+                  </span>
+                  <button
+                    type="button"
+                    className="audio-btn"
+                    aria-label={t(UI_TEXT.ariaListen, lang)}
+                    onClick={() =>
+                      speakJapanese(storyAct.diaryPostcard!.jp, {
+                        slow: slowAudio,
+                        enabled: true,
+                      })
+                    }
+                  >
+                    <Volume2 size={14} />
+                    {t(UI_TEXT.listen, lang)}
+                  </button>
+                </div>
+                <p className="diary-postcard-jp">
+                  <JpText
+                    phrase={storyAct.diaryPostcard.jp}
+                    scriptLevel={scriptLevel}
+                  />
+                </p>
+                <p className="diary-postcard-tr">
+                  {t(storyAct.diaryPostcard.translation, lang)}
+                </p>
+              </div>
+            ) : (
+              <div
+                key={storyAct.id}
+                className="diary-postcard"
+                style={{ opacity: 0.65, borderStyle: 'dashed' }}
+              >
+                <div className="diary-postcard-header">
+                  <span
+                    style={{
+                      fontWeight: 700,
+                      fontSize: 14,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                    }}
+                  >
+                    <Lock size={14} />
+                    {t(storyAct.diaryPostcard.title, lang)}
+                  </span>
+                </div>
+                <p className="diary-postcard-tr" style={{ marginTop: 0 }}>
+                  {t(UI_TEXT.stampLocked, lang)}
+                </p>
+              </div>
+            );
+          })}
         </div>
-      )}
+      </ResponsiveOverlay>
     </section>
   );
 };
