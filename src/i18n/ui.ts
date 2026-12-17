@@ -169,6 +169,38 @@ export const UI_TEXT = {
     en: 'Tap word tiles below in Japanese order...',
     es: 'Arma la oración tocando las fichas en orden japonés...',
   },
+  trayReorderHint: {
+    en: 'Drag tiles to reorder · Click between tiles to insert · Click a tile to remove',
+    es: 'Arrastra para reordenar · Toca entre fichas para insertar · Toca una ficha para quitarla',
+  },
+  trayInsertAtStart: {
+    en: 'Inserting at start',
+    es: 'Insertando al inicio',
+  },
+  trayInsertAtPos: {
+    en: 'Inserting at position {n}',
+    es: 'Insertando en posición {n}',
+  },
+  trayInsertEndAction: {
+    en: 'Back to end',
+    es: 'Ir al final',
+  },
+  ariaInsertAtStart: {
+    en: 'Insert next tile at the start',
+    es: 'Insertar la siguiente ficha al inicio',
+  },
+  ariaInsertAtPos: {
+    en: 'Insert next tile at position {n}',
+    es: 'Insertar la siguiente ficha en la posición {n}',
+  },
+  ariaInsertAtEnd: {
+    en: 'Return to adding tiles at the end',
+    es: 'Volver a agregar fichas al final',
+  },
+  ariaTrayTileMoveHint: {
+    en: 'Click to remove, drag or press Left/Right arrows to reorder',
+    es: 'Toca para quitar, arrastra o usa las flechas Izquierda/Derecha para reordenar',
+  },
   typePlaceholder: {
     en: 'Type in Hiragana/Kanji or Romaji (e.g. kamera ga hoshii desu)...',
     es: 'Escribe en hiragana, kanji o romaji (ej. kamera ga hoshii desu)...',

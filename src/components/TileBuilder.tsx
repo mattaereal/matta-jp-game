@@ -1,4 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   Bookmark,
@@ -10,6 +18,7 @@ import {
   RotateCcw,
   Sparkles,
   Volume2,
+  X,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -64,6 +73,33 @@ export interface TileBuilderProps {
   onSkip?: () => void;
 }
 
+const DRAG_THRESHOLD_PX = 7;
+
+interface PendingDrag {
+  pointerId: number;
+  source: 'tray' | 'bank';
+  tileId: string;
+  fromIndex: number | null;
+  startX: number;
+  startY: number;
+  offsetX: number;
+  offsetY: number;
+  width: number;
+  targetEl: HTMLButtonElement | null;
+}
+
+interface ActiveDrag {
+  pointerId: number;
+  source: 'tray' | 'bank';
+  tileId: string;
+  fromIndex: number | null;
+  offsetX: number;
+  offsetY: number;
+  width: number;
+  initialX: number;
+  initialY: number;
+}
+
 /** Random Fisher-Yates shuffle once per mount so replays do not train spatial muscle memory */
 function shuffleTiles<T>(items: T[]): T[] {
   const arr = [...items];
@@ -72,6 +108,163 @@ function shuffleTiles<T>(items: T[]): T[] {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/** Move an item from `fromIndex` into gap `targetSlot` (`0..items.length`) */
+function moveItemToSlot<T>(
+  items: T[],
+  fromIndex: number,
+  targetSlot: number
+): T[] {
+  if (fromIndex < 0 || fromIndex >= items.length) return items;
+  if (targetSlot === fromIndex || targetSlot === fromIndex + 1) return items;
+  const next = [...items];
+  const [moved] = next.splice(fromIndex, 1);
+  const clampedSlot = Math.max(0, Math.min(targetSlot, items.length));
+  const insertAt = clampedSlot > fromIndex ? clampedSlot - 1 : clampedSlot;
+  next.splice(insertAt, 0, moved);
+  return next;
+}
+
+/** Insert an item at gap `slotIndex` (`0..items.length`) */
+function insertItemAt<T>(items: T[], item: T, slotIndex: number): T[] {
+  const next = [...items];
+  const clamped = Math.max(0, Math.min(slotIndex, items.length));
+  next.splice(clamped, 0, item);
+  return next;
+}
+
+interface TileBox {
+  idx: number;
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  cx: number;
+  cy: number;
+  height: number;
+}
+
+/**
+ * Determine which insertion gap (`0..tileEls.length`) in `.sentence-tray`
+ * corresponds to pointer coordinates `(clientX, clientY)`, supporting multi-line
+ * wrapped trays cleanly without layout oscillation.
+ */
+function computeTrayDropIndex(
+  trayEl: HTMLDivElement | null,
+  tileEls: (HTMLButtonElement | null)[],
+  clientX: number,
+  clientY: number,
+  source: 'tray' | 'bank',
+  fromIndex: number | null
+): number | null {
+  if (!trayEl) return null;
+  const trayRect = trayEl.getBoundingClientRect();
+  const padX = source === 'tray' ? 44 : 24;
+  const padY = source === 'tray' ? 56 : 26;
+
+  if (
+    clientX < trayRect.left - padX ||
+    clientX > trayRect.right + padX ||
+    clientY < trayRect.top - padY ||
+    clientY > trayRect.bottom + padY
+  ) {
+    return null;
+  }
+
+  const boxes: TileBox[] = [];
+  for (let idx = 0; idx < tileEls.length; idx++) {
+    const el = tileEls[idx];
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    boxes.push({
+      idx,
+      left: rect.left,
+      right: rect.right,
+      top: rect.top,
+      bottom: rect.bottom,
+      cx: rect.left + rect.width / 2,
+      cy: rect.top + rect.height / 2,
+      height: rect.height,
+    });
+  }
+
+  if (boxes.length === 0) {
+    return 0;
+  }
+
+  // Group tiles into visual rows
+  const rows: {
+    top: number;
+    bottom: number;
+    cy: number;
+    height: number;
+    tiles: TileBox[];
+  }[] = [];
+
+  for (const box of boxes) {
+    const lastRow = rows[rows.length - 1];
+    if (
+      lastRow &&
+      Math.abs(box.cy - lastRow.cy) <=
+        Math.min(box.height, lastRow.height) * 0.65
+    ) {
+      lastRow.tiles.push(box);
+      lastRow.top = Math.min(lastRow.top, box.top);
+      lastRow.bottom = Math.max(lastRow.bottom, box.bottom);
+      lastRow.cy = (lastRow.top + lastRow.bottom) / 2;
+    } else {
+      rows.push({
+        top: box.top,
+        bottom: box.bottom,
+        cy: box.cy,
+        height: box.height,
+        tiles: [box],
+      });
+    }
+  }
+
+  // Find the visual row closest to clientY
+  let bestRow = rows[0];
+  let bestDistY = Number.POSITIVE_INFINITY;
+  let bestCenterDist = Number.POSITIVE_INFINITY;
+
+  for (const row of rows) {
+    const distY =
+      clientY < row.top
+        ? row.top - clientY
+        : clientY > row.bottom
+          ? clientY - row.bottom
+          : 0;
+    const centerDist = Math.abs(clientY - row.cy);
+    if (
+      distY < bestDistY ||
+      (distY === bestDistY && centerDist < bestCenterDist)
+    ) {
+      bestRow = row;
+      bestDistY = distY;
+      bestCenterDist = centerDist;
+    }
+  }
+
+  // Pick insertion slot within the chosen row by tile horizontal midpoints
+  let candidate = bestRow.tiles[bestRow.tiles.length - 1].idx + 1;
+  for (const tile of bestRow.tiles) {
+    if (clientX < tile.cx) {
+      candidate = tile.idx;
+      break;
+    }
+  }
+
+  if (
+    source === 'tray' &&
+    fromIndex !== null &&
+    (candidate === fromIndex || candidate === fromIndex + 1)
+  ) {
+    return null;
+  }
+
+  return candidate;
 }
 
 export const TileBuilder: React.FC<TileBuilderProps> = ({
@@ -100,6 +293,9 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     shuffleTiles(challenge.tiles)
   );
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [insertIndex, setInsertIndex] = useState<number | null>(null);
+  const [activeDrag, setActiveDrag] = useState<ActiveDrag | null>(null);
+  const [dragDropIndex, setDragDropIndex] = useState<number | null>(null);
   const [typedInput, setTypedInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [revealedAnswer, setRevealedAnswer] = useState(false);
@@ -108,6 +304,19 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const [hadWrongAttempt, setHadWrongAttempt] = useState(false);
   const [earnedGoldHanko, setEarnedGoldHanko] = useState(false);
   const [shake, setShake] = useState(false);
+
+  const trayRef = useRef<HTMLDivElement | null>(null);
+  const trayTileRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const ghostRef = useRef<HTMLDivElement | null>(null);
+  const pendingDragRef = useRef<PendingDrag | null>(null);
+  const activeDragRef = useRef<ActiveDrag | null>(null);
+  const dragDropIndexRef = useRef<number | null>(null);
+  const suppressClickRef = useRef(false);
+  const suppressClickTimerRef = useRef<number | null>(null);
+  const pendingFocusTileIdRef = useRef<string | null>(null);
+
+  const selectedIdsRef = useRef<string[]>(selectedIds);
+  const statusRef = useRef(status);
 
   const diagnosis: MistakeDiagnosis | null = useMemo(() => {
     if (status !== 'wrong') return null;
@@ -128,18 +337,244 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     .map((id) => challenge.tiles.find((tile) => tile.id === id))
     .filter((tile): tile is NonNullable<typeof tile> => Boolean(tile));
 
+  const draggedTile = useMemo(() => {
+    if (!activeDrag) return null;
+    return challenge.tiles.find((tile) => tile.id === activeDrag.tileId) ?? null;
+  }, [activeDrag, challenge.tiles]);
+
   const canCheck =
     status !== 'correct' &&
     (answerMode === 'type'
       ? typedInput.trim().length > 0
       : selectedIds.length > 0);
 
-  const clearWrongState = () => {
+  const clearWrongState = useCallback(() => {
     setStatus('idle');
     setRevealedAnswer(false);
+  }, []);
+
+  const speakPickedTile = useCallback(
+    (tileId: string) => {
+      const tile = challenge.tiles.find((x) => x.id === tileId);
+      // Avoid spoiling Kanji readings when picking from the tile bank in Kanji mode
+      if (tile && audioEnabled && scriptLevel !== 'kanji') {
+        speakJapanese(tile.jp, { slow: slowAudio, enabled: true });
+      }
+    },
+    [audioEnabled, challenge.tiles, scriptLevel, slowAudio]
+  );
+
+  const cancelActiveDrag = useCallback(() => {
+    const pending = pendingDragRef.current;
+    if (pending?.targetEl) {
+      try {
+        if (pending.targetEl.hasPointerCapture(pending.pointerId)) {
+          pending.targetEl.releasePointerCapture(pending.pointerId);
+        }
+      } catch {
+        // Synthetic or detached pointer capture release can safely be ignored
+      }
+    }
+    pendingDragRef.current = null;
+    activeDragRef.current = null;
+    dragDropIndexRef.current = null;
+    document.body.style.cursor = '';
+    setActiveDrag(null);
+    setDragDropIndex(null);
+  }, []);
+
+  // Preserve keyboard focus after ArrowLeft / ArrowRight / Delete on tray tiles
+  useLayoutEffect(() => {
+    const targetId = pendingFocusTileIdRef.current;
+    if (!targetId) return;
+    pendingFocusTileIdRef.current = null;
+    trayTileRefs.current.get(targetId)?.focus();
+  }, [selectedIds]);
+
+  const commitDragDrop = useCallback(
+    (drag: ActiveDrag, dropIdx: number) => {
+      if (statusRef.current === 'correct') return;
+
+      if (drag.source === 'tray' && drag.fromIndex !== null) {
+        const fromIdx = drag.fromIndex;
+        setSelectedIds((prev) => moveItemToSlot(prev, fromIdx, dropIdx));
+        setInsertIndex(null);
+        if (statusRef.current === 'wrong') {
+          clearWrongState();
+        }
+      } else if (drag.source === 'bank') {
+        if (selectedIdsRef.current.includes(drag.tileId)) return;
+        setSelectedIds((prev) =>
+          prev.includes(drag.tileId)
+            ? prev
+            : insertItemAt(prev, drag.tileId, dropIdx)
+        );
+        setInsertIndex(null);
+        if (statusRef.current === 'wrong') {
+          clearWrongState();
+        }
+        speakPickedTile(drag.tileId);
+      }
+    },
+    [clearWrongState, speakPickedTile]
+  );
+
+  const commitDragDropRef = useRef(commitDragDrop);
+
+  // Sync latest state & drop callback for global pointer listeners without mutating refs during render
+  useLayoutEffect(() => {
+    selectedIdsRef.current = selectedIds;
+    statusRef.current = status;
+    commitDragDropRef.current = commitDragDrop;
+  }, [commitDragDrop, selectedIds, status]);
+
+  // Global pointer tracking for smooth desktop mouse + mobile touch drag-and-drop
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      const pending = pendingDragRef.current;
+      if (!pending || e.pointerId !== pending.pointerId) return;
+
+      let drag = activeDragRef.current;
+      if (!drag) {
+        const dx = e.clientX - pending.startX;
+        const dy = e.clientY - pending.startY;
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+
+        window.getSelection()?.removeAllRanges();
+        try {
+          pending.targetEl?.setPointerCapture(pending.pointerId);
+        } catch {
+          // Safe fallback for synthetic mouse/pointer events
+        }
+
+        drag = {
+          pointerId: pending.pointerId,
+          source: pending.source,
+          tileId: pending.tileId,
+          fromIndex: pending.fromIndex,
+          offsetX: pending.offsetX,
+          offsetY: pending.offsetY,
+          width: pending.width,
+          initialX: e.clientX - pending.offsetX,
+          initialY: e.clientY - pending.offsetY,
+        };
+        activeDragRef.current = drag;
+        document.body.style.cursor = 'grabbing';
+        setActiveDrag(drag);
+      }
+
+      // 60fps direct transform update for the floating drag ghost
+      if (ghostRef.current) {
+        const x = e.clientX - drag.offsetX;
+        const y = e.clientY - drag.offsetY;
+        ghostRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.05) rotate(-1deg)`;
+      }
+
+      const tileEls = selectedIdsRef.current.map(
+        (id) => trayTileRefs.current.get(id) ?? null
+      );
+      const nextDropIdx = computeTrayDropIndex(
+        trayRef.current,
+        tileEls,
+        e.clientX,
+        e.clientY,
+        drag.source,
+        drag.fromIndex
+      );
+
+      if (nextDropIdx !== dragDropIndexRef.current) {
+        dragDropIndexRef.current = nextDropIdx;
+        setDragDropIndex(nextDropIdx);
+      }
+    };
+
+    const finishPointer = (e: PointerEvent, isCancel: boolean) => {
+      const pending = pendingDragRef.current;
+      if (!pending || e.pointerId !== pending.pointerId) return;
+
+      const drag = activeDragRef.current;
+      const dropIdx = dragDropIndexRef.current;
+
+      if (pending.targetEl) {
+        try {
+          if (pending.targetEl.hasPointerCapture(pending.pointerId)) {
+            pending.targetEl.releasePointerCapture(pending.pointerId);
+          }
+        } catch {
+          // Ignore release errors
+        }
+      }
+
+      pendingDragRef.current = null;
+      activeDragRef.current = null;
+      dragDropIndexRef.current = null;
+      document.body.style.cursor = '';
+
+      if (drag) {
+        suppressClickRef.current = true;
+        if (suppressClickTimerRef.current !== null) {
+          window.clearTimeout(suppressClickTimerRef.current);
+        }
+        suppressClickTimerRef.current = window.setTimeout(() => {
+          suppressClickRef.current = false;
+          suppressClickTimerRef.current = null;
+        }, 120);
+
+        setActiveDrag(null);
+        setDragDropIndex(null);
+
+        if (!isCancel && dropIdx !== null) {
+          commitDragDropRef.current(drag, dropIdx);
+        }
+      }
+    };
+
+    const handlePointerUp = (e: PointerEvent) => finishPointer(e, false);
+    const handlePointerCancel = (e: PointerEvent) => finishPointer(e, true);
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerCancel);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerCancel);
+      document.body.style.cursor = '';
+      if (suppressClickTimerRef.current !== null) {
+        window.clearTimeout(suppressClickTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleTilePointerDown = (
+    e: React.PointerEvent<HTMLButtonElement>,
+    source: 'tray' | 'bank',
+    tileId: string,
+    fromIndex: number | null
+  ) => {
+    if (status === 'correct') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (source === 'bank' && selectedIds.includes(tileId)) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    pendingDragRef.current = {
+      pointerId: e.pointerId,
+      source,
+      tileId,
+      fromIndex,
+      startX: e.clientX,
+      startY: e.clientY,
+      offsetX: e.clientX - rect.left,
+      offsetY: e.clientY - rect.top,
+      width: rect.width,
+      targetEl: e.currentTarget,
+    };
   };
 
   const handleModeSwitch = (mode: AnswerMode) => {
+    cancelActiveDrag();
+    setInsertIndex(null);
     if (mode !== answerMode && status === 'wrong') {
       clearWrongState();
     }
@@ -147,30 +582,146 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   };
 
   const handleTilePick = (tileId: string) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
     if (status === 'correct') return;
     if (selectedIds.includes(tileId)) return;
-    setSelectedIds((prev) => [...prev, tileId]);
+
+    if (insertIndex !== null) {
+      const clampedIdx = Math.max(0, Math.min(insertIndex, selectedIds.length));
+      setSelectedIds((prev) =>
+        prev.includes(tileId) ? prev : insertItemAt(prev, tileId, clampedIdx)
+      );
+      setInsertIndex(clampedIdx + 1);
+    } else {
+      setSelectedIds((prev) =>
+        prev.includes(tileId) ? prev : [...prev, tileId]
+      );
+    }
+
     if (status === 'wrong') {
       clearWrongState();
     }
-    const tile = challenge.tiles.find((x) => x.id === tileId);
-    // Avoid spoiling Kanji readings when picking from the tile bank in Kanji mode
-    if (tile && audioEnabled && scriptLevel !== 'kanji') {
-      speakJapanese(tile.jp, { slow: slowAudio, enabled: true });
+    speakPickedTile(tileId);
+  };
+
+  const handleRemoveFromTray = (tileId: string, preserveNeighborFocus = false) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    if (status === 'correct') return;
+
+    const removedIdx = selectedIds.indexOf(tileId);
+    if (removedIdx === -1) return;
+
+    const nextIds = selectedIds.filter((id) => id !== tileId);
+    if (preserveNeighborFocus && nextIds.length > 0) {
+      const neighborIdx = Math.min(removedIdx, nextIds.length - 1);
+      pendingFocusTileIdRef.current = nextIds[neighborIdx];
+    }
+
+    setSelectedIds(nextIds);
+    setInsertIndex((prev) => {
+      if (prev === null || nextIds.length === 0) return null;
+      if (removedIdx < prev) {
+        const shifted = prev - 1;
+        return shifted >= nextIds.length ? null : shifted;
+      }
+      return prev >= nextIds.length ? null : prev;
+    });
+
+    if (status === 'wrong') {
+      clearWrongState();
     }
   };
 
-  const handleRemoveFromTray = (tileId: string) => {
+  const handleTraySlotClick = (slotIdx: number) => {
     if (status === 'correct') return;
-    setSelectedIds((prev) => prev.filter((id) => id !== tileId));
-    if (status === 'wrong') {
-      clearWrongState();
+    if (slotIdx >= selectedIds.length) {
+      setInsertIndex(null);
+      return;
+    }
+    setInsertIndex((prev) => (prev === slotIdx ? null : slotIdx));
+  };
+
+  const handleTrayTileKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    tileId: string,
+    idx: number
+  ) => {
+    if (status === 'correct') return;
+
+    if (e.key === 'ArrowLeft') {
+      if (idx > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        pendingFocusTileIdRef.current = tileId;
+        setSelectedIds((prev) => moveItemToSlot(prev, idx, idx - 1));
+        setInsertIndex(null);
+        if (status === 'wrong') {
+          clearWrongState();
+        }
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowRight') {
+      if (idx < selectedIds.length - 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        pendingFocusTileIdRef.current = tileId;
+        setSelectedIds((prev) => moveItemToSlot(prev, idx, idx + 2));
+        setInsertIndex(null);
+        if (status === 'wrong') {
+          clearWrongState();
+        }
+      }
+      return;
+    }
+
+    if (e.key === 'Home') {
+      if (idx > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        pendingFocusTileIdRef.current = tileId;
+        setSelectedIds((prev) => moveItemToSlot(prev, idx, 0));
+        setInsertIndex(null);
+        if (status === 'wrong') {
+          clearWrongState();
+        }
+      }
+      return;
+    }
+
+    if (e.key === 'End') {
+      if (idx < selectedIds.length - 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        pendingFocusTileIdRef.current = tileId;
+        setSelectedIds((prev) => moveItemToSlot(prev, idx, prev.length));
+        setInsertIndex(null);
+        if (status === 'wrong') {
+          clearWrongState();
+        }
+      }
+      return;
+    }
+
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      e.preventDefault();
+      e.stopPropagation();
+      handleRemoveFromTray(tileId, true);
     }
   };
 
   const handleClear = () => {
     if (status === 'correct') return;
+    cancelActiveDrag();
     setSelectedIds([]);
+    setInsertIndex(null);
     setTypedInput('');
     clearWrongState();
   };
@@ -195,6 +746,9 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           seq.every((id, idx) => id === selectedIds[idx])
       );
     }
+
+    cancelActiveDrag();
+    setInsertIndex(null);
 
     if (isCorrect) {
       const goldHanko =
@@ -229,6 +783,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   }, [
     answerMode,
     audioEnabled,
+    cancelActiveDrag,
     challenge,
     hadWrongAttempt,
     hideInlineReaction,
@@ -244,7 +799,8 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   ]);
 
   // Global keyboard shortcuts: Enter to continue when solved (even when input is disabled),
-  // Enter to submit in tile modes, and Backspace to pop the last tile from the tray
+  // Enter to submit in tile modes, Escape to clear insertion caret / cancel drag,
+  // and Backspace to delete the tile immediately before insertIndex (or the last tile)
   useEffect(() => {
     const handleWindowKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -256,6 +812,19 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
         targetTag === 'SELECT' ||
         targetTag === 'BUTTON' ||
         targetTag === 'A';
+
+      if (e.key === 'Escape') {
+        if (activeDragRef.current) {
+          e.preventDefault();
+          cancelActiveDrag();
+          return;
+        }
+        if (insertIndex !== null) {
+          e.preventDefault();
+          setInsertIndex(null);
+          return;
+        }
+      }
 
       if (status === 'correct' && e.key === 'Enter') {
         if (targetTag === 'BUTTON' || targetTag === 'A') return;
@@ -277,7 +846,42 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           targetTag !== 'TEXTAREA'
         ) {
           e.preventDefault();
-          setSelectedIds((prev) => prev.slice(0, -1));
+          if (insertIndex === null) {
+            setSelectedIds((prev) => prev.slice(0, -1));
+            if (status === 'wrong') {
+              clearWrongState();
+            }
+          } else if (insertIndex > 0) {
+            const removeAt = Math.min(insertIndex - 1, selectedIds.length - 1);
+            const nextLen = selectedIds.length - 1;
+            setSelectedIds((prev) => [
+              ...prev.slice(0, removeAt),
+              ...prev.slice(removeAt + 1),
+            ]);
+            setInsertIndex(nextLen === 0 ? null : removeAt);
+            if (status === 'wrong') {
+              clearWrongState();
+            }
+          }
+          return;
+        }
+        if (
+          e.key === 'Delete' &&
+          insertIndex !== null &&
+          insertIndex < selectedIds.length &&
+          targetTag !== 'INPUT' &&
+          targetTag !== 'TEXTAREA'
+        ) {
+          e.preventDefault();
+          const removeAt = insertIndex;
+          const nextLen = selectedIds.length - 1;
+          setSelectedIds((prev) => [
+            ...prev.slice(0, removeAt),
+            ...prev.slice(removeAt + 1),
+          ]);
+          setInsertIndex(
+            nextLen === 0 || removeAt >= nextLen ? null : removeAt
+          );
           if (status === 'wrong') {
             clearWrongState();
           }
@@ -287,9 +891,55 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
 
     window.addEventListener('keydown', handleWindowKeyDown);
     return () => window.removeEventListener('keydown', handleWindowKeyDown);
-  }, [answerMode, canCheck, handleCheck, onNext, selectedIds.length, status]);
+  }, [
+    answerMode,
+    canCheck,
+    cancelActiveDrag,
+    clearWrongState,
+    handleCheck,
+    insertIndex,
+    onNext,
+    selectedIds.length,
+    status,
+  ]);
 
   const showGlossesOnTiles = answerMode === 'tiles' && showTileGlosses;
+  const isTrayEditable = selectedTiles.length > 0 && status !== 'correct';
+
+  const getSlotAriaLabel = (slotIdx: number) => {
+    if (slotIdx === 0) return t(UI_TEXT.ariaInsertAtStart, lang);
+    if (slotIdx >= selectedTiles.length) return t(UI_TEXT.ariaInsertAtEnd, lang);
+    return t(UI_TEXT.ariaInsertAtPos, lang).replace('{n}', String(slotIdx + 1));
+  };
+
+  const renderTraySlot = (slotIdx: number) => {
+    const isCaretActive = !activeDrag && insertIndex === slotIdx;
+    const isDropActive = Boolean(activeDrag) && dragDropIndex === slotIdx;
+    const isEdgeStart = slotIdx === 0;
+    const isEdgeEnd = slotIdx === selectedTiles.length;
+
+    return (
+      <button
+        key={`slot-${slotIdx}`}
+        type="button"
+        data-tray-slot={slotIdx}
+        className={`tray-drop-slot ${isEdgeStart ? 'is-edge-start' : ''} ${
+          isEdgeEnd ? 'is-edge-end' : ''
+        } ${isCaretActive ? 'is-caret-active' : ''} ${
+          isDropActive ? 'is-drop-active' : ''
+        }`}
+        aria-label={getSlotAriaLabel(slotIdx)}
+        aria-pressed={isCaretActive}
+        title={getSlotAriaLabel(slotIdx)}
+        onClick={() => handleTraySlotClick(slotIdx)}
+      >
+        {isCaretActive && <span className="tray-caret" aria-hidden="true" />}
+        {isDropActive && (
+          <span className="tray-drop-indicator" aria-hidden="true" />
+        )}
+      </button>
+    );
+  };
 
   return (
     <div className={`challenge-card ${shake ? 'is-shake' : ''}`}>
@@ -406,13 +1056,23 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       ) : (
         <>
           <div
+            ref={trayRef}
             className={`sentence-tray ${selectedTiles.length > 0 ? 'has-items' : ''} ${
+              isTrayEditable ? 'is-editable' : ''
+            } ${activeDrag ? 'is-drag-active' : ''} ${
+              activeDrag && dragDropIndex !== null ? 'is-drag-over' : ''
+            } ${
               status === 'correct'
                 ? 'is-correct'
                 : status === 'wrong'
                   ? 'is-wrong'
                   : ''
             }`}
+            onClick={(e) => {
+              if (e.target === e.currentTarget && insertIndex !== null) {
+                setInsertIndex(null);
+              }
+            }}
           >
             {selectedTiles.length === 0 ? (
               <span className="tray-placeholder">
@@ -438,51 +1098,133 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                       : tileStatus === 'extra'
                         ? '×'
                         : null;
+                const isDraggingThis =
+                  activeDrag?.source === 'tray' &&
+                  activeDrag.tileId === tile.id;
+                const glossTitle =
+                  showGlossesOnTiles && tile.gloss ? t(tile.gloss, lang) : '';
+                const tileTitle = isTrayEditable
+                  ? glossTitle
+                    ? `${glossTitle} — ${t(UI_TEXT.ariaTrayTileMoveHint, lang)}`
+                    : t(UI_TEXT.ariaTrayTileMoveHint, lang)
+                  : glossTitle || undefined;
 
                 return (
-                  <button
-                    key={tile.id}
-                    type="button"
-                    className={`word-tile is-in-tray ${
-                      answerMode === 'clean-tiles'
-                        ? 'is-clean'
-                        : `role-${tile.role}`
-                    } ${statusClass}`}
-                    onClick={() => handleRemoveFromTray(tile.id)}
-                    title={
-                      showGlossesOnTiles && tile.gloss
-                        ? t(tile.gloss, lang)
-                        : undefined
-                    }
-                  >
-                    <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
-                    {statusGlyph && tileStatus && (
-                      <span
-                        className={`tile-status-badge is-${tileStatus}`}
-                        aria-hidden="true"
-                      >
-                        {statusGlyph}
-                      </span>
-                    )}
-                  </button>
+                  <React.Fragment key={tile.id}>
+                    {isTrayEditable && idx === 0 && renderTraySlot(0)}
+                    <button
+                      ref={(el) => {
+                        if (el) {
+                          trayTileRefs.current.set(tile.id, el);
+                        } else {
+                          trayTileRefs.current.delete(tile.id);
+                        }
+                      }}
+                      type="button"
+                      draggable={false}
+                      data-tray-tile-id={tile.id}
+                      data-tray-tile-index={idx}
+                      className={`word-tile is-in-tray ${
+                        isTrayEditable ? 'is-reorderable' : ''
+                      } ${isDraggingThis ? 'is-dragging' : ''} ${
+                        answerMode === 'clean-tiles'
+                          ? 'is-clean'
+                          : `role-${tile.role}`
+                      } ${statusClass}`}
+                      onDragStart={(e) => e.preventDefault()}
+                      onPointerDown={(e) =>
+                        handleTilePointerDown(e, 'tray', tile.id, idx)
+                      }
+                      onKeyDown={(e) => handleTrayTileKeyDown(e, tile.id, idx)}
+                      onClick={() => handleRemoveFromTray(tile.id)}
+                      title={tileTitle}
+                      aria-description={
+                        isTrayEditable
+                          ? t(UI_TEXT.ariaTrayTileMoveHint, lang)
+                          : undefined
+                      }
+                    >
+                      <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
+                      {statusGlyph && tileStatus ? (
+                        <span
+                          className={`tile-status-badge is-${tileStatus}`}
+                          aria-hidden="true"
+                        >
+                          {statusGlyph}
+                        </span>
+                      ) : (
+                        isTrayEditable &&
+                        !isDraggingThis && (
+                          <span
+                            className="tile-remove-cue"
+                            aria-hidden="true"
+                          >
+                            ×
+                          </span>
+                        )
+                      )}
+                    </button>
+                    {isTrayEditable && renderTraySlot(idx + 1)}
+                  </React.Fragment>
                 );
               })
             )}
           </div>
 
+          {isTrayEditable && (
+            <div className="tray-helper-row">
+              {insertIndex !== null ? (
+                <div className="tray-insert-status" role="status" aria-live="polite">
+                  <span className="tray-insert-badge">
+                    <span className="tray-insert-dot" aria-hidden="true" />
+                    {insertIndex === 0
+                      ? t(UI_TEXT.trayInsertAtStart, lang)
+                      : t(UI_TEXT.trayInsertAtPos, lang).replace(
+                          '{n}',
+                          String(insertIndex + 1)
+                        )}
+                  </span>
+                  <button
+                    type="button"
+                    className="tray-insert-reset"
+                    onClick={() => setInsertIndex(null)}
+                  >
+                    {t(UI_TEXT.trayInsertEndAction, lang)}
+                    <X size={11} aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <p className="tray-reorder-hint">
+                  {t(UI_TEXT.trayReorderHint, lang)}
+                </p>
+              )}
+            </div>
+          )}
+
           <div className="tile-bank">
             {shuffledTiles.map((tile) => {
               const isUsed = selectedIds.includes(tile.id);
+              const isDraggingThis =
+                activeDrag?.source === 'bank' && activeDrag.tileId === tile.id;
               return (
                 <button
                   key={tile.id}
                   type="button"
+                  draggable={false}
                   disabled={isUsed || status === 'correct'}
-                  className={`word-tile ${isUsed ? 'is-used' : ''} ${
+                  className={`word-tile ${
+                    !isUsed && status !== 'correct' ? 'is-bank-draggable' : ''
+                  } ${isUsed ? 'is-used' : ''} ${
+                    isDraggingThis ? 'is-dragging' : ''
+                  } ${
                     answerMode === 'clean-tiles'
                       ? 'is-clean'
                       : `role-${tile.role}`
                   }`}
+                  onDragStart={(e) => e.preventDefault()}
+                  onPointerDown={(e) =>
+                    handleTilePointerDown(e, 'bank', tile.id, null)
+                  }
                   onClick={() => handleTilePick(tile.id)}
                 >
                   <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
@@ -495,6 +1237,37 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
               );
             })}
           </div>
+
+          {activeDrag &&
+            draggedTile &&
+            typeof document !== 'undefined' &&
+            createPortal(
+              <div
+                ref={ghostRef}
+                className={`word-tile is-drag-ghost ${
+                  activeDrag.source === 'tray' ? 'is-in-tray' : ''
+                } ${
+                  answerMode === 'clean-tiles'
+                    ? 'is-clean'
+                    : `role-${draggedTile.role}`
+                }`}
+                style={{
+                  minWidth: activeDrag.width,
+                  transform: `translate3d(${activeDrag.initialX}px, ${activeDrag.initialY}px, 0) scale(1.05) rotate(-1deg)`,
+                }}
+                aria-hidden="true"
+              >
+                <JpText phrase={draggedTile.jp} scriptLevel={scriptLevel} />
+                {activeDrag.source === 'bank' &&
+                  showGlossesOnTiles &&
+                  draggedTile.gloss && (
+                    <span className="word-tile-gloss">
+                      {t(draggedTile.gloss, lang)}
+                    </span>
+                  )}
+              </div>,
+              document.body
+            )}
 
           {answerMode === 'tiles' && (
             <div className="role-legend role-legend-inline" aria-hidden="true">
