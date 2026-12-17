@@ -209,6 +209,34 @@ export const UI_TEXT = {
     en: 'Added to your Pocket SRS Notebook for quick review.',
     es: 'Agregado a tu Cuaderno SRS para repasarlo pronto.',
   },
+  showAnswer: {
+    en: 'Show Answer',
+    es: 'Ver Respuesta',
+  },
+  hideAnswerBanner: {
+    en: 'Hide Answer',
+    es: 'Ocultar Respuesta',
+  },
+  correctAnswerLabel: {
+    en: 'Correct answer',
+    es: 'Respuesta correcta',
+  },
+  yourAnswerLabel: {
+    en: 'Your answer:',
+    es: 'Tu respuesta:',
+  },
+  diagKeyCorrect: {
+    en: 'Right spot',
+    es: 'Lugar correcto',
+  },
+  diagKeyMisplaced: {
+    en: 'Wrong order',
+    es: 'Orden incorrecto',
+  },
+  diagKeyExtra: {
+    en: 'Wrong/extra',
+    es: 'Incorrecta/extra',
+  },
   nextStep: {
     en: 'Continue',
     es: 'Continuar',

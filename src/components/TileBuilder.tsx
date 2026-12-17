@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -23,11 +23,12 @@ import type {
 } from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { matchesTypedAnswer } from '../utils/jpText';
 import {
-  matchesTypedAnswer,
-  normalizeJapaneseInput,
-  toPlainKanji,
-} from '../utils/jpText';
+  diagnoseTileMistake,
+  diagnoseTypedMistake,
+  type MistakeDiagnosis,
+} from '../utils/diagnoseMistake';
 import { resolveAssetUrl } from '../utils/assets';
 import { speakJapanese } from '../utils/speech';
 
@@ -73,148 +74,6 @@ function shuffleTiles<T>(items: T[]): T[] {
   return arr;
 }
 
-function isOrderedSubsequence(pattern: string[], target: string[]): boolean {
-  let pIdx = 0;
-  for (let i = 0; i < target.length && pIdx < pattern.length; i++) {
-    if (target[i] === pattern[pIdx]) {
-      pIdx++;
-    }
-  }
-  return pIdx === pattern.length;
-}
-
-function findTileMistakeHint(
-  selectedIds: string[],
-  challenge: GrammarChallenge,
-  lang: Lang
-): string | null {
-  const hints = challenge.mistakeHints;
-  if (!hints || hints.length === 0) return null;
-
-  // Pass 1: exact pattern match
-  for (const mh of hints) {
-    if (
-      mh.pattern &&
-      mh.pattern.length === selectedIds.length &&
-      mh.pattern.every((id, idx) => selectedIds[idx] === id)
-    ) {
-      return t(mh.message, lang);
-    }
-  }
-
-  // Pass 2: ordered subsequence OR all-tiles pattern match
-  for (const mh of hints) {
-    if (
-      mh.pattern &&
-      mh.pattern.length > 0 &&
-      (isOrderedSubsequence(mh.pattern, selectedIds) ||
-        mh.pattern.every((id) => selectedIds.includes(id)))
-    ) {
-      return t(mh.message, lang);
-    }
-  }
-
-  // Pass 3: triggerTileId match
-  for (const mh of hints) {
-    if (mh.triggerTileId && selectedIds.includes(mh.triggerTileId)) {
-      return t(mh.message, lang);
-    }
-  }
-
-  return null;
-}
-
-function findTypedMistakeHint(
-  typedInput: string,
-  challenge: GrammarChallenge,
-  lang: Lang
-): string | null {
-  const hints = challenge.mistakeHints;
-  if (!hints || hints.length === 0) return null;
-
-  const normTyped = normalizeJapaneseInput(typedInput);
-  if (!normTyped) return null;
-
-  const isJpInput = /[\u3040-\u30ff\u4e00-\u9faf々]/.test(typedInput);
-  const rawLower = typedInput.toLowerCase();
-  const tileMap = new Map(challenge.tiles.map((tile) => [tile.id, tile]));
-
-  const getPatternStrings = (pattern: string[]): string[] => {
-    const tiles = pattern
-      .map((id) => tileMap.get(id))
-      .filter((tile): tile is WordTile => Boolean(tile));
-    if (tiles.length !== pattern.length || tiles.length === 0) return [];
-    const candidates = new Set<string>();
-    if (isJpInput) {
-      const kanji = normalizeJapaneseInput(
-        tiles.map((tile) => toPlainKanji(tile.jp.ruby)).join('')
-      );
-      const kana = normalizeJapaneseInput(
-        tiles.map((tile) => tile.jp.kana).join('')
-      );
-      if (kanji) candidates.add(kanji);
-      if (kana) candidates.add(kana);
-    } else {
-      const romaji = normalizeJapaneseInput(
-        tiles.map((tile) => tile.jp.romaji).join(' ')
-      );
-      if (romaji) candidates.add(romaji);
-    }
-    return Array.from(candidates);
-  };
-
-  // Pass 1: exact pattern match
-  for (const mh of hints) {
-    if (!mh.pattern?.length) continue;
-    const candidates = getPatternStrings(mh.pattern);
-    if (candidates.some((c) => normTyped === c)) {
-      return t(mh.message, lang);
-    }
-  }
-
-  // Pass 2: pattern substring match
-  for (const mh of hints) {
-    if (!mh.pattern?.length) continue;
-    const candidates = getPatternStrings(mh.pattern);
-    if (candidates.some((c) => c.length >= 2 && normTyped.includes(c))) {
-      return t(mh.message, lang);
-    }
-  }
-
-  // Pass 3: triggerTileId trap token match
-  for (const mh of hints) {
-    if (!mh.triggerTileId) continue;
-    const trapTile = tileMap.get(mh.triggerTileId);
-    if (!trapTile) continue;
-
-    if (isJpInput) {
-      const kToken = normalizeJapaneseInput(toPlainKanji(trapTile.jp.ruby));
-      const hToken = normalizeJapaneseInput(trapTile.jp.kana);
-      if (
-        (kToken && normTyped.includes(kToken)) ||
-        (hToken && normTyped.includes(hToken))
-      ) {
-        return t(mh.message, lang);
-      }
-    } else {
-      const rawRomaji = trapTile.jp.romaji.toLowerCase().trim();
-      const normRomaji = normalizeJapaneseInput(rawRomaji);
-      if (!normRomaji) continue;
-      if (normRomaji.length <= 2) {
-        const escaped = rawRomaji.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const boundaryRe = new RegExp(`(?:^|[\\s,.!?])${escaped}(?:$|[\\s,.!?])`);
-        if (boundaryRe.test(rawLower)) {
-          return t(mh.message, lang);
-        }
-      } else if (normTyped.includes(normRomaji)) {
-        return t(mh.message, lang);
-      }
-    }
-  }
-
-  return null;
-}
-
 export const TileBuilder: React.FC<TileBuilderProps> = ({
   challenge,
   lang,
@@ -243,12 +102,27 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [typedInput, setTypedInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
-  const [customWrongHint, setCustomWrongHint] = useState<string | null>(null);
+  const [revealedAnswer, setRevealedAnswer] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [usedHint, setUsedHint] = useState(false);
   const [hadWrongAttempt, setHadWrongAttempt] = useState(false);
   const [earnedGoldHanko, setEarnedGoldHanko] = useState(false);
   const [shake, setShake] = useState(false);
+
+  const diagnosis: MistakeDiagnosis | null = useMemo(() => {
+    if (status !== 'wrong') return null;
+    return answerMode === 'type'
+      ? diagnoseTypedMistake(typedInput, challenge, lang, scriptLevel)
+      : diagnoseTileMistake(selectedIds, challenge, lang, scriptLevel);
+  }, [
+    answerMode,
+    challenge,
+    lang,
+    scriptLevel,
+    selectedIds,
+    status,
+    typedInput,
+  ]);
 
   const selectedTiles = selectedIds
     .map((id) => challenge.tiles.find((tile) => tile.id === id))
@@ -260,13 +134,24 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       ? typedInput.trim().length > 0
       : selectedIds.length > 0);
 
+  const clearWrongState = () => {
+    setStatus('idle');
+    setRevealedAnswer(false);
+  };
+
+  const handleModeSwitch = (mode: AnswerMode) => {
+    if (mode !== answerMode && status === 'wrong') {
+      clearWrongState();
+    }
+    onAnswerModeChange(mode);
+  };
+
   const handleTilePick = (tileId: string) => {
     if (status === 'correct') return;
     if (selectedIds.includes(tileId)) return;
     setSelectedIds((prev) => [...prev, tileId]);
     if (status === 'wrong') {
-      setStatus('idle');
-      setCustomWrongHint(null);
+      clearWrongState();
     }
     const tile = challenge.tiles.find((x) => x.id === tileId);
     // Avoid spoiling Kanji readings when picking from the tile bank in Kanji mode
@@ -279,8 +164,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     if (status === 'correct') return;
     setSelectedIds((prev) => prev.filter((id) => id !== tileId));
     if (status === 'wrong') {
-      setStatus('idle');
-      setCustomWrongHint(null);
+      clearWrongState();
     }
   };
 
@@ -288,8 +172,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     if (status === 'correct') return;
     setSelectedIds([]);
     setTypedInput('');
-    setStatus('idle');
-    setCustomWrongHint(null);
+    clearWrongState();
   };
 
   const handleToggleHint = () => {
@@ -323,7 +206,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
 
       setEarnedGoldHanko(goldHanko);
       setStatus('correct');
-      setCustomWrongHint(null);
+      setRevealedAnswer(false);
       onResult(challenge, true, { goldHanko });
 
       // Let StoryMode speak the NPC reaction directly when inline reaction is hidden
@@ -336,15 +219,10 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     } else {
       setHadWrongAttempt(true);
       setStatus('wrong');
+      setRevealedAnswer(false);
       setShake(true);
       window.setTimeout(() => setShake(false), 400);
 
-      const foundHint =
-        answerMode === 'type'
-          ? findTypedMistakeHint(typedInput, challenge, lang)
-          : findTileMistakeHint(selectedIds, challenge, lang);
-
-      setCustomWrongHint(foundHint);
       onToggleSaveSrs(challenge, true);
       onResult(challenge, false, { goldHanko: false });
     }
@@ -354,7 +232,6 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     challenge,
     hadWrongAttempt,
     hideInlineReaction,
-    lang,
     onResult,
     onToggleSaveSrs,
     selectedIds,
@@ -402,8 +279,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           e.preventDefault();
           setSelectedIds((prev) => prev.slice(0, -1));
           if (status === 'wrong') {
-            setStatus('idle');
-            setCustomWrongHint(null);
+            clearWrongState();
           }
         }
       }
@@ -461,7 +337,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
             type="button"
             className={`segmented-btn ${answerMode === 'tiles' ? 'is-active' : ''}`}
             aria-pressed={answerMode === 'tiles'}
-            onClick={() => onAnswerModeChange('tiles')}
+            onClick={() => handleModeSwitch('tiles')}
           >
             {t(UI_TEXT.answerModeTiles, lang)}
           </button>
@@ -471,7 +347,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
               answerMode === 'clean-tiles' ? 'is-active' : ''
             }`}
             aria-pressed={answerMode === 'clean-tiles'}
-            onClick={() => onAnswerModeChange('clean-tiles')}
+            onClick={() => handleModeSwitch('clean-tiles')}
           >
             {t(UI_TEXT.answerModeClean, lang)}
           </button>
@@ -479,7 +355,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
             type="button"
             className={`segmented-btn ${answerMode === 'type' ? 'is-active' : ''}`}
             aria-pressed={answerMode === 'type'}
-            onClick={() => onAnswerModeChange('type')}
+            onClick={() => handleModeSwitch('type')}
           >
             {t(UI_TEXT.answerModeType, lang)}
           </button>
@@ -508,13 +384,12 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           <input
             id={`type-input-${challenge.id}`}
             type="text"
-            className="type-input"
+            className={`type-input ${status === 'wrong' ? 'is-wrong' : ''}`}
             value={typedInput}
             onChange={(e) => {
               setTypedInput(e.target.value);
               if (status === 'wrong') {
-                setStatus('idle');
-                setCustomWrongHint(null);
+                clearWrongState();
               }
             }}
             onKeyDown={(e) => {
@@ -544,25 +419,54 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                 {t(UI_TEXT.trayPlaceholder, lang)}
               </span>
             ) : (
-              selectedTiles.map((tile) => (
-                <button
-                  key={tile.id}
-                  type="button"
-                  className={`word-tile is-in-tray ${
-                    answerMode === 'clean-tiles'
-                      ? 'is-clean'
-                      : `role-${tile.role}`
-                  }`}
-                  onClick={() => handleRemoveFromTray(tile.id)}
-                  title={
-                    showGlossesOnTiles && tile.gloss
-                      ? t(tile.gloss, lang)
-                      : undefined
-                  }
-                >
-                  <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
-                </button>
-              ))
+              selectedTiles.map((tile, idx) => {
+                const tileStatus =
+                  status === 'wrong' ? diagnosis?.tileStatuses?.[idx] : undefined;
+                const statusClass =
+                  tileStatus === 'correct'
+                    ? 'is-tile-correct'
+                    : tileStatus === 'misplaced'
+                      ? 'is-tile-misplaced'
+                      : tileStatus === 'extra'
+                        ? 'is-tile-extra'
+                        : '';
+                const statusGlyph =
+                  tileStatus === 'correct'
+                    ? '✓'
+                    : tileStatus === 'misplaced'
+                      ? '⇄'
+                      : tileStatus === 'extra'
+                        ? '×'
+                        : null;
+
+                return (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    className={`word-tile is-in-tray ${
+                      answerMode === 'clean-tiles'
+                        ? 'is-clean'
+                        : `role-${tile.role}`
+                    } ${statusClass}`}
+                    onClick={() => handleRemoveFromTray(tile.id)}
+                    title={
+                      showGlossesOnTiles && tile.gloss
+                        ? t(tile.gloss, lang)
+                        : undefined
+                    }
+                  >
+                    <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
+                    {statusGlyph && tileStatus && (
+                      <span
+                        className={`tile-status-badge is-${tileStatus}`}
+                        aria-hidden="true"
+                      >
+                        {statusGlyph}
+                      </span>
+                    )}
+                  </button>
+                );
+              })
             )}
           </div>
 
@@ -710,7 +614,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
         </div>
       </div>
 
-      {showHint && status === 'idle' && (
+      {showHint && status !== 'correct' && (
         <div className="feedback-banner is-hint">
           <p className="feedback-note" style={{ marginTop: 0 }}>
             <strong>{t(UI_TEXT.showHint, lang)}:</strong>{' '}
@@ -719,18 +623,106 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
         </div>
       )}
 
-      {status === 'wrong' && (
+      {status === 'wrong' && diagnosis && (
         <div className="feedback-banner is-wrong">
           <div className="feedback-header">
             <span className="feedback-title">
               <XCircle size={16} />
-              {t(UI_TEXT.wrongTitle, lang)}
+              {diagnosis.headline}
             </span>
           </div>
-          <p className="feedback-note">
-            {customWrongHint || t(challenge.grammarNote, lang)}
-          </p>
-          <p className="feedback-meta">{t(UI_TEXT.addedToSrs, lang)}</p>
+
+          {answerMode !== 'type' && diagnosis.tileStatuses && (
+            <div className="diag-tile-key" aria-hidden="true">
+              <span className="diag-key-item is-correct">
+                <span className="diag-key-dot">✓</span>
+                {t(UI_TEXT.diagKeyCorrect, lang)}
+              </span>
+              <span className="diag-key-sep">·</span>
+              <span className="diag-key-item is-misplaced">
+                <span className="diag-key-dot">⇄</span>
+                {t(UI_TEXT.diagKeyMisplaced, lang)}
+              </span>
+              <span className="diag-key-sep">·</span>
+              <span className="diag-key-item is-extra">
+                <span className="diag-key-dot">×</span>
+                {t(UI_TEXT.diagKeyExtra, lang)}
+              </span>
+            </div>
+          )}
+
+          {answerMode === 'type' && diagnosis.typedDiff && (
+            <div className="typed-diff-preview">
+              <span className="typed-diff-label">
+                {t(UI_TEXT.yourAnswerLabel, lang)}
+              </span>
+              <span className="typed-diff-value">
+                {diagnosis.typedDiff.matchingPrefix && (
+                  <span className="typed-diff-match">
+                    {diagnosis.typedDiff.matchingPrefix}
+                  </span>
+                )}
+                {diagnosis.typedDiff.divergingPart ? (
+                  <span className="typed-diff-miss">
+                    {diagnosis.typedDiff.divergingPart}
+                  </span>
+                ) : (
+                  <span className="typed-diff-ellipsis" aria-hidden="true">
+                    …
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
+
+          <ul className="diagnosis-reasons">
+            {diagnosis.reasons.map((reason, idx) => (
+              <li key={idx}>{reason}</li>
+            ))}
+          </ul>
+
+          <div className="feedback-wrong-footer">
+            <button
+              type="button"
+              className={`reveal-answer-btn ${revealedAnswer ? 'is-open' : ''}`}
+              aria-expanded={revealedAnswer}
+              onClick={() => setRevealedAnswer((prev) => !prev)}
+            >
+              {revealedAnswer ? <EyeOff size={13} /> : <Eye size={13} />}
+              {revealedAnswer
+                ? t(UI_TEXT.hideAnswerBanner, lang)
+                : t(UI_TEXT.showAnswer, lang)}
+            </button>
+            <span className="feedback-meta">{t(UI_TEXT.addedToSrs, lang)}</span>
+          </div>
+
+          {revealedAnswer && (
+            <div className="revealed-answer-box">
+              <div className="revealed-answer-header">
+                <span className="revealed-answer-label">
+                  {t(UI_TEXT.correctAnswerLabel, lang)}
+                </span>
+                <button
+                  type="button"
+                  className="audio-btn"
+                  aria-label={t(UI_TEXT.ariaListen, lang)}
+                  onClick={() =>
+                    speakJapanese(challenge.solution, {
+                      slow: slowAudio,
+                      enabled: true,
+                    })
+                  }
+                >
+                  <Volume2 size={13} />
+                  {t(UI_TEXT.listen, lang)}
+                </button>
+              </div>
+              <div className="feedback-solution">
+                <JpText phrase={challenge.solution} scriptLevel={scriptLevel} />
+              </div>
+              <p className="feedback-note">{t(challenge.grammarNote, lang)}</p>
+            </div>
+          )}
         </div>
       )}
 
