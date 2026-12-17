@@ -853,7 +853,11 @@ export const UI_TEXT = {
   },
   visualChapterScope: {
     en: 'Chapter Scope',
-    es: 'Rango de Capítulos',
+    es: 'Capítulos',
+  },
+  visualAllBook: {
+    en: 'Full Book (1–25)',
+    es: 'Libro (1–25)',
   },
 
   // Quick Search & Instant Dictionary (Command Palette)

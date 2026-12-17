@@ -1442,49 +1442,51 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             {t(UI_TEXT.visualChapterScope, lang)}
           </span>
 
-          <button
-            type="button"
-            className={`visual-pill is-scope ${
-              effectiveScope === 'tailored' ? 'is-active' : ''
-            }`}
-            aria-pressed={effectiveScope === 'tailored'}
-            onClick={() => handleSelectScope('tailored')}
-          >
-            <span>
-              {t(UI_TEXT.tailoredScopeLabel, lang)} {currentChapter}
-            </span>
-            <span className="visual-pill-count">{tailoredCards.length}</span>
-          </button>
-
-          {hasActiveChapterCards && (
+          <div className="visual-filter-pills">
             <button
               type="button"
               className={`visual-pill is-scope ${
-                effectiveScope === 'active' ? 'is-active' : ''
+                effectiveScope === 'tailored' ? 'is-active' : ''
               }`}
-              aria-pressed={effectiveScope === 'active'}
-              onClick={() => handleSelectScope('active')}
+              aria-pressed={effectiveScope === 'tailored'}
+              onClick={() => handleSelectScope('tailored')}
             >
               <span>
-                {t(UI_TEXT.onlyCurrentChapter, lang)} {activeChapter}
+                {t(UI_TEXT.tailoredScopeLabel, lang)} {currentChapter}
               </span>
-              <span className="visual-pill-count">
-                {activeChapterCards.length}
-              </span>
+              <span className="visual-pill-count">{tailoredCards.length}</span>
             </button>
-          )}
 
-          <button
-            type="button"
-            className={`visual-pill is-scope ${
-              effectiveScope === 'all' ? 'is-active' : ''
-            }`}
-            aria-pressed={effectiveScope === 'all'}
-            onClick={() => handleSelectScope('all')}
-          >
-            <span>{t(UI_TEXT.allBookChapters, lang)}</span>
-            <span className="visual-pill-count">{VISUAL_CARDS.length}</span>
-          </button>
+            {hasActiveChapterCards && (
+              <button
+                type="button"
+                className={`visual-pill is-scope ${
+                  effectiveScope === 'active' ? 'is-active' : ''
+                }`}
+                aria-pressed={effectiveScope === 'active'}
+                onClick={() => handleSelectScope('active')}
+              >
+                <span>
+                  {t(UI_TEXT.onlyCurrentChapter, lang)} {activeChapter}
+                </span>
+                <span className="visual-pill-count">
+                  {activeChapterCards.length}
+                </span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              className={`visual-pill is-scope ${
+                effectiveScope === 'all' ? 'is-active' : ''
+              }`}
+              aria-pressed={effectiveScope === 'all'}
+              onClick={() => handleSelectScope('all')}
+            >
+              <span>{t(UI_TEXT.visualAllBook, lang)}</span>
+              <span className="visual-pill-count">{VISUAL_CARDS.length}</span>
+            </button>
+          </div>
         </div>
 
         <div
@@ -1495,28 +1497,30 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
           <span className="visual-filter-group-label">
             {t(LOCAL_TEXT.categoryLabel, lang)}
           </span>
-          {CATEGORY_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              className={`visual-pill ${
-                category === opt.id ? 'is-active' : ''
-              }`}
-              aria-pressed={category === opt.id}
-              onClick={() => handleSelectCategory(opt.id)}
-            >
-              {opt.dotClass && (
-                <span
-                  className={`visual-cat-dot ${opt.dotClass}`}
-                  aria-hidden="true"
-                />
-              )}
-              <span>{t(UI_TEXT[opt.labelKey], lang)}</span>
-              <span className="visual-pill-count">
-                {categoryCounts[opt.id]}
-              </span>
-            </button>
-          ))}
+          <div className="visual-filter-pills">
+            {CATEGORY_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`visual-pill ${
+                  category === opt.id ? 'is-active' : ''
+                }`}
+                aria-pressed={category === opt.id}
+                onClick={() => handleSelectCategory(opt.id)}
+              >
+                {opt.dotClass && (
+                  <span
+                    className={`visual-cat-dot ${opt.dotClass}`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{t(UI_TEXT[opt.labelKey], lang)}</span>
+                <span className="visual-pill-count">
+                  {categoryCounts[opt.id]}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
