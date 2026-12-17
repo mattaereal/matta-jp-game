@@ -591,7 +591,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                       style={{
                         background: 'var(--bg-washi)',
                         padding: '10px 12px',
-                        borderRadius: 10,
+                        borderRadius: 'var(--radius-sm)',
                       }}
                     >
                       <div

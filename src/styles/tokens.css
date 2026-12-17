@@ -43,25 +43,180 @@
   --font-sans: 'DM Sans', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
   --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
 
-  /* Radii & Shadows */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  /* Radii, Borders & Shadows — Default: Woodblock (0px Sharp Print + Ink-Stamp Shadow) */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+  --radius-btn: 0px;
+  --radius-chip: 0px;
+  --radius-tile: 0px;
+  --radius-nav: 0px;
+  --radius-nav-item: 0px;
+  --radius-seg: 0px;
+  --radius-seg-item: 0px;
+  --radius-card: 0px;
+  --radius-modal: 0px;
+  --radius-sheet-top: 0px;
 
+  --surface-border-color: var(--ink-primary);
+  --surface-border-subtle: rgba(39, 33, 28, 0.34);
+  --shadow-soft: 2px 2px 0 rgba(39, 33, 28, 0.14);
+  --shadow-card: 3px 3px 0 rgba(39, 33, 28, 0.12);
+  --shadow-stage: 4px 4px 0 rgba(39, 33, 28, 0.16);
+  --shadow-popover: 4px 4px 0 rgba(39, 33, 28, 0.2);
+  --shadow-tile: 2px 2px 0 rgba(39, 33, 28, 0.24);
+  --shadow-modal: 6px 6px 0 rgba(39, 33, 28, 0.26);
+  --backdrop-warm: rgba(34, 26, 19, 0.56);
+
+  /* Surface Elevation & Tactile Motion Curve */
+  --ring-subtle: 2px 2px 0 rgba(39, 33, 28, 0.12);
+  --ring-card: 3px 3px 0 rgba(39, 33, 28, 0.12);
+  --ring-lifted: 4px 4px 0 rgba(39, 33, 28, 0.2);
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Primary CTA Button Tokens (Woodblock) */
+  --btn-primary-bg: var(--vermilion);
+  --btn-primary-hover-bg: var(--vermilion-deep);
+  --btn-primary-border: 1.5px solid var(--ink-primary);
+  --btn-primary-shadow: 2.5px 2.5px 0 var(--ink-primary);
+  --btn-primary-hover-shadow: 3px 3px 0 var(--ink-primary);
+  --btn-primary-hover-transform: translate(-0.5px, -0.5px);
+  --btn-primary-active-transform: translate(2px, 2px);
+  --btn-primary-active-shadow: 0 0 0 var(--ink-primary);
+
+  /* Secondary / Utility / Header / Audio Button Tokens (Woodblock) */
+  --btn-util-bg: var(--surface-elevated);
+  --btn-util-hover-bg: var(--bg-washi);
+  --btn-util-border: 1px solid var(--ink-primary);
+  --btn-util-shadow: 2px 2px 0 rgba(39, 33, 28, 0.22);
+  --btn-util-hover-shadow: 2.5px 2.5px 0 rgba(39, 33, 28, 0.3);
+  --btn-util-hover-transform: translate(-0.5px, -0.5px);
+  --btn-util-active-transform: translate(1.5px, 1.5px);
+  --btn-util-active-shadow: 0 0 0 rgba(39, 33, 28, 0);
+
+  /* Nav Track & Sliding Indicator Tokens (Woodblock) */
+  --nav-track-bg: var(--surface-paper);
+  --nav-track-border: 1px solid var(--ink-primary);
+  --nav-track-shadow: 2px 2px 0 rgba(39, 33, 28, 0.16);
+  --nav-ind-bg: var(--ink-primary);
+  --nav-ind-shadow: none;
+  --nav-active-color: #fdfaf3;
+
+  /* Segmented Control Tokens (Woodblock) */
+  --seg-bg: var(--surface-paper);
+  --seg-border: 1px solid var(--ink-primary);
+  --seg-shadow: 2px 2px 0 rgba(39, 33, 28, 0.16);
+  --seg-active-bg: var(--ink-primary);
+  --seg-active-color: #fdfaf3;
+  --seg-active-shadow: none;
+
+  /* Filter Chip / Index Tag Tokens (Woodblock) */
+  --chip-bg: var(--surface-paper);
+  --chip-border: 1px solid var(--ink-primary);
+  --chip-shadow: 2px 2px 0 rgba(39, 33, 28, 0.16);
+  --chip-hover-shadow: 2.5px 2.5px 0 rgba(39, 33, 28, 0.26);
+  --chip-active-bg: var(--vermilion);
+  --chip-active-alt-bg: var(--ink-primary);
+  --chip-active-color: #fdfaf3;
+  --chip-active-shadow: 2px 2px 0 var(--ink-primary);
+  --chip-active-alt-shadow: 2px 2px 0 rgba(39, 33, 28, 0.34);
+
+  /* Word Tile Tokens (Woodblock) */
+  --tile-border-color: var(--ink-primary);
+  --tile-shadow: 2px 2px 0 rgba(39, 33, 28, 0.24);
+  --tile-hover-transform: translate(-0.5px, -1px);
+  --tile-hover-shadow: 3px 3px 0 rgba(39, 33, 28, 0.28);
+  --tile-active-transform: translate(2px, 2px);
+  --tile-active-shadow: 0 0 0 rgba(39, 33, 28, 0);
+}
+
+:root[data-ui-style='keycap'] {
+  /* Tactile Keycap (6px Uniform Soft-Square Keycap, Zero 999px Pills) */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 9px;
+  --radius-pill: 6px;
+  --radius-btn: 6px;
+  --radius-chip: 6px;
+  --radius-tile: 6px;
+  --radius-nav: 7px;
+  --radius-nav-item: 5px;
+  --radius-seg: 6px;
+  --radius-seg-item: 4px;
+  --radius-card: 9px;
+  --radius-modal: 9px;
+  --radius-sheet-top: 9px;
+
+  --surface-border-color: transparent;
+  --surface-border-subtle: var(--border-warm);
   --shadow-soft: 0 4px 18px rgba(45, 34, 22, 0.06);
   --shadow-card: 0 10px 30px rgba(45, 34, 22, 0.09);
   --shadow-stage: 0 14px 36px rgba(45, 34, 22, 0.11), 0 2px 6px rgba(45, 34, 22, 0.05);
   --shadow-popover: 0 14px 34px rgba(34, 26, 19, 0.16), 0 2px 8px rgba(34, 26, 19, 0.07);
-  --shadow-tile: 0 3px 0 rgba(45, 34, 22, 0.12);
+  --shadow-tile: inset 0 1px 0 #ffffff, 0 3px 0 rgba(39, 33, 28, 0.13);
   --shadow-modal: 0 22px 54px rgba(32, 23, 15, 0.28);
-  --backdrop-warm: rgba(34, 26, 19, 0.56);
 
-  /* Translucent Stationery Shadow Rings & Tactile Motion Curve */
   --ring-subtle: 0 0 0 1px rgba(45, 34, 22, 0.085);
   --ring-card: 0 0 0 1px rgba(45, 34, 22, 0.09), 0 4px 16px rgba(45, 34, 22, 0.055);
   --ring-lifted: 0 0 0 1px rgba(45, 34, 22, 0.11), 0 12px 28px rgba(45, 34, 22, 0.10);
-  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Primary CTA Button Tokens (Keycap) */
+  --btn-primary-bg: linear-gradient(180deg, #cf5238 0%, var(--vermilion) 100%);
+  --btn-primary-hover-bg: linear-gradient(180deg, #c1472e 0%, var(--vermilion-deep) 100%);
+  --btn-primary-border: 1px solid var(--vermilion-deep);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 #8d2e1c, 0 3px 8px rgba(198, 72, 47, 0.20);
+  --btn-primary-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 2.5px 0 #8d2e1c, 0 5px 12px rgba(198, 72, 47, 0.24);
+  --btn-primary-hover-transform: translateY(-0.5px);
+  --btn-primary-active-transform: translateY(1.5px);
+  --btn-primary-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0.5px 0 #8d2e1c;
+
+  /* Secondary / Utility / Header / Audio Button Tokens (Keycap) */
+  --btn-util-bg: linear-gradient(180deg, #ffffff 0%, #faf5eb 100%);
+  --btn-util-hover-bg: linear-gradient(180deg, #ffffff 0%, #f3ebdb 100%);
+  --btn-util-border: 1px solid var(--border-strong);
+  --btn-util-shadow: inset 0 1px 0 #ffffff, 0 2px 0 rgba(39, 33, 28, 0.11);
+  --btn-util-hover-shadow: inset 0 1px 0 #ffffff, 0 2.5px 0 rgba(39, 33, 28, 0.14);
+  --btn-util-hover-transform: translateY(-0.5px);
+  --btn-util-active-transform: translateY(1.5px);
+  --btn-util-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0.5px 0 rgba(39, 33, 28, 0.1);
+
+  /* Nav Track & Sliding Indicator Tokens (Keycap) */
+  --nav-track-bg: var(--bg-washi-deep);
+  --nav-track-border: 1px solid var(--border-warm);
+  --nav-track-shadow: inset 0 1px 2px rgba(39, 33, 28, 0.05);
+  --nav-ind-bg: var(--surface-elevated);
+  --nav-ind-shadow: 0 1px 2px rgba(39, 33, 28, 0.11), 0 0 0 1px rgba(39, 33, 28, 0.06);
+  --nav-active-color: var(--ink-primary);
+
+  /* Segmented Control Tokens (Keycap) */
+  --seg-bg: var(--bg-washi-deep);
+  --seg-border: 1px solid var(--border-warm);
+  --seg-shadow: inset 0 1px 2px rgba(39, 33, 28, 0.05);
+  --seg-active-bg: var(--surface-elevated);
+  --seg-active-color: var(--ink-primary);
+  --seg-active-shadow: 0 1px 2px rgba(39, 33, 28, 0.11), 0 0 0 1px rgba(39, 33, 28, 0.06);
+
+  /* Filter Chip / Keycap Chip Tokens (Keycap) */
+  --chip-bg: linear-gradient(180deg, #ffffff 0%, #faf5eb 100%);
+  --chip-border: 1px solid var(--border-strong);
+  --chip-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgba(39, 33, 28, 0.06);
+  --chip-hover-shadow: inset 0 1px 0 #ffffff, 0 2px 0 rgba(39, 33, 28, 0.1);
+  --chip-active-bg: linear-gradient(180deg, #cf5238 0%, var(--vermilion) 100%);
+  --chip-active-alt-bg: linear-gradient(180deg, #355875 0%, var(--indigo) 100%);
+  --chip-active-color: #fffdf9;
+  --chip-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 0 #8d2e1c;
+  --chip-active-alt-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 #1d3447;
+
+  /* Word Tile Tokens (Keycap) */
+  --tile-border-color: var(--border-strong);
+  --tile-shadow: inset 0 1px 0 #ffffff, 0 3px 0 rgba(39, 33, 28, 0.13);
+  --tile-hover-transform: translateY(-1.5px);
+  --tile-hover-shadow: inset 0 1px 0 #ffffff, 0 4px 0 rgba(39, 33, 28, 0.15), 0 6px 12px rgba(39, 33, 28, 0.08);
+  --tile-active-transform: translateY(2px);
+  --tile-active-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgba(39, 33, 28, 0.13);
 }
 
 *,

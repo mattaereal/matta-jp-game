@@ -5,6 +5,7 @@ import type {
   Lang,
   ScriptLevel,
   SrsItem,
+  UiStyle,
   UserProgress,
   UserSettings,
 } from '../types/game';
@@ -46,6 +47,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   showTileGlosses: false,
   activeChapter: 13,
   currentChapter: 13,
+  uiStyle: 'woodblock',
 };
 
 function isRecord(val: unknown): val is Record<string, unknown> {
@@ -291,6 +293,7 @@ const VALID_ANSWER_MODES: readonly AnswerMode[] = [
   'clean-tiles',
   'type',
 ];
+const VALID_UI_STYLES: readonly UiStyle[] = ['woodblock', 'keycap'];
 
 export function sanitizeChapterId(
   val: unknown,
@@ -307,6 +310,51 @@ export function sanitizeChapterId(
   return fallback;
 }
 
+export function sanitizeSettings(raw: unknown): UserSettings {
+  if (!isRecord(raw)) {
+    return { ...DEFAULT_SETTINGS };
+  }
+
+  return {
+    lang: VALID_LANGS.includes(raw.lang as Lang)
+      ? (raw.lang as Lang)
+      : DEFAULT_SETTINGS.lang,
+    scriptLevel: VALID_SCRIPTS.includes(raw.scriptLevel as ScriptLevel)
+      ? (raw.scriptLevel as ScriptLevel)
+      : DEFAULT_SETTINGS.scriptLevel,
+    audioEnabled:
+      typeof raw.audioEnabled === 'boolean'
+        ? raw.audioEnabled
+        : DEFAULT_SETTINGS.audioEnabled,
+    slowAudio:
+      typeof raw.slowAudio === 'boolean'
+        ? raw.slowAudio
+        : DEFAULT_SETTINGS.slowAudio,
+    answerMode: VALID_ANSWER_MODES.includes(raw.answerMode as AnswerMode)
+      ? (raw.answerMode as AnswerMode)
+      : DEFAULT_SETTINGS.answerMode,
+    hideTranslation:
+      typeof raw.hideTranslation === 'boolean'
+        ? raw.hideTranslation
+        : DEFAULT_SETTINGS.hideTranslation,
+    showTileGlosses:
+      typeof raw.showTileGlosses === 'boolean'
+        ? raw.showTileGlosses
+        : DEFAULT_SETTINGS.showTileGlosses,
+    activeChapter: sanitizeChapterId(
+      raw.activeChapter,
+      DEFAULT_SETTINGS.activeChapter
+    ),
+    currentChapter: sanitizeChapterId(
+      raw.currentChapter,
+      DEFAULT_SETTINGS.currentChapter
+    ),
+    uiStyle: VALID_UI_STYLES.includes(raw.uiStyle as UiStyle)
+      ? (raw.uiStyle as UiStyle)
+      : DEFAULT_SETTINGS.uiStyle,
+  };
+}
+
 export function loadSettings(): UserSettings {
   try {
     const primaryRaw = localStorage.getItem(SETTINGS_STORAGE_KEY);
@@ -316,43 +364,7 @@ export function loadSettings(): UserSettings {
       : localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed)) return { ...DEFAULT_SETTINGS };
-
-    const settings: UserSettings = {
-      lang: VALID_LANGS.includes(parsed.lang as Lang)
-        ? (parsed.lang as Lang)
-        : DEFAULT_SETTINGS.lang,
-      scriptLevel: VALID_SCRIPTS.includes(parsed.scriptLevel as ScriptLevel)
-        ? (parsed.scriptLevel as ScriptLevel)
-        : DEFAULT_SETTINGS.scriptLevel,
-      audioEnabled:
-        typeof parsed.audioEnabled === 'boolean'
-          ? parsed.audioEnabled
-          : DEFAULT_SETTINGS.audioEnabled,
-      slowAudio:
-        typeof parsed.slowAudio === 'boolean'
-          ? parsed.slowAudio
-          : DEFAULT_SETTINGS.slowAudio,
-      answerMode: VALID_ANSWER_MODES.includes(parsed.answerMode as AnswerMode)
-        ? (parsed.answerMode as AnswerMode)
-        : DEFAULT_SETTINGS.answerMode,
-      hideTranslation:
-        typeof parsed.hideTranslation === 'boolean'
-          ? parsed.hideTranslation
-          : DEFAULT_SETTINGS.hideTranslation,
-      showTileGlosses:
-        typeof parsed.showTileGlosses === 'boolean'
-          ? parsed.showTileGlosses
-          : DEFAULT_SETTINGS.showTileGlosses,
-      activeChapter: sanitizeChapterId(
-        parsed.activeChapter,
-        DEFAULT_SETTINGS.activeChapter
-      ),
-      currentChapter: sanitizeChapterId(
-        parsed.currentChapter,
-        DEFAULT_SETTINGS.currentChapter
-      ),
-    };
+    const settings = sanitizeSettings(parsed);
     if (!hasPrimary) {
       saveSettings(settings);
     }

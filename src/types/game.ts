@@ -347,6 +347,8 @@ export interface UserProgress {
   bestVisualStreak: number;
 }
 
+export type UiStyle = 'woodblock' | 'keycap';
+
 export interface UserSettings {
   lang: Lang;
   scriptLevel: ScriptLevel;
@@ -358,4 +360,5 @@ export interface UserSettings {
   activeChapter: ChapterId;
   /** Represents "Where I currently am in class" to tailor default filters across modes */
   currentChapter: ChapterId;
+  uiStyle: UiStyle;
 }

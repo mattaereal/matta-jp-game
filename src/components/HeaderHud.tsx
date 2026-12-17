@@ -22,7 +22,13 @@ import {
   VolumeX,
   Zap,
 } from 'lucide-react';
-import type { AppMode, ChapterId, Lang, ScriptLevel } from '../types/game';
+import type {
+  AppMode,
+  ChapterId,
+  Lang,
+  ScriptLevel,
+  UiStyle,
+} from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
 import { getSpeechState, subscribeSpeechState } from '../utils/speech';
 
@@ -37,6 +43,8 @@ export interface HeaderHudProps {
   onLangChange: (lang: Lang) => void;
   scriptLevel: ScriptLevel;
   onScriptChange: (level: ScriptLevel) => void;
+  uiStyle: UiStyle;
+  onUiStyleChange: (style: UiStyle) => void;
   audioEnabled: boolean;
   onToggleAudio: () => void;
   slowAudio: boolean;
@@ -54,6 +62,15 @@ const SCRIPT_OPTIONS: {
   { value: 'kana', glyph: 'あ', labelKey: 'scriptKana' },
   { value: 'furigana', glyph: '漢', labelKey: 'scriptFurigana' },
   { value: 'kanji', glyph: '語', labelKey: 'scriptKanji' },
+];
+
+const UI_STYLE_OPTIONS: {
+  value: UiStyle;
+  labelKey: 'uiStyleWoodblock' | 'uiStyleKeycap';
+  pxBadge: string;
+}[] = [
+  { value: 'woodblock', labelKey: 'uiStyleWoodblock', pxBadge: '0px' },
+  { value: 'keycap', labelKey: 'uiStyleKeycap', pxBadge: '6px' },
 ];
 
 function prefersReducedMotion(): boolean {
@@ -77,6 +94,8 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   onLangChange,
   scriptLevel,
   onScriptChange,
+  uiStyle,
+  onUiStyleChange,
   audioEnabled,
   onToggleAudio,
   slowAudio,
@@ -155,7 +174,13 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
     const modeChanged = prevModeRef.current !== mode;
     prevModeRef.current = mode;
     measureNavIndicator(mode, modeChanged);
-  }, [mode, lang, dueSrsCount, measureNavIndicator]);
+    const frameId = window.requestAnimationFrame(() => {
+      measureNavIndicator(prevModeRef.current, false);
+    });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [mode, lang, dueSrsCount, uiStyle, measureNavIndicator]);
 
   useEffect(() => {
     const navEl = navRef.current;
@@ -475,6 +500,51 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
                         </div>
                       </div>
                     )}
+
+                    <div className="hud-popover-section hud-popover-divider">
+                      <span className="hud-popover-label">
+                        {t(UI_TEXT.uiStyleLabel, lang)}
+                      </span>
+                      <div
+                        className="hud-style-grid"
+                        role="group"
+                        aria-label={t(UI_TEXT.ariaUiStyleSelector, lang)}
+                      >
+                        {UI_STYLE_OPTIONS.map((opt) => {
+                          const active = uiStyle === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              id={`ui-style-${opt.value}`}
+                              type="button"
+                              aria-pressed={active}
+                              className={`hud-style-option ${active ? 'is-active' : ''}`}
+                              onClick={() => onUiStyleChange(opt.value)}
+                            >
+                              <span
+                                className={`hud-style-swatch is-${opt.value}`}
+                                aria-hidden="true"
+                              />
+                              <span className="hud-style-opt-copy">
+                                <span className="hud-style-opt-label">
+                                  {t(UI_TEXT[opt.labelKey], lang)}
+                                </span>
+                                <span className="hud-style-opt-px">
+                                  {opt.pxBadge}
+                                </span>
+                              </span>
+                              {active && (
+                                <Check
+                                  size={12}
+                                  aria-hidden="true"
+                                  className="hud-script-opt-check"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </Popover.Popup>
                 </Popover.Positioner>
               </Popover.Portal>

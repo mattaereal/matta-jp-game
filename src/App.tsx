@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -10,6 +11,7 @@ import type {
   AppMode,
   ChapterId,
   GrammarChallenge,
+  UiStyle,
   UserProgress,
   UserSettings,
 } from './types/game';
@@ -94,6 +96,10 @@ export function App() {
     document.documentElement.lang = settings.lang;
   }, [settings.lang]);
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.uiStyle = settings.uiStyle;
+  }, [settings.uiStyle]);
+
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
@@ -101,6 +107,11 @@ export function App() {
   const updateSettings = (patch: Partial<UserSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
+
+  const handleUiStyleChange = useCallback((uiStyle: UiStyle) => {
+    document.documentElement.dataset.uiStyle = uiStyle;
+    setSettings((prev) => (prev.uiStyle === uiStyle ? prev : { ...prev, uiStyle }));
+  }, []);
 
   const handleConsumeFocusChapter = useCallback(() => {
     setNotebookFocusChapter(null);
@@ -454,6 +465,8 @@ export function App() {
           onLangChange={(lang) => updateSettings({ lang })}
           scriptLevel={settings.scriptLevel}
           onScriptChange={(scriptLevel) => updateSettings({ scriptLevel })}
+          uiStyle={settings.uiStyle}
+          onUiStyleChange={handleUiStyleChange}
           audioEnabled={settings.audioEnabled}
           onToggleAudio={() => {
             const next = !settings.audioEnabled;
@@ -530,6 +543,7 @@ export function App() {
               onOpenChapterMap={() => setChapterMapOpen(true)}
               lang={settings.lang}
               scriptLevel={settings.scriptLevel}
+              uiStyle={settings.uiStyle}
               audioEnabled={settings.audioEnabled}
               slowAudio={settings.slowAudio}
               answerMode={settings.answerMode}
@@ -598,6 +612,8 @@ export function App() {
         onOpenChange={setCmdkOpen}
         lang={settings.lang}
         scriptLevel={settings.scriptLevel}
+        uiStyle={settings.uiStyle}
+        onUiStyleChange={handleUiStyleChange}
         audioEnabled={settings.audioEnabled}
         slowAudio={settings.slowAudio}
         currentChapter={settings.currentChapter}

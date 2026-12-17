@@ -34,6 +34,7 @@ import type {
   Lang,
   ParticleBlitzItem,
   ScriptLevel,
+  UiStyle,
   UserProgress,
 } from '../types/game';
 import {
@@ -52,6 +53,7 @@ interface ReviewArcadeProps {
   onOpenChapterMap: () => void;
   lang: Lang;
   scriptLevel: ScriptLevel;
+  uiStyle: UiStyle;
   audioEnabled: boolean;
   slowAudio: boolean;
   answerMode: AnswerMode;
@@ -174,6 +176,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   onOpenChapterMap,
   lang,
   scriptLevel,
+  uiStyle,
   audioEnabled,
   slowAudio,
   answerMode,
@@ -237,7 +240,13 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     const modeChanged = prevSubModeRef.current !== subMode;
     prevSubModeRef.current = subMode;
     measureModeTabIndicator(subMode, modeChanged);
-  }, [lang, measureModeTabIndicator, subMode]);
+    const frameId = window.requestAnimationFrame(() => {
+      measureModeTabIndicator(prevSubModeRef.current, false);
+    });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [lang, uiStyle, measureModeTabIndicator, subMode]);
 
   useEffect(() => {
     const container = modeTabListRef.current;

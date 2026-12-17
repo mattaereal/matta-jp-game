@@ -2,8 +2,10 @@ import type { CSSProperties, FC, RefObject } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Command } from 'cmdk';
+import { toast } from 'sonner';
 import {
   BookOpen,
+  Check,
   Compass,
   FileText,
   Images,
@@ -20,6 +22,7 @@ import type {
   GrammarPattern,
   Lang,
   ScriptLevel,
+  UiStyle,
   VisualCard,
   VocabItem,
 } from '../types/game';
@@ -36,6 +39,8 @@ export interface CommandPaletteProps {
   onOpenChange: (open: boolean) => void;
   lang: Lang;
   scriptLevel: ScriptLevel;
+  uiStyle: UiStyle;
+  onUiStyleChange: (style: UiStyle) => void;
   audioEnabled: boolean;
   slowAudio: boolean;
   currentChapter: ChapterId;
@@ -198,6 +203,56 @@ const QUICK_ACTIONS: QuickActionDef[] = [
       'vocab',
       'dictionary',
       'diccionario',
+    ],
+  },
+];
+
+interface UiStyleActionDef {
+  style: UiStyle;
+  labelKey: 'cmdkUiStyleWoodblockLabel' | 'cmdkUiStyleKeycapLabel';
+  subKey: 'cmdkUiStyleWoodblockSub' | 'cmdkUiStyleKeycapSub';
+  toastKey: 'toastUiStyleWoodblock' | 'toastUiStyleKeycap';
+  keywords: string[];
+}
+
+const UI_STYLE_ACTIONS: UiStyleActionDef[] = [
+  {
+    style: 'woodblock',
+    labelKey: 'cmdkUiStyleWoodblockLabel',
+    subKey: 'cmdkUiStyleWoodblockSub',
+    toastKey: 'toastUiStyleWoodblock',
+    keywords: [
+      'woodblock',
+      'xilografia',
+      '0px',
+      'sharp',
+      'print',
+      'stamp',
+      'ink',
+      'style',
+      'estilo',
+      'theme',
+      'tema',
+      'ui',
+    ],
+  },
+  {
+    style: 'keycap',
+    labelKey: 'cmdkUiStyleKeycapLabel',
+    subKey: 'cmdkUiStyleKeycapSub',
+    toastKey: 'toastUiStyleKeycap',
+    keywords: [
+      'keycap',
+      'tactile',
+      'tecla',
+      'tactil',
+      '6px',
+      'square',
+      'style',
+      'estilo',
+      'theme',
+      'tema',
+      'ui',
     ],
   },
 ];
@@ -405,6 +460,8 @@ function renderQuickIcon(mode: AppMode) {
 interface CommandPaletteBodyProps {
   lang: Lang;
   scriptLevel: ScriptLevel;
+  uiStyle: UiStyle;
+  onUiStyleChange: (style: UiStyle) => void;
   slowAudio: boolean;
   currentChapter: ChapterId;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -418,6 +475,8 @@ interface CommandPaletteBodyProps {
 const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
   lang,
   scriptLevel,
+  uiStyle,
+  onUiStyleChange,
   slowAudio,
   currentChapter,
   inputRef,
@@ -445,6 +504,20 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
   const quickActionResults = useMemo(() => {
     if (isEmptyQuery) return QUICK_ACTIONS;
     return QUICK_ACTIONS.filter((action) => {
+      const searchable = [
+        normalizeSearchText(UI_TEXT[action.labelKey].en),
+        normalizeSearchText(UI_TEXT[action.labelKey].es),
+        normalizeSearchText(UI_TEXT[action.subKey].en),
+        normalizeSearchText(UI_TEXT[action.subKey].es),
+        ...action.keywords,
+      ];
+      return tokens.every((tok) => searchable.some((s) => s.includes(tok)));
+    });
+  }, [isEmptyQuery, tokens]);
+
+  const uiStyleActionResults = useMemo(() => {
+    if (isEmptyQuery) return UI_STYLE_ACTIONS;
+    return UI_STYLE_ACTIONS.filter((action) => {
       const searchable = [
         normalizeSearchText(UI_TEXT[action.labelKey].en),
         normalizeSearchText(UI_TEXT[action.labelKey].es),
@@ -545,6 +618,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
 
   const hasAnyResults =
     quickActionResults.length > 0 ||
+    uiStyleActionResults.length > 0 ||
     chapterResults.length > 0 ||
     grammarResults.length > 0 ||
     vocabResults.length > 0 ||
@@ -611,7 +685,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
           </div>
         ) : null}
 
-        {quickActionResults.length > 0 ? (
+        {quickActionResults.length > 0 || uiStyleActionResults.length > 0 ? (
           <Command.Group
             heading={t(UI_TEXT.cmdkGroupQuick, lang)}
             className="cmdk-group"
@@ -639,6 +713,47 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                 </span>
               </Command.Item>
             ))}
+
+            {uiStyleActionResults.map((action) => {
+              const isActive = uiStyle === action.style;
+              return (
+                <Command.Item
+                  key={`quick-style-${action.style}`}
+                  value={`quick-style-${action.style}`}
+                  className="cmdk-item"
+                  onSelect={() => {
+                    onUiStyleChange(action.style);
+                    toast(t(UI_TEXT[action.toastKey], lang), {
+                      id: 'ui-style-switch',
+                    });
+                    onClose();
+                  }}
+                >
+                  <span className="cmdk-item-icon">
+                    <span
+                      className={`hud-style-swatch is-${action.style}`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="cmdk-item-text">
+                    <span className="cmdk-item-main">
+                      {t(UI_TEXT[action.labelKey], lang)}
+                    </span>
+                    <span className="cmdk-item-sub">
+                      {t(UI_TEXT[action.subKey], lang)}
+                    </span>
+                  </span>
+                  {isActive ? (
+                    <span className="cmdk-item-badges">
+                      <span className="cmdk-item-badge is-in-class">
+                        <Check size={11} aria-hidden="true" />
+                        <span>{t(UI_TEXT.cmdkActiveBadge, lang)}</span>
+                      </span>
+                    </span>
+                  ) : null}
+                </Command.Item>
+              );
+            })}
           </Command.Group>
         ) : null}
 
@@ -885,6 +1000,8 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
   onOpenChange,
   lang,
   scriptLevel,
+  uiStyle,
+  onUiStyleChange,
   slowAudio,
   currentChapter,
   onSelectChapter,
@@ -934,6 +1051,8 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
             <CommandPaletteBody
               lang={lang}
               scriptLevel={scriptLevel}
+              uiStyle={uiStyle}
+              onUiStyleChange={onUiStyleChange}
               slowAudio={slowAudio}
               currentChapter={currentChapter}
               inputRef={inputRef}

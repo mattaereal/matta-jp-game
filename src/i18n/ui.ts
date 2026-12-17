@@ -963,6 +963,48 @@ export const UI_TEXT = {
     en: 'Card marked as learned',
     es: 'Tarjeta marcada como aprendida',
   },
+  toastUiStyleWoodblock: {
+    en: 'Switched to Woodblock (0px) style',
+    es: 'Estilo cambiado a Xilografía (0px)',
+  },
+  toastUiStyleKeycap: {
+    en: 'Switched to Tactile Keycap (6px) style',
+    es: 'Estilo cambiado a Tecla táctil (6px)',
+  },
+
+  // UI Style Toggle (Woodblock 0px vs Tactile Keycap 6px)
+  uiStyleLabel: {
+    en: 'UI Style',
+    es: 'Estilo visual',
+  },
+  uiStyleWoodblock: {
+    en: 'Woodblock',
+    es: 'Xilografía',
+  },
+  uiStyleKeycap: {
+    en: 'Keycap',
+    es: 'Tecla táctil',
+  },
+  cmdkUiStyleWoodblockLabel: {
+    en: 'UI Style · Woodblock (0px)',
+    es: 'Estilo visual · Xilografía (0px)',
+  },
+  cmdkUiStyleWoodblockSub: {
+    en: 'Sharp 0px print corners & offset ink-stamp shadows',
+    es: 'Bordes rectos de 0px y sombras de sello en tinta',
+  },
+  cmdkUiStyleKeycapLabel: {
+    en: 'UI Style · Tactile Keycap (6px)',
+    es: 'Estilo visual · Tecla táctil (6px)',
+  },
+  cmdkUiStyleKeycapSub: {
+    en: 'Uniform 6px soft-square keycaps with subtle bottom lip',
+    es: 'Teclas suaves de 6px con relieve táctil uniforme',
+  },
+  cmdkActiveBadge: {
+    en: 'Active',
+    es: 'Activo',
+  },
 
   // Visual Flip Cards Mode
   visualFlipMode: {
@@ -978,6 +1020,10 @@ export const UI_TEXT = {
     es: 'Toca para volver',
   },
 
+  ariaUiStyleSelector: {
+    en: 'Interface visual style',
+    es: 'Estilo visual de la interfaz',
+  },
   ariaForgeDeck: {
     en: 'Select verb forge deck',
     es: 'Seleccionar bloque de verbos',
