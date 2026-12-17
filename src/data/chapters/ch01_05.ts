@@ -1452,7 +1452,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   romaji: 'hon desu ka,',
                 },
                 role: 'desire',
-                gloss: { en: 'is it a book,', es: '¿es un libro,' },
+                gloss: { en: 'is it a book,', es: '¿es un libro?' },
               },
               {
                 id: 'nootodesuka',
@@ -1462,7 +1462,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   romaji: 'nooto desu ka',
                 },
                 role: 'desire',
-                gloss: { en: 'is it a notebook?', es: 'es un cuaderno?' },
+                gloss: { en: 'is it a notebook?', es: '¿es un cuaderno?' },
               },
               {
                 id: 'nootodesu',

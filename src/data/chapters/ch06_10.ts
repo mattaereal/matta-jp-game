@@ -1458,7 +1458,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Today is Kenji’s birthday, isn’t it!',
-              es: '¡Hoy es el cumpleaños de Kenji, verdad!',
+              es: 'Hoy es el cumpleaños de Kenji, ¿verdad?',
             },
             prompt: {
               en: 'Tell Haruka: "I gave Kenji a shirt."',
@@ -3095,7 +3095,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             id: 'hs9-1',
             x: 26,
             y: 46,
-            label: { en: 'Rainy Café Window', es: 'Ventana de noche fría' },
+            label: { en: 'Rainy Café Window', es: 'Ventana lluviosa de la cafetería' },
             word: {
               ruby: '〜から',
               kana: '〜から',
@@ -3372,7 +3372,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Haruka’s cooking is so delicious, isn’t it!',
-              es: '¡La comida que prepara Haruka es riquísima, verdad!',
+              es: 'La comida que prepara Haruka es riquísima, ¿verdad?',
             },
             prompt: {
               en: 'Agree with Kenji: "Yes, Haruka is good at cooking."',

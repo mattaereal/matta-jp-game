@@ -1384,7 +1384,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     contextBadge: { en: 'Ch. 12 · Superlatives (Group)', es: 'Cap. 12 · Superlativos (Grupo)' },
     prompt: {
       en: 'Say: "Among the seasons, I like autumn the best."',
-      es: 'Di: "De todas las estaciones, el otoño es la que más me gusta."',
+      es: 'Di: "De todas las estaciones, el otoño es lo que más me gusta."',
     },
     tiles: [
       {
@@ -1940,8 +1940,8 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       es: 'Ahora estoy hablando por teléfono con mi mamá.',
     },
     tip: {
-      en: 'Ch. 14 + Ch. 7: で marks the means/tool (電話で = by phone), paired with 話しています (is talking).',
-      es: 'Cap. 14 + Cap. 7: で marca el medio (電話で = por teléfono), junto con 話しています (está hablando).',
+      en: 'Ch. 14 + Ch. 7: で marks the means/tool (電話で = by phone), paired with 話しています (am talking).',
+      es: 'Cap. 14 + Cap. 7: で marca el medio (電話で = por teléfono), junto con 話しています (estoy hablando).',
     },
   },
   {

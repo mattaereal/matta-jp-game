@@ -909,7 +909,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     meaning: {
       en: 'It rains / Rain falls',
-      es: 'Llueve / caer lluvia',
+      es: 'Llueve / cae lluvia',
     },
     example: {
       ruby: '外[そと]は 今[いま] 雨[あめ]が 降[ふ]って います。',
@@ -1037,10 +1037,10 @@ export const VISUAL_CARDS: VisualCard[] = [
       es: 'Manejar / conducir',
     },
     example: {
-      ruby: '海[うみ]の 道[みち]を 車[くるま]で 運転[うんてん]する ことが できます。',
-      kana: 'うみの みちを くるまで うんてんする ことが できます。',
-      romaji: 'Umi no michi o kuruma de unten suru koto ga dekimasu.',
-      tts: 'うみの みちを くるまで うんてんする ことが できます。',
+      ruby: '海[うみ]の 道[みち]で 車[くるま]を 運転[うんてん]する ことが できます。',
+      kana: 'うみの みちで くるまを うんてんする ことが できます。',
+      romaji: 'Umi no michi de kuruma o unten suru koto ga dekimasu.',
+      tts: 'うみの みちで くるまを うんてんする ことが できます。',
     },
     exampleTranslation: {
       en: 'I can drive a car along the coastal road.',

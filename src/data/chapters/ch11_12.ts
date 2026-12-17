@@ -69,7 +69,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             tts: 'どようびに はるかさんの いえへ いきました。えきから バスで じゅうごふん かかりました。はるかさんの かぞくは よにんです。テーブルの うえに みかんが よっつ ありました。おさらも ごまい ありました。おいしい ひるごはんを たくさん たべました。',
           },
           translation: {
-            en: "On Saturday I went to Haruka's house. It took 15 minutes by bus from the station. There are four people in Haruka's family. There were four tangerines on the table, and five plates too. We ate lots of delicious lunch.",
+            en: "On Saturday I went to Haruka's house. It took 15 minutes by bus from the station. There are four people in Haruka's family. There were four tangerines on the table, and five plates too. We ate a big, delicious lunch.",
             es: 'El sábado fui a casa de Haruka. Tardé 15 minutos en autobús desde la estación. En la familia de Haruka son cuatro personas. Había cuatro mandarinas sobre la mesa y también cinco platos. Comimos un almuerzo delicioso.',
           },
         },

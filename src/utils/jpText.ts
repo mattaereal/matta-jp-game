@@ -77,9 +77,16 @@ export function cleanSpeechText(raw: string): string {
     .trim();
 }
 
-const TTS_AMBIGUOUS_KANJI = /日本|7時|７時|何|所|下/;
+const HAS_KANJI_RE = /[\u4e00-\u9faf々]/;
+const HAS_SENTENCE_PUNCT_RE = /[。！？]/;
+const TTS_AMBIGUOUS_KANJI =
+  /日本|明日|今日|昨日|何|人気|十分|上手|下手|大人|大変|行って|行きます|来ます|来て|開け|辛い|要り|着い|(?<![\u4e00-\u9faf々])[所下上中外前後右左間角方車空](?![\u4e00-\u9faf々])|[0-9０-９]+[時人年日階回台枚冊杯本分歳円]/;
 
-/** Clean string for Japanese Web Speech API TTS with hazard & isolated-particle handling */
+/**
+ * Clean string for Japanese TTS (bundled neural manifest & Web Speech API fallback).
+ * Ensures isolated particles, isolated/short kanji words (tiles, vocab, visual cards),
+ * and sentences with Japanese TTS homographs always use verified kana readings.
+ */
 export function toSpeechText(phrase: JpPhrase): string {
   if (phrase.tts) {
     return cleanSpeechText(phrase.tts);
@@ -88,11 +95,22 @@ export function toSpeechText(phrase: JpPhrase): string {
   const plainKanji = cleanSpeechText(phrase.ruby);
   const plainKana = cleanSpeechText(phrase.kana);
 
-  // Isolated particle tiles must be spoken with their particle reading, not /ha/ or /he/
+  // Isolated particle tiles must be spoken with their particle reading, not /ha/, /he/, or /wo/
   if (plainKanji === 'は' || plainKana === 'は') return 'わ';
   if (plainKanji === 'へ' || plainKana === 'へ') return 'え';
+  if (plainKanji === 'を' || plainKana === 'を') return 'お';
 
-  // Prefer explicit kana when phrase contains common browser TTS reading hazards
+  // Isolated kanji words, tiles, vocab cards, and short phrases frequently trigger
+  // on'yomi misreads in TTS engines (e.g. isolated 車 -> "しゃ" instead of "くるま").
+  if (
+    plainKana &&
+    HAS_KANJI_RE.test(plainKanji) &&
+    (!HAS_SENTENCE_PUNCT_RE.test(plainKanji) || plainKanji.length <= 6)
+  ) {
+    return plainKana;
+  }
+
+  // Prefer explicit kana when a full sentence contains common TTS homographs or counters
   if (TTS_AMBIGUOUS_KANJI.test(plainKanji) && plainKana) {
     return plainKana;
   }

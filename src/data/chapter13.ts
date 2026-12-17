@@ -642,7 +642,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             id: 'tsumetai',
             jp: { ruby: '冷[つめ]たい もの', kana: 'つめたい もの', romaji: 'tsumetai mono' },
             role: 'noun',
-            gloss: { en: 'cold thing', es: 'algo frío' },
+            gloss: { en: 'cold thing', es: 'cosa fría' },
           },
           {
             id: 'o',
@@ -2330,7 +2330,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           },
           translation: {
             en: 'An evening walk feels wonderful, doesn’t it!',
-            es: '¡Salir a caminar al atardecer se siente increíble, ¿verdad?!',
+            es: 'Salir a caminar al atardecer se siente increíble, ¿verdad?',
           },
         },
       },

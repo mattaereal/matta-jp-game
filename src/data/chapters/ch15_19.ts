@@ -3027,8 +3027,8 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             'Waa, totemo ii heya desu ne! Hon ya nikki ga takusan arimasu ne. Shumi no koto o zehi oshiete kudasai!',
         },
         introTranslation: {
-          en: 'Whoa, what a cozy room! You have lots of books and notebooks here. By all means, tell me about your hobbies!',
-          es: '¡Guau, qué cuarto tan acogedor! Tienes muchos libros y cuadernos. ¡Por favor cuéntame sobre tus pasatiempos!',
+          en: 'Whoa, what a cozy room! You have lots of books and diaries here. By all means, tell me about your hobbies!',
+          es: '¡Guau, qué cuarto tan acogedor! Tienes muchos libros y diarios. ¡Por favor cuéntame sobre tus pasatiempos!',
         },
         stampTitle: {
           en: 'Tokyo Tatami Room Stamp',
@@ -3537,7 +3537,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'There is a notebook on the table. When do you write your diary each day?',
-              es: 'Hay un cuaderno en la mesa. ¿A qué hora escribes tu diario cada día?',
+              es: 'Hay un cuaderno en la mesa. ¿Cuándo escribes tu diario cada día?',
             },
             prompt: {
               en: 'Answer Kenji: "Before going to bed, I write my diary."',
@@ -4650,7 +4650,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             prompt: {
               en: 'Reassure Mika warmly: "Yes, I have already become healthy (recovered)!"',
-              es: 'Tranquiliza a Mika con calidez: "Sí, ya me recuperé (ya estoy sano)!"',
+              es: 'Tranquiliza a Mika con calidez: "¡Sí, ya me recuperé (ya estoy sano)!"',
             },
             tiles: [
               {

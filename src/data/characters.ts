@@ -17,7 +17,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     nameJp: { ruby: 'けんじ', kana: 'けんじ', romaji: 'Kenji' },
     name: 'Kenji',
     role: {
-      en: 'Friendly café & ramen regular',
+      en: 'Café & ramen shop owner',
       es: 'Dueño de café y local de ramen',
     },
     portraitUrl: '/art/char-kenji-v2.jpg',

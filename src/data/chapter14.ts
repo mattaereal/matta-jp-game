@@ -1302,7 +1302,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
               },
               translation: {
                 en: 'Yes, please! Oh, a taxi just arrived!',
-                es: '¡Sí, por favor! ¡Mira, ya viene un taxi!',
+                es: '¡Sí, por favor! ¡Mira, ya llegó un taxi!',
               },
             },
           },
@@ -2523,8 +2523,8 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             gloss: { en: 'right now,', es: 'ahora,' },
           },
           {
-            id: 'haha',
-            jp: { ruby: '母[はは]と', kana: 'ははと', romaji: 'haha to' },
+            id: 'okaasan',
+            jp: { ruby: 'お母[かあ]さんと', kana: 'おかあさんと', romaji: 'okaasan to' },
             role: 'noun',
             gloss: { en: 'with (his) mother', es: 'con su mamá' },
           },
@@ -2567,11 +2567,11 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             gloss: { en: 'is talking (hanashitte)', es: 'está hablando (hanashitte)' },
           },
         ],
-        acceptedTileSequences: [['ima', 'haha', 'denwa', 'de', 'hanashiteimasu']],
+        acceptedTileSequences: [['ima', 'okaasan', 'denwa', 'de', 'hanashiteimasu']],
         solution: {
-          ruby: '今[いま]、母[はは]と 電話[でんわ]で 話[はな]しています。',
-          kana: 'いま、ははと でんわで はなしています。',
-          romaji: 'Ima, haha to denwa de hanashite imasu.',
+          ruby: '今[いま]、お母[かあ]さんと 電話[でんわ]で 話[はな]しています。',
+          kana: 'いま、おかあさんと でんわで はなしています。',
+          romaji: 'Ima, okaasan to denwa de hanashite imasu.',
         },
         grammarNote: {
           en: 'Group I verbs ending in し simply keep し and add て: 話します → 話して + います = 話しています. And "on the phone" uses means particle で (電話で)!',

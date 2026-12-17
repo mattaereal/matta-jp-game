@@ -231,6 +231,7 @@ export function resolveSpeechText(phraseOrText: JpPhrase | string): string {
   const cleaned = cleanSpeechText(phraseOrText);
   if (cleaned === 'は') return 'わ';
   if (cleaned === 'へ') return 'え';
+  if (cleaned === 'を') return 'お';
   return cleaned;
 }
 

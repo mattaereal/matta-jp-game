@@ -1608,7 +1608,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               es: '¡Por fin está terminando el viernes!',
             },
             prompt: {
-              en: 'Confirm warmly with Haruka: "Tomorrow is your day off, right?"',
+              en: 'Confirm warmly with Haruka: "Haruka, tomorrow is your day off, right?"',
               es: 'Confirma con Haruka: "Haruka, mañana tienes el día libre, ¿verdad?"',
             },
             tiles: [
@@ -4456,13 +4456,13 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'kuremashitaka',
                 jp: { ruby: 'くれましたか', kana: 'くれましたか', romaji: 'kuremashita ka' },
                 role: 'verb',
-                gloss: { en: 'for you? (kuremashita ka)', es: 'por ti? (kuremashita ka)' },
+                gloss: { en: 'for you? (kuremashita ka)', es: '¿por ti? (kuremashita ka)' },
               },
               {
                 id: 'agemashitaka',
                 jp: { ruby: 'あげましたか', kana: 'あげましたか', romaji: 'agemashita ka' },
                 role: 'verb',
-                gloss: { en: 'for other? (agemashita ka)', es: 'por otro? (agemashita ka)' },
+                gloss: { en: 'for other? (agemashita ka)', es: '¿por otro? (agemashita ka)' },
               },
             ],
             acceptedTileSequences: [['darega', 'konokeekio', 'tsukutte', 'kuremashitaka']],
