@@ -1,0 +1,215 @@
+:root {
+  /* Washi Paper & Watercolor Surface Palette */
+  --bg-washi: #f7f2e7;
+  --bg-washi-deep: #ede4d3;
+  --surface-paper: #fdfaf3;
+  --surface-elevated: #ffffff;
+  --surface-inset: #f6efe2;
+  --surface-glass: rgba(253, 250, 243, 0.92);
+
+  /* Ink & Borders */
+  --ink-primary: #27211c;
+  --ink-secondary: #5f5347;
+  --ink-muted: #695c4f;
+  --border-warm: #dfd4c1;
+  --border-strong: #cbbba1;
+
+  /* Traditional Japanese Pigment Accents */
+  --vermilion: #c6482f;
+  --vermilion-soft: #fae8e3;
+  --vermilion-deep: #9e3521;
+
+  --indigo: #2c4a63;
+  --indigo-soft: #e6eef4;
+
+  --matcha: #447353;
+  --matcha-soft: #e6f1e9;
+
+  --ochre: #b57b22;
+  --ochre-soft: #f9efd9;
+
+  --gold: #a97015;
+  --gold-bright: #d49b2a;
+  --gold-soft: #fcf3db;
+
+  --sakura: #d27c87;
+  --sakura-soft: #faeaec;
+
+  --plum: #6c4c63;
+  --plum-soft: #f1e9ef;
+
+  /* Typography */
+  --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-sans: 'DM Sans', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 4px 18px rgba(45, 34, 22, 0.06);
+  --shadow-card: 0 10px 30px rgba(45, 34, 22, 0.09);
+  --shadow-stage: 0 14px 36px rgba(45, 34, 22, 0.11), 0 2px 6px rgba(45, 34, 22, 0.05);
+  --shadow-popover: 0 14px 34px rgba(34, 26, 19, 0.16), 0 2px 8px rgba(34, 26, 19, 0.07);
+  --shadow-tile: 0 3px 0 rgba(45, 34, 22, 0.12);
+  --shadow-modal: 0 22px 54px rgba(32, 23, 15, 0.28);
+  --backdrop-warm: rgba(34, 26, 19, 0.56);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-washi);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  /* Subtle warm paper wash + light fiber texture */
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(210, 124, 135, 0.11), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(181, 123, 34, 0.09), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(68, 115, 83, 0.08), transparent 45%);
+  background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Crisp, warm keyboard focus indicator across all interactive controls */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+[role='tab']:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.56em;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portraitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shakeGentle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes stampPop {
+  0% {
+    transform: scale(1.45) rotate(-14deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.94) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

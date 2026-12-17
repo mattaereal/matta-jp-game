@@ -1,0 +1,414 @@
+import type { GrammarChallenge, JpPhrase } from '../types/game';
+
+export interface RubySegment {
+  text: string;
+  reading?: string;
+}
+
+/**
+ * Parses inline ruby notation such as "新[あたら]しい カメラが ほしいです。"
+ * into segments for <ruby> rendering or clean kanji extraction.
+ *
+ * Convention:
+ * - Leading kana & punctuation (including full-width `：`, `「」`, `（）`, etc.) before
+ *   kanji/digits inside `base[reading]` are split outside `<ruby>` so furigana sits only
+ *   over the kanji/counter block (e.g. `：駅[えき]` -> `：` + `<ruby>駅<rt>えき</rt></ruby>`).
+ * - Digits immediately preceding kanji inside `base[reading]` stay INSIDE `<ruby>` so
+ *   number+counter compounds render accurately (`7時[しちじ]`, `3人[さんにん]`,
+ *   `1年[いちねん]`, `12時半[じゅうにじはん]`, `第1幕[だいいちまく]`).
+ */
+export function parseRubySegments(rubyStr: string): RubySegment[] {
+  const segments: RubySegment[] = [];
+  const regex = /([^\s[\]]+?)\[([^\]]+)\]/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(rubyStr)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: rubyStr.slice(lastIndex, match.index) });
+    }
+    const fullBase = match[1];
+    const reading = match[2];
+
+    // Strip leading kana & punctuation (NOT digits) so furigana sits only on kanji / number+kanji
+    const prefixMatch = fullBase.match(
+      /^([ぁ-んァ-ヶー・、。！？：；「」『』（）().,?!:;…〜~]+)([0-9０-９\u4e00-\u9faf々]+.*)$/
+    );
+    if (prefixMatch && prefixMatch[1]) {
+      segments.push({ text: prefixMatch[1] });
+      segments.push({ text: prefixMatch[2], reading });
+    } else {
+      segments.push({ text: fullBase, reading });
+    }
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < rubyStr.length) {
+    segments.push({ text: rubyStr.slice(lastIndex) });
+  }
+  return segments;
+}
+
+/** Strip furigana brackets to get Kanji+Kana text (preserving pedagogical word spaces) */
+export function toPlainKanji(rubyStr: string): string {
+  return rubyStr.replace(/\[[^\]]+\]/g, '');
+}
+
+/**
+ * Strip furigana brackets AND remove pedagogical word spaces between Japanese
+ * characters for authentic Kanji mode display.
+ */
+export function toNaturalKanji(rubyStr: string): string {
+  const plain = toPlainKanji(rubyStr).trim();
+  return plain
+    .replace(
+      /([\u3000-\u9faf\uff00-\uffef])[\s　]+(?=[\u3000-\u9faf\uff00-\uffef0-9])/g,
+      '$1'
+    )
+    .replace(/([0-9])[\s　]+(?=[\u3000-\u9faf\uff00-\uffef])/g, '$1');
+}
+
+/** Strip both ASCII `[...]` and full-width `［...］` annotations plus whitespace for TTS */
+export function cleanSpeechText(raw: string): string {
+  return raw
+    .replace(/\[[^\]]+\]/g, '')
+    .replace(/［[^］]+］/g, '')
+    .replace(/[\s　]+/g, '')
+    .trim();
+}
+
+const TTS_AMBIGUOUS_KANJI = /日本|7時|７時|何|所|下/;
+
+/** Clean string for Japanese Web Speech API TTS with hazard & isolated-particle handling */
+export function toSpeechText(phrase: JpPhrase): string {
+  if (phrase.tts) {
+    return cleanSpeechText(phrase.tts);
+  }
+
+  const plainKanji = cleanSpeechText(phrase.ruby);
+  const plainKana = cleanSpeechText(phrase.kana);
+
+  // Isolated particle tiles must be spoken with their particle reading, not /ha/ or /he/
+  if (plainKanji === 'は' || plainKana === 'は') return 'わ';
+  if (plainKanji === 'へ' || plainKana === 'へ') return 'え';
+
+  // Prefer explicit kana when phrase contains common browser TTS reading hazards
+  if (TTS_AMBIGUOUS_KANJI.test(plainKanji) && plainKana) {
+    return plainKana;
+  }
+
+  return plainKanji || plainKana;
+}
+
+const HAS_JAPANESE_RE = /[\u3040-\u30ff\u4e00-\u9faf々]/;
+
+/** Convert full-width ASCII letters & digits to half-width ASCII */
+function toHalfWidthAscii(str: string): string {
+  return str
+    .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/[Ａ-Ｚａ-ｚ]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0xfee0)
+    );
+}
+
+/**
+ * Common N5 Kanji/Kana & polite-negative equivalences applied symmetrically to
+ * Japanese-script answers so natural IME Kanji output is never unfairly rejected.
+ */
+const JP_EQUIVALENCES: Array<[RegExp, string]> = [
+  [/ではありません/g, 'じゃありません'],
+  [/たくありません/g, 'たくないです'],
+  [/ほしくありません/g, 'ほしくないです'],
+  [/欲しくありません/g, 'ほしくないです'],
+  [/欲しくないです/g, 'ほしくないです'],
+  [/欲しい/g, 'ほしい'],
+  [/私/g, 'わたし'],
+  [/今日/g, 'きょう'],
+  [/一番/g, 'いちばん'],
+  [/寿司/g, 'すし'],
+  [/鮨/g, 'すし'],
+  [/箸/g, 'はし'],
+  [/鞄/g, 'かばん'],
+  [/何か/g, 'なにか'],
+  [/お腹/g, 'おなか'],
+  [/空きました/g, 'すきました'],
+  [/乾きました/g, 'かわきました'],
+  [/喉/g, 'のど'],
+  [/疲れました/g, 'つかれました'],
+  [/暖かい|温かい/g, 'あたたかい'],
+  [/冷たい/g, 'つめたい'],
+  [/美味しい/g, 'おいしい'],
+  [/綺麗/g, 'きれい'],
+  [/物/g, 'もの'],
+  [/所/g, 'ところ'],
+  [/一つ|1つ/g, 'ひとつ'],
+  [/二つ|2つ/g, 'ふたつ'],
+  [/三つ|3つ/g, 'みっつ'],
+  [/四つ|4つ/g, 'よっつ'],
+  [/五つ|5つ/g, 'いつつ'],
+  [/七時|7時/g, 'しちじ'],
+  [/十二時半|12時半/g, 'じゅうにじはん'],
+  [/一年|1年/g, 'いちねん'],
+  [/三人|3人/g, 'さんにん'],
+];
+
+function applyJpEquivalences(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of JP_EQUIVALENCES) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
+/**
+ * Normalizes Romaji input/candidates symmetrically:
+ * - Macrons & katakana dashes (`ra-men` -> `raamen` -> `ramen`)
+ * - Spaced particle tolerance (`ha` -> `wa`, `he` -> `e`, `wo` -> `o`)
+ * - Polite negative variants (`dewa/deha arimasen` -> `ja arimasen`, `taku arimasen` -> `takunai desu`)
+ * - Kunrei / IME variants (`si`->`shi`, `ti`->`chi`, `tu`->`tsu`, `hu`->`fu`, `jya`->`ja`, `ty`->`ch`, `nn`->`n`, `m(?=[bp])`->`n`)
+ * - Symmetric long vowels (`oo`/`ou`/`oh` -> `o`, `uu` -> `u`, `aa` -> `a`, `ii` -> `i`, `ee` -> `e`)
+ */
+function normalizeRomajiCore(raw: string): string {
+  let s = toHalfWidthAscii(raw)
+    .trim()
+    .toLowerCase()
+    .replace(/ō|ô/g, 'ou')
+    .replace(/ū|û/g, 'uu')
+    .replace(/ā|â/g, 'aa')
+    .replace(/ī|î/g, 'ii')
+    .replace(/ē|ê/g, 'ee')
+    // Convert katakana dash in romaji (ra-men, ko-hi-, depa-to) to doubled vowel
+    .replace(/([aiueo])[-ー]/g, '$1$1')
+    // Replace punctuation with spaces first so word-boundary particle checks stay intact
+    .replace(/[。、！？.,!?"「」『』（）()~〜・\-ー]/g, ' ')
+    .replace(/n'/g, 'n')
+    .replace(/'/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Spaced polite-negative equivalences
+  s = s
+    .replace(/\bde\s*(?:wa|ha)\s*arimasen\b/g, 'ja arimasen')
+    .replace(/\b(?:dewa|deha)\s+arimasen\b/g, 'ja arimasen')
+    .replace(/taku\s+arimasen\b/g, 'takunai desu')
+    .replace(/hoshiku\s+arimasen\b/g, 'hoshikunai desu');
+
+  // Spaced particle forgiveness
+  s = s
+    .replace(/\bha\b/g, 'wa')
+    .replace(/\bhe\b/g, 'e')
+    .replace(/\bwo\b/g, 'o');
+
+  // Collapse spaces and normalize spelling variants
+  s = s
+    .replace(/\s+/g, '')
+    .replace(/dewaarimasen|dehaarimasen/g, 'jaarimasen')
+    .replace(/takuarimasen/g, 'takunaidesu')
+    .replace(/hoshikuarimasen/g, 'hoshikunaidesu')
+    .replace(/wo/g, 'o')
+    // Kunrei / IME variants
+    .replace(/jya/g, 'ja')
+    .replace(/jyu/g, 'ju')
+    .replace(/jyo/g, 'jo')
+    .replace(/zya/g, 'ja')
+    .replace(/zyu/g, 'ju')
+    .replace(/zyo/g, 'jo')
+    .replace(/sya/g, 'sha')
+    .replace(/syu/g, 'shu')
+    .replace(/syo/g, 'sho')
+    .replace(/tya/g, 'cha')
+    .replace(/tyu/g, 'chu')
+    .replace(/tyo/g, 'cho')
+    .replace(/cya/g, 'cha')
+    .replace(/cyu/g, 'chu')
+    .replace(/cyo/g, 'cho')
+    .replace(/ty/g, 'ch')
+    .replace(/si/g, 'shi')
+    .replace(/ti/g, 'chi')
+    .replace(/tu/g, 'tsu')
+    .replace(/(?<![cs])hu/g, 'fu')
+    .replace(/zi/g, 'ji')
+    .replace(/dzu/g, 'zu')
+    .replace(/nn/g, 'n')
+    .replace(/m(?=[bp])/g, 'n')
+    // Symmetric long-vowel canonicalization
+    .replace(/oh/g, 'ou')
+    .replace(/ou|oo/g, 'o')
+    .replace(/uu/g, 'u')
+    .replace(/aa/g, 'a')
+    .replace(/ii/g, 'i')
+    .replace(/ee/g, 'e');
+
+  return s;
+}
+
+/**
+ * Normalizes user typed input (Romaji, Kana, or Kanji) for forgiving comparison.
+ * Handles long vowels, punctuation, spaces, full-width digits/letters, and case.
+ */
+export function normalizeJapaneseInput(raw: string): string {
+  const halfWidth = toHalfWidthAscii(raw).trim();
+  if (!halfWidth) return '';
+
+  if (HAS_JAPANESE_RE.test(halfWidth)) {
+    const stripped = halfWidth
+      .toLowerCase()
+      .replace(/[\s　。、！？.,!?'"「」『』（）()~〜・]/g, '');
+    return applyJpEquivalences(stripped);
+  }
+
+  return normalizeRomajiCore(halfWidth);
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Build a regex from a space-separated Romaji candidate that also forgives
+ * spaceless particle spelling (`wa`<->`ha`, `e`<->`he`, `o`<->`wo`) right at
+ * the candidate's known particle boundaries.
+ */
+function buildRomajiParticleRegex(romajiCandidate: string): RegExp | null {
+  const cleaned = toHalfWidthAscii(romajiCandidate)
+    .trim()
+    .toLowerCase()
+    .replace(/[。、！？.,!?"「」『』（）()~〜・]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return null;
+
+  const tokens = cleaned.split(' ');
+  const parts = tokens.map((tok) => {
+    const normTok = normalizeRomajiCore(tok);
+    if (!normTok) return '';
+    if (normTok === 'wa') return '(?:wa|ha)';
+    if (normTok === 'e') return '(?:e|he)';
+    if (normTok === 'o') return '(?:o|wo)';
+    return escapeRegExp(normTok);
+  });
+
+  const pattern = `^${parts.join('')}$`;
+  try {
+    return new RegExp(pattern);
+  } catch {
+    return null;
+  }
+}
+
+function isGrammarChallenge(
+  val: GrammarChallenge | JpPhrase
+): val is GrammarChallenge {
+  return 'solution' in val && 'tiles' in val;
+}
+
+/**
+ * Checks if typed input matches the canonical solution, any accepted tile sequence
+ * (including mixed Kanji/Kana combinations and Romaji particle variants), or any
+ * extra accepted variant.
+ *
+ * Accepts either `(input, challenge)` (preferred) or `(input, solution, extraAccepted)`
+ * for backward compatibility.
+ */
+export function matchesTypedAnswer(
+  input: string,
+  challengeOrSolution: GrammarChallenge | JpPhrase,
+  extraAccepted: string[] = []
+): boolean {
+  const normInput = normalizeJapaneseInput(input);
+  if (!normInput) return false;
+
+  const isJpInput = HAS_JAPANESE_RE.test(input);
+  const solution = isGrammarChallenge(challengeOrSolution)
+    ? challengeOrSolution.solution
+    : challengeOrSolution;
+  const allExtras = [
+    ...(isGrammarChallenge(challengeOrSolution)
+      ? (challengeOrSolution.extraAcceptedInputs ?? [])
+      : []),
+    ...extraAccepted,
+  ];
+
+  // Collect raw candidates (Japanese script and Romaji)
+  const rawCandidates: string[] = [
+    solution.kana,
+    toPlainKanji(solution.ruby),
+    solution.romaji,
+    ...allExtras,
+  ];
+
+  const romajiCandidates: string[] = [solution.romaji];
+  for (const extra of allExtras) {
+    if (!HAS_JAPANESE_RE.test(extra)) {
+      romajiCandidates.push(extra);
+    }
+  }
+
+  // If full GrammarChallenge is passed, derive candidates from EVERY acceptedTileSequence
+  const tileSequenceRegexes: RegExp[] = [];
+  if (isGrammarChallenge(challengeOrSolution)) {
+    const tileMap = new Map(
+      challengeOrSolution.tiles.map((tile) => [tile.id, tile])
+    );
+
+    for (const seq of challengeOrSolution.acceptedTileSequences) {
+      const seqTiles = seq
+        .map((id) => tileMap.get(id))
+        .filter((tile): tile is NonNullable<typeof tile> => Boolean(tile));
+
+      if (seqTiles.length !== seq.length || seqTiles.length === 0) continue;
+
+      const joinedKanji = seqTiles.map((t) => toPlainKanji(t.jp.ruby)).join('');
+      const joinedKana = seqTiles.map((t) => t.jp.kana).join('');
+      const joinedRomaji = seqTiles.map((t) => t.jp.romaji).join(' ');
+
+      rawCandidates.push(joinedKanji, joinedKana, joinedRomaji);
+      romajiCandidates.push(joinedRomaji);
+
+      // Build token-level mixed Kanji/Kana regex so any natural mix passes
+      if (isJpInput) {
+        const tokenParts = seqTiles.map((tile) => {
+          const forms = new Set<string>();
+          const kForm = normalizeJapaneseInput(toPlainKanji(tile.jp.ruby));
+          const hForm = normalizeJapaneseInput(tile.jp.kana);
+          if (kForm) forms.add(kForm);
+          if (hForm) forms.add(hForm);
+          return `(?:${Array.from(forms).map(escapeRegExp).join('|')})`;
+        });
+        try {
+          tileSequenceRegexes.push(new RegExp(`^${tokenParts.join('')}$`));
+        } catch {
+          // ignore malformed regex fallback
+        }
+      }
+    }
+  }
+
+  // Direct normalized set check (covers Kana, Kanji, Romaji, N5 equivalences, long vowels)
+  const normalizedSet = new Set<string>();
+  for (const cand of rawCandidates) {
+    const normCand = normalizeJapaneseInput(cand);
+    if (normCand) normalizedSet.add(normCand);
+  }
+  if (normalizedSet.has(normInput)) {
+    return true;
+  }
+
+  // Mixed Kanji/Kana tile-level match for Japanese-script input
+  if (isJpInput) {
+    for (const re of tileSequenceRegexes) {
+      if (re.test(normInput)) return true;
+    }
+    return false;
+  }
+
+  // Spaceless particle-boundary forgiveness for Romaji input (e.g. `watashihakyoutohe...`)
+  for (const romajiCand of romajiCandidates) {
+    const re = buildRomajiParticleRegex(romajiCand);
+    if (re && re.test(normInput)) {
+      return true;
+    }
+  }
+
+  return false;
+}

@@ -1,0 +1,467 @@
+import type {
+  AnswerMode,
+  ChapterId,
+  GrammarChallenge,
+  Lang,
+  ScriptLevel,
+  SrsItem,
+  UserProgress,
+  UserSettings,
+} from '../types/game';
+
+const STORAGE_KEY = 'matta_mnn_progress_v1';
+const LEGACY_STORAGE_KEY = 'kotodays_mnn_progress_v1';
+const SETTINGS_STORAGE_KEY = 'matta_mnn_settings_v1';
+const LEGACY_SETTINGS_STORAGE_KEY = 'kotodays_mnn_settings_v2';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Leitner spaced-repetition intervals in days indexed by box (1..4) */
+export const LEITNER_INTERVALS = [0, 1, 3, 7, 14] as const;
+
+export const DEFAULT_PROGRESS: UserProgress = {
+  xp: 0,
+  streak: 0,
+  bestStreak: 0,
+  completedChallengeIds: [],
+  discoveredHotspotIds: [],
+  srsItems: {},
+  chosenDesires: {},
+  solvedPuzzleIds: [],
+  stamps: [],
+  bestBlitzScore: 0,
+  goldHankos: [],
+  completedStemIds: [],
+  masteredVisualIds: [],
+  bestVisualStreak: 0,
+};
+
+export const DEFAULT_SETTINGS: UserSettings = {
+  lang: 'en',
+  scriptLevel: 'furigana',
+  audioEnabled: true,
+  slowAudio: false,
+  answerMode: 'tiles',
+  hideTranslation: false,
+  showTileGlosses: false,
+  activeChapter: 13,
+  currentChapter: 13,
+};
+
+function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === 'object' && val !== null && !Array.isArray(val);
+}
+
+function sanitizeStringArray(val: unknown): string[] {
+  if (!Array.isArray(val)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of val) {
+    if (typeof item === 'string' && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+function sanitizeNonNegNumber(val: unknown, fallback = 0): number {
+  return typeof val === 'number' && Number.isFinite(val) && val >= 0
+    ? Math.floor(val)
+    : fallback;
+}
+
+function sanitizeBilingualText(val: unknown): { en: string; es: string } | null {
+  if (!isRecord(val)) return null;
+  if (typeof val.en !== 'string' || typeof val.es !== 'string') return null;
+  return { en: val.en, es: val.es };
+}
+
+function sanitizeJpPhrase(
+  val: unknown
+): { ruby: string; kana: string; romaji: string; tts?: string } | null {
+  if (!isRecord(val)) return null;
+  if (
+    typeof val.ruby !== 'string' ||
+    typeof val.kana !== 'string' ||
+    typeof val.romaji !== 'string'
+  ) {
+    return null;
+  }
+  return {
+    ruby: val.ruby,
+    kana: val.kana,
+    romaji: val.romaji,
+    ...(typeof val.tts === 'string' ? { tts: val.tts } : {}),
+  };
+}
+
+function sanitizeSrsItem(raw: unknown): SrsItem | null {
+  if (!isRecord(raw)) return null;
+  if (typeof raw.id !== 'string' || !raw.id) return null;
+
+  const prompt = sanitizeBilingualText(raw.prompt);
+  const solution = sanitizeJpPhrase(raw.solution);
+  const grammarNote = sanitizeBilingualText(raw.grammarNote);
+  if (!prompt || !solution || !grammarNote) return null;
+
+  const savedAt = sanitizeNonNegNumber(raw.savedAt, Date.now());
+  const mastered = typeof raw.mastered === 'boolean' ? raw.mastered : false;
+  const rawBox =
+    typeof raw.box === 'number' && Number.isFinite(raw.box)
+      ? Math.min(4, Math.max(1, Math.floor(raw.box)))
+      : mastered
+        ? 4
+        : 1;
+  const intervalDays = sanitizeNonNegNumber(
+    raw.intervalDays,
+    mastered ? LEITNER_INTERVALS[4] : 0
+  );
+  const dueAt =
+    typeof raw.dueAt === 'number' && Number.isFinite(raw.dueAt)
+      ? raw.dueAt
+      : mastered
+        ? savedAt + LEITNER_INTERVALS[4] * DAY_MS
+        : savedAt;
+
+  const item: SrsItem = {
+    id: raw.id,
+    chapter: sanitizeNonNegNumber(raw.chapter, 13),
+    grammarTag: typeof raw.grammarTag === 'string' ? raw.grammarTag : '',
+    prompt,
+    solution,
+    grammarNote,
+    misses: sanitizeNonNegNumber(raw.misses, 0),
+    mastered,
+    savedAt,
+    box: rawBox,
+    dueAt,
+    intervalDays,
+  };
+
+  if (
+    typeof raw.lastReviewedAt === 'number' &&
+    Number.isFinite(raw.lastReviewedAt)
+  ) {
+    item.lastReviewedAt = raw.lastReviewedAt;
+  }
+
+  if (isRecord(raw.challengeSnapshot) && typeof raw.challengeSnapshot.id === 'string') {
+    item.challengeSnapshot = raw.challengeSnapshot as unknown as GrammarChallenge;
+  }
+
+  return item;
+}
+
+/**
+ * Safely sanitizes any parsed JSON value into a valid, schema-complete UserProgress object.
+ * Automatically migrates legacy v1 saves (filling Leitner SRS fields and new progression keys).
+ */
+export function sanitizeProgress(raw: unknown): UserProgress {
+  if (!isRecord(raw)) {
+    return { ...DEFAULT_PROGRESS };
+  }
+
+  const srsItems: Record<string, SrsItem> = {};
+  if (isRecord(raw.srsItems)) {
+    for (const [key, val] of Object.entries(raw.srsItems)) {
+      const clean = sanitizeSrsItem(val);
+      if (clean) {
+        srsItems[clean.id || key] = clean;
+      }
+    }
+  }
+
+  const chosenDesires: Record<string, string> = {};
+  if (isRecord(raw.chosenDesires)) {
+    for (const [k, v] of Object.entries(raw.chosenDesires)) {
+      if (typeof v === 'string') {
+        chosenDesires[k] = v;
+      }
+    }
+  }
+
+  const streak = sanitizeNonNegNumber(raw.streak, 0);
+  const bestStreak = Math.max(streak, sanitizeNonNegNumber(raw.bestStreak, 0));
+
+  return {
+    xp: sanitizeNonNegNumber(raw.xp, 0),
+    streak,
+    bestStreak,
+    completedChallengeIds: sanitizeStringArray(raw.completedChallengeIds),
+    discoveredHotspotIds: sanitizeStringArray(raw.discoveredHotspotIds),
+    srsItems,
+    chosenDesires,
+    solvedPuzzleIds: sanitizeStringArray(raw.solvedPuzzleIds),
+    stamps: sanitizeStringArray(raw.stamps),
+    bestBlitzScore: sanitizeNonNegNumber(raw.bestBlitzScore, 0),
+    goldHankos: sanitizeStringArray(raw.goldHankos),
+    completedStemIds: sanitizeStringArray(raw.completedStemIds),
+    masteredVisualIds: sanitizeStringArray(raw.masteredVisualIds),
+    bestVisualStreak: sanitizeNonNegNumber(raw.bestVisualStreak, 0),
+  };
+}
+
+/**
+ * Validates and sanitizes an imported JSON string or parsed object for NotebookView Import Save.
+ * Rejects unrelated or malformed JSON payloads cleanly instead of crashing or wiping state.
+ */
+export function importProgressData(
+  rawInput: unknown
+): { ok: true; progress: UserProgress } | { ok: false } {
+  let parsed: unknown = rawInput;
+  if (typeof rawInput === 'string') {
+    try {
+      parsed = JSON.parse(rawInput);
+    } catch {
+      return { ok: false };
+    }
+  }
+
+  if (!isRecord(parsed)) {
+    return { ok: false };
+  }
+
+  // Require at least one recognized Matta progress field with valid base type
+  const hasValidSignature =
+    typeof parsed.xp === 'number' ||
+    Array.isArray(parsed.completedChallengeIds) ||
+    Array.isArray(parsed.discoveredHotspotIds) ||
+    Array.isArray(parsed.masteredVisualIds) ||
+    isRecord(parsed.srsItems);
+
+  if (!hasValidSignature) {
+    return { ok: false };
+  }
+
+  return {
+    ok: true,
+    progress: sanitizeProgress(parsed),
+  };
+}
+
+export function loadProgress(): UserProgress {
+  try {
+    const primaryRaw = localStorage.getItem(STORAGE_KEY);
+    const hasPrimary = primaryRaw !== null && primaryRaw.length > 0;
+    const raw = hasPrimary
+      ? primaryRaw
+      : localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_PROGRESS };
+    const parsed: unknown = JSON.parse(raw);
+    const progress = sanitizeProgress(parsed);
+    if (!hasPrimary) {
+      saveProgress(progress);
+    }
+    return progress;
+  } catch {
+    return { ...DEFAULT_PROGRESS };
+  }
+}
+
+export function saveProgress(progress: UserProgress): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
+export function exportProgressJson(progress: UserProgress): void {
+  const blob = new Blob([JSON.stringify(progress, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `matta-save-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+const VALID_LANGS: readonly Lang[] = ['en', 'es'];
+const VALID_SCRIPTS: readonly ScriptLevel[] = [
+  'romaji',
+  'kana',
+  'furigana',
+  'kanji',
+];
+const VALID_ANSWER_MODES: readonly AnswerMode[] = [
+  'tiles',
+  'clean-tiles',
+  'type',
+];
+
+export function sanitizeChapterId(
+  val: unknown,
+  fallback: ChapterId = DEFAULT_SETTINGS.activeChapter
+): ChapterId {
+  if (
+    typeof val === 'number' &&
+    Number.isInteger(val) &&
+    val >= 1 &&
+    val <= 25
+  ) {
+    return val as ChapterId;
+  }
+  return fallback;
+}
+
+export function loadSettings(): UserSettings {
+  try {
+    const primaryRaw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+    const hasPrimary = primaryRaw !== null && primaryRaw.length > 0;
+    const raw = hasPrimary
+      ? primaryRaw
+      : localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_SETTINGS };
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return { ...DEFAULT_SETTINGS };
+
+    const settings: UserSettings = {
+      lang: VALID_LANGS.includes(parsed.lang as Lang)
+        ? (parsed.lang as Lang)
+        : DEFAULT_SETTINGS.lang,
+      scriptLevel: VALID_SCRIPTS.includes(parsed.scriptLevel as ScriptLevel)
+        ? (parsed.scriptLevel as ScriptLevel)
+        : DEFAULT_SETTINGS.scriptLevel,
+      audioEnabled:
+        typeof parsed.audioEnabled === 'boolean'
+          ? parsed.audioEnabled
+          : DEFAULT_SETTINGS.audioEnabled,
+      slowAudio:
+        typeof parsed.slowAudio === 'boolean'
+          ? parsed.slowAudio
+          : DEFAULT_SETTINGS.slowAudio,
+      answerMode: VALID_ANSWER_MODES.includes(parsed.answerMode as AnswerMode)
+        ? (parsed.answerMode as AnswerMode)
+        : DEFAULT_SETTINGS.answerMode,
+      hideTranslation:
+        typeof parsed.hideTranslation === 'boolean'
+          ? parsed.hideTranslation
+          : DEFAULT_SETTINGS.hideTranslation,
+      showTileGlosses:
+        typeof parsed.showTileGlosses === 'boolean'
+          ? parsed.showTileGlosses
+          : DEFAULT_SETTINGS.showTileGlosses,
+      activeChapter: sanitizeChapterId(
+        parsed.activeChapter,
+        DEFAULT_SETTINGS.activeChapter
+      ),
+      currentChapter: sanitizeChapterId(
+        parsed.currentChapter,
+        DEFAULT_SETTINGS.currentChapter
+      ),
+    };
+    if (!hasPrimary) {
+      saveSettings(settings);
+    }
+    return settings;
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+export function saveSettings(settings: UserSettings): void {
+  try {
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
+/** Returns true if an SRS card is active (not mastered) and due for review now */
+export function isSrsDue(item: SrsItem, now: number = Date.now()): boolean {
+  return !item.mastered && item.dueAt <= now;
+}
+
+/**
+ * Inserts or updates an SRS card from a challenge miss or manual bookmark.
+ * - On miss: resets to Box 1 and schedules immediately (`dueAt = now`).
+ * - On manual bookmark: creates Box 1 card due now (or refreshes snapshot while keeping schedule).
+ */
+export function upsertSrsItem(
+  existing: SrsItem | undefined,
+  challenge: GrammarChallenge,
+  wasMistake: boolean,
+  now: number = Date.now()
+): SrsItem {
+  const baseFields = {
+    id: challenge.id,
+    chapter: challenge.chapter,
+    grammarTag: challenge.grammarTag,
+    prompt: challenge.prompt,
+    solution: challenge.solution,
+    grammarNote: challenge.grammarNote,
+    challengeSnapshot: challenge,
+  };
+
+  if (wasMistake) {
+    return {
+      ...baseFields,
+      misses: (existing?.misses ?? 0) + 1,
+      mastered: false,
+      savedAt: now,
+      box: 1,
+      dueAt: now,
+      intervalDays: 0,
+      lastReviewedAt: existing?.lastReviewedAt,
+    };
+  }
+
+  if (existing) {
+    return {
+      ...existing,
+      ...baseFields,
+      savedAt: now,
+    };
+  }
+
+  return {
+    ...baseFields,
+    misses: 0,
+    mastered: false,
+    savedAt: now,
+    box: 1,
+    dueAt: now,
+    intervalDays: 0,
+  };
+}
+
+/**
+ * Grades an SRS card after an active recall attempt using Leitner boxes (1..4).
+ * - Correct: promotes box (1->2->3->4), schedules `dueAt` using LEITNER_INTERVALS,
+ *   and marks `mastered: true` upon reaching Box 4.
+ * - Incorrect: resets to Box 1 with `dueAt = now`, `mastered: false`, increments `misses`.
+ */
+export function gradeSrsItem(
+  item: SrsItem,
+  correct: boolean,
+  now: number = Date.now()
+): SrsItem {
+  if (!correct) {
+    return {
+      ...item,
+      misses: item.misses + 1,
+      mastered: false,
+      box: 1,
+      intervalDays: 0,
+      dueAt: now,
+      lastReviewedAt: now,
+    };
+  }
+
+  const currentBox = Math.min(4, Math.max(1, Math.floor(item.box || 1)));
+  const nextBox = Math.min(4, currentBox + 1);
+  const intervalDays = LEITNER_INTERVALS[currentBox];
+  const dueAt = now + intervalDays * DAY_MS;
+
+  return {
+    ...item,
+    box: nextBox,
+    intervalDays,
+    dueAt,
+    mastered: nextBox >= 4,
+    lastReviewedAt: now,
+  };
+}
