@@ -38,7 +38,7 @@ import { triggerCelebrationBurst } from './utils/celebration';
 import { UI_TEXT, t } from './i18n/ui';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const SMALL_MOBILE_MEDIA_QUERY = '(max-width: 639px)';
+const SMALL_MOBILE_MEDIA_QUERY = '(max-width: 768px)';
 
 function subscribeSmallMobileQuery(callback: () => void): () => void {
   if (
@@ -644,9 +644,17 @@ export function App() {
       <Toaster
         position={isSmallMobile ? 'top-center' : 'bottom-right'}
         containerAriaLabel={t(UI_TEXT.ariaNotifications, settings.lang)}
+        offset={
+          isSmallMobile
+            ? {
+                top: 'calc(60px + env(safe-area-inset-top, 0px))',
+                bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))',
+              }
+            : undefined
+        }
         mobileOffset={{
-          top: 'calc(12px + env(safe-area-inset-top, 0px))',
-          bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
+          top: 'calc(60px + env(safe-area-inset-top, 0px))',
+          bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))',
         }}
         toastOptions={{ className: 'matta-toast' }}
         visibleToasts={3}

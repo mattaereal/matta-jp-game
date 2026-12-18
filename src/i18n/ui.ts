@@ -1010,10 +1010,14 @@ export const UI_TEXT = {
     es: 'Activo',
   },
 
-  // Visual Flip Cards Mode
+  // Visual Flip Cards Mode & Mobile Compact Labels
   visualFlipMode: {
     en: 'Flip Cards',
     es: 'Tarjetas Giratorias',
+  },
+  visualFlipModeCompact: {
+    en: 'Flip',
+    es: 'Girar',
   },
   visualFlipFrontHint: {
     en: 'Tap to flip',
@@ -1022,6 +1026,46 @@ export const UI_TEXT = {
   visualFlipBackHint: {
     en: 'Tap to flip back',
     es: 'Toca para volver',
+  },
+  visualTabLearnCompact: {
+    en: 'Learn',
+    es: 'Aprender',
+  },
+  visualTabImgToJpCompact: {
+    en: 'Img → JP',
+    es: 'Img → JP',
+  },
+  visualTabJpToImgCompact: {
+    en: 'JP → Img',
+    es: 'JP → Img',
+  },
+  visualFiltersBtn: {
+    en: 'Filters',
+    es: 'Filtros',
+  },
+  visualFiltersSheetTitle: {
+    en: 'Filter Visual Cards',
+    es: 'Filtrar Tarjetas',
+  },
+  visualShowCards: {
+    en: 'Show',
+    es: 'Ver',
+  },
+  arcadeTabFlashbackCompact: {
+    en: 'Flashback',
+    es: 'Repaso',
+  },
+  arcadeTabStemForgeCompact: {
+    en: 'Verb Forge',
+    es: 'Verbos',
+  },
+  arcadeTabParticleRushCompact: {
+    en: 'Rush 60s',
+    es: 'Partículas',
+  },
+  langLabel: {
+    en: 'Language',
+    es: 'Idioma',
   },
 
   ariaUiStyleSelector: {

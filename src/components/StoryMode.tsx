@@ -575,20 +575,26 @@ export const StoryMode: React.FC<StoryModeProps> = ({
               type="button"
               className={`submode-btn ${subMode === 'dialogue' ? 'is-active' : ''}`}
               aria-pressed={subMode === 'dialogue'}
+              aria-label={t(UI_TEXT.dialogueTab, lang)}
+              title={t(UI_TEXT.dialogueTab, lang)}
               onClick={() => setSubMode('dialogue')}
             >
-              <MessageCircle size={14} />
-              <span>{t(UI_TEXT.dialogueTab, lang)}</span>
+              <MessageCircle size={14} aria-hidden="true" />
+              <span className="submode-label">
+                {t(UI_TEXT.dialogueTab, lang)}
+              </span>
             </button>
             <button
               id="submode-explore"
               type="button"
               className={`submode-btn ${subMode === 'explore' ? 'is-active' : ''}`}
               aria-pressed={subMode === 'explore'}
+              aria-label={`${t(UI_TEXT.exploreTab, lang)} (${discoveredInAct}/${act.hotspots.length})`}
+              title={`${t(UI_TEXT.exploreTab, lang)} (${discoveredInAct}/${act.hotspots.length})`}
               onClick={() => setSubMode('explore')}
             >
-              <Compass size={14} />
-              <span>
+              <Compass size={14} aria-hidden="true" />
+              <span className="submode-label">
                 {t(UI_TEXT.exploreTab, lang)} ({discoveredInAct}/
                 {act.hotspots.length})
               </span>
@@ -599,12 +605,25 @@ export const StoryMode: React.FC<StoryModeProps> = ({
             id="btn-stamp-book"
             type="button"
             className="btn btn-secondary btn-sm stamp-book-trigger"
+            aria-label={`${t(UI_TEXT.stampBookButton, lang)} (${earnedStampCount}/${allStamps.length})`}
+            title={`${t(UI_TEXT.stampBookButton, lang)} (${earnedStampCount}/${allStamps.length})`}
             onClick={() => setStampBookOpen(true)}
           >
-            <BookOpen size={14} />
-            <span>
-              {t(UI_TEXT.stampBookButton, lang)} ({earnedStampCount}/
-              {allStamps.length})
+            <BookOpen size={14} aria-hidden="true" className="stamp-book-icon-desktop" />
+            <Stamp size={13} aria-hidden="true" className="stamp-book-icon-mobile" />
+            <span className="stamp-book-text">
+              <span className="stamp-book-label">
+                {t(UI_TEXT.stampBookButton, lang)}{' '}
+              </span>
+              <span className="stamp-book-paren" aria-hidden="true">
+                (
+              </span>
+              <span className="stamp-book-count">
+                {earnedStampCount}/{allStamps.length}
+              </span>
+              <span className="stamp-book-paren" aria-hidden="true">
+                )
+              </span>
             </span>
           </button>
         </div>

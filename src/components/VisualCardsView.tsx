@@ -12,6 +12,7 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -23,6 +24,7 @@ import {
   Map as MapIcon,
   Maximize2,
   RotateCw,
+  SlidersHorizontal,
   Sparkles,
   Trophy,
   Volume2,
@@ -1012,6 +1014,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
       ? externalSpotlightCardId
       : null
   );
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [sessionStreak, setSessionStreak] = useState(0);
 
   const masteredSet = useMemo(
@@ -1308,6 +1311,111 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
       ? t(LOCAL_TEXT.cardSingular, lang)
       : t(LOCAL_TEXT.cardPlural, lang);
 
+  const activeScopeSummary =
+    effectiveScope === 'tailored'
+      ? `${t(UI_TEXT.tailoredScopeLabel, lang)} ${currentChapter}`
+      : effectiveScope === 'active'
+        ? `${t(UI_TEXT.onlyCurrentChapter, lang)} ${activeChapter}`
+        : t(UI_TEXT.visualAllBook, lang);
+
+  const activeCategoryOpt =
+    CATEGORY_OPTIONS.find((opt) => opt.id === category) ?? CATEGORY_OPTIONS[0];
+  const activeCategorySummary = t(UI_TEXT[activeCategoryOpt.labelKey], lang);
+
+  const renderFilterGroups = () => (
+    <>
+      <div
+        className="visual-filter-group"
+        role="group"
+        aria-label={t(UI_TEXT.ariaVisualScope, lang)}
+      >
+        <span className="visual-filter-group-label">
+          {t(UI_TEXT.visualChapterScope, lang)}
+        </span>
+
+        <div className="visual-filter-pills">
+          <button
+            type="button"
+            className={`visual-pill is-scope ${
+              effectiveScope === 'tailored' ? 'is-active' : ''
+            }`}
+            aria-pressed={effectiveScope === 'tailored'}
+            onClick={() => handleSelectScope('tailored')}
+          >
+            <span>
+              {t(UI_TEXT.tailoredScopeLabel, lang)} {currentChapter}
+            </span>
+            <span className="visual-pill-count">{tailoredCards.length}</span>
+          </button>
+
+          {hasActiveChapterCards && (
+            <button
+              type="button"
+              className={`visual-pill is-scope ${
+                effectiveScope === 'active' ? 'is-active' : ''
+              }`}
+              aria-pressed={effectiveScope === 'active'}
+              onClick={() => handleSelectScope('active')}
+            >
+              <span>
+                {t(UI_TEXT.onlyCurrentChapter, lang)} {activeChapter}
+              </span>
+              <span className="visual-pill-count">
+                {activeChapterCards.length}
+              </span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={`visual-pill is-scope ${
+              effectiveScope === 'all' ? 'is-active' : ''
+            }`}
+            aria-pressed={effectiveScope === 'all'}
+            onClick={() => handleSelectScope('all')}
+          >
+            <span>{t(UI_TEXT.visualAllBook, lang)}</span>
+            <span className="visual-pill-count">{VISUAL_CARDS.length}</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        className="visual-filter-group"
+        role="group"
+        aria-label={t(UI_TEXT.ariaVisualFilters, lang)}
+      >
+        <span className="visual-filter-group-label">
+          {t(LOCAL_TEXT.categoryLabel, lang)}
+        </span>
+        <div className="visual-filter-pills">
+          {CATEGORY_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className={`visual-pill ${
+                category === opt.id ? 'is-active' : ''
+              }`}
+              aria-pressed={category === opt.id}
+              onClick={() => handleSelectCategory(opt.id)}
+            >
+              {opt.dotClass && (
+                <span
+                  className={`visual-cat-dot ${opt.dotClass}`}
+                  aria-hidden="true"
+                />
+              )}
+              <span>{t(UI_TEXT[opt.labelKey], lang)}</span>
+              <span className="visual-pill-count">
+                {categoryCounts[opt.id]}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+
   return (
     <section className="visual-studio" aria-labelledby="visual-studio-heading">
       {/* Header & Progress HUD */}
@@ -1328,6 +1436,31 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                 String(currentChapter)
               )}
             </button>
+
+            <div
+              className="visual-mobile-stats-strip"
+              aria-label={t(UI_TEXT.ariaProgress, lang)}
+            >
+              <span className="visual-mobile-stat is-matcha">
+                <Check size={12} aria-hidden="true" />
+                <span>
+                  {masteredInScopeCount}/{scopedCards.length}
+                </span>
+              </span>
+              <span className="visual-mobile-stat-dot" aria-hidden="true">
+                ·
+              </span>
+              <span className="visual-mobile-stat is-vermilion">
+                <Flame size={12} aria-hidden="true" />
+                <span>{sessionStreak}</span>
+              </span>
+              <span className="visual-mobile-stat-dot" aria-hidden="true">
+                ·
+              </span>
+              <span className="visual-mobile-stat is-indigo">
+                {masteryPct}%
+              </span>
+            </div>
           </div>
           <p className="page-subtitle">{t(UI_TEXT.visualSubtitle, lang)}</p>
         </div>
@@ -1398,7 +1531,12 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             onClick={() => handleSelectMode('learn')}
           >
             <BookOpen size={15} aria-hidden="true" />
-            <span>{t(UI_TEXT.visualTabLearn, lang)}</span>
+            <span className="visual-tab-label-full">
+              {t(UI_TEXT.visualTabLearn, lang)}
+            </span>
+            <span className="visual-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.visualTabLearnCompact, lang)}
+            </span>
           </button>
 
           <button
@@ -1412,7 +1550,12 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             onClick={() => handleSelectMode('img-to-jp')}
           >
             <Image size={15} aria-hidden="true" />
-            <span>{t(UI_TEXT.visualTabImgToJp, lang)}</span>
+            <span className="visual-tab-label-full">
+              {t(UI_TEXT.visualTabImgToJp, lang)}
+            </span>
+            <span className="visual-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.visualTabImgToJpCompact, lang)}
+            </span>
           </button>
 
           <button
@@ -1426,108 +1569,49 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             onClick={() => handleSelectMode('jp-to-img')}
           >
             <Headphones size={15} aria-hidden="true" />
-            <span>{t(UI_TEXT.visualTabJpToImg, lang)}</span>
+            <span className="visual-tab-label-full">
+              {t(UI_TEXT.visualTabJpToImg, lang)}
+            </span>
+            <span className="visual-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.visualTabJpToImgCompact, lang)}
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Tailored Scope & Category Filters */}
-      <div className="visual-filters-card">
-        <div
-          className="visual-filter-group"
-          role="group"
-          aria-label={t(UI_TEXT.ariaVisualScope, lang)}
+      {/* Tailored Scope & Category Filters (Inline on Desktop > 640px) */}
+      <div className="visual-filters-card">{renderFilterGroups()}</div>
+
+      {/* Unified Toolbar: Mobile Filter Sheet Trigger + Learn Controls */}
+      <div
+        className={`visual-learn-toolbar ${
+          studioMode !== 'learn' ? 'is-quiz-mode' : ''
+        }`}
+      >
+        <button
+          id="btn-visual-mobile-filters"
+          type="button"
+          className="visual-mobile-filter-trigger"
+          aria-haspopup="dialog"
+          aria-expanded={mobileFiltersOpen}
+          onClick={() => setMobileFiltersOpen(true)}
         >
-          <span className="visual-filter-group-label">
-            {t(UI_TEXT.visualChapterScope, lang)}
+          <SlidersHorizontal
+            size={13}
+            aria-hidden="true"
+            className="visual-mobile-filter-icon"
+          />
+          <span className="visual-mobile-filter-summary">
+            {activeScopeSummary} · {activeCategorySummary}
           </span>
-
-          <div className="visual-filter-pills">
-            <button
-              type="button"
-              className={`visual-pill is-scope ${
-                effectiveScope === 'tailored' ? 'is-active' : ''
-              }`}
-              aria-pressed={effectiveScope === 'tailored'}
-              onClick={() => handleSelectScope('tailored')}
-            >
-              <span>
-                {t(UI_TEXT.tailoredScopeLabel, lang)} {currentChapter}
-              </span>
-              <span className="visual-pill-count">{tailoredCards.length}</span>
-            </button>
-
-            {hasActiveChapterCards && (
-              <button
-                type="button"
-                className={`visual-pill is-scope ${
-                  effectiveScope === 'active' ? 'is-active' : ''
-                }`}
-                aria-pressed={effectiveScope === 'active'}
-                onClick={() => handleSelectScope('active')}
-              >
-                <span>
-                  {t(UI_TEXT.onlyCurrentChapter, lang)} {activeChapter}
-                </span>
-                <span className="visual-pill-count">
-                  {activeChapterCards.length}
-                </span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              className={`visual-pill is-scope ${
-                effectiveScope === 'all' ? 'is-active' : ''
-              }`}
-              aria-pressed={effectiveScope === 'all'}
-              onClick={() => handleSelectScope('all')}
-            >
-              <span>{t(UI_TEXT.visualAllBook, lang)}</span>
-              <span className="visual-pill-count">{VISUAL_CARDS.length}</span>
-            </button>
-          </div>
-        </div>
-
-        <div
-          className="visual-filter-group"
-          role="group"
-          aria-label={t(UI_TEXT.ariaVisualFilters, lang)}
-        >
-          <span className="visual-filter-group-label">
-            {t(LOCAL_TEXT.categoryLabel, lang)}
+          <span className="visual-mobile-filter-badge">
+            <span>{t(UI_TEXT.visualFiltersBtn, lang)}</span>
+            <ChevronDown size={12} aria-hidden="true" />
           </span>
-          <div className="visual-filter-pills">
-            {CATEGORY_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`visual-pill ${
-                  category === opt.id ? 'is-active' : ''
-                }`}
-                aria-pressed={category === opt.id}
-                onClick={() => handleSelectCategory(opt.id)}
-              >
-                {opt.dotClass && (
-                  <span
-                    className={`visual-cat-dot ${opt.dotClass}`}
-                    aria-hidden="true"
-                  />
-                )}
-                <span>{t(UI_TEXT[opt.labelKey], lang)}</span>
-                <span className="visual-pill-count">
-                  {categoryCounts[opt.id]}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+        </button>
 
-      {/* MODE 1: Learn & Associate Watercolor Gallery */}
-      {studioMode === 'learn' && (
-        <>
-          <div className="visual-learn-toolbar">
+        {studioMode === 'learn' && (
+          <>
             <div className="visual-learn-meta">
               <span>
                 {filteredCards.length} {countNoun}
@@ -1557,7 +1641,12 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                 }}
               >
                 <RotateCw size={14} aria-hidden="true" />
-                <span>{t(UI_TEXT.visualFlipMode, lang)}</span>
+                <span className="visual-ctrl-label-full">
+                  {t(UI_TEXT.visualFlipMode, lang)}
+                </span>
+                <span className="visual-ctrl-label-compact" aria-hidden="true">
+                  {t(UI_TEXT.visualFlipModeCompact, lang)}
+                </span>
               </button>
 
               {!flipMode && (
@@ -1567,6 +1656,16 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                     hideMeanings ? 'is-hidden' : ''
                   }`}
                   aria-pressed={hideMeanings}
+                  aria-label={
+                    hideMeanings
+                      ? t(LOCAL_TEXT.showMeanings, lang)
+                      : t(LOCAL_TEXT.hideMeanings, lang)
+                  }
+                  title={
+                    hideMeanings
+                      ? t(LOCAL_TEXT.showMeanings, lang)
+                      : t(LOCAL_TEXT.hideMeanings, lang)
+                  }
                   onClick={() => setHideMeanings((prev) => !prev)}
                 >
                   {hideMeanings ? (
@@ -1574,13 +1673,21 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                   ) : (
                     <EyeOff size={14} aria-hidden="true" />
                   )}
-                  {hideMeanings
-                    ? t(LOCAL_TEXT.showMeanings, lang)
-                    : t(LOCAL_TEXT.hideMeanings, lang)}
+                  <span className="visual-ctrl-label-full">
+                    {hideMeanings
+                      ? t(LOCAL_TEXT.showMeanings, lang)
+                      : t(LOCAL_TEXT.hideMeanings, lang)}
+                  </span>
                 </button>
               )}
             </div>
-          </div>
+          </>
+        )}
+      </div>
+
+      {/* MODE 1: Learn & Associate Watercolor Gallery */}
+      {studioMode === 'learn' && (
+        <>
 
           {filteredCards.length === 0 ? (
             <div className="visual-empty-card">
@@ -2145,6 +2252,32 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             </>
           );
         })()}
+      </ResponsiveOverlay>
+
+      {/* Mobile Filter Drawer (Vaul Bottom Sheet on <= 640px) */}
+      <ResponsiveOverlay
+        open={mobileFiltersOpen}
+        onOpenChange={setMobileFiltersOpen}
+        title={t(UI_TEXT.visualFiltersSheetTitle, lang)}
+        panelClassName="visual-filters-sheet"
+        closeLabel={t(UI_TEXT.closeLabel, lang)}
+      >
+        <div className="visual-filters-sheet-body">
+          <div className="visual-filters-sheet-groups">
+            {renderFilterGroups()}
+          </div>
+          <div className="visual-filters-sheet-footer">
+            <button
+              id="btn-visual-filters-apply"
+              type="button"
+              className="btn btn-primary visual-filters-sheet-done"
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              {t(UI_TEXT.visualShowCards, lang)} {filteredCards.length}{' '}
+              {countNoun}
+            </button>
+          </div>
+        </div>
       </ResponsiveOverlay>
     </section>
   );

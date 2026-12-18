@@ -654,7 +654,12 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
             onClick={() => handleSwitchSubMode('flashback')}
           >
             <Layers size={15} aria-hidden="true" />
-            {t(UI_TEXT.arcadeTabFlashback, lang)}
+            <span className="arcade-tab-label-full">
+              {t(UI_TEXT.arcadeTabFlashback, lang)}
+            </span>
+            <span className="arcade-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.arcadeTabFlashbackCompact, lang)}
+            </span>
           </button>
           <button
             ref={(el) => {
@@ -669,7 +674,12 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
             onClick={() => handleSwitchSubMode('stem-forge')}
           >
             <Hammer size={15} aria-hidden="true" />
-            {t(UI_TEXT.arcadeTabStemForge, lang)}
+            <span className="arcade-tab-label-full">
+              {t(UI_TEXT.arcadeTabStemForge, lang)}
+            </span>
+            <span className="arcade-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.arcadeTabStemForgeCompact, lang)}
+            </span>
           </button>
           <button
             ref={(el) => {
@@ -684,7 +694,12 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
             onClick={() => handleSwitchSubMode('particle-rush')}
           >
             <Timer size={15} aria-hidden="true" />
-            {t(UI_TEXT.arcadeTabParticleRush, lang)}
+            <span className="arcade-tab-label-full">
+              {t(UI_TEXT.arcadeTabParticleRush, lang)}
+            </span>
+            <span className="arcade-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.arcadeTabParticleRushCompact, lang)}
+            </span>
           </button>
         </div>
 

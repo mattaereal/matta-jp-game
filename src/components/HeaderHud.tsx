@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   Map as MapIcon,
   Search,
+  Settings,
   Sparkles,
   Volume2,
   VolumeX,
@@ -288,6 +289,11 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             <span>
               {chPrefix} {activeChapter}
             </span>
+            <ChevronDown
+              size={13}
+              aria-hidden="true"
+              className="hud-chapter-chevron"
+            />
           </button>
         </div>
 
@@ -405,6 +411,14 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
                 <span className="hud-script-current">
                   {t(UI_TEXT[activeScriptOption.labelKey], lang)}
                 </span>
+                <Settings
+                  size={15}
+                  aria-hidden="true"
+                  className="hud-mobile-settings-icon"
+                />
+                <span className="hud-mobile-lang-tag" aria-hidden="true">
+                  {lang.toUpperCase()}
+                </span>
                 {audioEnabled && slowAudio && (
                   <span className="hud-speed-dot" aria-hidden="true">
                     0.75×
@@ -430,7 +444,50 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
                     id="hud-script-popover"
                     className="script-popover base-popover-popup"
                   >
-                    <div className="hud-popover-section">
+                    <div className="hud-popover-section hud-popover-mobile-only">
+                      <div className="hud-popover-speed-row">
+                        <span className="hud-popover-label">
+                          {t(UI_TEXT.langLabel, lang)}
+                        </span>
+                        <div
+                          className="segmented-control hud-popover-lang-pill"
+                          role="group"
+                          aria-label={t(UI_TEXT.ariaLangSelector, lang)}
+                        >
+                          <button
+                            id="popover-lang-en"
+                            type="button"
+                            aria-pressed={lang === 'en'}
+                            className={`segmented-btn is-lang ${lang === 'en' ? 'is-active' : ''}`}
+                            onClick={() => onLangChange('en')}
+                          >
+                            EN
+                          </button>
+                          <button
+                            id="popover-lang-es"
+                            type="button"
+                            aria-pressed={lang === 'es'}
+                            className={`segmented-btn is-lang ${lang === 'es' ? 'is-active' : ''}`}
+                            onClick={() => onLangChange('es')}
+                          >
+                            ES
+                          </button>
+                        </div>
+                      </div>
+                      <div className="hud-popover-speed-row">
+                        <span className="hud-popover-label">
+                          {t(UI_TEXT.ariaProgress, lang)}
+                        </span>
+                        <span className="xp-pill hud-popover-xp-pill">
+                          <Sparkles size={12} aria-hidden="true" />
+                          <span className="xp-pill-value">
+                            <NumberFlow value={xp} suffix=" XP" />
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="hud-popover-section hud-popover-script-section">
                       <Popover.Title
                         className="hud-popover-label"
                         style={{ margin: 0 }}
