@@ -34,11 +34,12 @@ import {
 import { recordEncounterCompletion } from './utils/encounterHelpers';
 import { HeaderHud } from './components/HeaderHud';
 import { StoryMode } from './components/StoryMode';
-import { VisualCardsView } from './components/VisualCardsView';
+import { VisualCardsView, type VisualScope } from './components/VisualCardsView';
 import { EncountersView } from './components/EncountersView';
 import { ReviewArcade } from './components/ReviewArcade';
 import { NotebookView } from './components/NotebookView';
 import { ChapterMapModal } from './components/ChapterMapModal';
+import { OnboardingModal } from './components/OnboardingModal';
 import { CommandPalette } from './components/CommandPalette';
 import { stopJapaneseSpeech } from './utils/speech';
 import { triggerCelebrationBurst } from './utils/celebration';
@@ -89,6 +90,8 @@ export function App() {
   const [visualSpotlightCardId, setVisualSpotlightCardId] = useState<
     string | null
   >(null);
+  const [visualInitialScope, setVisualInitialScope] =
+    useState<VisualScope | null>(null);
   const [initialEncounterId, setInitialEncounterId] = useState<string | null>(
     null
   );
@@ -131,9 +134,51 @@ export function App() {
     setVisualSpotlightCardId(null);
   }, []);
 
+  const handleConsumeVisualInitialScope = useCallback(() => {
+    setVisualInitialScope(null);
+  }, []);
+
   const handleConsumeInitialEncounter = useCallback(() => {
     setInitialEncounterId(null);
   }, []);
+
+  const handleOnboardingStartChapter = (chapter: ChapterId) => {
+    stopJapaneseSpeech();
+    updateSettings({
+      activeChapter: chapter,
+      currentChapter: chapter,
+      hasCompletedOnboarding: true,
+    });
+    setMode('story');
+  };
+
+  const handleOnboardingGoTravel = () => {
+    stopJapaneseSpeech();
+    updateSettings({ hasCompletedOnboarding: true });
+    setMode('travel');
+  };
+
+  const handleOnboardingGoVisual = () => {
+    stopJapaneseSpeech();
+    updateSettings({ hasCompletedOnboarding: true });
+    setVisualInitialScope('all');
+    setMode('visual');
+  };
+
+  const handleOnboardingGoScratch = () => {
+    stopJapaneseSpeech();
+    updateSettings({
+      activeChapter: 1,
+      currentChapter: 1,
+      scriptLevel: 'furigana',
+      hasCompletedOnboarding: true,
+    });
+    setMode('story');
+  };
+
+  const handleOnboardingDismiss = () => {
+    updateSettings({ hasCompletedOnboarding: true });
+  };
 
   const handleDiscoverHotspot = (hotspotId: string) => {
     setProgress((prev) => {
@@ -601,6 +646,8 @@ export function App() {
               onOpenChapterMap={() => setChapterMapOpen(true)}
               spotlightCardId={visualSpotlightCardId}
               onConsumeSpotlightCard={handleConsumeSpotlightCard}
+              initialScopeOverride={visualInitialScope}
+              onConsumeInitialScope={handleConsumeVisualInitialScope}
             />
           )}
 
@@ -686,6 +733,17 @@ export function App() {
           )}
         </main>
       </div>
+
+      <OnboardingModal
+        open={!settings.hasCompletedOnboarding}
+        lang={settings.lang}
+        onLangChange={(lang) => updateSettings({ lang })}
+        onStartChapter={handleOnboardingStartChapter}
+        onGoTravel={handleOnboardingGoTravel}
+        onGoVisual={handleOnboardingGoVisual}
+        onGoScratch={handleOnboardingGoScratch}
+        onDismiss={handleOnboardingDismiss}
+      />
 
       <ChapterMapModal
         open={chapterMapOpen}

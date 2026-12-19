@@ -367,4 +367,6 @@ export interface UserSettings {
   uiStyle: UiStyle;
   /** Travel Encounters mode: free-flowing roleplay vs Practice Builder tiles */
   encounterPlayMode: EncounterPlayMode;
+  /** Whether the learner has completed or dismissed the first-visit onboarding overlay */
+  hasCompletedOnboarding: boolean;
 }

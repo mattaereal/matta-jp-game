@@ -51,10 +51,11 @@ export const DEFAULT_SETTINGS: UserSettings = {
   answerMode: 'tiles',
   hideTranslation: false,
   showTileGlosses: false,
-  activeChapter: 13,
-  currentChapter: 13,
+  activeChapter: 1,
+  currentChapter: 1,
   uiStyle: 'woodblock',
   encounterPlayMode: 'flow',
+  hasCompletedOnboarding: false,
 };
 
 function isRecord(val: unknown): val is Record<string, unknown> {
@@ -362,9 +363,36 @@ export function sanitizeChapterId(
   return fallback;
 }
 
-export function sanitizeSettings(raw: unknown): UserSettings {
+function detectInitialLang(): Lang {
+  if (
+    typeof navigator !== 'undefined' &&
+    typeof navigator.language === 'string' &&
+    navigator.language.toLowerCase().startsWith('es')
+  ) {
+    return 'es';
+  }
+  return 'en';
+}
+
+function hasExistingSavedProgress(): boolean {
+  const progress = loadProgress();
+  return (
+    progress.xp > 0 ||
+    progress.completedChallengeIds.length > 0 ||
+    progress.masteredVisualIds.length > 0 ||
+    Object.keys(progress.encounterProgress).length > 0
+  );
+}
+
+export function sanitizeSettings(
+  raw: unknown,
+  fallbackHasCompletedOnboarding: boolean = DEFAULT_SETTINGS.hasCompletedOnboarding
+): UserSettings {
   if (!isRecord(raw)) {
-    return { ...DEFAULT_SETTINGS };
+    return {
+      ...DEFAULT_SETTINGS,
+      hasCompletedOnboarding: fallbackHasCompletedOnboarding,
+    };
   }
 
   return {
@@ -409,25 +437,41 @@ export function sanitizeSettings(raw: unknown): UserSettings {
     )
       ? (raw.encounterPlayMode as EncounterPlayMode)
       : DEFAULT_SETTINGS.encounterPlayMode,
+    hasCompletedOnboarding:
+      typeof raw.hasCompletedOnboarding === 'boolean'
+        ? raw.hasCompletedOnboarding
+        : fallbackHasCompletedOnboarding,
   };
 }
 
 export function loadSettings(): UserSettings {
+  const buildFreshDefaults = (): UserSettings => ({
+    ...DEFAULT_SETTINGS,
+    lang: detectInitialLang(),
+    hasCompletedOnboarding: hasExistingSavedProgress(),
+  });
+
   try {
     const primaryRaw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     const hasPrimary = primaryRaw !== null && primaryRaw.length > 0;
     const raw = hasPrimary
       ? primaryRaw
       : localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
+    if (!raw) return buildFreshDefaults();
+
     const parsed: unknown = JSON.parse(raw);
-    const settings = sanitizeSettings(parsed);
+    if (!isRecord(parsed)) {
+      return buildFreshDefaults();
+    }
+
+    // Returning learners with pre-onboarding saved settings shouldn't be interrupted
+    const settings = sanitizeSettings(parsed, true);
     if (!hasPrimary) {
       saveSettings(settings);
     }
     return settings;
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return buildFreshDefaults();
   }
 }
 

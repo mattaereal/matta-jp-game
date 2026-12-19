@@ -48,6 +48,8 @@ import { resolveAssetUrl } from '../utils/assets';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import '../styles/visual.css';
 
+export type VisualScope = 'tailored' | 'active' | 'all';
+
 export interface VisualCardsViewProps {
   lang: Lang;
   scriptLevel: ScriptLevel;
@@ -62,10 +64,11 @@ export interface VisualCardsViewProps {
   onOpenChapterMap: () => void;
   spotlightCardId?: string | null;
   onConsumeSpotlightCard?: () => void;
+  initialScopeOverride?: VisualScope | null;
+  onConsumeInitialScope?: () => void;
 }
 
 type VisualStudioMode = 'learn' | 'img-to-jp' | 'jp-to-img';
-type VisualScope = 'tailored' | 'active' | 'all';
 type VisualCategoryFilter = 'all' | VisualCardCategory;
 
 interface QuizQuestion {
@@ -999,9 +1002,13 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
   onOpenChapterMap,
   spotlightCardId: externalSpotlightCardId,
   onConsumeSpotlightCard,
+  initialScopeOverride,
+  onConsumeInitialScope,
 }) => {
   const [studioMode, setStudioMode] = useState<VisualStudioMode>('learn');
-  const [scope, setScope] = useState<VisualScope>('tailored');
+  const [scope, setScope] = useState<VisualScope>(
+    () => initialScopeOverride ?? 'tailored'
+  );
   const [category, setCategory] = useState<VisualCategoryFilter>('all');
   const [hideMeanings, setHideMeanings] = useState(false);
   const [flipMode, setFlipMode] = useState(false);
@@ -1111,6 +1118,21 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
     audioEnabled,
     slowAudio,
   ]);
+
+  const [prevScopeOverride, setPrevScopeOverride] =
+    useState<VisualScope | null>(initialScopeOverride ?? null);
+
+  if ((initialScopeOverride ?? null) !== prevScopeOverride) {
+    setPrevScopeOverride(initialScopeOverride ?? null);
+    if (initialScopeOverride) {
+      setScope(initialScopeOverride);
+    }
+  }
+
+  useEffect(() => {
+    if (!initialScopeOverride) return;
+    onConsumeInitialScope?.();
+  }, [initialScopeOverride, onConsumeInitialScope]);
 
   // Ensure Spotlight renders cleanly even if opened card is outside active filter
   const spotlightPool = useMemo(() => {

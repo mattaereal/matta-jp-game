@@ -1363,6 +1363,56 @@ export const UI_TEXT = {
     es: 'Encuentro completado · +{xp} XP',
   },
 
+  // First-Visit Welcome / Onboarding Overlay
+  onboardingTitle: {
+    en: 'Welcome to Matta!',
+    es: '¡Bienvenido a Matta!',
+  },
+  onboardingSubtitle: {
+    en: "Looks like it's your first time here. Tell us where you are so we can tailor Matta to your level.",
+    es: 'Parece que es tu primera vez aquí. Cuéntanos por dónde vas para adaptar el juego a tu ritmo.',
+  },
+  onboardingChapterHeading: {
+    en: 'Which Minna no Nihongo chapter are you on?',
+    es: '¿En qué capítulo de Minna no Nihongo estás?',
+  },
+  onboardingStartChapter: {
+    en: 'Start at Chapter {n}',
+    es: 'Empezar en el capítulo {n}',
+  },
+  onboardingAltHeading: {
+    en: 'Not using Minna no Nihongo, or just exploring?',
+    es: '¿No usas Minna no Nihongo o solo quieres explorar?',
+  },
+  onboardingTravelTitle: {
+    en: 'Travel Encounters',
+    es: 'Escenarios de viaje',
+  },
+  onboardingTravelDesc: {
+    en: 'Interactive real-life dialogues in Japan — no textbook needed.',
+    es: 'Diálogos interactivos en Japón (avión, café, restaurante, conocer gente) sin capítulos.',
+  },
+  onboardingVisualTitle: {
+    en: 'Visual Vocabulary',
+    es: 'Vocabulario visual',
+  },
+  onboardingVisualDesc: {
+    en: 'Learn everyday words and actions with watercolor cards & native audio.',
+    es: 'Aprende palabras y acciones con ilustraciones y audio nativo.',
+  },
+  onboardingScratchTitle: {
+    en: 'Start from scratch (Ch. 1)',
+    es: 'Empezar desde cero (Cap. 1)',
+  },
+  onboardingScratchDesc: {
+    en: 'Try the story from the very beginning with romaji or furigana.',
+    es: 'Prueba la historia desde el principio, con romaji o furigana.',
+  },
+  ariaOnboardingChapters: {
+    en: 'Choose your Minna no Nihongo chapter (1 to 25)',
+    es: 'Elige tu capítulo de Minna no Nihongo (1 al 25)',
+  },
+
   roleNames: {
     noun: { en: 'Noun', es: 'Sust.' },
     particle: { en: 'Particle', es: 'Partícula' },
