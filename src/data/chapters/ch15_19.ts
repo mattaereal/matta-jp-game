@@ -17,11 +17,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     unit: 'u3',
     title: {
       en: 'Permission, Rules & States',
-      es: 'Permisos, Reglas y Estados',
+      es: 'Permisos, reglas y estados',
     },
     grammarSummary: {
       en: 'Ask permission with V-ても いいですか, state prohibitions with V-ては いけません, and describe current life states with V-ています (live, know, own, be married).',
-      es: 'Pide permiso con V-ても いいですか, expresa prohibiciones con V-ては いけません y describe estados actuales con V-ています (vivir, saber, tener, estar casado).',
+      es: 'Pide permiso con V-ても いいですか, expresa prohibiciones con V-ては いけません y describe estados actuales con V-ています (vivir, saber, tener, estar casado/a).',
     },
     keyPattern: 'V-ても いいですか ・ V-ては いけません ・ V-ています',
     sceneTint: 'golden',
@@ -37,10 +37,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Quiet Morning at a Kyoto Temple',
-          es: 'Acto 1 · Mañana Tranquila en un Templo de Kioto',
+          es: 'Acto 1 · Mañana tranquila en un templo de Kioto',
         },
-        timeOfDay: { en: 'Saturday · 10:30 AM', es: 'Sábado · 10:30 AM' },
-        location: { en: 'Kyoto Temple Garden', es: 'Jardín del Templo de Kioto' },
+        timeOfDay: { en: 'Saturday · 10:30 AM', es: 'Sábado · 10:30 a. m.' },
+        location: { en: 'Kyoto Temple Garden', es: 'Jardín del templo de Kioto' },
         characterId: 'mika',
         backgroundUrl: '/art/scene-kyoto-temple.jpg',
         introLine: {
@@ -51,16 +51,16 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Whoa, this temple in Kyoto is so lovely! Let us check the temple rules together.',
-          es: '¡Guau, este templo de Kioto es hermoso! Revisemos juntos las reglas del lugar.',
+          es: '¡Qué hermoso es este templo de Kioto! Revisemos juntos las reglas del lugar.',
         },
         stampTitle: {
           en: 'Kyoto Temple Etiquette Stamp',
-          es: 'Sello Etiqueta de Kioto',
+          es: 'Sello: etiqueta en Kioto',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Golden Temple Rules',
-            es: 'Postal · Reglas del Templo Dorado',
+            es: 'Postal · Reglas del templo dorado',
           },
           jp: {
             ruby: 'きょう みかさんと 京都[きょうと]の お寺[てら]へ 行[い]きました。庭[にわ]で 写真[しゃしん]を 撮[と]っても いいです。でも、ここで たばこを 吸[す]っては いけません。みかさんの 姉[あね]は 京都[きょうと]に 住[す]んでいます。いい カメラを 持[も]っています。',
@@ -96,13 +96,13 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Attach も いいですか to the て-form to ask permission politely: 撮って → 撮っても いいですか.',
-              es: 'Agrega も いいですか a la forma て para pedir permiso de manera amable: 撮って → 撮っても いいですか.',
+              es: 'Agrega も いいですか a la forma -te para pedir permiso con cortesía: 撮って → 撮っても いいですか.',
             },
             puzzle: {
               type: 'camera',
               prompt: {
                 en: 'Mika spots the vermilion pagoda and wants to ask the temple attendant for permission before clicking the shutter. Pick the right Japanese question:',
-                es: 'Mika ve la pagoda bermellón y quiere pedirle permiso al encargado del templo antes de tomar la foto. Elige la pregunta correcta:',
+                es: 'Mika ve la pagoda bermellón y quiere pedirle permiso al encargado del templo antes de sacar la foto. Elige la pregunta correcta:',
               },
               promptJp: {
                 ruby: 'すみません、ここで……',
@@ -164,7 +164,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Pagoda Lens Stamp',
-                es: 'Sello Lente de la Pagoda',
+                es: 'Sello: lente de la pagoda',
               },
             },
           },
@@ -189,7 +189,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: '置きます (Group I, き → いて) marks the resting spot with particle に: ここに 置いても いいですか.',
-              es: '置きます (Grupo I, き → いて) marca con la partícula に el lugar donde queda el objeto: ここに 置いても いいですか.',
+              es: '置きます (grupo I, き → いて) marca con la partícula に el lugar donde queda el objeto: ここに 置いても いいですか.',
             },
           },
           {
@@ -209,11 +209,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'You must not drink this water.',
-              es: 'No debes beber esta agua.',
+              es: 'No debes tomar esta agua.',
             },
             grammarTip: {
               en: 'When the て-form ends in で (飲んで), prohibition becomes では いけません: 飲んでは いけません.',
-              es: 'Cuando la forma て termina en で (飲んで), la prohibición usa では いけません: 飲んでは いけません.',
+              es: 'Cuando la forma -te termina en で (飲んで), la prohibición se forma con では いけません: 飲んでは いけません.',
             },
           },
           {
@@ -233,11 +233,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Because there are fish in here, you must not enter.',
-              es: 'Como aquí hay peces, no debes entrar.',
+              es: 'Como aquí hay peces, no está permitido entrar.',
             },
             grammarTip: {
               en: '入ります is a Group I verb (り → って), so its prohibition form is 入っては いけません.',
-              es: '入ります es un verbo del Grupo I (り → って), así que su forma prohibitiva es 入っては いけません.',
+              es: '入ります es un verbo del grupo I (り → って), así que su forma de prohibición es 入っては いけません.',
             },
           },
         ],
@@ -314,14 +314,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use V(て-form) + も いいですか to ask for permission ("May I...?"). 撮ります (Group I) → 撮って + も いいですか.',
-              es: 'Usa forma て + も いいですか para pedir permiso ("¿Puedo...?"). 撮ります (Grupo I) → 撮って + も いいですか.',
+              es: 'Usa la forma -te + も いいですか para pedir permiso ("¿Puedo...?"). 撮ります (grupo I) → 撮って + も いいですか.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'totte',
                 message: {
                   en: 'Don’t drop も! Permission requires V-て + も + いいですか: 撮っても いいですか.',
-                  es: '¡No olvides も! Para pedir permiso necesitas forma て + も + いいですか: 撮っても いいですか.',
+                  es: '¡No olvides も! Para pedir permiso necesitas la forma -te + も + いいですか (撮っても いいですか).',
                 },
               },
               {
@@ -356,7 +356,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Oh, there is a rule sign over there. What is not allowed?',
-              es: 'Ah, allá hay un letrero de reglas. ¿Qué es lo que no está permitido?',
+              es: 'Ah, allá hay un cartel con las reglas. ¿Qué es lo que no está permitido?',
             },
             prompt: {
               en: 'State the temple rule clearly: "You must not smoke here."',
@@ -417,7 +417,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Prohibition uses V(て-form) + は いけません ("must not"). Note that 吸います ends in い (Group I), so its て-form is 吸って → 吸っては いけません.',
-              es: 'La prohibición se forma con forma て + は いけません ("no se debe"). Recuerda que 吸います termina en い (Grupo I), así que su forma て es 吸って → 吸っては いけません.',
+              es: 'La prohibición se construye con la forma -te + は いけません ("no se debe"). Recuerda que 吸います termina en い (grupo I), así que su forma -te es 吸って → 吸っては いけません.',
             },
             mistakeHints: [
               {
@@ -431,7 +431,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'suitewa',
                 message: {
                   en: '吸います is a Group I verb ending in い (い・ち・り → って): 吸って → 吸っては いけません!',
-                  es: '吸います es un verbo del Grupo I terminado en い (い・ち・り → って): 吸って → 吸っては いけません.',
+                  es: '吸います es un verbo del grupo I terminado en い (い・ち・り → って): 吸って → 吸っては いけません.',
                 },
               },
             ],
@@ -443,7 +443,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'That is right. It is a wooden temple, so let us be careful.',
-                es: 'Tienes razón. Como es un templo de madera, hay que tener mucho cuidado.',
+                es: 'Tienes razón. Como es un templo de madera, tengamos mucho cuidado.',
               },
             },
           },
@@ -537,7 +537,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'sunde',
                 message: {
                   en: '住んで alone is incomplete — add います to finish the state verb: 住んでいます!',
-                  es: '住んで solo queda incompleto: agrega います para cerrar el verbo de estado: 住んでいます.',
+                  es: '住んで solo queda incompleto; agrega います para completar el verbo de estado (住んでいます).',
                 },
               },
             ],
@@ -635,7 +635,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             extraAcceptedInputs: ['いいえしりません', 'iie shirimasen'],
             grammarNote: {
               en: 'Watch this classic Ch. 15 exception: affirmative is 知っています ("I know"), but the negative is ALWAYS 知りません — never 知っていません!',
-              es: '¡Ojo con esta clásica excepción del Cap. 15! En afirmativo es 知っています ("lo sé"), pero en negativo es SIEMPRE 知りません, nunca 知っていません.',
+              es: '¡Ojo con esta clásica excepción del capítulo 15! En afirmativo es 知っています ("lo sé"), pero en negativo es SIEMPRE 知りません, nunca 知っていません.',
             },
             mistakeHints: [
               {
@@ -649,7 +649,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'shitteimasu',
                 message: {
                   en: '知っています means "I know." After いいえ, use the negative form 知りません!',
-                  es: '知っています significa "sí sé". Después de いいえ, usa la forma negativa 知りません.',
+                  es: '知っています significa "lo sé" (o "lo conozco"). Después de いいえ, usa la forma negativa 知りません.',
                 },
               },
               {
@@ -804,11 +804,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(て形) + も いいですか',
         title: {
           en: 'Asking & Granting Permission ("May I...?")',
-          es: 'Pedir y Dar Permiso ("¿Puedo...?")',
+          es: 'Pedir y dar permiso ("¿puedo...?")',
         },
         explanation: {
           en: 'Attach も いいですか to the て-form of a verb to ask permission politely. Grant permission with ええ、いいですよ or どうぞ.',
-          es: 'Agrega も いいですか a la forma て del verbo para pedir permiso con cortesía. Puedes dar permiso con ええ、いいですよ o どうぞ.',
+          es: 'Agrega も いいですか a la forma -te del verbo para pedir permiso con cortesía. Puedes dar permiso con ええ、いいですよ o どうぞ.',
         },
         example: {
           ruby: 'ここで 写真[しゃしん]を 撮[と]っても いいですか。— ええ、いいですよ。',
@@ -826,11 +826,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(て形) + は いけません',
         title: {
           en: 'Prohibition ("Must Not...")',
-          es: 'Prohibición ("No se debe...")',
+          es: 'Prohibición ("no se debe...")',
         },
         explanation: {
           en: 'Attach は いけません to the て-form to state a rule or prohibition. Never use も here — always は (pronounced wa).',
-          es: 'Une は いけません a la forma て para expresar una regla o prohibición. Nunca uses も aquí: siempre va は (pronunciado wa).',
+          es: 'Une は いけません a la forma -te para expresar una regla o prohibición. Nunca uses も aquí: siempre va は (pronunciado wa).',
         },
         example: {
           ruby: 'ここで たばこを 吸[す]っては いけません。',
@@ -847,11 +847,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(て形) + います（状態）',
         title: {
           en: 'Resultant & Ongoing Life States',
-          es: 'Estados Resultantes y Situaciones Actuales',
+          es: 'Estados resultantes y situaciones actuales',
         },
         explanation: {
           en: 'Beyond actions happening right now, V-ています also expresses continuing states resulting from past events: 住んでいます (live), 持っています (own/have), 結婚しています (be married), and 働いています (work at).',
-          es: 'Además de acciones en curso, V-ています describe estados actuales que continúan en el tiempo: 住んでいます (vivir), 持っています (tener), 結婚しています (estar casado) y 働いています (trabajar en).',
+          es: 'Además de acciones en curso, V-ています describe estados actuales que continúan en el tiempo: 住んでいます (vivir), 持っています (tener), 結婚しています (estar casado/a) y 働いています (trabajar en).',
         },
         example: {
           ruby: '姉[あね]は 大阪[おおさか]に 住[す]んでいます。いい カメラを 持[も]っています。',
@@ -868,7 +868,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: '知っています ／ 知りません',
         title: {
           en: 'Knowing vs. Not Knowing (Special Negative)',
-          es: 'Saber y No Saber (Negativo Especial)',
+          es: 'Saber y no saber (negativo especial)',
         },
         explanation: {
           en: 'To say "I know," use the state form 知っています. However, its negative is NEVER 知っていません — always say 知りません ("I do not know")!',
@@ -963,7 +963,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           kana: 'じこくひょう',
           romaji: 'jikokuhyou',
         },
-        meaning: { en: 'timetable / schedule', es: 'horario de trenes' },
+        meaning: { en: 'timetable / schedule', es: 'horario (de trenes / transporte)' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -987,7 +987,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 15 Episode Complete!',
-      es: '¡Episodio del Cap. 15 Completado!',
+      es: '¡Episodio del capítulo 15 completado!',
     },
     completeBody: {
       en: 'You practiced asking permission (ても いいですか), stating rules (ては いけません), and expressing life states (住んでいます・結婚しています・知りません) at a golden Kyoto temple.',
@@ -1003,7 +1003,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     unit: 'u4',
     title: {
       en: 'Chaining Actions & Descriptions',
-      es: 'Encadenar Acciones y Descripciones',
+      es: 'Encadenar acciones y descripciones',
     },
     grammarSummary: {
       en: 'Chain actions with V-て and V-てから, connect adjectives and nouns with くて / で, describe traits with N1 は N2 が Adj, and ask routes with どうやって.',
@@ -1023,10 +1023,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Morning Commute at the Station Plaza',
-          es: 'Acto 1 · Mañana en la Plaza de la Estación',
+          es: 'Acto 1 · Mañana en la plaza de la estación',
         },
-        timeOfDay: { en: 'Monday · 8:45 AM', es: 'Lunes · 8:45 AM' },
-        location: { en: 'Sakura-machi Station Plaza', es: 'Plaza de la Estación Sakura-machi' },
+        timeOfDay: { en: 'Monday · 8:45 AM', es: 'Lunes · 8:45 a. m.' },
+        location: { en: 'Sakura-machi Station Plaza', es: 'Plaza de la estación Sakura-machi' },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-station.jpg',
         introLine: {
@@ -1042,12 +1042,12 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Sakura Line Transit Stamp',
-          es: 'Sello Línea Sakura',
+          es: 'Sello: línea Sakura',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Spring Train Transfers',
-            es: 'Postal · Transbordos de Primavera',
+            es: 'Postal · Transbordos de primavera',
           },
           jp: {
             ruby: 'きょう 朝[あさ]、シャワーを 浴[あ]びてから、駅[えき]へ 行[い]きました。電車[でんしゃ]に 乗[の]って、新宿[しんじゅく]で 降[お]りました。駅[えき]の 喫茶店[きっさてん]は 静[しず]かで、明[あか]るいです。東京[とうきょう]は 人[ひと]が 多[おお]いですが、とても 便利[べんり]です。',
@@ -1058,7 +1058,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           },
           translation: {
             en: 'This morning, after taking a shower, I went to the station. I got on the train and got off at Shinjuku. The station café is quiet and bright. Tokyo has many people, yet it is super convenient.',
-            es: 'Esta mañana, después de bañarme, fui a la estación. Me subí al tren y me bajé en Shinjuku. La cafetería de la estación es tranquila y luminosa. Tokio tiene mucha gente, pero es súper práctico.',
+            es: 'Esta mañana, después de ducharme, fui a la estación. Me subí al tren y me bajé en Shinjuku. La cafetería de la estación es tranquila y luminosa. Tokio tiene mucha gente, pero es muy práctico.',
           },
         },
         hotspots: [
@@ -1110,7 +1110,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: '乗り換えます (Group II) uses で for the transfer station and に for the new train line you switch to.',
-              es: '乗り換えます (Grupo II) usa で para la estación donde cambias y に para la línea a la que te pasas.',
+              es: '乗り換えます (grupo II) usa で para la estación donde haces el cambio y に para la línea a la que te pasas.',
             },
             puzzle: {
               type: 'clue',
@@ -1135,7 +1135,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Spot on! Chaining て-forms lists each step in exact chronological order.',
-                    es: '¡Exacto! Encadenar formas て ordena cada paso cronológicamente.',
+                    es: '¡Exacto! Encadenar verbos en forma -te ordena cada paso cronológicamente.',
                   },
                 },
                 {
@@ -1165,7 +1165,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Route Navigator Stamp',
-                es: 'Sello Navegante de Trenes',
+                es: 'Sello: navegante de trenes',
               },
             },
           },
@@ -1187,11 +1187,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Please insert money and press the button.',
-              es: 'Por favor, inserta el dinero y presiona el botón.',
+              es: 'Por favor, introduce el dinero y presiona el botón.',
             },
             grammarTip: {
               en: '入れます (Group II: put in) → 入れて, and 押します (Group I: push) → 押して. Perfect for step-by-step instructions!',
-              es: '入れます (Grupo II: meter/insertar) → 入れて, y 押します (Grupo I: presionar) → 押して. ¡Ideal para instrucciones paso a paso!',
+              es: '入れます (grupo II: meter / introducir) → 入れて, y 押します (grupo I: presionar) → 押して. ¡Ideal para instrucciones paso a paso!',
             },
           },
           {
@@ -1215,7 +1215,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Connect な-adjectives and nouns with で (静かで), and connect い-adjectives by replacing い with くて (明るくて).',
-              es: 'Une adjetivos な y sustantivos con で (静かで), y une adjetivos い cambiando い por くて (明るくて).',
+              es: 'Une adjetivos -な y sustantivos con で (静かで), y une adjetivos -い cambiando い por くて (明るくて).',
             },
           },
         ],
@@ -1309,7 +1309,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Link sequential actions with て-form (V1-て、V2). Boarding uses に (電車に 乗って), and the final verb sets the tense of the whole sentence!',
-              es: 'Une acciones seguidas con forma て (V1-て、V2). Subirse al transporte usa に (電車に 乗って), y el último verbo marca el tiempo de toda la oración.',
+              es: 'Une acciones seguidas con la forma -te (V1-て、V2). Subirse al transporte lleva に (電車に 乗って), y el último verbo define el tiempo de toda la oración.',
             },
             mistakeHints: [
               {
@@ -1323,7 +1323,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'norimasu',
                 message: {
                   en: 'To connect two actions in sequence, put the first verb into て-form: 乗って、新宿で 降ります!',
-                  es: 'Para unir dos acciones seguidas, pasa el primer verbo a forma て: 乗って、新宿で 降ります.',
+                  es: 'Para unir dos acciones seguidas, pasa el primer verbo a la forma -te: 乗って、新宿で 降ります.',
                 },
               },
             ],
@@ -1352,11 +1352,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'When you get home today, what will you do?',
-              es: 'Hoy cuando regreses a casa, ¿qué vas a hacer?',
+              es: 'Cuando vuelvas a casa hoy, ¿qué vas a hacer?',
             },
             prompt: {
               en: 'Tell Haruka: "After taking a shower, I will eat dinner."',
-              es: 'Cuéntale a Haruka: "Después de bañarme, voy a cenar."',
+              es: 'Cuéntale a Haruka: "Después de ducharme, voy a cenar."',
             },
             tiles: [
               {
@@ -1373,7 +1373,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   romaji: 'abite kara,',
                 },
                 role: 'verb',
-                gloss: { en: 'take shower (abite kara)', es: 'bañarse (abite kara)' },
+                gloss: { en: 'take shower (abite kara)', es: 'ducharse (abite kara)' },
               },
               {
                 id: 'abimasukara',
@@ -1383,7 +1383,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   romaji: 'abimasu kara,',
                 },
                 role: 'verb',
-                gloss: { en: 'take shower (abimasu kara)', es: 'bañarse (abimasu kara)' },
+                gloss: { en: 'take shower (abimasu kara)', es: 'ducharse (abimasu kara)' },
               },
               {
                 id: 'abittekara',
@@ -1393,7 +1393,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   romaji: 'abitte kara,',
                 },
                 role: 'verb',
-                gloss: { en: 'take shower (abitte kara)', es: 'bañarse (abitte kara)' },
+                gloss: { en: 'take shower (abitte kara)', es: 'ducharse (abitte kara)' },
               },
               {
                 id: 'bangohan',
@@ -1420,21 +1420,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'V1(て-form) + から、V2 emphasizes doing V2 right AFTER finishing V1. Remember 浴びます is a Group II verb (drop ます + てから)!',
-              es: 'V1(forma て) + から、V2 enfatiza hacer V2 DESPUÉS de terminar V1. Recuerda que 浴びます es un verbo del Grupo II (quita ます + てから).',
+              es: 'V1 (forma -te) + から、V2 enfatiza hacer V2 DESPUÉS de terminar V1. Recuerda que 浴びます es un verbo del grupo II (quita ます y agrega てから).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'abimasukara',
                 message: {
                   en: '浴びますから means "because I take a shower." For "AFTER taking a shower," attach から to the て-form: 浴びてから!',
-                  es: '浴びますから significa "porque me baño". Para decir "DESPUÉS de bañarme", une から a la forma て: 浴びてから.',
+                  es: '浴びますから significa "porque me ducho". Para decir "DESPUÉS de ducharme", une から a la forma -te: 浴びてから.',
                 },
               },
               {
                 triggerTileId: 'abittekara',
                 message: {
                   en: 'Watch out — 浴びます is a special Group II verb! Drop ます and add てから with no small っ: 浴びてから.',
-                  es: '¡Ojo! 浴びます es un verbo especial del Grupo II: quita ます y agrega てから sin っ: 浴びてから.',
+                  es: '¡Ojo! 浴びます es un verbo especial del grupo II: quita ます y agrega てから sin っ (浴びてから).',
                 },
               },
             ],
@@ -1446,7 +1446,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'How refreshing! Please get plenty of rest.',
-                es: '¡Qué refrescante! Descansa muy bien.',
+                es: '¡Qué refrescante! Que descanses bien.',
               },
             },
           },
@@ -1525,21 +1525,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'To join an い-adjective to another adjective, replace final い with くて: 新しい → 新しくて、きれいです.',
-              es: 'Para unir un adjetivo い con otro adjetivo, reemplaza la い final por くて: 新しい → 新しくて、きれいです.',
+              es: 'Para unir un adjetivo -い con otro adjetivo, reemplaza la い final por くて: 新しい → 新しくて、きれいです.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'atarashiide',
                 message: {
                   en: 'Use で for な-adjectives and nouns, NOT い-adjectives! Drop い and add くて: 新しくて.',
-                  es: 'Usa で para adjetivos な y sustantivos, no para adjetivos い. Quita い y agrega くて: 新しくて.',
+                  es: 'Usa で para adjetivos -な y sustantivos, no para adjetivos -い. Quita い y agrega くて: 新しくて.',
                 },
               },
               {
                 triggerTileId: 'atarashiite',
                 message: {
                   en: 'For い-adjectives, drop the final い and add くて: 新しい → 新しくて!',
-                  es: 'En adjetivos い, quita la い final y agrega くて: 新しい → 新しくて.',
+                  es: 'En los adjetivos -い, quita la い final y agrega くて: 新しい → 新しくて.',
                 },
               },
             ],
@@ -1628,7 +1628,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use N1 は N2 が Adj to highlight a specific attribute of N1 (people, height, hair, food): 東京は 人が 多いです.',
-              es: 'Usa N1 は N2 が Adj para describir un rasgo específico de N1 (gente, estatura, cabello, comida): 東京は 人が 多いです.',
+              es: 'Usa N1 は N2 が Adj para describir un rasgo específico de N1 (gente, estatura, pelo, comida): 東京は 人が 多いです.',
             },
             mistakeHints: [
               {
@@ -1654,7 +1654,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'True! Though there are also lots of delicious restaurants.',
-                es: '¡Es cierto! Aunque también hay muchísimos locales ricos.',
+                es: '¡Es cierto! Aunque también hay muchísimos restaurantes muy ricos.',
               },
             },
           },
@@ -1756,7 +1756,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'You take a bus from here and get off at Daigakumae!',
-                es: '¡Te subes al autobús aquí y te bajas en Daigakumae!',
+                es: '¡Tomas el bus desde aquí y te bajas en Daigakumae!',
               },
             },
           },
@@ -1773,7 +1773,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         tr: {
           en: 'You have train transfers totally down now! Come on, let us head out.',
-          es: '¡Ya dominas los transbordos en tren! Vamos en marcha.',
+          es: '¡Ya dominas los transbordos en tren! Bueno, ¡vamos!',
         },
       },
     },
@@ -1783,11 +1783,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V1(て形)、V2(て形)、V3',
         title: {
           en: 'Listing Actions in Sequence',
-          es: 'Encadenar Acciones en Secuencia',
+          es: 'Encadenar acciones en secuencia',
         },
         explanation: {
           en: 'Connect two or more actions in chronological order by putting all verbs except the last into the て-form. The final verb decides the tense (present/past) of the entire sentence.',
-          es: 'Une dos o más acciones en orden cronológico poniendo todos los verbos menos el último en forma て. El verbo final define el tiempo (presente o pasado) de toda la oración.',
+          es: 'Une dos o más acciones en orden cronológico poniendo todos los verbos menos el último en forma -te. El verbo final define el tiempo (presente o pasado) de toda la oración.',
         },
         example: {
           ruby: '朝[あさ] ジョギングを して、シャワーを 浴[あ]びて、会社[かいしゃ]へ 行[い]きます。',
@@ -1796,7 +1796,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'In the morning I jog, take a shower, and go to the office.',
-          es: 'En la mañana salgo a trotar, me baño y voy a la oficina.',
+          es: 'Por la mañana salgo a correr, me ducho y voy a la oficina.',
         },
       },
       {
@@ -1804,11 +1804,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V1(て形) + から、V2',
         title: {
           en: '"After Doing V1, Do V2"',
-          es: '"Después de Hacer V1, Hacer V2"',
+          es: '"Después de hacer V1, hacer V2"',
         },
         explanation: {
           en: 'Attach から to a て-form verb to emphasize that V2 happens only after V1 is finished. Do not confuse it with V-ますから ("because").',
-          es: 'Agrega から a un verbo en forma て para enfatizar que V2 ocurre justo después de terminar V1. No lo confundas con V-ますから ("porque").',
+          es: 'Agrega から a un verbo en forma -te para enfatizar que V2 ocurre justo después de terminar V1. No lo confundas con V-ますから ("porque").',
         },
         example: {
           ruby: '仕事[しごと]が 終[お]わってから、友[とも]だちと 食事[しょくじ]します。',
@@ -1825,11 +1825,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'い形容詞(くて) ／ な形容詞・N + で',
         title: {
           en: 'Connecting Adjectives & Nouns',
-          es: 'Unir Adjetivos y Sustantivos',
+          es: 'Unir adjetivos y sustantivos',
         },
         explanation: {
           en: 'To join two descriptions in one sentence: い-adjectives change final い → くて (いい → よくて); な-adjectives and nouns simply add で (静かで / 学生で).',
-          es: 'Para unir dos descripciones en una sola oración: los adjetivos い cambian la い final → くて (いい → よくて); los adjetivos な y sustantivos solo agregan で (静かで / 学生で).',
+          es: 'Para unir dos descripciones en una sola oración, los adjetivos -い cambian la い final por くて (いい → よくて), mientras que los adjetivos -な y los sustantivos solo agregan で (静かで / 学生で).',
         },
         example: {
           ruby: 'はるかさんは 若[わか]くて、親切[しんせつ]で、頭[あたま]が いいです。',
@@ -1846,7 +1846,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'N1 は N2 が 形容詞 ／ どうやって',
         title: {
           en: 'Describing Features & Asking "How?"',
-          es: 'Describir Rasgos y Preguntar "¿Cómo?"',
+          es: 'Describir rasgos y preguntar "¿cómo?"',
         },
         explanation: {
           en: 'Use N1 は N2 が Adj to highlight a feature of N1 (東京は 人が 多いです; みかさんは 髪が 長いです). Use どうやって to ask the way or procedure to do something.',
@@ -1859,7 +1859,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Mika has long hair. How do you get to the station?',
-          es: 'Mika tiene el cabello largo. ¿Cómo se llega a la estación?',
+          es: 'Mika tiene el pelo largo. ¿Cómo se llega a la estación?',
         },
       },
     ],
@@ -1867,14 +1867,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v16-1',
         jp: { ruby: '乗[の]ります', kana: 'のります', romaji: 'norimasu', tts: 'のります' },
-        meaning: { en: 'to ride / get on (a train/bus)', es: 'subir a (un tren/autobús)' },
+        meaning: { en: 'to ride / get on (a train/bus)', es: 'subir a (un tren / bus)' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
       {
         id: 'v16-2',
         jp: { ruby: '降[お]ります', kana: 'おります', romaji: 'orimasu', tts: 'おります' },
-        meaning: { en: 'to get off (a train/bus)', es: 'bajar de (un tren/autobús)' },
+        meaning: { en: 'to get off (a train/bus)', es: 'bajar de (un tren / bus)' },
         tag: { en: 'Verb II', es: 'Verbo II' },
         verbGroup: 'II',
       },
@@ -1892,14 +1892,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v16-4',
         jp: { ruby: '浴[あ]びます', kana: 'あびます', romaji: 'abimasu' },
-        meaning: { en: 'to take (a shower)', es: 'bañarse / ducharse' },
+        meaning: { en: 'to take (a shower)', es: 'ducharse / bañarse' },
         tag: { en: 'Verb II', es: 'Verbo II' },
         verbGroup: 'II',
       },
       {
         id: 'v16-5',
         jp: { ruby: '入[い]れます', kana: 'いれます', romaji: 'iremasu' },
-        meaning: { en: 'to put in / insert', es: 'meter / insertar' },
+        meaning: { en: 'to put in / insert', es: 'meter / introducir' },
         tag: { en: 'Verb II', es: 'Verbo II' },
         verbGroup: 'II',
       },
@@ -1964,7 +1964,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 16 Episode Complete!',
-      es: '¡Episodio del Cap. 16 Completado!',
+      es: '¡Episodio del capítulo 16 completado!',
     },
     completeBody: {
       en: 'You connected sequential steps (て / てから), combined adjectives (くて / で), described traits (N1 は N2 が Adj), and asked routes with どうやって at Sakura-machi Station.',
@@ -1980,11 +1980,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     unit: 'u4',
     title: {
       en: 'ない-Form, Obligations & Deadlines',
-      es: 'Forma ない, Obligaciones y Plazos',
+      es: 'Forma -nai, obligaciones y plazos',
     },
     grammarSummary: {
       en: 'Build the ない-form to express "please don\'t" (ないで ください), "must" (なければ なりません), "don\'t have to" (なくても いいです), topic fronting (N は), and deadlines (〜までに).',
-      es: 'Forma el negativo ない para decir "por favor no..." (ないで ください), "tengo que" (なければ なりません), "no hace falta" (なくても いいです), destacar temas con は y fijar plazos con 〜までに.',
+      es: 'Usa la forma -nai para decir "por favor no..." (ないで ください), "tengo que" (なければ なりません) y "no hace falta" (なくても いいです), destacar temas con は y fijar plazos con 〜までに.',
     },
     keyPattern: 'V-ないで ください ・ V-なければ なりません ・ V-なくても いいです',
     sceneTint: 'rain',
@@ -2000,9 +2000,9 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Rainy Office & Deadlines',
-          es: 'Acto 1 · Oficina Bajo la Lluvia y Plazos',
+          es: 'Acto 1 · Oficina bajo la lluvia y plazos',
         },
-        timeOfDay: { en: 'Thursday · 4:15 PM', es: 'Jueves · 4:15 PM' },
+        timeOfDay: { en: 'Thursday · 4:15 PM', es: 'Jueves · 4:15 p. m.' },
         location: { en: 'Marunouchi Office · 2F', es: 'Oficina de Marunouchi · Piso 2' },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-office-rain.jpg',
@@ -2015,16 +2015,16 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         introTranslation: {
           en: 'It is raining outside, isn’t it? Today let us check the important report deadlines — and please do not overwork yourself!',
-          es: 'Está lloviendo afuera, ¿verdad? Hoy revisemos los plazos de los reportes importantes, ¡y por favor no te exijas de más!',
+          es: 'Está lloviendo afuera, ¿verdad? Hoy revisemos los plazos de los informes importantes, ¡y por favor no te exijas de más!',
         },
         stampTitle: {
           en: 'Rainy Office Checklist Stamp',
-          es: 'Sello Lista de Oficina',
+          es: 'Sello: lista de oficina',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Friday Deadline Cleared',
-            es: 'Postal · Plazo del Viernes Listo',
+            es: 'Postal · Plazo del viernes cumplido',
           },
           jp: {
             ruby: 'きょうも 雨[あめ]が 降[ふ]っています。金曜日[きんようび]までに レポートを 出[だ]さなければ なりません。でも、あした 会社[かいしゃ]へ 来[こ]なくても いいです。傘[かさ]を 持[も]って、うちへ 帰[かえ]りました。',
@@ -2035,7 +2035,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           },
           translation: {
             en: 'It is raining today too. I have to hand in the report by Friday. Still, I do not have to come to the office tomorrow. I took my umbrella and headed home.',
-            es: 'Hoy también está lloviendo. Tengo que entregar el reporte a más tardar el viernes. Igual, mañana no hace falta venir a la oficina. Tomé mi paraguas y regresé a casa.',
+            es: 'Hoy también está lloviendo. Tengo que entregar el informe a más tardar el viernes. Igual, mañana no hace falta venir a la oficina. Tomé mi paraguas y volví a casa.',
           },
         },
         hotspots: [
@@ -2056,7 +2056,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'I must hand in the report by Friday.',
-              es: 'Tengo que entregar el reporte a más tardar el viernes.',
+              es: 'Tengo que entregar el informe a más tardar el viernes.',
             },
             grammarTip: {
               en: 'までに marks a deadline ("by [time]"), while まで marks a continuous endpoint ("until [time]").',
@@ -2080,7 +2080,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   id: 'p17-ok',
                   label: {
                     en: 'Report due by Friday; no need to come Saturday',
-                    es: 'Reporte para el viernes; no hace falta venir el sábado',
+                    es: 'Informe para el viernes; no hace falta venir el sábado',
                   },
                   isCorrect: true,
                   feedback: {
@@ -2092,12 +2092,12 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   id: 'p17-no-submit',
                   label: {
                     en: 'Do not submit the report before Friday',
-                    es: 'No entregar el reporte antes del viernes',
+                    es: 'No entregar el informe antes del viernes',
                   },
                   isCorrect: false,
                   feedback: {
                     en: 'Look closely: 出さなければ なりません means "MUST submit" (obligation), not "don’t submit"!',
-                    es: 'Fíjate bien: 出さなければ なりません significa "DEBE entregarse" (obligación), no prohibición.',
+                    es: 'Fíjate bien: 出さなければ なりません significa "HAY QUE entregar" (obligación), no prohibición.',
                   },
                 },
                 {
@@ -2115,7 +2115,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Deadline Master Stamp',
-                es: 'Sello Maestro de Plazos',
+                es: 'Sello: dominio de plazos',
               },
             },
           },
@@ -2123,7 +2123,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             id: 'hs17-2',
             x: 75,
             y: 74,
-            label: { en: 'Desk & Report', es: 'Escritorio y reporte' },
+            label: { en: 'Desk & Report', es: 'Escritorio e informe' },
             word: {
               ruby: '忘[わす]れないで ください',
               kana: 'わすれないで ください',
@@ -2136,11 +2136,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Please do not forget your important key.',
-              es: 'Por favor, no olvides tu llave importante.',
+              es: 'Por favor, no olvides esa llave, que es muy importante.',
             },
             grammarTip: {
               en: '忘れます is Group II, so drop ます and attach ないで ください ("please don’t forget").',
-              es: '忘れます es del Grupo II, así que quitas ます y agregas ないで ください ("por favor no olvides").',
+              es: '忘れます es del grupo II, así que quitas ます y agregas ないで ください ("por favor no olvides").',
             },
           },
           {
@@ -2164,7 +2164,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Group III します verbs become しない → しなくても いいです ("don’t have to do...").',
-              es: 'Los verbos del Grupo III con します pasan a しない → しなくても いいです ("no hace falta hacer...").',
+              es: 'Los verbos del grupo III con します pasan a しない → しなくても いいです ("no hace falta hacer...").',
             },
           },
           {
@@ -2190,7 +2190,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: '持って 行きます (take along) vs. 持って 来ます (bring here). In ない-form: 行きます → 行かない → 行かなければ なりません.',
-              es: '持って 行きます (llevar consigo) frente a 持って 来ます (traer). En forma ない: 行きます → 行かない → 行かなければ なりません.',
+              es: '持って 行きます (llevar consigo) frente a 持って 来ます (traer). En la forma -nai: 行きます → 行かない → 行かなければ なりません.',
             },
           },
         ],
@@ -2207,7 +2207,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Heading home already? It is still raining outside!',
-              es: '¿Ya vas de salida? ¡Todavía está lloviendo afuera!',
+              es: '¿Ya te vas? ¡Todavía sigue lloviendo afuera!',
             },
             prompt: {
               en: 'Remind politely: "Please do not forget your umbrella."',
@@ -2272,7 +2272,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'To politely ask someone NOT to do something, use V(ない-form) + で ください. 忘れます (Group II) → 忘れない + で ください.',
-              es: 'Para pedir amablemente que alguien NO haga algo, usa forma ない + で ください. 忘れます (Grupo II) → 忘れない + で ください.',
+              es: 'Para pedir amablemente que alguien NO haga algo, usa la forma -nai + で ください. 忘れます (grupo II) → 忘れない + で ください.',
             },
             mistakeHints: [
               {
@@ -2286,7 +2286,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'wasuranaide',
                 message: {
                   en: '忘れます is a Group II verb — just drop ます and add ないで: 忘れないで ください!',
-                  es: '忘れます es un verbo del Grupo II: solo quita ます y agrega ないで: 忘れないで ください.',
+                  es: '忘れます es un verbo del grupo II: solo quita ます y agrega ないで (忘れないで ください).',
                 },
               },
             ],
@@ -2299,7 +2299,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, thank you! Close call — it was under the desk.',
-                es: '¡Uy, gracias! Casi lo dejo, estaba debajo del escritorio.',
+                es: '¡Uy, gracias! Casi me lo olvido, estaba debajo del escritorio.',
               },
             },
           },
@@ -2314,11 +2314,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Excuse me, by when do we hand in this report?',
-              es: 'Disculpa, ¿para cuándo hay que entregar este reporte?',
+              es: 'Disculpa, ¿para cuándo hay que entregar este informe?',
             },
             prompt: {
               en: 'Tell Haruka: "We have to hand in the report by Friday."',
-              es: 'Dile a Haruka: "Tenemos que entregar el reporte a más tardar el viernes."',
+              es: 'Dile a Haruka: "Tenemos que entregar el informe a más tardar el viernes."',
             },
             tiles: [
               {
@@ -2347,7 +2347,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 id: 'repooto',
                 jp: { ruby: 'レポートを', kana: 'レポートを', romaji: 'repooto o' },
                 role: 'noun',
-                gloss: { en: 'report (+ o)', es: 'reporte (+ o)' },
+                gloss: { en: 'report (+ o)', es: 'informe (+ o)' },
               },
               {
                 id: 'dasanakereba',
@@ -2391,7 +2391,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use [Time] までに for a deadline ("by Friday") and V(ない-stem) + なければ なりません for obligation ("must"). Group I 出します changes し → さ: 出さない → 出さなければ なりません.',
-              es: 'Usa [Tiempo] までに para plazos límite ("para el viernes") y raíz ない + なければ なりません para obligación ("hay que"). En el Grupo I, 出します cambia し → さ: 出さない → 出さなければ なりません.',
+              es: 'Usa [Tiempo] までに para plazos límite ("para el viernes") y la forma -nai sin la い final + ければ なりません para obligación ("hay que"). En el grupo I, 出します cambia し → さ: 出さない → 出さなければ なりません.',
             },
             mistakeHints: [
               {
@@ -2405,7 +2405,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'dashinakereba',
                 message: {
                   en: '出します is a Group I verb! Shift the い-row sound し to the あ-row sound さ: 出さない → 出さなければ なりません.',
-                  es: '出します es del Grupo I: cambia la sílaba し a la columna あ (さ): 出さない → 出さなければ なりません.',
+                  es: '出します es del grupo I: cambia la sílaba し a la fila あ (さ) para formar 出さない → 出さなければ なりません.',
                 },
               },
             ],
@@ -2509,21 +2509,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Special Group I rule: verbs ending in い before ます change い → わ (NOT あ!) in the ない-form: 払います → 払わない → 払わなければ なりません.',
-              es: 'Regla clave del Grupo I: los verbos terminados en い antes de ます cambian い → わ (¡NO あ!) en la forma ない: 払います → 払わない → 払わなければ なりません.',
+              es: 'Regla clave del grupo I: los verbos terminados en い antes de ます cambian い → わ (¡NO あ!) en la forma -nai (払います → 払わない → 払わなければ なりません).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'haraanakereba',
                 message: {
                   en: 'Watch the い → わ rule! Group I verbs ending in い shift to わ, never あ: 払わない → 払わなければ なりません.',
-                  es: '¡Ojo con la regla い → わ! Los verbos del Grupo I en い cambian a わ, nunca a あ: 払わない → 払わなければ なりません.',
+                  es: '¡Ojo con la regla い → わ! Los verbos del grupo I en い cambian a わ, nunca a あ: 払わない → 払わなければ なりません.',
                 },
               },
               {
                 triggerTileId: 'harainakereba',
                 message: {
                   en: '払います is Group I, so い shifts to わ before ない: 払わなければ なりません!',
-                  es: '払います es del Grupo I, así que い cambia a わ antes de ない: 払わなければ なりません.',
+                  es: '払います es del grupo I, así que い cambia a わ antes de ない: 払わなければ なりません.',
                 },
               },
             ],
@@ -2535,7 +2535,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'A convenience store is fine too! Shall we go together on the way back?',
-                es: '¡También sirve en la tienda de conveniencia! ¿Vamos juntos de regreso?',
+                es: '¡También se puede pagar en una tienda de conveniencia! ¿Vamos juntos a la vuelta?',
               },
             },
           },
@@ -2623,14 +2623,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'V(ない-stem) + なくても いいです means "do not have to." Watch the Group III irregular reading: 来[き]ます → 来[こ]ない → 来[こ]なくても いいです!',
-              es: 'Raíz ない + なくても いいです significa "no hace falta / no tienes que". ¡Ojo con el verbo irregular del Grupo III!: 来[き]ます → 来[こ]ない → 来[こ]なくても いいです.',
+              es: 'La forma -nai sin la い final + くても いいです significa "no hace falta / no tienes que". ¡Ojo con el verbo irregular del grupo III! 来[き]ます → 来[こ]ない → 来[こ]なくても いいです.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kinakutemo',
                 message: {
                   en: 'Careful with the irregular Group III verb! 来[き]ます changes its reading to こ in ない-form: 来[こ]ない → 来[こ]なくても いいです!',
-                  es: '¡Ojo con el verbo irregular del Grupo III! 来[き]ます cambia su lectura a こ en forma ない: 来[こ]ない → 来[こ]なくても いいです.',
+                  es: '¡Ojo con el verbo irregular del grupo III! 来[き]ます cambia su lectura a こ en la forma -nai: 来[こ]ない → 来[こ]なくても いいです.',
                 },
               },
               {
@@ -2730,7 +2730,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'When fronting the direct object as the topic, particle は replaces を: 荷物は ここに 置かないで ください. And Group I 置きます changes き → か (置かない)!',
-              es: 'Al poner el objeto directo al inicio como tema, la partícula は reemplaza a を: 荷物は ここに 置かないで ください. Además, en el Grupo I, 置きます cambia き → か (置かない).',
+              es: 'Al poner el objeto directo al inicio como tema, la partícula は reemplaza a を: 荷物は ここに 置かないで ください. Además, en el grupo I, 置きます cambia き → か (置かない).',
             },
             mistakeHints: [
               {
@@ -2744,7 +2744,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'okinaide',
                 message: {
                   en: '置きます is a Group I verb — shift き to か before ないで: 置かないで ください!',
-                  es: '置きます es del Grupo I: cambia き por か antes de ないで: 置かないで ください.',
+                  es: '置きます es del grupo I: cambia き por か antes de ないで (置かないで ください).',
                 },
               },
             ],
@@ -2756,7 +2756,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, sorry! I will put it up on that shelf over there.',
-                es: '¡Uy, perdón! Lo pongo arriba en aquel estante de allá.',
+                es: '¡Uy, perdón! Lo dejo allá arriba, en ese estante.',
               },
             },
           },
@@ -2774,7 +2774,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         tr: {
           en: 'The report is finished too! Great work today. Please do not forget your umbrella!',
-          es: '¡Ya terminamos también el reporte! Excelente trabajo hoy. ¡Por favor no olvides tu paraguas!',
+          es: '¡Ya terminamos el informe también! Excelente trabajo hoy. ¡Por favor, no olvides tu paraguas!',
         },
       },
     },
@@ -2784,7 +2784,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(ます形) → V(ない形)',
         title: {
           en: 'Building the ない-Form (Groups I, II & III)',
-          es: 'Cómo Formar la Forma ない (Grupos I, II y III)',
+          es: 'Cómo construir la forma -nai (grupos I, II y III)',
         },
         explanation: {
           en: 'Group I: shift the い-row syllable before ます to its あ-row partner + ない (書きます → 書かない, 出します → 出さない); special case い → わ (払います → 払わない). Group II: drop ます + ない (忘れます → 忘れない). Group III: します → しない, 来[き]ます → 来[こ]ない.',
@@ -2806,11 +2806,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(ない形) + で ください',
         title: {
           en: 'Polite Negative Requests ("Please Don’t...")',
-          es: 'Pedidos Negativos Amables ("Por favor no...")',
+          es: 'Pedidos negativos amables ("por favor no...")',
         },
         explanation: {
           en: 'Attach で ください to the ない-form to ask someone politely not to do something. Softer and more everyday than ては いけません.',
-          es: 'Une で ください a la forma ない para pedir con cortesía que alguien no haga algo. Es más suave y cotidiano que ては いけません.',
+          es: 'Une で ください a la forma -nai para pedir con cortesía que alguien no haga algo. Es más suave y cotidiano que ては いけません.',
         },
         example: {
           ruby: '心配[しんぱい]しないで ください。すぐ 戻[もど]ります。',
@@ -2819,7 +2819,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Please do not worry. I will be right back.',
-          es: 'Por favor no te preocupes. Vuelvo enseguida.',
+          es: 'Por favor, no te preocupes. Vuelvo enseguida.',
         },
       },
       {
@@ -2827,11 +2827,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(ない形) + なければ なりません ／ なくても いいです',
         title: {
           en: 'Obligation ("Must") vs. No Obligation ("Don’t Have To")',
-          es: 'Obligación ("Tener que") vs. Sin Obligación ("No hace falta")',
+          es: 'Obligación ("tener que") vs. falta de obligación ("no hace falta")',
         },
         explanation: {
           en: 'Drop the final い of the ない-form and attach ければ なりません for "must / have to" (出さなければ なりません), or attach くても いいです for "don’t have to" (来なくても いいです).',
-          es: 'Quita la い final de la forma ない y agrega ければ なりません para "tener que / deber" (出さなければ なりません), o くても いいです para "no hace falta" (来なくても いいです).',
+          es: 'Quita la い final de la forma -nai y agrega ければ なりません para "tener que / deber" (出さなければ なりません), o くても いいです para "no hace falta" (来なくても いいです).',
         },
         example: {
           ruby: '薬[くすり]を 飲[の]まなければ なりませんが、きょうは 残業[ざんぎょう]しなくても いいです。',
@@ -2841,7 +2841,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I have to take my medicine, but I do not have to work overtime today.',
-          es: 'Tengo que tomar mi medicina, pero hoy no tengo que hacer horas extras.',
+          es: 'Tengo que tomar el medicamento, pero hoy no hace falta hacer horas extras.',
         },
       },
       {
@@ -2849,7 +2849,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'N は 〜 ／ [時間] までに',
         title: {
           en: 'Topic Fronting (を → は) & Deadlines (までに)',
-          es: 'Destacar el Tema (を → は) y Plazos (までに)',
+          es: 'Destacar el tema (を → は) y plazos (までに)',
         },
         explanation: {
           en: 'Bring a direct object to the front as the topic by replacing を with は (荷物は ここに 置かないで ください). Mark a hard deadline with までに (金曜日までに).',
@@ -2891,7 +2891,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v17-4',
         jp: { ruby: '出[だ]します', kana: 'だします', romaji: 'dashimasu' },
-        meaning: { en: 'to hand in / submit', es: 'entregar (un reporte)' },
+        meaning: { en: 'to hand in / submit', es: 'entregar (un informe / trabajo)' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -2912,14 +2912,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v17-7',
         jp: { ruby: '出[で]かけます', kana: 'でかけます', romaji: 'dekakemasu' },
-        meaning: { en: 'to go out', es: 'salir de casa' },
+        meaning: { en: 'to go out', es: 'salir (de casa)' },
         tag: { en: 'Verb II', es: 'Verbo II' },
         verbGroup: 'II',
       },
       {
         id: 'v17-8',
         jp: { ruby: '脱[ぬ]ぎます', kana: 'ぬぎます', romaji: 'nugimasu' },
-        meaning: { en: 'to take off (shoes / clothes)', es: 'quitarse (zapatos / ropa)' },
+        meaning: { en: 'to take off (shoes / clothes)', es: 'sacarse / quitarse (zapatos / ropa)' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -2966,23 +2966,23 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v17-13',
         jp: { ruby: '大丈夫[だいじょうぶ]', kana: 'だいじょうぶ', romaji: 'daijoubu' },
-        meaning: { en: 'all right / fine', es: 'estar bien / sin problema' },
+        meaning: { en: 'all right / fine', es: 'bien / sin problema' },
         tag: { en: 'な-Adj', es: 'Adj-な' },
       },
       {
         id: 'v17-14',
         jp: { ruby: 'レポート', kana: 'レポート', romaji: 'repooto' },
-        meaning: { en: 'report', es: 'reporte / informe' },
+        meaning: { en: 'report', es: 'informe / reporte' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
     ],
     completeTitle: {
       en: 'Chapter 17 Episode Complete!',
-      es: '¡Episodio del Cap. 17 Completado!',
+      es: '¡Episodio del capítulo 17 completado!',
     },
     completeBody: {
       en: 'You mastered the ない-form across all three verb groups, polite negative requests (ないで ください), obligations (なければ なりません), optional tasks (なくても いいです), and までに deadlines.',
-      es: 'Dominaste la forma ない en los tres grupos verbales, pedidos negativos (ないで ください), obligaciones (なければ なりません), tareas opcionales (なくても いいです) y plazos con までに.',
+      es: 'Dominaste la forma -nai en los tres grupos verbales, pedidos negativos (ないで ください), obligaciones (なければ なりません), tareas opcionales (なくても いいです) y plazos con までに.',
     },
   },
 
@@ -2994,7 +2994,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     unit: 'u4',
     title: {
       en: 'Dictionary Form, Abilities & Hobbies',
-      es: 'Forma Diccionario, Habilidades y Pasatiempos',
+      es: 'Forma diccionario, habilidades y pasatiempos',
     },
     grammarSummary: {
       en: 'Use the dictionary form to express abilities (V ことが できます / N が できます), share hobbies (趣味は V ことです), sequence time with まえに, and add nuance with なかなか and ぜひ.',
@@ -3014,10 +3014,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Golden Afternoon in a Tokyo Apartment',
-          es: 'Acto 1 · Tarde Dorada en el Departamento de Tokio',
+          es: 'Acto 1 · Tarde dorada en el departamento de Tokio',
         },
-        timeOfDay: { en: 'Sunday · 4:30 PM', es: 'Domingo · 4:30 PM' },
-        location: { en: 'Tatami Apartment · Tokyo', es: 'Departamento con Tatami · Tokio' },
+        timeOfDay: { en: 'Sunday · 4:30 PM', es: 'Domingo · 4:30 p. m.' },
+        location: { en: 'Tatami Apartment · Tokyo', es: 'Departamento con tatami · Tokio' },
         characterId: 'kenji',
         backgroundUrl: '/art/scene-apartment.jpg',
         introLine: {
@@ -3028,16 +3028,16 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Whoa, what a cozy room! You have lots of books and diaries here. By all means, tell me about your hobbies!',
-          es: '¡Guau, qué cuarto tan acogedor! Tienes muchos libros y diarios. ¡Por favor cuéntame sobre tus pasatiempos!',
+          es: '¡Qué cuarto tan acogedor! Tienes muchísimos libros y diarios. ¡Por favor, cuéntame cuáles son tus pasatiempos!',
         },
         stampTitle: {
           en: 'Tokyo Tatami Room Stamp',
-          es: 'Sello Cuarto de Tatami',
+          es: 'Sello: cuarto de tatami',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Hobbies & Evening Tea',
-            es: 'Postal · Pasatiempos y Té de la Tarde',
+            es: 'Postal · Pasatiempos y té de la tarde',
           },
           jp: {
             ruby: 'きょう けんじさんが わたしの アパートへ 来[き]ました。わたしの 趣味[しゅみ]は 写真[しゃしん]を 撮[と]る ことです。少[すこ]し 漢字[かんじ]を 読[よ]む ことが できます。寝[ね]る まえに、毎日[まいにち] 日記[にっき]を 書[か]きます。今度[こんど] ぜひ けんじさんの カフェへ 行[い]きたいです。',
@@ -3073,7 +3073,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: '集めます (Group II) becomes Dictionary Form 集める before ことです to turn the verb into a hobby noun phrase.',
-              es: '集めます (Grupo II) pasa a forma diccionario 集める antes de ことです para expresar el pasatiempo como sustantivo.',
+              es: '集めます (grupo II) pasa a forma diccionario (集める) antes de ことです para expresar el pasatiempo como sustantivo.',
             },
           },
           {
@@ -3121,7 +3121,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Group III します verbs become する in Dictionary Form: 予約します → 予約する ことが できます.',
-              es: 'Los verbos del Grupo III con します pasan a する en forma diccionario: 予約します → 予約する ことが できます.',
+              es: 'Los verbos del grupo III con します pasan a する en forma diccionario: 予約します → 予約する ことが できます.',
             },
             puzzle: {
               type: 'clue',
@@ -3150,14 +3150,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Bravo! 弾きます (Group I, き → く) becomes 弾く right before ことが できます!',
-                    es: '¡Bravo! 弾きます (Grupo I, き → く) cambia a 弾く justo antes de ことが できます.',
+                    es: '¡Bravo! 弾きます (grupo I, き → く) cambia a 弾く justo antes de ことが できます.',
                   },
                 },
                 {
                   id: 'p18-masu',
                   label: {
                     en: 'Keep ます-form 弾きます',
-                    es: 'Dejar forma ます 弾きます',
+                    es: 'Dejar la forma -masu 弾きます',
                   },
                   jp: {
                     ruby: 'ピアノを 弾[ひ]きます ことが できます。',
@@ -3175,7 +3175,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   id: 'p18-te',
                   label: {
                     en: 'Use て-form 弾いて',
-                    es: 'Usar forma て 弾いて',
+                    es: 'Usar la forma -te 弾いて',
                   },
                   jp: {
                     ruby: 'ピアノを 弾[ひ]いて ことが できます。',
@@ -3186,13 +3186,13 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'ことが できます takes the Dictionary Form (弾く), not the て-form (弾いて)!',
-                    es: 'ことが できます lleva la forma diccionario (弾く), no la forma て (弾いて).',
+                    es: 'ことが できます lleva la forma diccionario (弾く), no la forma -te (弾いて).',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Dictionary Form Stamp',
-                es: 'Sello Forma Diccionario',
+                es: 'Sello: forma diccionario',
               },
             },
           },
@@ -3294,7 +3294,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Express ability with V(Dictionary Form) + ことが できます. Group I 読みます shifts み → む: 読む ことが できます.',
-              es: 'Expresa habilidad con V(forma diccionario) + ことが できます. En el Grupo I, 読みます cambia み → む: 読む ことが できます.',
+              es: 'Expresa habilidad con V (forma diccionario) + ことが できます. En el grupo I, 読みます cambia み → む: 読む ことが できます.',
             },
             mistakeHints: [
               {
@@ -3308,7 +3308,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'yonde',
                 message: {
                   en: 'Use the Dictionary Form (読む), not the て-form (読んで), before ことが できます!',
-                  es: 'Usa la forma diccionario (読む), no la forma て (読んで), antes de ことが できます.',
+                  es: 'Usa la forma diccionario (読む), no la forma -te (読んで), antes de ことが できます.',
                 },
               },
             ],
@@ -3352,7 +3352,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 id: 'unten',
                 jp: { ruby: '運転[うんてん]', kana: 'うんてん', romaji: 'unten' },
                 role: 'noun',
-                gloss: { en: 'driving', es: 'manejo / conducción' },
+                gloss: { en: 'driving', es: 'manejar / manejo' },
               },
               {
                 id: 'ga',
@@ -3413,7 +3413,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, awesome! By all means, let us go for a drive next time!',
-                es: '¡Oh, genial! ¡Sin falta salgamos a pasear en auto pronto!',
+                es: '¡Qué genial! ¡La próxima salgamos a pasear en auto sin falta!',
               },
             },
           },
@@ -3430,7 +3430,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'You have so many lovely photos on the shelf! What is your hobby?',
-              es: '¡Tienes tantas fotos bonitas en el estante! ¿Cuál es tu pasatiempo?',
+              es: '¡Tienes tantas fotos lindas en el estante! ¿Cuál es tu pasatiempo?',
             },
             prompt: {
               en: 'Tell Kenji: "My hobby is taking photos."',
@@ -3495,21 +3495,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Describe a hobby with an action using 趣味は + V(Dictionary Form) + ことです: 撮ります → 撮る ことです.',
-              es: 'Describe un pasatiempo con un verbo usando 趣味は + V(forma diccionario) + ことです: 撮ります → 撮る ことです.',
+              es: 'Describe un pasatiempo con un verbo usando 趣味は + V (forma diccionario) + ことです: 撮ります → 撮る ことです.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'torimasu',
                 message: {
                   en: 'Before ことです, convert 撮ります (Group I, り → る) into Dictionary Form: 撮る ことです!',
-                  es: 'Antes de ことです, cambia 撮ります (Grupo I, り → る) a forma diccionario: 撮る ことです.',
+                  es: 'Antes de ことです, cambia 撮ります (grupo I, り → る) a forma diccionario: 撮る ことです.',
                 },
               },
               {
                 triggerTileId: 'desu',
                 message: {
                   en: 'You cannot attach です directly to a verb! Use ことです to turn 写真を撮る into a noun phrase: 撮る ことです.',
-                  es: 'No puedes poner です directo después de un verbo: agrega ことです para sustantivarlo: 撮る ことです.',
+                  es: 'No puedes poner です directamente después de un verbo; agrega ことです para sustantivarlo (撮る ことです).',
                 },
               },
             ],
@@ -3521,7 +3521,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'What a great hobby! You and Mika have a lot to talk about.',
-                es: '¡Qué gran pasatiempo! Seguro que tú y Mika tienen mucho de qué hablar.',
+                es: '¡Qué lindo pasatiempo! Seguro que con Mika tienen mucho de qué hablar.',
               },
             },
           },
@@ -3537,11 +3537,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'There is a notebook on the table. When do you write your diary each day?',
-              es: 'Hay un cuaderno en la mesa. ¿Cuándo escribes tu diario cada día?',
+              es: 'Hay un cuaderno sobre la mesa. ¿Cuándo escribes en tu diario todos los días?',
             },
             prompt: {
               en: 'Answer Kenji: "Before going to bed, I write my diary."',
-              es: 'Respóndele a Kenji: "Antes de dormir, escribo mi diario."',
+              es: 'Respóndele a Kenji: "Antes de acostarme, escribo en mi diario."',
             },
             tiles: [
               {
@@ -3595,21 +3595,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'To say "before doing V," attach まえに directly to the Dictionary Form (with NO の): 寝ます (Group II) → 寝る まえに. (Use の まえに only after nouns like 食事の まえに!)',
-              es: 'Para decir "antes de hacer V", une まえに directamente a la forma diccionario (SIN の): 寝ます (Grupo II) → 寝る まえに. (Usa の まえに solo después de sustantivos, como 食事の まえに).',
+              es: 'Para decir "antes de hacer V", une まえに directamente a la forma diccionario (SIN の): 寝ます (grupo II) → 寝る まえに. (Usa の まえに solo después de sustantivos, como 食事の まえに).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'nemasu',
                 message: {
                   en: 'Before まえに, switch the verb to Dictionary Form: 寝ます (Group II) → 寝る まえに!',
-                  es: 'Antes de まえに, cambia el verbo a forma diccionario: 寝ます (Grupo II) → 寝る まえに.',
+                  es: 'Antes de まえに, cambia el verbo a forma diccionario: 寝ます (grupo II) → 寝る まえに.',
                 },
               },
               {
                 triggerTileId: 'nete',
                 message: {
                   en: 'て-form goes with から ("after"), while まえに ("before") takes Dictionary Form: 寝る まえに!',
-                  es: 'La forma て va con から ("después"), pero まえに ("antes") usa forma diccionario: 寝る まえに.',
+                  es: 'La forma -te va con から ("después"), pero まえに ("antes") usa la forma diccionario: 寝る まえに.',
                 },
               },
               {
@@ -3650,7 +3650,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer honestly using なかなか: "I cannot easily memorize kanji."',
-              es: 'Responde con sinceridad usando なかなか: "Me cuesta memorizar los kanji (no puedo memorizarlos fácilmente)."',
+              es: 'Responde con sinceridad usando なかなか: "Me cuesta memorizar los kanji (no logro memorizarlos fácilmente)."',
             },
             tiles: [
               {
@@ -3707,7 +3707,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'なかなか + negative verb expresses "not easily / not as quickly as hoped." Pair it with ことが できません and Dictionary Form 覚える (Group II)!',
-              es: 'なかなか + verbo negativo expresa que algo "no se logra fácilmente / cuesta trabajo". Combínalo con ことが できません y la forma diccionario 覚える (Grupo II).',
+              es: 'なかなか + verbo negativo expresa que algo "no se logra fácilmente / cuesta". Combínalo con ことが できません y la forma diccionario 覚える (grupo II).',
             },
             mistakeHints: [
               {
@@ -3721,7 +3721,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'oboemasu',
                 message: {
                   en: '覚えます (Group II) must switch to Dictionary Form 覚える before ことが できません!',
-                  es: '覚えます (Grupo II) debe pasar a forma diccionario 覚える antes de ことが できません.',
+                  es: '覚えます (grupo II) debe pasar a forma diccionario (覚える) antes de ことが できません.',
                 },
               },
             ],
@@ -3762,7 +3762,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(ます形) → V(辞書形)',
         title: {
           en: 'Building the Dictionary Form (Groups I, II & III)',
-          es: 'Cómo Formar la Forma Diccionario (Grupos I, II y III)',
+          es: 'Cómo construir la forma diccionario (grupos I, II y III)',
         },
         explanation: {
           en: 'Group I: shift the い-row syllable before ます to its う-row partner (読みます → 読む, 弾きます → 弾く, 撮ります → 撮る). Group II: drop ます + る (覚えます → 覚える, 寝ます → 寝る). Group III: します → する, 来[き]ます → 来[く]る.',
@@ -3784,7 +3784,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(辞書形) ことが できます ／ N が できます',
         title: {
           en: 'Expressing Ability & Possibility ("Can Do")',
-          es: 'Expresar Habilidad y Posibilidad ("Poder / Saber hacer")',
+          es: 'Expresar habilidad y posibilidad ("poder / saber hacer")',
         },
         explanation: {
           en: 'Nominalize a verb with ことが to express skill or possibility (漢字を 読む ことが できます). When using an activity noun directly (運転, 料理, ピアノ), skip こと and say N が できます.',
@@ -3806,11 +3806,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: '趣味は V(辞書形) ことです',
         title: {
           en: 'Talking About Your Hobbies',
-          es: 'Hablar de tus Pasatiempos',
+          es: 'Hablar de tus pasatiempos',
         },
         explanation: {
           en: 'Share an active hobby with 趣味は + V(Dictionary Form) + ことです ("My hobby is doing..."). For a single noun hobby, simply say 趣味は 映画です.',
-          es: 'Comparte un pasatiempo con verbo usando 趣味は + V(forma diccionario) + ことです ("Mi pasatiempo es..."). Si es un solo sustantivo, basta con decir 趣味は 映画です.',
+          es: 'Comparte un pasatiempo con verbo usando 趣味は + V (forma diccionario) + ことです ("Mi pasatiempo es..."). Si es un solo sustantivo, basta con decir 趣味は 映画です.',
         },
         example: {
           ruby: 'わたしの 趣味[しゅみ]は 古[ふる]い カメラを 集[あつ]める ことです。',
@@ -3827,7 +3827,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(辞書形) ／ N の ／ 期間 + まえに ・ なかなか ・ ぜひ',
         title: {
           en: '"Before / Ago" (まえに) & Nuance Adverbs',
-          es: '"Antes / Hace" (まえに) y Adverbios Clave',
+          es: '"Antes / hace" (まえに) y adverbios clave',
         },
         explanation: {
           en: 'Use まえに after a Dictionary Form verb (寝る まえに), after N + の (食事の まえに), or directly after a duration with NO の (1年まえに). Pair なかなか with a negative ("not easily"), and use ぜひ ("by all means") with desires or invitations.',
@@ -3841,7 +3841,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I wash my hands before meals. By all means, please come again!',
-          es: 'Me lavo las manos antes de comer. ¡Por favor vuelve sin falta!',
+          es: 'Me lavo las manos antes de comer. ¡Por favor, vuelve sin falta!',
         },
       },
     ],
@@ -3949,11 +3949,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 18 Episode Complete!',
-      es: '¡Episodio del Cap. 18 Completado!',
+      es: '¡Episodio del capítulo 18 completado!',
     },
     completeBody: {
       en: 'You practiced the Dictionary Form to express abilities (ことが できます / N が できます), talk about hobbies (趣味は〜ことです), place events with まえに, and nuance sentences with なかなか and ぜひ.',
-      es: 'Practicaste la forma diccionario para expresar habilidades (ことが できます / N が できます), contar pasatiempos (趣味は〜ことです), ubicar momentos con まえに y matizar con なかなか y ぜひ.',
+      es: 'Practicaste la forma diccionario para expresar habilidades (ことが できます / N が できます), contar pasatiempos (趣味は〜ことです), ordenar momentos con まえに y matizar con なかなか y ぜひ.',
     },
   },
 
@@ -3965,11 +3965,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     unit: 'u4',
     title: {
       en: 'た-Form, Experiences & Changes',
-      es: 'Forma た, Experiencias y Cambios',
+      es: 'Forma -ta, experiencias y cambios',
     },
     grammarSummary: {
       en: 'Use the た-form to share past experiences (V-た ことが あります), list example activities (V-たり、V-たり します), and describe changes over time (い-Adj く / な-Adj に / N に なります).',
-      es: 'Usa la forma た para contar experiencias (V-た ことが あります), dar ejemplos de actividades (V-たり、V-たり します) y describir cambios (い-Adj く / な-Adj に / N に なります).',
+      es: 'Usa la forma -ta para contar experiencias pasadas (V-た ことが あります), dar ejemplos de actividades (V-たり、V-たり します) y describir cambios (adjetivos -い con く / adjetivos -な y sustantivos con に + なります).',
     },
     keyPattern: 'V-た ことが あります ・ V-たり、V-たり します ・ 〜なります',
     sceneTint: 'golden',
@@ -3985,10 +3985,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Autumn Memories in Kyoto',
-          es: 'Acto 1 · Recuerdos de Otoño en Kioto',
+          es: 'Acto 1 · Recuerdos de otoño en Kioto',
         },
-        timeOfDay: { en: 'Sunday · 3:30 PM', es: 'Domingo · 3:30 PM' },
-        location: { en: 'Autumn Temple Garden · Kyoto', es: 'Jardín de Otoño · Kioto' },
+        timeOfDay: { en: 'Sunday · 3:30 PM', es: 'Domingo · 3:30 p. m.' },
+        location: { en: 'Autumn Temple Garden · Kyoto', es: 'Jardín de otoño · Kioto' },
         characterId: 'mika',
         backgroundUrl: '/art/scene-kyoto-temple.jpg',
         introLine: {
@@ -3999,16 +3999,16 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Autumn has arrived! Kyoto’s maple leaves are gorgeous. Today let us chat about travel memories and weekends!',
-          es: '¡Ya llegó el otoño! Las hojas de arce en Kioto están preciosas. ¡Hoy platiquemos sobre recuerdos de viajes y fines de semana!',
+          es: '¡Ya llegó el otoño! Las hojas de arce en Kioto están preciosas. ¡Hoy hablemos sobre recuerdos de viajes y fines de semana!',
         },
         stampTitle: {
           en: 'Autumn Maple Memories Stamp',
-          es: 'Sello Recuerdos de Otoño',
+          es: 'Sello: recuerdos de otoño',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Cool Autumn in Kyoto',
-            es: 'Postal · Otoño Fresco en Kioto',
+            es: 'Postal · Otoño fresco en Kioto',
           },
           jp: {
             ruby: 'もう 秋[あき]に なりました。だんだん 涼[すず]しく なりましたね。わたしは 一度[いちど] 富士山[ふじさん]に 登[のぼ]った ことが あります。京都[きょうと]では 散歩[さんぽ]したり、写真[しゃしん]を 撮[と]ったり しました。とても 元気[げんき]に なりました。',
@@ -4019,7 +4019,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           },
           translation: {
             en: 'Autumn has already arrived, and it has gradually become cool. I have climbed Mt. Fuji once. In Kyoto, I did things like take walks and take photos. I feel completely refreshed and energetic!',
-            es: 'Ya llegó el otoño y poco a poco empezó a refrescar. Una vez subí al Monte Fuji. En Kioto estuve paseando, sacando fotos y disfrutando. ¡Me siento con muchísima energía!',
+            es: 'Ya llegó el otoño y poco a poco empezó a refrescar. Una vez subí al monte Fuji. En Kioto estuve paseando, sacando fotos y disfrutando. ¡Me siento con muchísima energía!',
           },
         },
         hotspots: [
@@ -4040,11 +4040,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Autumn has arrived. It has gradually become cool, hasn’t it?',
-              es: 'Llegó el otoño. Poco a poco se ha puesto fresco, ¿verdad?',
+              es: 'Llegó el otoño. Poco a poco se fue poniendo fresco, ¿verdad?',
             },
             grammarTip: {
               en: 'Nouns take に なります (秋に なりました), while い-adjectives change い → く + なります (涼しく なりました)!',
-              es: 'Los sustantivos llevan に なります (秋に なりました), mientras que los adjetivos い cambian い → く + なります (涼しく なりました).',
+              es: 'Los sustantivos llevan に なります (秋に なりました), mientras que los adjetivos -い cambian い → く + なります (涼しく なりました).',
             },
           },
           {
@@ -4065,11 +4065,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'I have climbed Mt. Fuji once.',
-              es: 'He subido al Monte Fuji una vez.',
+              es: 'He subido al monte Fuji una vez.',
             },
             grammarTip: {
               en: 'The た-form follows the exact same sound-change rules as the て-form (just swap て→た / で→だ): 登って → 登った!',
-              es: 'La forma た sigue exactamente las mismas reglas fonéticas que la forma て (solo cambia て→た y で→だ): 登って → 登った.',
+              es: 'La forma -ta sigue exactamente las mismas reglas fonéticas que la forma -te (solo cambia て→た y で→だ): 登って → 登った.',
             },
             puzzle: {
               type: 'clue',
@@ -4088,7 +4088,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   id: 'p19-ok',
                   label: {
                     en: 'Use た-form 泊まった',
-                    es: 'Usar forma た 泊まった',
+                    es: 'Usar la forma -ta 泊まった',
                   },
                   jp: {
                     ruby: '日本[にほん]の 旅館[りょかん]に 泊[と]まった ことが あります。',
@@ -4099,14 +4099,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Spot on! 泊まります (Group I, り → った) → 泊まった ことが あります!',
-                    es: '¡Exacto! 泊まります (Grupo I, り → った) → 泊まった ことが あります.',
+                    es: '¡Exacto! 泊まります (grupo I, り → った) → 泊まった ことが あります.',
                   },
                 },
                 {
                   id: 'p19-dict',
                   label: {
                     en: 'Use Dictionary Form 泊まる',
-                    es: 'Usar forma diccionario 泊まる',
+                    es: 'Usar la forma diccionario 泊まる',
                   },
                   jp: {
                     ruby: '日本[にほん]の 旅館[りょかん]に 泊[と]まる ことが あります。',
@@ -4117,7 +4117,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Dictionary Form + ことが あります means "sometimes do," NOT "have done"! Use た-form: 泊まった ことが あります.',
-                    es: 'Forma diccionario + ことが あります significa "a veces ocurre", no experiencia pasada. Usa forma た: 泊まった ことが あります.',
+                    es: 'La forma diccionario + ことが あります significa "a veces ocurre", no experiencia pasada. Usa la forma -ta: 泊まった ことが あります.',
                   },
                 },
                 {
@@ -4135,13 +4135,13 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Remember the Group I い・ち・り → った rule! 泊まります → 泊まった ことが あります.',
-                    es: 'Recuerda la regla del Grupo I い・ち・り → った: 泊まります → 泊まった ことが あります.',
+                    es: 'Recuerda la regla del grupo I い・ち・り → った: 泊まります → 泊まった ことが あります.',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Travel Memories Stamp',
-                es: 'Sello Recuerdos de Viaje',
+                es: 'Sello: recuerdos de viaje',
               },
             },
           },
@@ -4166,7 +4166,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Build たり by simply adding り to the た-form (した → したり, 撮った → 撮ったり), and ALWAYS end the sentence with します / しました!',
-              es: 'Forma たり agregando simplemente り a la forma た (した → したり, 撮った → 撮ったり), ¡y SIEMPRE cierra la oración con します o しました!',
+              es: 'Construye la forma -tari agregando simplemente り a la forma -ta (した → したり, 撮った → 撮ったり), ¡y SIEMPRE cierra la oración con します o しました!',
             },
           },
           {
@@ -4190,7 +4190,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarTip: {
               en: 'な-adjectives (静か, きれい, 元気) take に before なります: 静かに なります.',
-              es: 'Los adjetivos な (静か, きれい, 元気) llevan に antes de なります: 静かに なります.',
+              es: 'Los adjetivos -な (静か, きれい, 元気) llevan に antes de なります: 静かに なります.',
             },
           },
         ],
@@ -4211,14 +4211,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             prompt: {
               en: 'Share your experience with Mika: "I have climbed Mt. Fuji."',
-              es: 'Comparte tu experiencia con Mika: "He subido al Monte Fuji."',
+              es: 'Comparte tu experiencia con Mika: "He subido al monte Fuji."',
             },
             tiles: [
               {
                 id: 'fujisan',
                 jp: { ruby: '富士山[ふじさん]', kana: 'ふじさん', romaji: 'Fujisan' },
                 role: 'noun',
-                gloss: { en: 'Mt. Fuji', es: 'Monte Fuji' },
+                gloss: { en: 'Mt. Fuji', es: 'monte Fuji' },
               },
               {
                 id: 'ni',
@@ -4260,7 +4260,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 id: 'arimasu',
                 jp: { ruby: 'あります', kana: 'あります', romaji: 'arimasu' },
                 role: 'desire',
-                gloss: { en: 'have (experience)', es: 'tener (experiencia)' },
+                gloss: { en: 'have (experience)', es: 'haber / tener (experiencia)' },
               },
             ],
             acceptedTileSequences: [['fujisan', 'ni', 'nobotta', 'kotoga', 'arimasu']],
@@ -4271,21 +4271,21 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use V(た-form) + ことが あります to talk about life experiences ("have done"). 登ります (Group I, り → った) marks the mountain with に: 富士山に 登った ことが あります.',
-              es: 'Usa V(forma た) + ことが あります para contar experiencias ("he hecho"). 登ります (Grupo I, り → った) marca la montaña con に: 富士山に 登った ことが あります.',
+              es: 'Usa V (forma -ta) + ことが あります para contar experiencias pasadas ("he hecho"). 登ります (grupo I, り → った) marca la montaña con に: 富士山に 登った ことが あります.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'noboru',
                 message: {
                   en: 'For past experiences ("have climbed"), use the た-form (登った), not the Dictionary Form (登る)!',
-                  es: 'Para experiencias pasadas ("he subido"), usa la forma た (登った), no la forma diccionario (登る).',
+                  es: 'Para experiencias pasadas ("he subido"), usa la forma -ta (登った), no la forma diccionario (登る).',
                 },
               },
               {
                 triggerTileId: 'noborita',
                 message: {
                   en: '登ります is Group I ending in り, so り changes to った (just like て-form 登って → 登った)!',
-                  es: '登ります es del Grupo I terminado en り, así que り cambia a った (igual que en forma て: 登って → 登った).',
+                  es: '登ります es del grupo I terminado en り, así que り cambia a った (igual que en la forma -te: 登って → 登った).',
                 },
               },
               {
@@ -4304,7 +4304,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'Whoa, amazing! Was it really beautiful at the top of the mountain?',
-                es: '¡Guau, qué increíble! ¿Estuvo muy hermoso en la cima de la montaña?',
+                es: '¡Qué increíble! ¿Era muy linda la cima de la montaña?',
               },
             },
           },
@@ -4384,14 +4384,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Say "have never done" with V(た-form) + ことが ありません. Adding 一度も ("not even once") emphasizes zero times and always pairs with negative ありません.',
-              es: 'Para decir "nunca he hecho", usa V(forma た) + ことが ありません. Sumar 一度も ("ni una sola vez") enfatiza que jamás pasó y siempre va con ありません.',
+              es: 'Para decir "nunca he hecho", usa V (forma -ta) + ことが ありません. Agregar 一度も ("ni una sola vez") enfatiza que nunca ocurrió y siempre va con ありません.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'mimashita',
                 message: {
                   en: 'Use the plain た-form (見た), never polite ました, right before ことが ありません!',
-                  es: 'Usa la forma た simple (見た), nunca la forma cortés ました, justo antes de ことが ありません.',
+                  es: 'Usa la forma -ta (見た), nunca la forma cortés ました, justo antes de ことが ありません.',
                 },
               },
               {
@@ -4426,7 +4426,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'What do you usually do on Sundays?',
-              es: '¿Qué sueles hacer los domingos?',
+              es: '¿Qué haces normalmente los domingos?',
             },
             prompt: {
               en: 'Give example activities: "On Sundays, I do things like take walks and take photos."',
@@ -4509,14 +4509,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 triggerTileId: 'desu',
                 message: {
                   en: 'Classic Ch. 19 trap! 〜たり、〜たり ALWAYS ends with します (or しました), never です!',
-                  es: '¡Clásica trampa del Cap. 19! 〜たり、〜たり SIEMPRE termina en します (o しました), nunca en です.',
+                  es: '¡Clásica trampa del capítulo 19! 〜たり、〜たり SIEMPRE termina en します (o しました), nunca en です.',
                 },
               },
               {
                 triggerTileId: 'sanposhite',
                 message: {
                   en: 'To list example activities ("do things like..."), put BOTH verbs in たり-form: 散歩したり、写真を撮ったり します!',
-                  es: 'Para dar ejemplos de actividades ("hacer cosas como..."), pon AMBOS verbos en forma たり: 散歩したり、写真を撮ったり します.',
+                  es: 'Para dar ejemplos de actividades ("hacer cosas como..."), pon AMBOS verbos en forma -tari: 散歩したり、写真を撮ったり します.',
                 },
               },
             ],
@@ -4529,7 +4529,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'What a lovely Sunday! I often walk in the park too.',
-                es: '¡Qué lindo domingo! Yo también suelo salir a caminar por el parque.',
+                es: '¡Qué lindo domingo! Yo también salgo seguido a caminar por el parque.',
               },
             },
           },
@@ -4549,7 +4549,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             prompt: {
               en: 'Describe the seasonal shift: "It has gradually become cool."',
-              es: 'Describe el cambio de estación: "Poco a poco se ha puesto fresco."',
+              es: 'Describe el cambio de estación: "Poco a poco se puso fresco."',
             },
             tiles: [
               {
@@ -4597,14 +4597,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'With an い-adjective, replace the final い with く before なります ("become"): 涼しい → 涼しく なりました.',
-              es: 'Con un adjetivo い, cambia la い final por く antes de なります ("volverse / ponerse"): 涼しい → 涼しく なりました.',
+              es: 'Con un adjetivo -い, cambia la い final por く antes de なります ("volverse / ponerse"): 涼しい → 涼しく なりました.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'suzushini',
                 message: {
                   en: '涼しい is an い-adjective, so change final い to く (never に): 涼しく なりました!',
-                  es: '涼しい es un adjetivo い, así que cambia la い final por く (nunca に): 涼しく なりました.',
+                  es: '涼しい es un adjetivo -い, así que cambia la い final por く (nunca に): 涼しく なりました.',
                 },
               },
               {
@@ -4646,11 +4646,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'You were sick last week, weren’t you? Are you feeling okay now?',
-              es: 'Estuviste enfermo la semana pasada, ¿verdad? ¿Ya te sientes bien?',
+              es: 'Estuviste enfermo/a la semana pasada, ¿verdad? ¿Ya te sientes bien?',
             },
             prompt: {
               en: 'Reassure Mika warmly: "Yes, I have already become healthy (recovered)!"',
-              es: 'Tranquiliza a Mika con calidez: "¡Sí, ya me recuperé (ya estoy sano)!"',
+              es: 'Tranquiliza a Mika con calidez: "¡Sí, ya me recuperé (ya estoy bien)!"',
             },
             tiles: [
               {
@@ -4669,25 +4669,25 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 id: 'genkini',
                 jp: { ruby: '元気[げんき]に', kana: 'げんきに', romaji: 'genki ni' },
                 role: 'adj',
-                gloss: { en: 'healthy (genki ni)', es: 'sano/con energía (genki ni)' },
+                gloss: { en: 'healthy (genki ni)', es: 'bien / con energía (genki ni)' },
               },
               {
                 id: 'genkiku',
                 jp: { ruby: '元気[げんき]く', kana: 'げんきく', romaji: 'genkiku' },
                 role: 'adj',
-                gloss: { en: 'healthy (genkiku)', es: 'sano/con energía (genkiku)' },
+                gloss: { en: 'healthy (genkiku)', es: 'bien / con energía (genkiku)' },
               },
               {
                 id: 'genkina',
                 jp: { ruby: '元気[げんき]な', kana: 'げんきな', romaji: 'genki na' },
                 role: 'adj',
-                gloss: { en: 'healthy (genki na)', es: 'sano/con energía (genki na)' },
+                gloss: { en: 'healthy (genki na)', es: 'bien / con energía (genki na)' },
               },
               {
                 id: 'narimashita',
                 jp: { ruby: 'なりました', kana: 'なりました', romaji: 'narimashita' },
                 role: 'verb',
-                gloss: { en: 'became', es: 'me puse / volví' },
+                gloss: { en: 'became', es: 'me puse / me volví' },
               },
             ],
             acceptedTileSequences: [['hai', 'mou', 'genkini', 'narimashita']],
@@ -4698,14 +4698,14 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             },
             grammarNote: {
               en: 'With な-adjectives (元気, 静か, 上手) and nouns (秋, 医者), attach に before なります: 元気に なりました!',
-              es: 'Con adjetivos な (元気, 静か, 上手) y sustantivos (秋, 医者), agrega に antes de なります: 元気に なりました.',
+              es: 'Con adjetivos -な (元気, 静か, 上手) y sustantivos (秋, 医者), agrega に antes de なります: 元気に なりました.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'genkiku',
                 message: {
                   en: '元気 is a な-adjective (not an い-adjective), so it takes に before なります: 元気に なりました!',
-                  es: '元気 es un adjetivo な (no un adjetivo い), así que lleva に antes de なります: 元気に なりました.',
+                  es: '元気 es un adjetivo -な (no un adjetivo -い), así que lleva に antes de なります: 元気に なりました.',
                 },
               },
               {
@@ -4725,7 +4725,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               },
               translation: {
                 en: 'I am so glad! Let us drink delicious tea in Kyoto next.',
-                es: '¡Qué buena noticia! Vamos ahora a tomar un té riquísimo aquí en Kioto.',
+                es: '¡Qué alegría! Vamos ahora a tomar un té riquísimo aquí en Kioto.',
               },
             },
           },
@@ -4743,7 +4743,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         tr: {
           en: 'Autumn in Kyoto was truly wonderful! Let us visit many more places together.',
-          es: '¡El otoño en Kioto estuvo increíble! Visitemos muchos más lugares juntos.',
+          es: '¡El otoño en Kioto estuvo hermoso! Recorramos muchos lugares más juntos.',
         },
       },
     },
@@ -4753,11 +4753,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(ます形) → V(た形)',
         title: {
           en: 'Building the た-Form (Mirrors the て-Form!)',
-          es: 'Cómo Formar la Forma た (¡Igual que la Forma て!)',
+          es: 'Cómo construir la forma -ta (¡igual que la forma -te!)',
         },
         explanation: {
           en: 'The た-form uses the exact same conjugation rules as the て-form — simply replace て with た and で with だ! (登って → 登った, 飲んで → 飲んだ, 行って → 行った, 見て → 見た, して → した, 来[き]て → 来[き]た).',
-          es: 'La forma た sigue exactamente las mismas reglas que la forma て: ¡solo cambia て por た y で por だ! (登って → 登った, 飲んで → 飲んだ, 行って → 行った, 見て → 見た, して → した, 来[き]て → 来[き]た).',
+          es: 'La forma -ta sigue exactamente las mismas reglas que la forma -te: ¡solo cambia て por た y で por だ! (登って → 登った, 飲んで → 飲んだ, 行って → 行った, 見て → 見た, して → した, 来[き]て → 来[き]た).',
         },
         example: {
           ruby: '登[のぼ]ります → 登[のぼ]った ／ 飲[の]みます → 飲[の]んだ ／ 行[い]きます → 行[い]った',
@@ -4767,7 +4767,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'climb → nobotta / drink → nonda / go → itta',
-          es: 'subir → nobotta / beber → nonda / ir → itta',
+          es: 'subir → nobotta / tomar → nonda / ir → itta',
         },
       },
       {
@@ -4775,11 +4775,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V(た形) + ことが あります',
         title: {
           en: 'Sharing Life Experiences ("Have Done")',
-          es: 'Contar Experiencias de Vida ("Haber hecho")',
+          es: 'Contar experiencias pasadas ("haber hecho")',
         },
         explanation: {
           en: 'Attach ことが あります to the た-form to talk about something you have experienced at least once. Negate with ことが ありません (often paired with 一度も "not even once").',
-          es: 'Une ことが あります a la forma た para hablar de algo que has vivido alguna vez. Se niega con ことが ありません (a menudo con 一度も, "ni una sola vez").',
+          es: 'Une ことが あります a la forma -ta para hablar de algo que has vivido alguna vez. Se niega con ことが ありません (a menudo con 一度も, "ni una sola vez").',
         },
         example: {
           ruby: '富士山[ふじさん]に 登[のぼ]った ことが あります。でも、すもうは 見[み]た ことが ありません。',
@@ -4789,7 +4789,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I have climbed Mt. Fuji, but I have never watched sumo.',
-          es: 'He subido al Monte Fuji, pero nunca he visto sumo.',
+          es: 'He subido al monte Fuji, pero nunca he visto sumo.',
         },
       },
       {
@@ -4797,11 +4797,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'V1(たり)、V2(たり) + します',
         title: {
           en: 'Listing Representative Activities ("Do Things Like...")',
-          es: 'Enumerar Actividades de Ejemplo ("Hacer cosas como...")',
+          es: 'Enumerar actividades de ejemplo ("hacer cosas como...")',
         },
         explanation: {
           en: 'Add り to the た-form of each example verb (散歩した → 散歩したり) and ALWAYS finish the sentence with します / しました (never です). The final します sets the tense!',
-          es: 'Agrega り a la forma た de cada verbo de ejemplo (散歩した → 散歩したり) y SIEMPRE cierra la oración con します o しました (nunca です). Ese します final marca el tiempo verbal.',
+          es: 'Agrega り a la forma -ta de cada verbo de ejemplo (散歩した → 散歩したり) y SIEMPRE cierra la oración con します o しました (nunca です). Ese します final marca el tiempo verbal.',
         },
         example: {
           ruby: '休日[きゅうじつ]は 掃除[そうじ]したり、洗濯[せんたく]したり します。',
@@ -4818,11 +4818,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
         formula: 'い形容詞(く) ／ な形容詞・N + に なります',
         title: {
           en: 'Describing Changes ("Become...")',
-          es: 'Describir Cambios ("Volverse / Ponerse...")',
+          es: 'Describir cambios ("volverse / ponerse...")',
         },
         explanation: {
           en: 'Express natural transitions over time with なります: い-adjectives replace い with く (涼しく なります; いい → よく なります), while な-adjectives and nouns attach に (元気に なります / 秋に なります).',
-          es: 'Expresa cambios con el tiempo usando なります: los adjetivos い cambian い por く (涼しく なります; いい → よく なります), mientras que los adjetivos な y los sustantivos llevan に (元気に なります / 秋に なります).',
+          es: 'Expresa cambios con el tiempo usando なります: los adjetivos -い cambian い por く (涼しく なります; いい → よく なります), mientras que los adjetivos -な y los sustantivos llevan に (元気に なります / 秋に なります).',
         },
         example: {
           ruby: '秋[あき]に なって、だんだん 涼[すず]しく なりました。日本語[にほんご]も 上手[じょうず]に なりました。',
@@ -4918,7 +4918,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       {
         id: 'v19-10',
         jp: { ruby: '調子[ちょうし]', kana: 'ちょうし', romaji: 'choushi' },
-        meaning: { en: 'condition / state', es: 'estado físico / ritmo' },
+        meaning: { en: 'condition / state', es: 'estado (físico / de salud) / condición' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -4948,11 +4948,11 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 19 Episode Complete!',
-      es: '¡Episodio del Cap. 19 Completado!',
+      es: '¡Episodio del capítulo 19 completado!',
     },
     completeBody: {
       en: 'You mastered the た-form to share life experiences (た ことが あります), list example activities (たり、たり します), and describe seasonal and personal changes (く / に なります) in autumn Kyoto.',
-      es: 'Dominaste la forma た para contar experiencias (た ことが あります), dar ejemplos de actividades (たり、たり します) y describir cambios personales y de estación (く / に なります) en Kioto de otoño.',
+      es: 'Dominaste la forma -ta para contar experiencias pasadas (た ことが あります), dar ejemplos de actividades (たり、たり します) y describir cambios personales y de estación (く / に なります) en el otoño de Kioto.',
     },
   },
 ];

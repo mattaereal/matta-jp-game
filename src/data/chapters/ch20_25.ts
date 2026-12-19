@@ -14,11 +14,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 20 · Casual & Plain Style',
-      es: 'Cap. 20 · Estilo Informal y Forma Plana',
+      es: 'Cap. 20 · Estilo informal y forma llana',
     },
     grammarSummary: {
       en: 'Speak naturally with close friends using plain forms (普通形), rising-tone questions without か/だ, うん/ううん, and casual けど.',
-      es: 'Habla con naturalidad entre amigos usando la forma plana (普通形), preguntas sin か ni だ, うん/ううん y el conector けど.',
+      es: 'Habla con naturalidad con tus amigos usando la forma llana (普通形), preguntas sin か ni だ, うん/ううん y el conector informal けど.',
     },
     keyPattern: '普通形（V・いAdj・なAdj・N）',
     sceneTint: 'warm',
@@ -34,10 +34,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Casual Talk at the Evening Kissaten',
-          es: 'Acto 1 · Charla Informal en la Cafetería de Noche',
+          es: 'Acto 1 · Charla informal en la cafetería de noche',
         },
-        timeOfDay: { en: 'Friday · 7:15 PM', es: 'Viernes · 7:15 PM' },
-        location: { en: 'Kichijoji Evening Kissaten', es: 'Cafetería Nocturna de Kichijoji' },
+        timeOfDay: { en: 'Friday · 7:15 PM', es: 'Viernes · 19:15' },
+        location: { en: 'Kichijoji Evening Kissaten', es: 'Cafetería nocturna en Kichijoji' },
         characterId: 'kenji',
         backgroundUrl: '/art/scene-evening-cafe.jpg',
         introLine: {
@@ -49,16 +49,16 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Good work today! Since we are close friends, let’s talk in plain casual style tonight. Want some coffee?',
-          es: '¡Buen trabajo hoy! Como somos amigos cercanos, hablemos en estilo informal esta noche. ¿Tomas un café?',
+          es: '¡Qué día el de hoy! Como somos amigos, ¿hablamos en estilo informal esta noche? ¿Quieres un café?',
         },
         stampTitle: {
           en: 'Kissaten Regular Stamp',
-          es: 'Sello Cliente de la Cafetería',
+          es: 'Sello · Cliente habitual de la cafetería',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 20 · Rainy Evening Coffee Chat',
-            es: 'Postal 20 · Charla de Café en Noche de Lluvia',
+            es: 'Postal 20 · Café y charla en una noche de lluvia',
           },
           jp: {
             ruby: '金曜日[きんようび]の 夜[よる]、喫茶店[きっさてん]で けんじくんと 話[はな]した。東京[とうきょう]の 生活[せいかつ]は 忙[いそが]しいけど、とても 楽[たの]しい。普通形[ふつうけい]で 話[はな]す ことが できて、うれしかった。',
@@ -69,7 +69,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           },
           translation: {
             en: 'On Friday night I chatted with Kenji at the kissaten. Life in Tokyo is busy, but super fun. I was happy I could speak in plain style.',
-            es: 'El viernes por la noche charlé con Kenji en la cafetería. La vida en Tokio es ajetreada, pero muy divertida. Me puso feliz poder hablar en estilo informal.',
+            es: 'El viernes por la noche charlé con Kenji en la cafetería. La vida en Tokio es agitada, pero muy divertida. Me puso muy feliz poder hablar en estilo informal.',
           },
         },
         hotspots: [
@@ -77,7 +77,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             id: 'hs20-1',
             x: 45,
             y: 78,
-            label: { en: 'Steaming Coffee', es: 'Café caliente' },
+            label: { en: 'Steaming Coffee', es: 'Café humeante' },
             word: {
               ruby: 'コーヒーを 飲[の]む',
               kana: 'コーヒーを のむ',
@@ -91,11 +91,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Want some coffee? — Yeah, I’ll have some!',
-              es: '¿Tomas café? — ¡Sí, claro!',
+              es: '¿Quieres café? — ¡Sí, claro!',
             },
             grammarTip: {
               en: 'In casual conversation, particles like を or は are often dropped when the meaning is clear, and questions use rising intonation without か.',
-              es: 'En charlas informales, partículas como を o は suelen omitirse si el contexto es claro, y las preguntas suben la entonación sin か.',
+              es: 'En conversaciones informales, partículas como を o は suelen omitirse si el sentido queda claro, y las preguntas se hacen subiendo la entonación sin usar か.',
             },
           },
           {
@@ -120,7 +120,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Plain past 買いました → 買った! Adding ね or よ softens plain-style statements so they sound warm and friendly.',
-              es: 'El pasado plano de 買いました es 買った. Agregar ね o よ suaviza la forma plana para que suene cálida y cercana.',
+              es: 'El pasado en forma llana de 買いました es 買った. Agregar ね o よ suaviza la frase para que suene cálida y cercana.',
             },
           },
           {
@@ -175,14 +175,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Spot on! Casual うん pairs smoothly with plain verbs 行く and 会う.',
-                    es: '¡Excelente! El informal うん combina perfecto con los verbos en forma plana 行く y 会う.',
+                    es: '¡Excelente! El informal うん combina perfecto con los verbos en forma llana 行く y 会う.',
                   },
                 },
                 {
                   id: 'ch20-opt-2',
                   label: {
                     en: 'Yeah, I will go (polite ます).',
-                    es: 'Sí, iré (mezcla con ます cortés).',
+                    es: 'Sí, iré (con ます cortés).',
                   },
                   jp: {
                     ruby: 'うん、行[い]きます。',
@@ -192,7 +192,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Watch the speech level! Mixing casual うん with polite 行きます sounds mismatched.',
-                    es: '¡Cuida el nivel de cortesía! Mezclar el informal うん con el cortés 行きます suena desajustado.',
+                    es: '¡Cuida el registro! Mezclar el informal うん con el cortés 行きます no combina.',
                   },
                 },
                 {
@@ -209,13 +209,13 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Careful! ううん means "no" (two u’s), which contradicts 暇だ ("I’m free")!',
-                    es: '¡Ojo! ううん significa "no" (doble u), lo cual contradice 暇だ ("estoy libre").',
+                    es: '¡Ojo! ううん significa "no" (con doble u), así que contradice a 暇だ ("estoy libre").',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Casual Chat Pro Stamp',
-                es: 'Sello Charla Casual',
+                es: 'Sello · Experto en charla informal',
               },
             },
           },
@@ -238,7 +238,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'It’s still raining outside, huh. What’s wrong?',
-              es: 'Todavía está lloviendo afuera, ¿no? ¿Qué pasa?',
+              es: 'Todavía está lloviendo afuera, ¿no? ¿Qué pasó?',
             },
             grammarTip: {
               en: 'どうしましたか becomes どうしたの？ in casual Japanese — warm and caring among friends.',
@@ -263,7 +263,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer Kenji casually: "No, I haven’t eaten yet."',
-              es: 'Respóndele a Kenji de forma informal: "No, todavía no he cenado."',
+              es: 'Respóndele a Kenji en estilo informal: "No, todavía no cené."',
             },
             tiles: [
               {
@@ -325,7 +325,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             extraAcceptedInputs: ['ううんまだ食べてない', 'ううんまだたべてない', 'uun mada tabetenai'],
             grammarNote: {
               en: 'In casual Japanese, いいえ becomes ううん (two beats: u-un), and まだ 食べていません ("haven’t eaten yet") shifts to plain まだ 食べていない.',
-              es: 'En japonés informal, いいえ se vuelve ううん (alargado), y まだ 食べていません ("todavía no he comido") pasa a la forma plana まだ 食べていない.',
+              es: 'En japonés informal, いいえ pasa a ser ううん (alargado), y まだ 食べていません ("todavía no comí") cambia a la forma llana まだ 食べていない.',
             },
             mistakeHints: [
               {
@@ -339,7 +339,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'tabemasendeshita',
                 message: {
                   en: '食べませんでした is polite style! Match Kenji’s casual tone with 食べていない.',
-                  es: '食べませんでした es estilo cortés. Acompaña el tono informal de Kenji con 食べていない.',
+                  es: '食べませんでした es estilo cortés. Sigue el tono informal de Kenji con 食べていない.',
                 },
               },
               {
@@ -428,21 +428,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Casual questions drop the particle か and simply raise the pitch at the end: 行きますか → 行く？ Adding か after a plain verb can sound abrupt or blunt.',
-              es: 'Las preguntas informales quitan か y solo suben la entonación al final: 行きますか → 行く？ Poner か tras un verbo plano puede sonar brusco.',
+              es: 'Las preguntas informales omiten か y solo suben la entonación al final: 行きますか → 行く？ Agregar か después de un verbo en forma llana puede sonar brusco.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'ikuka',
                 message: {
                   en: 'In friendly casual questions, drop か and use rising intonation: 行く？',
-                  es: 'En preguntas informales entre amigos, quita か y sube la entonación: 行く？',
+                  es: 'En preguntas informales entre amigos, omite か y sube la entonación: 行く？',
                 },
               },
               {
                 triggerTileId: 'ikimasuka',
                 message: {
                   en: '行きますか is polite form! Switch to the plain dictionary form 行く？',
-                  es: '行きますか es forma cortés. Cambia a la forma diccionario plana: 行く？',
+                  es: '行きますか es forma cortés. Cambia a la forma diccionario: 行く？',
                 },
               },
               {
@@ -477,7 +477,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Work was a bit busy this week.',
-              es: 'Esta semana el trabajo estuvo un poco pesado.',
+              es: 'Esta semana el trabajo estuvo un poco agitado.',
             },
             prompt: {
               en: 'Ask Kenji casually: "Hey, are you free tomorrow afternoon?"',
@@ -530,14 +530,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'In casual questions with nouns or な-adjectives, ALWAYS drop BOTH だ and か: 暇ですか → 暇？ (never 暇だ？).',
-              es: 'En preguntas informales con sustantivos o adjetivos-な, SIEMPRE se quitan tanto だ como か: 暇ですか → 暇？ (nunca 暇だ？).',
+              es: 'En preguntas informales con sustantivos o adjetivos -na, SIEMPRE se omiten tanto だ como か: 暇ですか → 暇？ (nunca 暇だ？).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'himada-q',
                 message: {
                   en: 'Drop だ in casual questions with な-adjectives and nouns! Say 暇？, not 暇だ？.',
-                  es: 'Quita だ en preguntas informales con adjetivos-な y sustantivos: di 暇？, no 暇だ？.',
+                  es: 'Omite だ en preguntas informales con adjetivos -na y sustantivos: di 暇？, no 暇だ？.',
                 },
               },
               {
@@ -577,14 +577,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Reply casually: "It’s busy, but it’s fun!"',
-              es: 'Responde en estilo informal: "¡Es ajetreada, pero es divertida!"',
+              es: 'Responde en estilo informal: "¡Es agitada, pero divertida!"',
             },
             tiles: [
               {
                 id: 'isogashii',
                 jp: { ruby: '忙[いそが]しい', kana: 'いそがしい', romaji: 'isogashii' },
                 role: 'adj',
-                gloss: { en: 'busy (isogashii)', es: 'ocupado/ajetreado (isogashii)' },
+                gloss: { en: 'busy (isogashii)', es: 'ocupado / agitado (isogashii)' },
               },
               {
                 id: 'isogashiidesu',
@@ -625,21 +625,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Plain い-adjectives simply drop です — NEVER add だ (楽しい, NOT 楽しいだ)! And casual けど connects contrasting ideas ("but").',
-              es: 'Los adjetivos-い en forma plana solo quitan です — ¡NUNCA llevan だ (楽しい, NO 楽しいだ)! Y けど conecta ideas en contraste ("pero").',
+              es: 'Los adjetivos -i en forma llana simplemente omiten です: ¡NUNCA llevan だ (楽しい, NO 楽しいだ)! Y けど une ideas que contrastan ("pero").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'tanoshiida',
                 message: {
                   en: 'Never attach だ to an い-adjective! Simply drop です: 楽しいよ.',
-                  es: '¡Nunca agregues だ a un adjetivo-い! Solo quita です: 楽しいよ.',
+                  es: '¡Nunca agregues だ a un adjetivo -i! Solo omite です: 楽しいよ.',
                 },
               },
               {
                 triggerTileId: 'isogashiidesu',
                 message: {
                   en: 'Keep both halves casual! Use plain 忙しい before けど.',
-                  es: 'Mantén ambas partes en estilo informal: usa la forma plana 忙しい antes de けど.',
+                  es: 'Mantén ambas partes en estilo informal: usa la forma llana 忙しい antes de けど.',
                 },
               },
             ],
@@ -720,14 +720,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'The plain past of な-adjectives and nouns changes でした → だった: きれいでした → きれいだったよ! Remember きれい is a な-adjective.',
-              es: 'El pasado plano de adjetivos-な y sustantivos cambia でした → だった: きれいでした → きれいだったよ. Recuerda que きれい es un adjetivo-な.',
+              es: 'El pasado en forma llana de los adjetivos -na y sustantivos cambia でした por だった: きれいでした → きれいだったよ. Recuerda que きれい es un adjetivo -na.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kireideshita',
                 message: {
                   en: 'きれいでした is polite past! Use plain past きれいだったよ with friends.',
-                  es: 'きれいでした es pasado cortés. Usa el pasado plano きれいだったよ entre amigos.',
+                  es: 'きれいでした es pasado cortés. Usa el pasado en forma llana きれいだったよ entre amigos.',
                 },
               },
               {
@@ -747,7 +747,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               translation: {
                 en: 'Sounds amazing! Show me your Kyoto photos next time too!',
-                es: '¡Qué increíble! ¡La próxima muéstrame también tus fotos de Kioto!',
+                es: '¡Qué bueno! ¡La próxima muéstrame también tus fotos de Kioto!',
               },
             },
           },
@@ -774,11 +774,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V・いAdj・なAdj・N → 普通形',
         title: {
           en: 'Polite Style vs. Plain Style (普通形)',
-          es: 'Estilo Cortés vs. Estilo Plano (普通形)',
+          es: 'Estilo cortés vs. estilo informal (普通形)',
         },
         explanation: {
           en: 'Plain forms are used with close friends and family—and also inside advanced grammar patterns from Ch. 21 onward! Verbs use 辞書形 / ない / た / なかった; い-adjectives drop です; な-adjectives & nouns replace です with だ / じゃない / だった / じゃなかった.',
-          es: 'La forma plana se usa con amigos cercanos y familia, ¡y también dentro de las estructuras avanzadas desde el Cap. 21! Verbos: diccionario / ない / た / なかった; adjetivos-い quitan です; adjetivos-な y sustantivos usan だ / じゃない / だった / じゃなかった.',
+          es: 'La forma llana se usa con amigos y familia, ¡y también dentro de las estructuras más avanzadas a partir del Cap. 21! Verbos: forma diccionario / -nai / -ta / -nakatta; los adjetivos -i omiten です; los adjetivos -na y los sustantivos usan だ / じゃない / だった / じゃなかった.',
         },
         example: {
           ruby: '行[い]きます → 行[い]く ／ 高[たか]いです → 高[たか]い ／ 暇[ひま]です → 暇[ひま]だ',
@@ -796,11 +796,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '普通形？（「か」「だ」の省略）',
         title: {
           en: 'Casual Questions (Drop か and だ)',
-          es: 'Preguntas Informales (Sin か ni だ)',
+          es: 'Preguntas informales (sin か ni だ)',
         },
         explanation: {
           en: 'To ask a casual question, omit か and raise your intonation at the end. For nouns and な-adjectives, omit だ as well (あした 暇？, not 暇だ？).',
-          es: 'Para preguntar en estilo informal, quita か y sube la entonación al final. Con sustantivos y adjetivos-な, quita también だ (あした 暇？, nunca 暇だ？).',
+          es: 'Para preguntar en estilo informal, omite か y sube la entonación al final. Con sustantivos y adjetivos -na, omite también だ (あした 暇？, nunca 暇だ？).',
         },
         example: {
           ruby: 'コーヒー 飲[の]む？ ／ あした 暇[ひま]？',
@@ -810,7 +810,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Want coffee? / Are you free tomorrow?',
-          es: '¿Tomas café? / ¿Estás libre mañana?',
+          es: '¿Quieres café? / ¿Estás libre mañana?',
         },
       },
       {
@@ -818,11 +818,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'うん ／ ううん ・ は／を の省略',
         title: {
           en: 'Casual Yes/No & Dropping Particles',
-          es: 'Sí/No Informal y Omisión de Partículas',
+          es: 'Sí/no informal y omisión de partículas',
         },
         explanation: {
           en: 'Use うん for "yes" and ううん for "no". In natural friend talk, obvious particles (は, を, へ) are often left out, and V-ている frequently shortens to V-てる.',
-          es: 'Usa うん para "sí" y ううん para "no". En charlas naturales, partículas evidentes (は, を, へ) suelen omitirse, y V-ている a menudo se acorta a V-てる.',
+          es: 'Usa うん para "sí" y ううん para "no". En conversaciones informales, las partículas evidentes (は, を, へ) suelen omitirse, y V-ている a menudo se acorta a V-てる.',
         },
         example: {
           ruby: '晩[ばん]ごはん 食[た]べた？ — ううん、まだ 食[た]べていない。',
@@ -832,7 +832,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Did you eat dinner? — No, I haven’t eaten yet.',
-          es: '¿Cenaste ya? — No, todavía no he cenado.',
+          es: '¿Ya cenaste? — No, todavía no cené.',
         },
       },
       {
@@ -840,11 +840,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '普通形 + けど、〜',
         title: {
           en: 'Casual Contrast with けど ("but")',
-          es: 'Contraste Informal con けど ("pero")',
+          es: 'Contraste informal con けど ("pero")',
         },
         explanation: {
           en: 'In spoken Japanese, けど replaces polite が to connect contrasting clauses naturally ("is busy, but fun").',
-          es: 'En el japonés hablado, けど reemplaza a が para unir ideas en contraste con naturalidad ("es ajetreada, pero divertida").',
+          es: 'En el japonés hablado, けど reemplaza a が para unir ideas que contrastan con naturalidad ("es agitada, pero divertida").',
         },
         example: {
           ruby: '東京[とうきょう]の 生活[せいかつ]は 忙[いそが]しいけど、楽[たの]しいよ。',
@@ -853,7 +853,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Life in Tokyo is busy, but it’s fun!',
-          es: 'La vida en Tokio es ajetreada, ¡pero es divertida!',
+          es: 'La vida en Tokio es agitada, ¡pero es divertida!',
         },
       },
     ],
@@ -868,7 +868,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v20-2',
         jp: { ruby: '調[しら]べます', kana: 'しらべます', romaji: 'shirabemasu' },
-        meaning: { en: 'to check / look up / investigate', es: 'investigar / buscar información' },
+        meaning: { en: 'to check / look up / investigate', es: 'averiguar / buscar información / investigar' },
         tag: { en: 'Verb II', es: 'Verbo II' },
         verbGroup: 'II',
       },
@@ -894,7 +894,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v20-6',
         jp: { ruby: '〜くん', kana: '〜くん', romaji: '~kun' },
-        meaning: { en: 'friendly suffix for boys / male peers', es: 'sufijo afectuoso (para amigos / chicos)' },
+        meaning: { en: 'friendly suffix for boys / male peers', es: 'sufijo cercano (para amigos / chicos)' },
         tag: { en: 'Expr', es: 'Expresión' },
       },
       {
@@ -906,7 +906,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v20-8',
         jp: { ruby: 'ううん', kana: 'ううん', romaji: 'uun' },
-        meaning: { en: 'no / nope (casual)', es: 'no / para nada (informal)' },
+        meaning: { en: 'no / nope (casual)', es: 'no (informal)' },
         tag: { en: 'Expr', es: 'Expresión' },
       },
       {
@@ -942,17 +942,17 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v20-14',
         jp: { ruby: 'どうしたの', kana: 'どうしたの', romaji: 'doushita no' },
-        meaning: { en: 'what’s wrong? / what happened? (casual)', es: '¿qué pasó? / ¿qué tienes? (informal)' },
+        meaning: { en: 'what’s wrong? / what happened? (casual)', es: '¿qué pasó? / ¿qué te pasa? (informal)' },
         tag: { en: 'Expr', es: 'Expresión' },
       },
     ],
     completeTitle: {
       en: 'Chapter 20 Clear · Plain Style Unlocked!',
-      es: '¡Capítulo 20 Completado · Estilo Informal Dominado!',
+      es: '¡Capítulo 20 completado · Estilo informal dominado!',
     },
     completeBody: {
       en: 'You can now switch naturally between polite and casual Japanese—and plain forms unlock every remaining chapter of Minna no Nihongo I!',
-      es: 'Ya puedes cambiar con naturalidad entre el japonés cortés e informal, ¡y la forma plana abre la puerta a todos los capítulos finales de Minna no Nihongo I!',
+      es: 'Ya puedes alternar con naturalidad entre el japonés cortés y el informal, ¡y la forma llana te abre la puerta a todos los capítulos finales de Minna no Nihongo I!',
     },
   },
 
@@ -964,11 +964,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 21 · Opinions, Quotes & Confirmation',
-      es: 'Cap. 21 · Opiniones, Citas y Confirmación',
+      es: 'Cap. 21 · Opiniones, citas y confirmación',
     },
     grammarSummary: {
       en: 'Express opinions and guesses with 普通形 と 思います, quote speech with 〜と 言います, confirm with でしょう？, and introduce topics with 〜について.',
-      es: 'Expresa opiniones y suposiciones con 普通形 と 思います, cita palabras con 〜と 言います, confirma con でしょう？ e introduce temas con 〜について.',
+      es: 'Expresa opiniones y suposiciones con 普通形 と 思います, cita lo que dijo alguien con 〜と 言います, pide confirmación con でしょう？ e introduce temas con 〜について.',
     },
     keyPattern: '普通形 と 思います・と言います・でしょう？',
     sceneTint: 'rain',
@@ -984,10 +984,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Sharing Opinions at the Rainy Office',
-          es: 'Acto 1 · Compartiendo Opiniones en la Oficina bajo la Lluvia',
+          es: 'Acto 1 · Compartiendo opiniones en la oficina en un día de lluvia',
         },
-        timeOfDay: { en: 'Thursday · 3:00 PM', es: 'Jueves · 3:00 PM' },
-        location: { en: 'Marunouchi Office · 2F', es: 'Oficina de Marunouchi · Piso 2' },
+        timeOfDay: { en: 'Thursday · 3:00 PM', es: 'Jueves · 15:00' },
+        location: { en: 'Marunouchi Office · 2F', es: 'Oficina en Marunouchi · Piso 2' },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-office-rain.jpg',
         introLine: {
@@ -1003,12 +1003,12 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Office Opinion Stamp',
-          es: 'Sello Opiniones de Oficina',
+          es: 'Sello · Opiniones en la oficina',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 21 · Afternoon Tea & Opinions',
-            es: 'Postal 21 · Té de la Tarde y Opiniones',
+            es: 'Postal 21 · Té de la tarde y opiniones',
           },
           jp: {
             ruby: '午後[ごご]、オフィスで はるかさんと 東京[とうきょう]の 生活[せいかつ]について 話[はな]しました。東京[とうきょう]は とても 便利[べんり]だと 思[おも]います。みかさんは 来週[らいしゅう] 京都[きょうと]へ 行[い]くと 言[い]いました。',
@@ -1027,7 +1027,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             id: 'hs21-1',
             x: 16,
             y: 48,
-            label: { en: 'Rainy Office Window', es: 'Ventana lluviosa' },
+            label: { en: 'Rainy Office Window', es: 'Ventana bajo la lluvia' },
             word: {
               ruby: '天気[てんき]',
               kana: 'てんき',
@@ -1045,7 +1045,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Always place the PLAIN form before と 思います (降る と 思います, never 降ります と 思います).',
-              es: 'Coloca siempre la forma PLANA antes de と 思います (降る と 思います, nunca 降ります と 思います).',
+              es: 'Coloca siempre la forma LLANA antes de と 思います (降る と 思います, nunca 降ります と 思います).',
             },
           },
           {
@@ -1070,7 +1070,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Indirect quotes use plain form + と 言いました. Remember な-adjectives and nouns keep だ before と!',
-              es: 'Las citas indirectas usan forma plana + と 言いました. Recuerda que los adjetivos-な y sustantivos mantienen だ antes de と.',
+              es: 'Las citas indirectas con と usan forma llana + と 言いました. Recuerda que los adjetivos -na y los sustantivos mantienen だ antes de と.',
             },
           },
           {
@@ -1095,7 +1095,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'When あります means an event is held (meeting, festival, concert), mark the venue with で (大阪で 会議が あります)!',
-              es: 'Cuando あります indica que se celebra un evento (reunión, festival, concierto), marca el lugar con で (大阪で 会議が あります).',
+              es: 'Cuando あります indica que se realiza un evento (reunión, festival, concierto), marca el lugar con で (大阪で 会議が あります).',
             },
           },
           {
@@ -1190,7 +1190,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Tea Break Diplomat Stamp',
-                es: 'Sello Pausa para el Té',
+                es: 'Sello · Pausa para el té',
               },
             },
           },
@@ -1212,7 +1212,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Share your guess: "I think it will rain tomorrow too."',
-              es: 'Comparte tu suposición: "Creo que mañana también lloverá."',
+              es: 'Comparte tu suposición: "Creo que mañana también va a llover."',
             },
             tiles: [
               {
@@ -1267,14 +1267,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use [Plain Form] + と 思います to express a guess or opinion ("I think..."). Never use polite ます before と 思います!',
-              es: 'Usa [Forma plana] + と 思います para expresar una suposición u opinión ("Creo que..."). ¡Nunca pongas ます antes de と 思います!',
+              es: 'Usa [forma llana] + と 思います para expresar una suposición u opinión ("Creo que..."). ¡Nunca pongas ます antes de と 思います!',
             },
             mistakeHints: [
               {
                 triggerTileId: 'furimasu',
                 message: {
                   en: 'Before と 思います, always switch the verb to plain form: 降ります → 降ると 思います!',
-                  es: 'Antes de と 思います, cambia siempre el verbo a forma plana: 降ります → 降ると 思います.',
+                  es: 'Antes de と 思います, pasa siempre el verbo a forma llana: 降ります → 降ると 思います.',
                 },
               },
               {
@@ -1294,7 +1294,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               translation: {
                 en: 'I see. Then I’ll bring my umbrella tomorrow too!',
-                es: 'Entiendo. ¡Entonces mañana también traeré mi paraguas!',
+                es: 'Entiendo. ¡Entonces mañana también voy a traer mi paraguas!',
               },
             },
           },
@@ -1368,21 +1368,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Nouns and な-adjectives MUST keep だ before と 思います: 便利だと 思います (NOT 便利と 思います, NOT 便利ですと 思います).',
-              es: 'Los sustantivos y adjetivos-な DEBEN llevar だ antes de と 思います: 便利だと 思います (nunca 便利と 思います ni 便利ですと 思います).',
+              es: 'Los sustantivos y los adjetivos -na DEBEN llevar だ antes de と 思います: 便利だと 思います (nunca 便利と 思います ni 便利ですと 思います).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'benri',
                 message: {
                   en: 'Don’t forget だ! With な-adjectives and nouns, keep だ before と 思います: 便利だと 思います.',
-                  es: '¡No olvides だ! Con adjetivos-な y sustantivos, conserva だ antes de と 思います: 便利だと 思います.',
+                  es: '¡No olvides だ! Con adjetivos -na y sustantivos, conserva だ antes de と 思います: 便利だと 思います.',
                 },
               },
               {
                 triggerTileId: 'benridesu',
                 message: {
                   en: 'Replace polite です with plain だ before と 思います: 便利だと 思います!',
-                  es: 'Cambia el cortés です por el plano だ antes de と 思います: 便利だと 思います.',
+                  es: 'Cambia el cortés です por la forma llana だ antes de と 思います: 便利だと 思います.',
                 },
               },
             ],
@@ -1464,7 +1464,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'In Japanese, "I don’t think X" negates the INSIDE clause, not 思います: [X-ない] + と 思います! Also watch Group III irregular 来ます → 来ない (こない).',
-              es: 'En japonés, "no creo que X" niega la cláusula INTERNA, no 思います: [X-ない] + と 思います. ¡Y ojo con el irregular 来ます → 来ない (こない)!',
+              es: 'En japonés, "no creo que X" niega la cláusula INTERNA, no 思います: [forma -nai] + と 思います. ¡Y ojo con el irregular 来ます → 来ない (こない)!',
             },
             mistakeHints: [
               {
@@ -1478,7 +1478,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'kinai',
                 message: {
                   en: 'Watch the irregular Group III verb 来ます! Its ない-form is read こない (来ない), never きない.',
-                  es: '¡Ojo con el verbo irregular 来ます! Su forma ない se lee こない (来ない), nunca きない.',
+                  es: '¡Ojo con el verbo irregular 来ます! Su forma -nai se lee こない (来ない), nunca きない.',
                 },
               },
             ],
@@ -1564,14 +1564,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Report what someone said with [Plain Form] + と 言いました ("said that..."). Direct quotes keep 「...」, while indirect quotes use plain form!',
-              es: 'Reporta lo que alguien dijo con [Forma plana] + と 言いました ("dijo que..."). Las citas directas usan 「...», y las indirectas usan forma plana.',
+              es: 'Cuenta lo que alguien dijo con [forma llana] + と 言いました ("dijo que..."). Las citas directas usan 「...», y las indirectas van en forma llana.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'ikimasu',
                 message: {
                   en: 'For an indirect quote without quotation marks, use plain form 行くと 言いました!',
-                  es: 'En una cita indirecta (sin comillas), usa la forma plana: 行くと 言いました.',
+                  es: 'En una cita indirecta (sin comillas), usa la forma llana: 行くと 言いました.',
                 },
               },
               {
@@ -1657,14 +1657,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use [Plain Form] + でしょう？ with rising pitch to seek agreement ("...right?"). Crucial contrast: unlike と 思います, nouns and な-adjectives DROP だ before でしょう？ (休みでしょう？)!',
-              es: 'Usa [Forma plana] + でしょう？ con entonación ascendente para confirmar ("...¿verdad?"). Contraste clave: a diferencia de と 思います, sustantivos y adjetivos-な QUITAN だ antes de でしょう？ (休みでしょう？).',
+              es: 'Usa [forma llana] + でしょう？ con entonación ascendente para confirmar ("...¿verdad?"). Contraste clave: a diferencia de と 思います, los sustantivos y adjetivos -na OMITEN だ antes de でしょう？ (休みでしょう？).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'yasumida',
                 message: {
                   en: 'Drop だ before でしょう？! Say 休みでしょう？ (whereas と 思います keeps だ).',
-                  es: '¡Quita だ antes de でしょう？! Di 休みでしょう？ (a diferencia de と 思います, que sí lleva だ).',
+                  es: '¡Omite だ antes de でしょう？! Di 休みでしょう？ (a diferencia de と 思います, que sí lleva だ).',
                 },
               },
               {
@@ -1700,7 +1700,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         tr: {
           en: 'That was such a lovely tea break! Let’s share our thoughts again soon.',
-          es: '¡Qué linda pausa para el té! Volvamos a compartir opiniones pronto.',
+          es: '¡Qué linda pausa para el té! Volvamos a charlar sobre mil cosas pronto.',
         },
       },
     },
@@ -1710,11 +1710,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '普通形 + と 思います',
         title: {
           en: 'Opinions & Conjecture ("I think that...")',
-          es: 'Opiniones y Suposiciones ("Creo que...")',
+          es: 'Opiniones y suposiciones ("Creo que...")',
         },
         explanation: {
           en: 'Attach と 思います to a plain-form clause. Keep だ for nouns and な-adjectives (便利だと 思います). For negative opinions ("I don’t think..."), negate the inner verb: 来ないと 思います.',
-          es: 'Une と 思います a una cláusula en forma plana. Conserva だ con sustantivos y adjetivos-な (便利だと 思います). Para "no creo que...", niega el verbo interno: 来ないと 思います.',
+          es: 'Une と 思います a una cláusula en forma llana. Conserva だ con sustantivos y adjetivos -na (便利だと 思います). Para "no creo que...", niega el verbo interno: 来ないと 思います.',
         },
         example: {
           ruby: 'あしたも 雨[あめ]が 降[ふ]ると 思[おも]います。',
@@ -1732,11 +1732,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '「〜」／ 普通形 + と 言います',
         title: {
           en: 'Direct & Indirect Quotations ("...said that...")',
-          es: 'Citas Directas e Indirectas ("...dijo que...")',
+          es: 'Citas directas e indirectas con と ("...dijo que...")',
         },
         explanation: {
           en: 'Quote exact words inside 「...」 + と 言います, or report indirectly using Plain Form + と 言いました.',
-          es: 'Cita palabras exactas entre 「...」 + と 言います, o reporta de manera indirecta usando Forma plana + と 言いました.',
+          es: 'Cita palabras textuales entre 「...」 + と 言います, o cuéntalas de manera indirecta usando forma llana + と 言いました.',
         },
         example: {
           ruby: 'みかさんは 来週[らいしゅう] 京都[きょうと]へ 行[い]くと 言[い]いました。',
@@ -1753,11 +1753,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '普通形（だ省略）+ でしょう？',
         title: {
           en: 'Seeking Confirmation ("...right?")',
-          es: 'Buscar Confirmación ("...¿verdad?")',
+          es: 'Pedir confirmación ("...¿verdad?")',
         },
         explanation: {
           en: 'Use でしょう？ with rising intonation when you expect the listener to agree. Nouns and な-adjectives DROP だ before でしょう？ (休みでしょう？).',
-          es: 'Usa でしょう？ con entonación ascendente cuando esperas que la otra persona esté de acuerdo. Sustantivos y adjetivos-な QUITAN だ antes de でしょう？ (休みでしょう？).',
+          es: 'Usa でしょう？ con entonación ascendente cuando esperas que la otra persona esté de acuerdo. Los sustantivos y adjetivos -na OMITEN だ antes de でしょう？ (休みでしょう？).',
         },
         example: {
           ruby: 'あしたは 休[やす]みでしょう？',
@@ -1774,7 +1774,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'N について ／ 場所 で イベント が あります',
         title: {
           en: 'Topics with について & Events with で',
-          es: 'Temas con について y Eventos con で',
+          es: 'Temas con について y eventos con で',
         },
         explanation: {
           en: 'N について means "about N" (日本の 文化について どう 思いますか). When an event takes place at a venue, mark the venue with で: 大阪で 会議が あります.',
@@ -1823,7 +1823,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v21-5',
         jp: { ruby: 'あります', kana: 'あります', romaji: 'arimasu' },
-        meaning: { en: 'to be held / take place (event)', es: 'celebrarse / haber (un evento)' },
+        meaning: { en: 'to be held / take place (event)', es: 'realizarse / tener lugar (un evento)' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -1849,7 +1849,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v21-9',
         jp: { ruby: '会議[かいぎ]', kana: 'かいぎ', romaji: 'kaigi' },
-        meaning: { en: 'meeting / conference', es: 'reunión / junta' },
+        meaning: { en: 'meeting / conference', es: 'reunión / conferencia' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -1885,7 +1885,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 21 Clear · Opinions & Quotes Mastered!',
-      es: '¡Capítulo 21 Completado · Opiniones y Citas Dominadas!',
+      es: '¡Capítulo 21 completado · Opiniones y citas dominadas!',
     },
     completeBody: {
       en: 'You can now share predictions, express thoughtful opinions, quote what friends said, and confirm details naturally with でしょう？!',
@@ -1901,11 +1901,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 22 · Relative Clauses & Clothes',
-      es: 'Cap. 22 · Oraciones Relativas y Ropa',
+      es: 'Cap. 22 · Cláusulas relativas y ropa',
     },
     grammarSummary: {
       en: 'Modify nouns with full plain-form clauses ([普通形] + N), use が for subjects inside clauses, express plans with V-辞書形 時間・約束・用事 が あります, and master wearing verbs.',
-      es: 'Describe sustantivos con cláusulas en forma plana ([普通形] + N), usa が para el sujeto interno, expresa planes con V-辞書形 時間・約束・用事 が あります y domina los verbos de vestir.',
+      es: 'Describe sustantivos con oraciones modificadoras en forma llana ([普通形] + N), usa が para el sujeto interno, expresa planes con V-辞書形 時間・約束・用事 が あります y domina los verbos para vestirse.',
     },
     keyPattern: '[普通形] + N ／ V-辞書形 約束・時間',
     sceneTint: 'warm',
@@ -1921,10 +1921,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Shopping & Spotting Friends at the Department Store',
-          es: 'Acto 1 · De Compras en la Tienda Departamental',
+          es: 'Acto 1 · De compras en la tienda departamental',
         },
-        timeOfDay: { en: 'Saturday · 2:10 PM', es: 'Sábado · 2:10 PM' },
-        location: { en: 'Ginza Department Store · 1F Atrium', es: 'Tienda Departamental de Ginza · Planta Baja' },
+        timeOfDay: { en: 'Saturday · 2:10 PM', es: 'Sábado · 14:10' },
+        location: { en: 'Ginza Department Store · 1F Atrium', es: 'Tienda departamental de Ginza · Planta baja' },
         characterId: 'mika',
         backgroundUrl: '/art/scene-department-store.jpg',
         introLine: {
@@ -1940,12 +1940,12 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Ginza Atrium Stamp',
-          es: 'Sello Galería de Ginza',
+          es: 'Sello · Galería de Ginza',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 22 · Afternoon at the Department Store',
-            es: 'Postal 22 · Tarde en la Tienda Departamental',
+            es: 'Postal 22 · Tarde en la tienda departamental',
           },
           jp: {
             ruby: '土曜日[どようび]に みかさんと デパートへ 行[い]きました。めがねを かけている けんじさんに 会[あ]いました。これは みかさんが 撮[と]った 写真[しゃしん]です。きのう 買[か]った コートも とても 温[あたた]かいです。',
@@ -1956,7 +1956,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           },
           translation: {
             en: 'On Saturday I went to the department store with Mika. We met Kenji, who was wearing glasses. This is the photo Mika took. The coat I bought yesterday is super warm too.',
-            es: 'El sábado fui a la tienda departamental con Mika. Nos encontramos con Kenji, que traía lentes puestos. Esta es la foto que sacó Mika. El abrigo que compré ayer también es muy abrigador.',
+            es: 'El sábado fui a la tienda departamental con Mika. Nos encontramos con Kenji, que llevaba lentes puestos. Esta es la foto que sacó Mika. El abrigo que compré ayer también abriga muchísimo.',
           },
         },
         hotspots: [
@@ -1981,7 +1981,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'In Japanese, the modifying clause always comes BEFORE the noun—no "that/which" word needed: [わたしが きのう 買った] かばん!',
-              es: 'En japonés, la cláusula descriptiva siempre va ANTES del sustantivo, sin usar "que": [わたしが きのう 買った] かばん.',
+              es: 'En japonés, la cláusula relativa siempre va ANTES del sustantivo, sin usar "que": [わたしが きのう 買った] かばん.',
             },
           },
           {
@@ -2012,7 +2012,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Mika quizzes you on Japanese wearing verbs! Which verb goes with glasses (めがね)?',
-                es: '¡Mika te hace un reto sobre los verbos de vestir! ¿Qué verbo se usa con lentes (めがね)?',
+                es: '¡Mika te pone a prueba con los verbos para vestirse! ¿Qué verbo se usa con lentes (めがね)?',
               },
               promptJp: {
                 ruby: '「めがね」は どの 動詞[どうし]を 使[つか]いますか。',
@@ -2037,7 +2037,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 },
                 {
                   id: 'ch22-opt-2',
-                  label: { en: '着[き]ます (wear tops/coats)', es: '着[き]ます (ponerse ropa de torso)' },
+                  label: { en: '着[き]ます (wear tops/coats)', es: '着[き]ます (ponerse prendas superiores)' },
                   jp: {
                     ruby: 'シャツを 着[き]ます',
                     kana: 'シャツを きます',
@@ -2047,7 +2047,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: '着ます is for upper-body clothes like shirts, sweaters, and coats—not glasses!',
-                    es: '着ます se usa para prendas del torso como camisas, suéteres y abrigos, no para lentes.',
+                    es: '着ます se usa para prendas superiores como camisas, suéteres y abrigos, no para lentes.',
                   },
                 },
                 {
@@ -2068,7 +2068,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Tokyo Stylist Stamp',
-                es: 'Sello Estilo Tokio',
+                es: 'Sello · Estilo de Tokio',
               },
             },
           },
@@ -2193,21 +2193,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Inside a noun-modifying clause, ALWAYS use plain form (撮った) and mark the subject with が (NEVER は): みかさんが 撮った 写真!',
-              es: 'Dentro de una cláusula que modifica un sustantivo, usa SIEMPRE la forma plana (撮った) y marca el sujeto con が (NUNCA は): みかさんが 撮った 写真.',
+              es: 'Dentro de una oración modificadora, usa SIEMPRE la forma llana (撮った) y marca el sujeto con が (NUNCA は): みかさんが 撮った 写真.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'wa',
                 message: {
                   en: 'Inside a relative clause modifying 写真, the subject MUST take が (みかさんが), never は!',
-                  es: 'Dentro de una oración relativa que modifica a 写真, el sujeto DEBE llevar が (みかさんが), nunca は.',
+                  es: 'Dentro de una cláusula relativa que modifica a 写真, el sujeto DEBE llevar が (みかさんが), nunca は.',
                 },
               },
               {
                 triggerTileId: 'torimashita',
                 message: {
                   en: 'Never use polite ました before a noun! Use plain past 撮った 写真です.',
-                  es: 'Nunca pongas el cortés ました antes de un sustantivo: usa el pasado plano 撮った 写真です.',
+                  es: 'Nunca pongas el cortés ました antes de un sustantivo: usa la forma -ta (撮った 写真です).',
                 },
               },
             ],
@@ -2301,7 +2301,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'kaketeimasu',
                 message: {
                   en: 'Use plain form かけている right before the noun 人, not polite かけています!',
-                  es: 'Usa la forma plana かけている justo antes del sustantivo 人, no el cortés かけています.',
+                  es: 'Usa la forma llana かけている justo antes del sustantivo 人, no el cortés かけています.',
                 },
               },
             ],
@@ -2387,14 +2387,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Combine Ch. 22 relative clauses ([庭が ある] うち) with Ch. 13 desire (N が ほしいです)! Remember inanimate things like a garden take ある, not いる.',
-              es: 'Combina las relativas del Cap. 22 ([庭が ある] うち) con el deseo del Cap. 13 (N が ほしいです). Recuerda que lo inanimado (jardín) lleva ある, no いる.',
+              es: 'Combina las cláusulas relativas del Cap. 22 ([庭が ある] うち) con el deseo del Cap. 13 (N が ほしいです). Recuerda que lo inanimado (como un jardín) lleva ある, no いる.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'arimasu',
                 message: {
                   en: 'Switch あります to plain form ある before the noun うち: 庭が ある うち!',
-                  es: 'Cambia あります a forma plana ある antes del sustantivo うち: 庭が ある うち.',
+                  es: 'Cambia あります a forma llana ある antes del sustantivo うち: 庭が ある うち.',
                 },
               },
               {
@@ -2491,14 +2491,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Put the entire past event right in front of コート using plain た-form: [きのう デパートで 買った] コートです.',
-              es: 'Coloca todo el hecho pasado justo delante de コート usando la forma た: [きのう デパートで 買った] コートです.',
+              es: 'Coloca toda la acción pasada justo delante de コート usando la forma -ta: [きのう デパートで 買った] コートです.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kaimashita',
                 message: {
                   en: 'Use plain past 買った (not polite 買いました) when modifying a noun!',
-                  es: 'Usa el pasado plano 買った (no el cortés 買いました) al modificar un sustantivo.',
+                  es: 'Usa la forma -ta (買った), no el cortés 買いました, al modificar un sustantivo.',
                 },
               },
               {
@@ -2518,7 +2518,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               translation: {
                 en: 'What a great find! It looks so warm.',
-                es: '¡Hiciste una gran compra! Se ve muy abrigador.',
+                es: '¡Hiciste una gran compra! Se ve súper abrigado.',
               },
             },
           },
@@ -2533,7 +2533,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Would you like to eat cake together after this?',
-              es: '¿Quieres que comamos pastel juntos después de esto?',
+              es: '¿Vamos a comer pastel juntos después de esto?',
             },
             prompt: {
               en: 'Decline politely: "Sorry, I have an appointment to meet a friend."',
@@ -2591,7 +2591,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Express time, errands, or appointments using [V-辞書形] + 時間 / 用事 / 約束 が あります! Always use the dictionary form (会う 約束) for upcoming plans.',
-              es: 'Expresa tiempo, pendientes o compromisos con [V-diccionario] + 時間 / 用事 / 約束 が あります. Usa siempre la forma diccionario (会う 約束) para planes próximos.',
+              es: 'Expresa tiempo, asuntos pendientes o compromisos con [forma diccionario] + 時間 / 用事 / 約束 が あります. Usa siempre la forma diccionario (会う 約束) para planes futuros.',
             },
             mistakeHints: [
               {
@@ -2605,7 +2605,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'atta',
                 message: {
                   en: 'The appointment is coming up, not in the past—use dictionary form 会う 約束!',
-                  es: 'El compromiso todavía no ha pasado: usa la forma diccionario 会う 約束.',
+                  es: 'El compromiso es a futuro, todavía no pasó: usa la forma diccionario 会う 約束.',
                 },
               },
             ],
@@ -2644,11 +2644,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[普通形] + N',
         title: {
           en: 'Noun Modification (Relative Clauses)',
-          es: 'Modificación de Sustantivos (Oraciones Relativas)',
+          es: 'Oraciones modificadoras (cláusulas relativas)',
         },
         explanation: {
           en: 'Any plain-form clause can sit directly in front of a noun to describe it—no "who/which/that" word is used in Japanese. For な-adjectives keep な, and for nouns use の.',
-          es: 'Cualquier cláusula en forma plana puede ir directo delante de un sustantivo para describirlo, sin necesidad de "que/quien". Con adjetivos-な se usa な y con sustantivos の.',
+          es: 'Cualquier cláusula en forma llana puede ir directamente delante de un sustantivo para describirlo, sin usar "que" ni "quien". Con adjetivos -na se agrega な y con sustantivos, の.',
         },
         example: {
           ruby: 'きのう デパートで 買[か]った コートです。',
@@ -2665,11 +2665,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[N が + 普通形] + N',
         title: {
           en: 'Subject Particle が Inside Clauses',
-          es: 'El Sujeto Interno Lleva が (Nunca は)',
+          es: 'El sujeto interno lleva が (nunca は)',
         },
         explanation: {
           en: 'When a modifying clause has its own subject ("the photo THAT MIKA took"), replace は with が inside the clause: みかさんが 撮った 写真.',
-          es: 'Cuando la cláusula descriptiva tiene su propio sujeto ("la foto QUE MIKA sacó"), cambia は por が dentro de la cláusula: みかさんが 撮った 写真.',
+          es: 'Cuando la cláusula relativa tiene su propio sujeto ("la foto QUE sacó MIKA"), cambia は por が dentro de la cláusula: みかさんが 撮った 写真.',
         },
         example: {
           ruby: 'これは みかさんが 撮[と]った 写真[しゃしん]です。',
@@ -2686,11 +2686,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-辞書形 + 時間・約束・用事 が あります',
         title: {
           en: 'Having Time, Plans, or Errands',
-          es: 'Tener Tiempo, Compromisos o Pendientes',
+          es: 'Tener tiempo, compromisos o asuntos pendientes',
         },
         explanation: {
           en: 'Attach 時間 (time), 約束 (promise/appointment), or 用事 (errand) directly after a dictionary-form verb to say what you have time or a plan to do.',
-          es: 'Coloca 時間 (tiempo), 約束 (cita/compromiso) o 用事 (pendiente) justo después de un verbo en forma diccionario para indicar qué plan o tiempo tienes.',
+          es: 'Coloca 時間 (tiempo), 約束 (cita / compromiso) o 用事 (asunto pendiente) justo después de un verbo en forma diccionario para expresar qué plan o tiempo tienes.',
         },
         example: {
           ruby: '友達[ともだち]に 会[あ]う 約束[やくそく]が あります。',
@@ -2707,11 +2707,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '着ます・はきます・かぶります・かけます',
         title: {
           en: 'Japanese Verbs for Wearing Clothes',
-          es: 'Verbos Japoneses para Vestirse',
+          es: 'Verbos japoneses para vestirse',
         },
         explanation: {
           en: '着ます (Group II): shirts, coats, kimono. はきます (Group I): pants, skirts, shoes, socks. かぶります (Group I): hats. かけます (Group II): glasses. Use 〜ている for currently wearing!',
-          es: '着ます (Grupo II): camisas, abrigos, kimono. はきます (Grupo I): pantalones, faldas, zapatos, calcetines. かぶります (Grupo I): sombreros/gorras. かけます (Grupo II): lentes. ¡Usa 〜ている para "llevar puesto"!',
+          es: '着ます (Grupo II): camisas, abrigos, kimono. はきます (Grupo I): pantalones, faldas, zapatos, medias / calcetines. かぶります (Grupo I): sombreros y gorras. かけます (Grupo II): lentes. ¡Usa 〜ている para "llevar puesto"!',
         },
         example: {
           ruby: 'めがねを かけている 人[ひと]は けんじさんです。',
@@ -2800,7 +2800,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v22-12',
         jp: { ruby: '用事[ようじ]', kana: 'ようじ', romaji: 'youji' },
-        meaning: { en: 'errand / business to take care of', es: 'pendiente / asunto' },
+        meaning: { en: 'errand / business to take care of', es: 'asunto pendiente / diligencia' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -2812,13 +2812,13 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v22-14',
         jp: { ruby: '家賃[やちん]', kana: 'やちん', romaji: 'yachin' },
-        meaning: { en: 'rent', es: 'renta / alquiler' },
+        meaning: { en: 'rent', es: 'alquiler / renta' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
     ],
     completeTitle: {
       en: 'Chapter 22 Clear · Relative Clauses Mastered!',
-      es: '¡Capítulo 22 Completado · Oraciones Relativas Dominadas!',
+      es: '¡Capítulo 22 completado · Cláusulas relativas dominadas!',
     },
     completeBody: {
       en: 'You can now build rich, descriptive Japanese noun phrases—from pointing out friends by what they wear to explaining plans and errands!',
@@ -2834,11 +2834,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 23 · "When" (〜とき) & Natural "If/When" (〜と)',
-      es: 'Cap. 23 · "Cuando" (〜とき) y Condicional Natural (〜と)',
+      es: 'Cap. 23 · "Cuando" (〜とき) y condicional natural (〜と)',
     },
     grammarSummary: {
       en: 'Connect time situations with 〜とき (V / い-adj / な-adj な / N の) and describe automatic results, machines, and street directions with V-辞書形 と、〜.',
-      es: 'Conecta momentos con 〜とき (V / adj.-い / adj.-な な / sust. の) y explica resultados automáticos, máquinas y direcciones con V-辞書形 と、〜.',
+      es: 'Conecta momentos con 〜とき (V / adj. -i / adj. -na + な / sust. + の) y explica resultados automáticos, máquinas y direcciones con V-辞書形 と、〜.',
     },
     keyPattern: '〜とき ／ V-辞書形 と、〜',
     sceneTint: 'rain',
@@ -2854,10 +2854,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Directions & Machines in the Rainy Alley',
-          es: 'Acto 1 · Direcciones y Máquinas en el Callejón Lluvioso',
+          es: 'Acto 1 · Direcciones y máquinas en el callejón lluvioso',
         },
-        timeOfDay: { en: 'Sunday · 4:20 PM', es: 'Domingo · 4:20 PM' },
-        location: { en: 'Yanaka Rainy Bakery Street', es: 'Calle de la Panadería bajo la Lluvia (Yanaka)' },
+        timeOfDay: { en: 'Sunday · 4:20 PM', es: 'Domingo · 16:20' },
+        location: { en: 'Yanaka Rainy Bakery Street', es: 'Calle de la panadería bajo la lluvia (Yanaka)' },
         characterId: 'kenji',
         backgroundUrl: '/art/scene-rainy-alley.jpg',
         introLine: {
@@ -2873,12 +2873,12 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Yanaka Navigator Stamp',
-          es: 'Sello Navegante de Yanaka',
+          es: 'Sello · Navegante de Yanaka',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 23 · Rainy Corner Navigation',
-            es: 'Postal 23 · Orientación en la Esquina Lluviosa',
+            es: 'Postal 23 · Orientación en la esquina lluviosa',
           },
           jp: {
             ruby: '雨[あめ]の とき、よく バスで 駅[えき]へ 行[い]きます。きょう けんじさんと 歩[ある]きました。この 角[かど]を 右[みぎ]へ 曲[ま]がると、おいしい パン屋[や]が あります。ボタンを 押[お]すと、すぐ おつりが 出[で]ました！',
@@ -2889,7 +2889,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           },
           translation: {
             en: 'When it rains, I often go to the station by bus. Today I walked with Kenji. When you turn right at this corner, there is a delicious bakery. When you press the button, change comes right out!',
-            es: 'Cuando llueve, suelo ir en autobús a la estación. Hoy caminé con Kenji. Al doblar a la derecha en esta esquina, hay una panadería deliciosa. ¡Al presionar el botón, el cambio salió enseguida!',
+            es: 'Cuando llueve, suelo ir en bus a la estación. Hoy caminé con Kenji. Al doblar a la derecha en esta esquina, hay una panadería riquísima. ¡Al apretar el botón, el cambio salió enseguida!',
           },
         },
         hotspots: [
@@ -2912,17 +2912,17 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'When you press this button, change comes out.',
-              es: 'Cuando presionas este botón, sale el cambio.',
+              es: 'Cuando aprietas este botón, sale el cambio.',
             },
             grammarTip: {
               en: 'V-辞書形 + と describes an automatic, guaranteed result—perfect for explaining how machines work!',
-              es: 'V-diccionario + と expresa un resultado automático y seguro: ¡ideal para explicar cómo funcionan las máquinas!',
+              es: 'Forma diccionario + と expresa un resultado automático y seguro: ¡ideal para explicar cómo funcionan las máquinas!',
             },
             puzzle: {
               type: 'vending',
               prompt: {
                 en: 'Read the label on the red vending machine carefully. What happens when you press this button?',
-                es: 'Lee con atención el aviso de la máquina expendedora roja. ¿Qué pasa al presionar este botón?',
+                es: 'Lee con atención el aviso de la máquina expendedora roja. ¿Qué pasa al apretar este botón?',
               },
               promptJp: {
                 ruby: 'お金[かね]を 入[い]れて、この ボタンを 押[お]すと、おつりが 出[で]ます。',
@@ -2942,7 +2942,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Clink! Coins drop into the tray—おつりが 出ます means "change comes out"!',
-                    es: '¡Clinc! Caen las monedas en la bandeja: おつりが 出ます significa "sale el cambio".',
+                    es: '¡Clinc! Caen las monedas en la ranura: おつりが 出ます significa "sale el cambio".',
                   },
                 },
                 {
@@ -2970,13 +2970,13 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'No worries, the machine works fine! おつりが 出ます means change comes out.',
-                    es: '¡Tranquilo, la máquina funciona bien! おつりが 出ます significa que sale el cambio.',
+                    es: '¡No te preocupes, la máquina funciona bien! おつりが 出ます significa que sale el cambio.',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Vending Machine Pro Stamp',
-                es: 'Sello Experto en Expendedoras',
+                es: 'Sello · Experto en expendedoras',
               },
             },
           },
@@ -3027,7 +3027,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'V-辞書形 + と is the #1 pattern for Japanese street directions: まっすぐ 行くと〜 / 右へ 曲がると〜!',
-              es: 'V-diccionario + と es el patrón número 1 para dar direcciones en japonés: まっすぐ 行くと〜 / 右へ 曲がると〜.',
+              es: 'Forma diccionario + と es la estructura más usada para dar direcciones en japonés: まっすぐ 行くと〜 / 右へ 曲がると〜.',
             },
           },
           {
@@ -3053,7 +3053,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Nouns connect to とき with の (雨の とき, 子供の とき), while な-adjectives use な (暇な とき)!',
-              es: 'Los sustantivos se unen a とき con の (雨の とき, 子供の とき), mientras que los adjetivos-な usan な (暇な とき).',
+              es: 'Los sustantivos se unen a とき con の (雨の とき, 子供の とき), mientras que los adjetivos -na usan な (暇な とき).',
             },
           },
         ],
@@ -3074,7 +3074,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Say: "When it’s rainy, I go by bus."',
-              es: 'Di: "Cuando llueve, voy en autobús."',
+              es: 'Di: "Cuando llueve, voy en bus."',
             },
             tiles: [
               {
@@ -3111,7 +3111,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'basude',
                 jp: { ruby: 'バスで', kana: 'バスで', romaji: 'basu de' },
                 role: 'noun',
-                gloss: { en: 'by bus', es: 'en autobús' },
+                gloss: { en: 'by bus', es: 'en bus' },
               },
               {
                 id: 'ikimasu',
@@ -3136,7 +3136,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'na',
                 message: {
                   en: 'な is for な-adjectives (暇な とき). 雨 is a noun, so link it with の: 雨の とき!',
-                  es: 'な es para adjetivos-な (暇な とき). 雨 es un sustantivo, así que únelo con の: 雨の とき.',
+                  es: 'な es para adjetivos -na (暇な とき). 雨 es un sustantivo, así que únelo con の: 雨の とき.',
                 },
               },
               {
@@ -3156,7 +3156,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               translation: {
                 en: 'I see! The bus is super convenient!',
-                es: '¡Entiendo! El autobús es muy práctico.',
+                es: '¡Entiendo! El bus es muy práctico.',
               },
             },
           },
@@ -3230,21 +3230,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'な-adjectives keep な right before とき: 暇な とき ("when free"). Contrast with nouns (雨の とき) and い-adjectives (忙しい とき)!',
-              es: 'Los adjetivos-な llevan な antes de とき: 暇な とき ("cuando estoy libre"). Compáralo con sustantivos (雨の とき) y adjetivos-い (忙しい とき).',
+              es: 'Los adjetivos -na llevan な antes de とき: 暇な とき ("cuando estoy libre"). Compáralo con los sustantivos (雨の とき) y los adjetivos -i (忙しい とき).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'himano',
                 message: {
                   en: '暇 is a な-adjective, so connect it to とき with な (暇な とき), not の!',
-                  es: '暇 es un adjetivo-な, así que únelo a とき con な (暇な とき), no con の.',
+                  es: '暇 es un adjetivo -na, así que únelo a とき con な (暇な とき), no con の.',
                 },
               },
               {
                 triggerTileId: 'hima',
                 message: {
                   en: 'Don’t drop な! な-adjectives need な before the noun とき: 暇な とき.',
-                  es: '¡No omitas な! Los adjetivos-な necesitan な antes de とき: 暇な とき.',
+                  es: '¡No omitas な! Los adjetivos -na necesitan な antes de とき: 暇な とき.',
                 },
               },
             ],
@@ -3331,7 +3331,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'V-辞書形 とき means before/at the time of doing V (you need the card to borrow the book). V-た とき means AFTER finishing V!',
-              es: 'V-diccionario とき indica antes o al momento de hacer V (necesitas la tarjeta para pedir el libro). V-た とき significa DESPUÉS de haber terminado V.',
+              es: 'Forma diccionario + とき indica antes o al momento de hacer la acción (necesitas la tarjeta para pedir el libro). Forma -ta + とき significa DESPUÉS de haber terminado la acción.',
             },
             mistakeHints: [
               {
@@ -3437,7 +3437,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use [V-辞書形] + と、〜 for automatic cause-and-effect results like pressing buttons or turning dials. Never use past tense or ます before と!',
-              es: 'Usa [V-diccionario] + と、〜 para efectos automáticos como presionar botones o girar perillas. ¡Nunca uses pasado ni ます antes de と!',
+              es: 'Usa [forma diccionario] + と、〜 para efectos automáticos como presionar botones o girar perillas. ¡Nunca uses pasado ni ます antes de と!',
             },
             mistakeHints: [
               {
@@ -3451,7 +3451,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'oshita',
                 message: {
                   en: 'Never use past た-form before と! Conditional と always takes dictionary form 押すと.',
-                  es: 'Nunca uses la forma pasada た antes de と: el condicional と siempre lleva forma diccionario 押すと.',
+                  es: 'Nunca uses la forma -ta antes de と: el condicional と siempre lleva forma diccionario (押すと).',
                 },
               },
             ],
@@ -3543,7 +3543,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'In street directions, V-辞書形 + と states what you will inevitably find ("Go straight, and on the left there’s the station"). Remember: never follow と with a request like ください!',
-              es: 'Al dar direcciones, V-diccionario + と indica lo que encontrarás seguro ("Sigue derecho y a la izquierda está la estación"). Recuerda: nunca sigas と con un pedido como ください.',
+              es: 'Al dar direcciones, [forma diccionario] + と indica lo que encontrarás seguro ("Si sigues derecho, a la izquierda está la estación"). Recuerda: nunca pongas un pedido como ください después de と.',
             },
             mistakeHints: [
               {
@@ -3597,11 +3597,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V(辞書・ない・た) ／ いAdj ／ なAdj な ／ N の + とき',
         title: {
           en: '"When ..." Clauses with とき',
-          es: 'Cláusulas de "Cuando..." con とき',
+          es: 'Cláusulas de "cuando..." con とき',
         },
         explanation: {
           en: 'Connect plain verbs or い-adjectives directly to とき, keep な for な-adjectives (暇な とき), and use の for nouns (雨の とき, 子供の とき).',
-          es: 'Une verbos planos o adjetivos-い directo a とき; usa な con adjetivos-な (暇な とき) y の con sustantivos (雨の とき, 子供の とき).',
+          es: 'Une verbos en forma llana o adjetivos -i directamente a とき; usa な con adjetivos -na (暇な とき) y の con sustantivos (雨の とき, 子供の とき).',
         },
         example: {
           ruby: '雨[あめ]の とき、バスで 行[い]きます。／ 暇[ひま]な とき、本[ほん]を 読[よ]みます。',
@@ -3611,7 +3611,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'When it rains, I go by bus. / When I’m free, I read books.',
-          es: 'Cuando llueve, voy en autobús. / Cuando tengo tiempo libre, leo libros.',
+          es: 'Cuando llueve, voy en bus. / Cuando tengo tiempo libre, leo libros.',
         },
       },
       {
@@ -3619,11 +3619,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-辞書形 とき vs. V-た とき',
         title: {
           en: 'Before vs. After with とき',
-          es: 'Antes vs. Después con とき',
+          es: 'Antes vs. después con とき',
         },
         explanation: {
           en: 'V-辞書形 とき expresses before/during the action (本を 借りる とき = when borrowing a book). V-た とき expresses AFTER the action is completed (日本へ 行った とき = once in Japan).',
-          es: 'V-diccionario とき indica antes o durante la acción (本を 借りる とき = al pedir prestado un libro). V-た とき indica DESPUÉS de completarla (日本へ 行った とき = cuando fui/estuve en Japón).',
+          es: 'Forma diccionario + とき indica antes o durante la acción (本を 借りる とき = al pedir prestado un libro). Forma -ta + とき indica DESPUÉS de completarla (日本へ 行った とき = cuando llegué / estuve en Japón).',
         },
         example: {
           ruby: '本[ほん]を 借[か]りる とき、カードが 要[い]ります。',
@@ -3640,11 +3640,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-辞書形 + と、〜（機械・道案内・自然現象）',
         title: {
           en: 'Automatic Results & Directions with 〜と',
-          es: 'Resultados Automáticos y Direcciones con 〜と',
+          es: 'Resultados automáticos y direcciones con 〜と',
         },
         explanation: {
           en: 'V-辞書形 + と states an inevitable result (pressing a button, turning a corner, changing seasons). The second half CANNOT contain a wish, invitation, or request (ください / ましょう)!',
-          es: 'V-diccionario + と expresa una consecuencia inevitable (presionar un botón, doblar una esquina, cambio de estación). ¡La segunda parte NO puede llevar pedidos ni invitaciones (ください / ましょう)!',
+          es: 'Forma diccionario + と expresa una consecuencia automática o inevitable (presionar un botón, doblar una esquina, un cambio de estación). ¡La segunda parte NO puede llevar pedidos ni invitaciones (ください / ましょう)!',
         },
         example: {
           ruby: 'この ボタンを 押[お]すと、おつりが 出[で]ます。',
@@ -3662,7 +3662,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[道・橋・交差点] を 渡ります・歩きます・曲がります',
         title: {
           en: 'Motion Paths Marked with を',
-          es: 'Recorridos y Cruces Marcados con を',
+          es: 'Recorridos y cruces marcados con を',
         },
         explanation: {
           en: 'Mark roads, bridges, intersections, and parks that you walk along or cross with を: 道を 渡ります (cross the street), 右へ 曲がります (turn right).',
@@ -3697,7 +3697,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v23-3',
         jp: { ruby: '引[ひ]きます', kana: 'ひきます', romaji: 'hikimasu' },
-        meaning: { en: 'to pull', es: 'jalar / tirar' },
+        meaning: { en: 'to pull', es: 'tirar / jalar' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -3776,7 +3776,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 23 Clear · Time & Natural Conditionals Unlocked!',
-      es: '¡Capítulo 23 Completado · 〜とき y 〜と Dominados!',
+      es: '¡Capítulo 23 completado · 〜とき y 〜と dominados!',
     },
     completeBody: {
       en: 'You can now frame exact moments with 〜とき and give effortless directions and machine explanations using V-辞書形 と!',
@@ -3792,11 +3792,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 24 · Giving & Receiving Favors',
-      es: 'Cap. 24 · Dar y Recibir Favores',
+      es: 'Cap. 24 · Dar y recibir favores',
     },
     grammarSummary: {
       en: 'Master Japanese empathy perspective with くれます (give to me), V-て あげます (do for someone), V-て もらいます (have someone do), and V-て くれます (someone kindly does for me).',
-      es: 'Domina la perspectiva japonesa de gratitud con くれます (me da), V-て あげます (hago un favor), V-て もらいます (recibo un favor) y V-て くれます (alguien hace un favor por mí).',
+      es: 'Domina la perspectiva japonesa de gratitud al dar y recibir con くれます (me da), V-て あげます (hago un favor), V-て もらいます (recibo un favor) y V-て くれます (alguien hace un favor por mí).',
     },
     keyPattern: 'くれます ／ V-て あげます・もらいます・くれます',
     sceneTint: 'warm',
@@ -3812,10 +3812,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · A Grateful Home-Cooked Dinner at Haruka’s',
-          es: 'Acto 1 · Cena Casera de Gratitud en Casa de Haruka',
+          es: 'Acto 1 · Cena casera de gratitud en casa de Haruka',
         },
-        timeOfDay: { en: 'Sunday · 6:00 PM', es: 'Domingo · 6:00 PM' },
-        location: { en: 'Haruka’s Japanese Home', es: 'Casa Japonesa de Haruka' },
+        timeOfDay: { en: 'Sunday · 6:00 PM', es: 'Domingo · 18:00' },
+        location: { en: 'Haruka’s Japanese Home', es: 'Casa japonesa de Haruka' },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-japanese-home.jpg',
         introLine: {
@@ -3827,16 +3827,16 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Welcome! I cooked dinner today—please make yourself comfortable! Oh, you brought such a lovely cup!',
-          es: '¡Adelante! Hoy preparé la cena, ¡siéntate y ponte cómodo! Ah, ¡qué taza tan linda trajiste!',
+          es: '¡Adelante! Hoy preparé la cena, ¡siéntate como en tu casa! Ah, ¡qué taza tan linda trajiste!',
         },
         stampTitle: {
           en: 'Warm Hospitality Stamp',
-          es: 'Sello Hospitalidad Japonesa',
+          es: 'Sello · Hospitalidad japonesa',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 24 · Warmth & Gratitude at Home',
-            es: 'Postal 24 · Calidez y Gratitud en Casa',
+            es: 'Postal 24 · Calidez y gratitud en casa',
           },
           jp: {
             ruby: 'はるかさんが おいしい 晩[ばん]ごはんを 作[つく]って くれました。日本[にほん]に 来[き]てから、友達[ともだち]が いろいろ 手伝[てつだ]って くれました。先生[せんせい]にも 漢字[かんじ]を 教[おし]えて もらいました。みんな、ありがとう！',
@@ -3847,7 +3847,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           },
           translation: {
             en: 'Haruka kindly cooked a delicious dinner for me. Since coming to Japan, my friends have helped me with so many things. My teacher taught me kanji too. Thank you, everyone!',
-            es: 'Haruka me preparó una cena deliciosa. Desde que llegué a Japón, mis amigos me han ayudado con muchísimas cosas. Mi profesora también me enseñó kanji. ¡Gracias a todos!',
+            es: 'Haruka me preparó una cena deliciosa. Desde que llegué a Japón, mis amigos me ayudaron con muchísimas cosas. Mi profesora también me enseñó kanji. ¡Gracias a todos!',
           },
         },
         hotspots: [
@@ -3991,7 +3991,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Gratitude Perspective Stamp',
-                es: 'Sello Perspectiva de Gratitud',
+                es: 'Sello · Perspectiva de gratitud',
               },
             },
           },
@@ -4153,7 +4153,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'tetsudatte',
                 jp: { ruby: '手伝[てつだ]って', kana: 'てつだって', romaji: 'tetsudatte' },
                 role: 'verb',
-                gloss: { en: 'help (te-form)', es: 'ayudar (forma te)' },
+                gloss: { en: 'help (te-form)', es: 'ayudar (forma -te)' },
               },
               {
                 id: 'kuremashita',
@@ -4226,7 +4226,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'You’ve gotten so good at kanji!',
-              es: '¡Te volviste buenísimo con los kanji!',
+              es: '¡Mejoraste muchísimo con los kanji!',
             },
             prompt: {
               en: 'Say: "I had my teacher teach me kanji."',
@@ -4255,7 +4255,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'oshiete',
                 jp: { ruby: '教[おし]えて', kana: 'おしえて', romaji: 'oshiete' },
                 role: 'verb',
-                gloss: { en: 'teach (te-form)', es: 'enseñar (forma te)' },
+                gloss: { en: 'teach (te-form)', es: 'enseñar (forma -te)' },
               },
               {
                 id: 'moraimashita',
@@ -4330,7 +4330,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Say: "I showed my friend around Tokyo."',
-              es: 'Di: "Le di un recorrido por Tokio a mi amigo."',
+              es: 'Di: "Le hice un recorrido por Tokio a mi amigo."',
             },
             tiles: [
               {
@@ -4349,7 +4349,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'annaishite',
                 jp: { ruby: '案内[あんない]して', kana: 'あんないして', romaji: 'annai shite' },
                 role: 'verb',
-                gloss: { en: 'show around (te-form)', es: 'guiar / mostrar (forma te)' },
+                gloss: { en: 'show around (te-form)', es: 'guiar / mostrar (forma -te)' },
               },
               {
                 id: 'agemashita',
@@ -4450,7 +4450,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'tsukutte',
                 jp: { ruby: '作[つく]って', kana: 'つくって', romaji: 'tsukutte' },
                 role: 'verb',
-                gloss: { en: 'make (te-form)', es: 'hacer / preparar (forma te)' },
+                gloss: { en: 'make (te-form)', es: 'hacer / preparar (forma -te)' },
               },
               {
                 id: 'kuremashitaka',
@@ -4516,7 +4516,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         tr: {
           en: 'Thank you so much for coming over today! Next up is finally the summer festival!',
-          es: '¡Muchas gracias por haber venido hoy! ¡Por fin lo siguiente es el festival de verano!',
+          es: '¡Muchas gracias por venir hoy! ¡Y por fin se acerca el festival de verano!',
         },
       },
     },
@@ -4526,7 +4526,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[人] が（わたしに）[物] を くれます',
         title: {
           en: 'Someone Gives to Me (くれます)',
-          es: 'Alguien Me Da Algo (くれます)',
+          es: 'Alguien me da algo (くれます)',
         },
         explanation: {
           en: 'Use くれます when someone gives an item to YOU or your in-group (family). Never use あげます when you are the recipient!',
@@ -4547,7 +4547,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[相手] に V-て あげます',
         title: {
           en: 'Doing a Favor for Someone (V-て あげます)',
-          es: 'Hacer un Favor por Alguien (V-て あげます)',
+          es: 'Hacer un favor por alguien (V-て あげます)',
         },
         explanation: {
           en: 'Expresses doing a kind action for another person. Great for talking about helping friends or family (avoid saying it directly to superiors).',
@@ -4560,7 +4560,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I showed my friend around Tokyo.',
-          es: 'Le di un recorrido por Tokio a mi amigo.',
+          es: 'Le hice un recorrido por Tokio a mi amigo.',
         },
       },
       {
@@ -4568,7 +4568,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'わたしは [人] に V-て もらいます',
         title: {
           en: 'Receiving a Favor (V-て もらいます)',
-          es: 'Recibir un Favor (V-て もらいます)',
+          es: 'Recibir un favor (V-て もらいます)',
         },
         explanation: {
           en: 'Puts the recipient (わたしは) in the spotlight and marks the helpful person with に ("I had [person] do V for me").',
@@ -4589,7 +4589,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: '[人] が（わたしに）V-て くれます',
         title: {
           en: 'Someone Kindly Does for Me (V-て くれます)',
-          es: 'Alguien Hace un Favor por Mí (V-て くれます)',
+          es: 'Alguien hace un favor por mí (V-て くれます)',
         },
         explanation: {
           en: 'Puts the generous doer as subject with が, warmly highlighting their kindness toward you. Ask "who did it?" with だれが 〜て くれましたか.',
@@ -4703,7 +4703,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 24 Clear · Giving & Receiving Favors Mastered!',
-      es: '¡Capítulo 24 Completado · Favores y Gratitud Dominados!',
+      es: '¡Capítulo 24 completado · Dar y recibir favores dominado!',
     },
     completeBody: {
       en: 'You have conquered one of the most iconic concepts in Japanese—expressing gratitude and perspective with あげます, もらいます, and くれます. One final chapter awaits under the festival sky!',
@@ -4719,11 +4719,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     unit: 'u5',
     title: {
       en: 'Ch. 25 · Conditionals 〜たら & 〜ても (Graduation Finale!)',
-      es: 'Cap. 25 · Condicionales 〜たら y 〜ても (¡Gran Final!)',
+      es: 'Cap. 25 · Condicional 〜たら y 〜ても (¡Gran final!)',
     },
     grammarSummary: {
       en: 'Celebrate completing Minna no Nihongo I with 〜たら (if / once), 〜ても・〜でも (even if), もし, and いくら 〜ても under the summer festival fireworks!',
-      es: '¡Celebra el final de Minna no Nihongo I con 〜たら (si / cuando termine), 〜ても・〜でも (aunque), もし e いくら 〜ても bajo los fuegos artificiales del festival!',
+      es: '¡Celebra el final de Minna no Nihongo I con el condicional -tara (si / cuando), 〜ても・〜でも (aunque), もし e いくら 〜ても bajo los fuegos artificiales del festival!',
     },
     keyPattern: '〜たら ／ 〜ても・でも ／ もし・いくら',
     sceneTint: 'golden',
@@ -4739,10 +4739,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Festival Fireworks — Book 1 Graduation Finale',
-          es: 'Acto 1 · Fuegos Artificiales del Festival — Gran Final del Libro 1',
+          es: 'Acto 1 · Fuegos artificiales del festival — Gran final del Libro 1',
         },
-        timeOfDay: { en: 'Summer Night · 8:00 PM', es: 'Noche de Verano · 8:00 PM' },
-        location: { en: 'Shrine Lantern Festival', es: 'Festival de Faroles del Santuario' },
+        timeOfDay: { en: 'Summer Night · 8:00 PM', es: 'Noche de verano · 20:00' },
+        location: { en: 'Shrine Lantern Festival', es: 'Festival de linternas de papel del santuario' },
         characterId: 'mika',
         backgroundUrl: '/art/scene-festival-night.jpg',
         introLine: {
@@ -4754,16 +4754,16 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Whoa, the fireworks have started! We’ve finally reached Chapter 25! Haruka and Kenji will be here any minute—let’s celebrate together tonight!',
-          es: '¡Guau, empezaron los fuegos artificiales! ¡Por fin llegamos al Capítulo 25! Haruka y Kenji llegan enseguida: ¡celebremos juntos esta noche!',
+          es: '¡Guau, empezaron los fuegos artificiales! ¡Por fin llegamos al capítulo 25! Haruka y Kenji llegan enseguida: ¡celebremos juntos esta noche!',
         },
         stampTitle: {
           en: 'Book 1 Graduation Fireworks Stamp',
-          es: 'Sello Graduación Fuegos Artificiales',
+          es: 'Sello · Fuegos artificiales de graduación',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 25 · Book 1 Graduation Under the Fireworks',
-            es: 'Postal 25 · Graduación del Libro 1 bajo los Fuegos Artificiales',
+            es: 'Postal 25 · Graduación del Libro 1 bajo los fuegos artificiales',
           },
           jp: {
             ruby: '夏祭[なつまつ]りで みかさんと はるかさんと けんじさんに 会[あ]いました。きれいな 花火[はなび]を 見[み]ました。1課[いっか]から 25課[にじゅうごか]まで 全部[ぜんぶ] 勉強[べんきょう]しました！いくら 難[むずか]しくても、これからも 日本語[にほんご]を がんばります！',
@@ -4774,7 +4774,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           },
           translation: {
             en: 'At the summer festival I met Mika, Haruka, and Kenji, and we watched the sparkling fireworks. I studied every chapter from 1 to 25! No matter how hard Japanese gets, I will keep doing my best!',
-            es: 'En el festival de verano me reuní con Mika, Haruka y Kenji, y vimos los fuegos artificiales. ¡Estudié del capítulo 1 al 25 completos! Por más difícil que sea el japonés, ¡seguiré echándole ganas!',
+            es: 'En el festival de verano me reuní con Mika, Haruka y Kenji, y vimos los fuegos artificiales. ¡Estudié todos los capítulos, del 1 al 25! Por más difícil que sea el japonés, ¡seguiré esforzándome!',
           },
         },
         hotspots: [
@@ -4825,14 +4825,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'い-adjectives form "even if/though" by replacing い with くても: 熱い → 熱くても, 難しい → 難しくても!',
-              es: 'Los adjetivos-い forman "aunque" cambiando い por くても: 熱い → 熱くても, 難しい → 難しくても.',
+              es: 'Los adjetivos -i forman "aunque" cambiando い por くても: 熱い → 熱くても, 難しい → 難しくても.',
             },
           },
           {
             id: 'hs25-3',
             x: 35,
             y: 72,
-            label: { en: 'Shaved Ice Stall', es: 'Puesto de raspados (kakigori)' },
+            label: { en: 'Shaved Ice Stall', es: 'Puesto de granizado japonés (kakigori)' },
             word: {
               ruby: 'がんばります',
               kana: 'がんばります',
@@ -4855,7 +4855,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               type: 'camera',
               prompt: {
                 en: 'Mika raises her camera beneath the glowing lanterns! Complete your Book 1 Graduation motto:',
-                es: '¡Mika levanta su cámara bajo los faroles encendidos! Completa tu lema de graduación del Libro 1:',
+                es: '¡Mika levanta su cámara bajo las linternas encendidas! Completa tu lema de graduación del Libro 1:',
               },
               promptJp: {
                 ruby: 'いくら 難[むずか]しくても、＿＿＿！',
@@ -4919,7 +4919,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Grand Finale Photographer Stamp',
-                es: 'Sello Fotografía del Gran Final',
+                es: 'Sello · Fotografía del gran final',
               },
             },
           },
@@ -4946,7 +4946,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Build たら easily from the Ch. 19 plain past form—just add ら! 終わった → 終わったら, 着いた → 着いたら, 暇だった → 暇だったら.',
-              es: 'Forma たら facilísimo a partir del pasado plano del Cap. 19: ¡solo agrega ら! 終わった → 終わったら, 着いた → 着いたら, 暇だった → 暇だったら.',
+              es: 'Forma el condicional -tara muy fácilmente a partir de la forma -ta del Cap. 19: ¡solo agrega ら! 終わった → 終わったら, 着いた → 着いたら, 暇だった → 暇だったら.',
             },
           },
         ],
@@ -4962,7 +4962,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'I’m so excited for tonight! Think the weather will hold up?',
-              es: '¡Qué emoción por esta noche! Pero ¿crees que el clima aguante?',
+              es: '¡Qué emoción por esta noche! Pero ¿crees que el clima nos acompañe?',
             },
             prompt: {
               en: 'Say: "If it rains, I will go home."',
@@ -5015,14 +5015,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Form conditional たら by taking the plain past た-form and adding ら: 降ります → 降った → 降ったら ("if it rains").',
-              es: 'Forma el condicional たら tomando el pasado plano (forma た) y agregando ら: 降ります → 降った → 降ったら ("si llueve").',
+              es: 'Forma el condicional -tara tomando el pasado en forma llana (forma -ta) y agregando ら: 降ります → 降った → 降ったら ("si llueve").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'furutara',
                 message: {
                   en: 'Attach ら to the た-form (降った + ら = 降ったら), never to the dictionary form 降る!',
-                  es: 'Agrega ら a la forma た (降った + ら = 降ったら), nunca a la forma diccionario 降る.',
+                  es: 'Agrega ら a la forma -ta (降った + ら = 降ったら), nunca a la forma diccionario 降る.',
                 },
               },
               {
@@ -5042,7 +5042,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               translation: {
                 en: 'No worries! Tonight’s weather is gorgeous!',
-                es: '¡No te preocupes! ¡Esta noche hace un clima precioso!',
+                es: '¡No te preocupes! ¡Esta noche hace un tiempo precioso!',
               },
             },
           },
@@ -5061,7 +5061,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Ask politely: "When you arrive at the station, please call me."',
-              es: 'Pide amablemente: "Cuando llegues a la estación, llámame por favor."',
+              es: 'Pide amablemente: "Cuando llegues a la estación, llámame, por favor."',
             },
             tiles: [
               {
@@ -5098,7 +5098,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'kakete',
                 jp: { ruby: 'かけて', kana: 'かけて', romaji: 'kakete' },
                 role: 'verb',
-                gloss: { en: 'make a call (te-form)', es: 'hacer llamada (forma te)' },
+                gloss: { en: 'make a call (te-form)', es: 'llamar (forma -te)' },
               },
               {
                 id: 'kudasai',
@@ -5129,7 +5129,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 triggerTileId: 'tsukutara',
                 message: {
                   en: 'Build たら from the た-form: 着きます → 着いた → 着いたら!',
-                  es: 'Forma たら desde la forma た: 着きます → 着いた → 着いたら.',
+                  es: 'Forma el condicional -tara desde la forma -ta: 着きます → 着いた → 着いたら.',
                 },
               },
             ],
@@ -5209,14 +5209,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'い-adjectives form たら from their plain past (〜かった + ら): 安い → 安かったら. Pairing もし at the start signals a hypothetical "if".',
-              es: 'Los adjetivos-い forman たら desde su pasado plano (〜かった + ら): 安い → 安かったら. Poner もし al inicio enfatiza la hipótesis ("si por acaso...").',
+              es: 'Los adjetivos -i forman el condicional -tara desde su pasado en forma llana (〜かった + ら): 安い → 安かったら. Poner もし al inicio enfatiza la hipótesis ("si acaso...").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'yasuidattara',
                 message: {
                   en: 'だったら is for nouns and な-adjectives! い-adjectives change い → かったら: 安かったら.',
-                  es: 'だったら es para sustantivos y adjetivos-な. Los adjetivos-い cambian い → かったら: 安かったら.',
+                  es: 'だったら es para sustantivos y adjetivos -na. Los adjetivos -i cambian い por かったら: 安かったら.',
                 },
               },
               {
@@ -5256,7 +5256,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             prompt: {
               en: 'Say: "Even on Sunday, I study Japanese."',
-              es: 'Di: "Incluso en domingo, estudio japonés."',
+              es: 'Di: "Incluso los domingos, estudio japonés."',
             },
             tiles: [
               {
@@ -5269,7 +5269,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
                 id: 'demo',
                 jp: { ruby: 'でも、', kana: 'でも、', romaji: 'demo,' },
                 role: 'particle',
-                gloss: { en: 'even if / on (demo)', es: 'aunque / incluso en (demo)' },
+                gloss: { en: 'even if / on (demo)', es: 'aunque / incluso (demo)' },
               },
               {
                 id: 'temo',
@@ -5305,21 +5305,21 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Nouns and な-adjectives take でも ("even if / even on"): 日曜日でも ("even on Sunday"), 雨でも ("even if it rains"), 暇でも ("even if free").',
-              es: 'Los sustantivos y adjetivos-な llevan でも ("aunque / incluso en"): 日曜日でも ("incluso en domingo"), 雨でも ("aunque llueva").',
+              es: 'Los sustantivos y adjetivos -na llevan でも ("aunque / incluso"): 日曜日でも ("aunque sea domingo / incluso los domingos"), 雨でも ("aunque llueva").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'temo',
                 message: {
                   en: 'ても follows verb stems (降っても). Nouns and な-adjectives always take でも: 日曜日でも!',
-                  es: 'ても sigue a verbos (降っても). Los sustantivos y adjetivos-な siempre llevan でも: 日曜日でも.',
+                  es: 'ても se usa con verbos (降っても). Los sustantivos y adjetivos -na siempre llevan でも: 日曜日でも.',
                 },
               },
               {
                 triggerTileId: 'dattara',
                 message: {
                   en: '日曜日だったら means "if it’s Sunday". For "EVEN on Sunday", use 日曜日でも!',
-                  es: '日曜日だったら significa "si es domingo". Para "INCLUSO en domingo", usa 日曜日でも.',
+                  es: '日曜日だったら significa "si es domingo". Para "AUNQUE sea domingo / INCLUSO los domingos", usa 日曜日でも.',
                 },
               },
             ],
@@ -5349,7 +5349,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Congratulations! You’ve now completed all the way through Chapter 25! Will you keep studying from here on?',
-              es: '¡Felicidades! ¡Ya terminaste todo hasta el Capítulo 25! ¿Seguirás estudiando de ahora en adelante?',
+              es: '¡Felicidades! ¡Ya terminaste todo hasta el capítulo 25! ¿Seguirás estudiando de ahora en adelante?',
             },
             prompt: {
               en: 'Make your Book 1 Graduation promise: "No matter how difficult it is, I will keep doing my best!"',
@@ -5413,14 +5413,14 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Grand Finale pattern: いくら + [い-adj くても / V-ても / な-adj・N でも] expresses "no matter how much..., still...". Here, 難しい → 難しくても!',
-              es: 'Patrón del Gran Final: いくら + [adj.-い くても / V-ても / adj.-な・N でも] expresa "por más que..., aun así...". Aquí, 難しい → 難しくても.',
+              es: 'Estructura del gran final: いくら + [adj. -i くても / V-ても / adj. -na・N でも] expresa "por más que..., aun así...". Aquí, 難しい → 難しくても.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'muzukashiidemo',
                 message: {
                   en: '難しい is an い-adjective—replace い with くても (難しくても), never いでも!',
-                  es: '難しい es un adjetivo-い: cambia い por くても (難しくても), nunca いでも.',
+                  es: '難しい es un adjetivo -i: cambia い por くても (難しくても), nunca いでも.',
                 },
               },
               {
@@ -5459,7 +5459,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         tr: {
           en: 'Congratulations on graduating from Minna no Nihongo I (Chapters 1–25)! Let’s keep cheering you on together!',
-          es: '¡Felicidades por graduarte de Minna no Nihongo I (Capítulos 1 al 25)! ¡Sigamos avanzando juntos!',
+          es: '¡Felicidades por graduarte de Minna no Nihongo I (capítulos 1 al 25)! ¡Sigamos avanzando juntos!',
         },
       },
     },
@@ -5469,11 +5469,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-た・なかった ／ いAdj-かった ／ なAdj・N-だった + ら',
         title: {
           en: 'Conditional "If ..." with 〜たら',
-          es: 'Condicional "Si..." con 〜たら',
+          es: 'Condicional "si..." con 〜たら',
         },
         explanation: {
           en: 'Take ANY plain past form (V-た, V-なかった, い-adj かった, な-adj/N だった) and add ら! Use もし at the beginning for hypothetical "if" scenarios.',
-          es: 'Toma CUALQUIER pasado plano (V-た, V-なかった, adj.-い かった, adj.-な/sust. だった) y agrega ら. Agrega もし al inicio para enfatizar una hipótesis.',
+          es: 'Toma CUALQUIER pasado en forma llana (V-た, V-なかった, adj. -i かった, adj. -na / sust. だった) y agrega ら. Coloca もし al inicio para enfatizar una hipótesis.',
         },
         example: {
           ruby: '雨[あめ]が 降[ふ]ったら、うちへ 帰[かえ]ります。／ もし 安[やす]かったら、買[か]います。',
@@ -5491,7 +5491,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-たら、〜てください・〜ましょう（完了後）',
         title: {
           en: '"When / Once ..." Future Completion with V-たら',
-          es: '"Cuando / Una vez que..." en el Futuro con V-たら',
+          es: '"Cuando / una vez que..." en el futuro con V-たら',
         },
         explanation: {
           en: 'V-たら also marks an event that will definitely happen in the future ("once you arrive..."). Unlike Ch. 23 〜と, V-たら freely allows requests, wishes, and invitations!',
@@ -5504,7 +5504,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'When you arrive at the station, please call me.',
-          es: 'Cuando llegues a la estación, llámame por favor.',
+          es: 'Cuando llegues a la estación, llámame, por favor.',
         },
       },
       {
@@ -5512,11 +5512,11 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'V-ても・なくても ／ いAdj-くても ／ なAdj・N-でも',
         title: {
           en: 'Concession "Even if / Even though" (〜ても・〜でも)',
-          es: 'Concesión "Aunque / Incluso si" (〜ても・〜でも)',
+          es: 'Concesión "aunque / incluso si" (〜ても・〜でも)',
         },
         explanation: {
           en: 'Verbs add も to て-form (降っても) or なくても (食べなくても); い-adjectives replace い with くても (難しくても); な-adjectives and nouns attach でも (日曜日でも).',
-          es: 'Los verbos agregan も a la forma て (降っても) o なくても; los adjetivos-い cambian い por くても (難しくても); los adjetivos-な y sustantivos agregan でも (日曜日でも).',
+          es: 'Los verbos agregan も a la forma -te (降っても) o a なくて (食べなくても); los adjetivos -i cambian い por くても (難しくても); los adjetivos -na y los sustantivos agregan でも (日曜日でも).',
         },
         example: {
           ruby: '日曜日[にちようび]でも、日本語[にほんご]を 勉強[べんきょう]します。',
@@ -5526,7 +5526,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Even on Sunday, I study Japanese.',
-          es: 'Incluso en domingo, estudio japonés.',
+          es: 'Incluso los domingos, estudio japonés.',
         },
       },
       {
@@ -5534,7 +5534,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
         formula: 'いくら 〜ても ／ もし 〜たら',
         title: {
           en: 'Pairing いくら with 〜ても & もし with 〜たら',
-          es: 'Pares Clave: いくら con 〜ても y もし con 〜たら',
+          es: 'Pares clave: いくら con 〜ても y もし con 〜たら',
         },
         explanation: {
           en: 'もし foreshadows a hypothetical 〜たら ("if by chance..."), while いくら foreshadows a concessive 〜ても ("no matter how much...").',
@@ -5583,7 +5583,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       {
         id: 'v25-5',
         jp: { ruby: 'がんばります', kana: 'がんばります', romaji: 'ganbarimasu' },
-        meaning: { en: 'to do one’s best / hang in there', es: 'esforzarse / echarle ganas' },
+        meaning: { en: 'to do one’s best / hang in there', es: 'esforzarse / dar lo mejor' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -5644,7 +5644,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     ],
     completeTitle: {
       en: '🎉 Minna no Nihongo I Complete (Ch. 1–25)!',
-      es: '🎉 ¡Minna no Nihongo I Completado (Cap. 1–25)!',
+      es: '🎉 ¡Minna no Nihongo I completado (Cap. 1–25)!',
     },
     completeBody: {
       en: 'Bravo!! Under the festival fireworks with Mika, Haruka, and Kenji, you have mastered all 25 chapters of Minna no Nihongo I—from your first はじめまして to conditionals, favors, and casual Tokyo conversations!',

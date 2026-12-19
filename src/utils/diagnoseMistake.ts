@@ -358,8 +358,8 @@ function describeMissingTiles(
     if (role === 'particle') {
       return lang === 'es'
         ? isAdditional
-          ? 'También te falta 1 partícula.'
-          : 'Te falta 1 partícula.'
+          ? 'También te falta una partícula.'
+          : 'Te falta una partícula.'
         : isAdditional
           ? "You're also missing 1 particle."
           : "You're missing 1 particle.";
@@ -418,18 +418,18 @@ function describeMissingTiles(
 
   const labelSingular: Record<MissingRoleGroup, { en: string; es: string }> = {
     particle: { en: 'a particle', es: 'una partícula' },
-    verbEnding: { en: 'a verb/ending', es: 'un verbo/terminación' },
+    verbEnding: { en: 'a verb/ending', es: 'un verbo o terminación' },
     noun: { en: 'a noun', es: 'un sustantivo' },
     adj: { en: 'an adjective', es: 'un adjetivo' },
-    time: { en: 'a time word', es: 'una palabra de tiempo' },
+    time: { en: 'a time word', es: 'una expresión de tiempo' },
     expr: { en: 'an expression', es: 'una expresión' },
   };
   const labelPlural: Record<MissingRoleGroup, { en: string; es: string }> = {
     particle: { en: 'particles', es: 'partículas' },
-    verbEnding: { en: 'verbs/endings', es: 'verbos/terminaciones' },
+    verbEnding: { en: 'verbs/endings', es: 'verbos o terminaciones' },
     noun: { en: 'nouns', es: 'sustantivos' },
     adj: { en: 'adjectives', es: 'adjetivos' },
-    time: { en: 'time words', es: 'palabras de tiempo' },
+    time: { en: 'time words', es: 'expresiones de tiempo' },
     expr: { en: 'expressions', es: 'expresiones' },
   };
 
@@ -454,7 +454,7 @@ function describeMissingTiles(
   }
 
   return lang === 'es'
-    ? `Te faltan ${count} fichas — revisa las que quedan disponibles abajo.`
+    ? `Te faltan ${count} fichas; revisa las que quedan disponibles abajo.`
     : `You're missing ${count} pieces — check what's left in the word bank below.`;
 }
 
@@ -580,7 +580,7 @@ export function diagnoseTileMistake(
           swappedParticle = true;
           swapMessages.push(
             lang === 'es'
-              ? `Elegiste la partícula incorrecta (${extraLabel}). Toca la ficha roja para quitarla y prueba con otra partícula.`
+              ? `Elegiste una partícula incorrecta (${extraLabel}). Toca la ficha roja para quitarla y prueba con otra.`
               : `You picked the wrong particle (${extraLabel}). Tap the red tile to remove it and try a different particle.`
           );
         } else if (
@@ -590,13 +590,13 @@ export function diagnoseTileMistake(
           swappedVerbOrEnding = true;
           swapMessages.push(
             lang === 'es'
-              ? `Revisa la forma del verbo o terminación: ${extraLabel} no es la forma que va aquí — toca la ficha roja para quitarla.`
+              ? `Revisa la forma del verbo o la terminación: ${extraLabel} no va aquí. Toca la ficha roja para quitarla.`
               : `Check the verb/ending form: ${extraLabel} isn't the form needed here — tap the red tile to remove it.`
           );
         } else {
           swapMessages.push(
             lang === 'es'
-              ? `${extraLabel} no es la ficha correcta aquí — toca la ficha roja para quitarla y prueba con otra.`
+              ? `${extraLabel} no corresponde aquí. Toca la ficha roja para quitarla y prueba con otra.`
               : `${extraLabel} isn't the right piece here — tap the red tile to remove it and try another.`
           );
         }
@@ -614,7 +614,7 @@ export function diagnoseTileMistake(
       pushUniqueReason(
         reasons,
         lang === 'es'
-          ? `${label} no va en esta oración — toca la ficha roja para quitarla.`
+          ? `${label} no va en esta oración. Toca la ficha roja para quitarla.`
           : `${label} doesn't belong here — tap the red tile to remove it.`
       );
     } else if (pureExtras.length > 1) {
@@ -625,7 +625,7 @@ export function diagnoseTileMistake(
       pushUniqueReason(
         reasons,
         lang === 'es'
-          ? `${labels} no van en esta oración — toca las fichas rojas para quitarlas.`
+          ? `${labels} no van en esta oración. Toca las fichas rojas para quitarlas.`
           : `${labels} don't belong in this sentence — tap the red tiles to remove them.`
       );
     }
@@ -663,7 +663,7 @@ export function diagnoseTileMistake(
       pushUniqueReason(
         orderReasons,
         lang === 'es'
-          ? `${label} debe ir al final — en japonés el verbo o la terminación siempre va al final.`
+          ? `${label} va al final: en japonés, el verbo o la terminación siempre cierra la oración.`
           : `${label} should go at the end of the sentence — in Japanese, the verb or ending comes last.`
       );
     }
@@ -679,7 +679,7 @@ export function diagnoseTileMistake(
       pushUniqueReason(
         orderReasons,
         lang === 'es'
-          ? `${label} no puede ir al principio — en japonés, la partícula siempre va justo después de la palabra que marca.`
+          ? `${label} no puede ir al principio: en japonés, la partícula siempre va justo después de la palabra que acompaña.`
           : `${label} can't go at the start — in Japanese, particles always come right after the word they mark.`
       );
     } else {
@@ -710,7 +710,7 @@ export function diagnoseTileMistake(
             pushUniqueReason(
               orderReasons,
               lang === 'es'
-                ? `Revisa dónde va ${label} — en japonés, la partícula va justo después de la palabra que marca.`
+                ? `Revisa dónde va ${label}: en japonés, la partícula va justo después de la palabra que acompaña.`
                 : `Check where ${label} goes — in Japanese, particles come right after the word they mark.`
             );
             break;
@@ -764,14 +764,14 @@ export function diagnoseTileMistake(
         pushUniqueReason(
           orderReasons,
           lang === 'es'
-            ? 'Tienes las palabras correctas, pero el orden no coincide — revisa las fichas amarillas.'
+            ? 'Tienes las palabras correctas, pero el orden no es el adecuado. Revisa las fichas amarillas.'
             : 'You have the right words, but the order is off — check the amber tiles.'
         );
       } else {
         pushUniqueReason(
           orderReasons,
           lang === 'es'
-            ? 'Revisa el orden de las fichas amarillas — algunas piezas están fuera de lugar.'
+            ? 'Revisa el orden de las fichas amarillas: algunas están fuera de lugar.'
             : 'Check the order of the amber tiles — some pieces are in the wrong spot.'
         );
       }
@@ -787,7 +787,7 @@ export function diagnoseTileMistake(
     pushUniqueReason(
       reasons,
       lang === 'es'
-        ? 'Revisa las fichas marcadas en la bandeja e inténtalo de nuevo.'
+        ? 'Revisa las fichas marcadas en tu oración e inténtalo de nuevo.'
         : 'Check the highlighted tiles in your sentence tray and try again.'
     );
   }
@@ -803,7 +803,7 @@ export function diagnoseTileMistake(
         : 'Check the verb or ending';
   } else if (extraTiles.length > 0 && !isRelativeOrderCorrect) {
     headline =
-      lang === 'es' ? 'Ficha incorrecta y orden' : 'Wrong piece & word order';
+      lang === 'es' ? 'Revisa las fichas y el orden' : 'Wrong piece & word order';
   } else if (extraTiles.length > 0) {
     headline =
       lang === 'es' ? 'Ficha incorrecta o de más' : 'Wrong or extra piece';
@@ -1605,7 +1605,7 @@ export function diagnoseTypedMistake(
       pushUniqueReason(
         reasons,
         lang === 'es'
-          ? `Revisa la partícula ${pLabel} — no corresponde aquí. Prueba con otra partícula.`
+          ? `Revisa la partícula ${pLabel}: no corresponde aquí. Prueba con otra.`
           : `Check the particle ${pLabel} — it doesn't fit here. Try a different particle.`
       );
     } else if (particleCheck.kind === 'extra' && particleCheck.wrongParticle) {
@@ -1614,7 +1614,7 @@ export function diagnoseTypedMistake(
       pushUniqueReason(
         reasons,
         lang === 'es'
-          ? `Revisa la partícula ${pLabel} — parece que no hace falta en esta oración.`
+          ? `Revisa la partícula ${pLabel}: parece que no hace falta en esta oración.`
           : `Check the particle ${pLabel} — it doesn't seem to belong in this sentence.`
       );
     } else {
@@ -1622,7 +1622,7 @@ export function diagnoseTypedMistake(
       pushUniqueReason(
         reasons,
         lang === 'es'
-          ? 'Parece que te falta una partícula en tu oración.'
+          ? 'Parece que te falta una partícula en la oración.'
           : "It looks like you're missing a particle in your sentence."
       );
     }
@@ -1672,7 +1672,7 @@ export function diagnoseTypedMistake(
     pushUniqueReason(
       reasons,
       lang === 'es'
-        ? 'Tu respuesta está incompleta — parece que falta el final de la oración.'
+        ? 'Tu respuesta está incompleta: parece que falta el final de la oración.'
         : "Your answer is incomplete — it looks like you're missing the end of the sentence."
     );
   }
@@ -1685,7 +1685,7 @@ export function diagnoseTypedMistake(
     pushUniqueReason(
       reasons,
       lang === 'es'
-        ? 'Tu respuesta tiene palabras o caracteres de más que no hacen falta.'
+        ? 'Tu respuesta tiene palabras o caracteres que sobran.'
         : "Your answer includes extra words or characters that aren't needed."
     );
   }
@@ -1696,7 +1696,7 @@ export function diagnoseTypedMistake(
     pushUniqueReason(
       reasons,
       lang === 'es'
-        ? `Tu respuesta se desvía en ${divSnippet} — revisa la consigna e inténtalo de nuevo, o usa "Ver Respuesta" abajo.`
+        ? `Tu respuesta cambia a partir de ${divSnippet}. Revisa la consigna e inténtalo de nuevo, o toca "Ver respuesta" abajo.`
         : `Your answer diverges at ${divSnippet} — check the prompt and try again, or use "Show Answer" below.`
     );
   }

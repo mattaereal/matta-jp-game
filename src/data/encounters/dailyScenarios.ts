@@ -11,7 +11,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     difficulty: 'everyday',
     title: {
       en: 'Boutique Browsing & Gift Wrapping',
-      es: 'Compras en Boutique y Envoltura de Regalo',
+      es: 'Compras en boutique y envoltorio para regalo',
     },
     titleJp: {
       ruby: '洋服[ようふく]と お土産[みやげ]の お店[みせ]',
@@ -21,15 +21,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Browse stress-free, check sizes, navigate fitting-room etiquette, and get a gift wrapped.',
-      es: 'Mira sin presión, pregunta por tallas, cuida la etiqueta del probador y pide envoltura para regalo.',
+      es: 'Recorre la tienda sin presión, consulta tallas, respeta las normas del probador y pide envoltorio para regalo.',
     },
     location: {
       en: 'Aoyama Craft & Apparel Boutique, Tokyo',
-      es: 'Boutique de Moda y Artesanía en Aoyama, Tokio',
+      es: 'Boutique de moda y artesanías en Aoyama, Tokio',
     },
     timeOfDay: {
       en: 'Afternoon · 2:30 PM',
-      es: 'Tarde · 2:30 PM',
+      es: 'Tarde · 14:30',
     },
     backgroundUrl: 'art/scene-department-store.jpg',
     npc: {
@@ -41,7 +41,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Boutique stylist & shop staff',
-        es: 'Asesora de tienda y boutique',
+        es: 'Asesora de moda y vendedora de la boutique',
       },
       voice: 'female',
       avatarEmoji: '🛍️',
@@ -55,7 +55,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'A soft wooden chime rings as you step inside. Rina smiles from behind a display of indigo jackets and folded scarves.',
-          es: 'Una campanilla de madera suena al entrar. Rina sonríe detrás de un mostrador de chaquetas índigo y bufandas dobladas.',
+          es: 'Al entrar, suena suavemente una campanilla de madera. Rina sonríe desde detrás de un exhibidor de chaquetas índigo y bufandas dobladas.',
         },
         npcLine: {
           ruby: 'いらっしゃいませ！ゆっくり ご覧[らん]くださいね。何[なに]か お探[さが]しですか。',
@@ -66,18 +66,18 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Welcome! Please take your time looking around. Are you looking for anything in particular?',
-          es: '¡Bienvenido/a! Mira con toda calma. ¿Buscas algo en especial?',
+          es: '¡Hola, adelante! Mire con total tranquilidad. ¿Busca algo en especial?',
         },
         prompt: {
           en: 'How do you greet Rina as you start browsing?',
-          es: '¿Cómo le respondes a Rina al empezar a mirar la tienda?',
+          es: '¿Cómo saludas a Rina al empezar a recorrer la tienda?',
         },
         choices: [
           {
             id: 'c13-1-browse',
             intent: {
               en: 'Politely say you are just looking for now',
-              es: 'Decir con cortesía que solo estás mirando por ahora',
+              es: 'Decirle con cortesía que por ahora solo estás mirando',
             },
             tone: 'polite',
             jp: {
@@ -88,14 +88,14 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me, I am just looking for a bit.',
-              es: 'Disculpa, solo estoy mirando un poco.',
+              es: 'Disculpe, solo estoy mirando un poco.',
             },
             tiles: [
               {
                 id: 'sumimasen',
                 jp: { ruby: 'すみません、', kana: 'すみません、', romaji: 'sumimasen,' },
                 role: 'expr',
-                gloss: { en: 'excuse me', es: 'disculpa' },
+                gloss: { en: 'excuse me', es: 'disculpe' },
               },
               {
                 id: 'chotto',
@@ -134,7 +134,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Adding ちょっと before 見ているだけです softens the phrase into classic, effortless Tokyo shopping etiquette.',
-              es: 'Agregar ちょっと antes de 見ているだけです suaviza la frase y suena súper natural en tiendas de Tokio.',
+              es: 'Agregar ちょっと antes de 見ているだけです suaviza la frase y es la forma más natural de recorrer tiendas en Tokio sin incomodar.',
             },
             nextNodeId: 'n2_browse',
           },
@@ -142,7 +142,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-1-gift',
             intent: {
               en: 'Tell her you are looking for clothing as a souvenir gift',
-              es: 'Contarle que buscas ropa como recuerdo o regalo',
+              es: 'Contarle que buscas ropa para llevar de recuerdo o regalo',
             },
             tone: 'warm',
             jp: {
@@ -201,7 +201,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Sharing what you are shopping for with 〜を探しています lets Japanese staff bring out curated local pieces right away.',
-              es: 'Decir qué buscas con 〜を探しています permite que el personal te muestre piezas locales seleccionadas de inmediato.',
+              es: 'Contar qué buscas con 〜を探しています hace que el personal te acerque enseguida una selección de prendas locales.',
             },
             nextNodeId: 'n2_curated',
           },
@@ -209,7 +209,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-1-blunt',
             intent: {
               en: 'Brush off help directly ("No, I do not need anything")',
-              es: 'Rechazar la ayuda de forma directa ("No necesito nada")',
+              es: 'Rechazar la ayuda sin rodeos ("No, no necesito nada")',
             },
             tone: 'direct',
             jp: {
@@ -258,7 +258,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: '何もいりません is grammatically fine, though a little stark on arrival; 見ているだけです feels warmer while still giving you space.',
-              es: '何もいりません es correcto, pero suena algo seco al entrar; 見ているだけです se siente más amable e igual te da espacio.',
+              es: '何もいりません es correcto, pero suena un poco seco al entrar; 見ているだけです resulta más amable e igual te deja mirar con libertad.',
             },
             nextNodeId: 'n2_browse',
           },
@@ -271,7 +271,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'neutral',
         stageDirection: {
           en: 'Rina bows politely and gives you room. A few minutes later, you linger over a crisp indigo cotton jacket and check the tag.',
-          es: 'Rina hace una reverencia amable y te da espacio. Unos minutos después, te detienes frente a una chaqueta de algodón índigo y miras la etiqueta.',
+          es: 'Rina hace una reverencia amable y te deja recorrer con libertad. Unos minutos después, te detienes frente a una impecable chaqueta de algodón índigo y revisas la etiqueta.',
         },
         npcLine: {
           ruby: 'その ジャケット、人気[にんき]ですよ。気[き]になる 色[いろ]や サイズは ありますか。',
@@ -282,11 +282,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'That jacket is really popular. Is there a color or size you are curious about?',
-          es: 'Esa chaqueta es muy popular. ¿Te interesa algún color o talla en particular?',
+          es: 'Esa chaqueta gusta muchísimo. ¿Le interesa algún color o talla en particular?',
         },
         prompt: {
           en: 'You like the style, though the one on the hanger looks snug. What do you ask?',
-          es: 'Te gusta el estilo, aunque la de la percha se ve justa. ¿Qué preguntas?',
+          es: 'Te gusta el estilo, aunque la de la percha parece un poco justa. ¿Qué preguntas?',
         },
         choices: [
           {
@@ -356,7 +356,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Japanese sizing often runs a bit slimmer than Western cuts, so もっと大きいサイズはありますか is a lifesaver phrase!',
-              es: 'Las tallas japonesas suelen ser más ajustadas que las occidentales, ¡así que もっと大きいサイズはありますか es oro puro!',
+              es: 'Las tallas japonesas suelen ser más entalladas que las occidentales, ¡así que もっと大きいサイズはありますか te va a salvar más de una vez!',
             },
             nextNodeId: 'n3_fitting',
           },
@@ -413,7 +413,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'ほかの色 (other colors) pairs effortlessly with は ありますか when checking back-room stock.',
-              es: 'ほかの色 (otros colores) combina de maravilla con は ありますか para consultar stock en bodega.',
+              es: 'ほかの色 (otros colores) combina a la perfección con は ありますか para consultar si hay más stock en el depósito.',
             },
             nextNodeId: 'n3_fitting',
           },
@@ -421,7 +421,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-2b-small',
             intent: {
               en: 'Shift to browsing small handkerchiefs and gifts instead',
-              es: 'Pasar a mirar los pañuelos y recuerdos pequeños mejor',
+              es: 'Pasar mejor a mirar los pañuelos y pequeños recuerdos',
             },
             tone: 'polite',
             jp: {
@@ -470,7 +470,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Asking 見てもいいですか before unfolding neatly stacked textiles shows real care in Japanese boutiques.',
-              es: 'Preguntar 見てもいいですか antes de desdoblar telas ordenadas demuestra mucha consideración en boutiques japonesas.',
+              es: 'Preguntar 見てもいいですか antes de desdoblar prendas o telas bien dobladas demuestra consideración y respeto en las boutiques japonesas.',
             },
             nextNodeId: 'n3_souvenir',
           },
@@ -483,7 +483,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Rina brightens and walks you over to a sunlit table displaying indigo-dyed overshirts and woven Tokyo scarves.',
-          es: 'Rina se ilumina y te lleva a una mesa bañada en sol con camisas-chaqueta teñidas en índigo y bufandas tejidas en Tokio.',
+          es: 'Rina sonríe entusiasmada y te lleva hasta una mesa iluminada por el sol con sobrecamisas teñidas en índigo y bufandas tejidas en Tokio.',
         },
         npcLine: {
           ruby: 'こちらが 東京[とうきょう]の 職人[しょくにん]の ブランドです。ご自分[じぶん]用[よう]ですか、プレゼントですか。',
@@ -494,11 +494,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'This is a Tokyo artisan brand. Is it for yourself, or is it a gift?',
-          es: 'Esta es una marca de artesanos de Tokio. ¿Es para ti o para regalo?',
+          es: 'Esta es una marca de artesanos de Tokio. ¿Es para usted o para regalo?',
         },
         prompt: {
           en: 'A tailored indigo overshirt catches your eye, alongside folded gift scarves. How do you answer?',
-          es: 'Una sobrecamisa índigo te llama la atención, junto a bufandas dobladas para regalo. ¿Qué respondes?',
+          es: 'Te llama la atención una sobrecamisa índigo de corte impecable, junto a unas bufandas dobladas para regalo. ¿Qué respondes?',
         },
         choices: [
           {
@@ -562,7 +562,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Shop staff happily check the back room for sizes—no need to feel shy about asking!',
-              es: 'El personal revisa con gusto la bodega para buscar tallas; ¡no te dé pena preguntar!',
+              es: 'El personal revisa con gusto el depósito para buscar otras tallas; ¡no te dé vergüenza preguntar!',
             },
             nextNodeId: 'n3_fitting',
           },
@@ -581,7 +581,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'It is a gift for a friend. Do you have any recommendations?',
-              es: 'Es un regalo para un amigo. ¿Qué me recomiendas?',
+              es: 'Es un regalo para un amigo. ¿Qué me recomienda?',
             },
             tiles: [
               {
@@ -612,7 +612,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'arimasuka',
                 jp: { ruby: 'ありますか', kana: 'ありますか', romaji: 'arimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do you have?', es: '¿tienes?' },
+                gloss: { en: 'do you have?', es: '¿tiene?' },
               },
               {
                 id: 'dist-kara',
@@ -627,7 +627,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '〜へのプレゼント (a gift for [person]) plus おすすめはありますか unlocks thoughtful local picks.',
-              es: '〜へのプレゼント (un regalo para [alguien]) junto con おすすめはありますか abre la puerta a recomendaciones excelentes.',
+              es: 'Usar 〜へのプレゼント (un regalo para [alguien]) junto con おすすめはありますか suele dar pie a recomendaciones locales muy acertadas.',
             },
             nextNodeId: 'n3_souvenir',
           },
@@ -686,7 +686,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 0,
             culturalNote: {
               en: 'Softening 安い (cheap) with もう少し (a little more) keeps budget questions completely polite in Japan.',
-              es: 'Suavizar 安い (barato) con もう少し (un poco más) mantiene la pregunta de presupuesto totalmente cortés en Japón.',
+              es: 'Suavizar 安い (barato) con もう少し (un poco más) hace que consultar por algo más accesible suene totalmente cortés en Japón.',
             },
             nextNodeId: 'n3_souvenir',
           },
@@ -699,7 +699,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Rina returns from the stockroom holding a fresh garment on a wooden hanger, gesturing toward the curtained fitting room.',
-          es: 'Rina regresa de la bodega con una prenda impecable en una percha de madera y señala hacia el probador con cortina.',
+          es: 'Rina vuelve del depósito con una prenda impecable en una percha de madera y te señala el probador con cortina.',
         },
         npcLine: {
           ruby: 'お待[ま]たせしました！こちらが ご希望[きぼう]の サイズです。よかったら どうぞ。',
@@ -710,7 +710,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Thank you for waiting! Here is the size you wanted. Please go right ahead if you would like.',
-          es: '¡Gracias por esperar! Aquí tienes la talla que pediste. Adelante, si gustas.',
+          es: '¡Disculpe la espera! Aquí tiene la talla que pidió. Adelante, pruébesela cuando guste.',
         },
         prompt: {
           en: 'You want to check how the jacket fits. What do you say?',
@@ -778,7 +778,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-3f-shoes',
             intent: {
               en: 'Step straight into the fitting room with your sneakers on',
-              es: 'Entrar directo al probador sin quitarte los tenis',
+              es: 'Entrar directo al probador sin quitarte las zapatillas',
             },
             tone: 'casual',
             jp: {
@@ -827,7 +827,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'In Japan, fitting rooms are treated like a home entryway: always slip off your shoes on the mat outside before stepping onto the carpet!',
-              es: 'En Japón, los probadores se tratan como la entrada de una casa: ¡siempre quítate los zapatos en el tapete antes de pisar la alfombra!',
+              es: 'En Japón, los probadores se respetan como la entrada de una casa: ¡quítate siempre el calzado sobre la alfombrita de afuera antes de pisar adentro!',
             },
             nextNodeId: 'n4_etiquette',
           },
@@ -853,7 +853,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'choudo',
                 jp: { ruby: 'ちょうど', kana: 'ちょうど', romaji: 'choudo' },
                 role: 'expr',
-                gloss: { en: 'just right', es: 'justo bien' },
+                gloss: { en: 'just right', es: 'justo / a medida' },
               },
               {
                 id: 'yosasou',
@@ -908,11 +908,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'These are light and will not weigh down your luggage. Which color do you prefer?',
-          es: 'Estos son livianos y no te ocupan espacio en la maleta. ¿Qué color te gusta más?',
+          es: 'Son bien livianos y casi no ocupan lugar en el equipaje. ¿Qué color prefiere?',
         },
         prompt: {
           en: 'You love the deep indigo wave pattern. How do you proceed?',
-          es: 'Te encanta el diseño de olas en azul índigo. ¿Cómo sigues?',
+          es: 'Te encanta el estampado de olas en azul índigo. ¿Qué haces ahora?',
         },
         choices: [
           {
@@ -955,7 +955,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'desuka',
                 jp: { ruby: 'ですか', kana: 'ですか', romaji: 'desu ka' },
                 role: 'expr',
-                gloss: { en: 'is it?', es: 'es / cuesta?' },
+                gloss: { en: 'is it?', es: '¿es / cuesta?' },
               },
               {
                 id: 'dist-doko',
@@ -968,7 +968,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Adding の after an い-adjective (青いの = "the blue one") is a quick everyday shortcut when pointing at items.',
-              es: 'Agregar の después de un adjetivo-い (青いの = "el azul") es un atajo súper práctico al señalar artículos.',
+              es: 'Agregar の después de un adjetivo en い (青いの = "el azul") es un atajo muy práctico al señalar artículos.',
             },
             nextNodeId: 'n4_checkout',
           },
@@ -976,7 +976,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-3s-try',
             intent: {
               en: 'Ask if you may try draping the scarf on to see the color',
-              es: 'Preguntar si te puedes probar la bufanda para ver el color',
+              es: 'Preguntar si puedes probarte la bufanda para ver cómo queda el color',
             },
             tone: 'polite',
             jp: {
@@ -1027,7 +1027,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Even for scarves or hats, asking ちょっと試着してもいいですか is appreciated—staff will often bring a handheld mirror!',
-              es: 'Incluso con bufandas o gorras, preguntar ちょっと試着してもいいですか se aprecia mucho; ¡suelen acercarte un espejo!',
+              es: 'Incluso con bufandas o sombreros, preguntar ちょっと試着してもいいですか es un gesto muy valorado; ¡a menudo te acercan un espejo de mano!',
             },
             nextNodeId: 'n4_checkout',
           },
@@ -1035,7 +1035,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-3s-one',
             intent: {
               en: 'Pick one patterned handkerchief and ask to buy it',
-              es: 'Elegir un pañuelo estampado y pedirlo',
+              es: 'Elegir un pañuelo estampado y pedir llevarlo',
             },
             tone: 'warm',
             jp: {
@@ -1092,7 +1092,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: '一つ (hitotsu) counts general items; be careful not to mix it up with 一人 (hitori, one person).',
-              es: '一つ (hitotsu) cuenta objetos en general; cuida no confundirlo con 一人 (hitori, una persona).',
+              es: '一つ (hitotsu) sirve para contar objetos en general; ten cuidado de no confundirlo con 一人 (hitori, una persona).',
             },
             nextNodeId: 'n4_checkout',
           },
@@ -1105,7 +1105,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         stageDirection: {
           en: 'Just as your sneaker touches the fitting-room carpet, Rina steps over with an apologetic bow and points to the tidy floor mat.',
-          es: 'Justo cuando tu tenis toca la alfombra del probador, Rina se acerca con una reverencia suave y señala el tapete de la entrada.',
+          es: 'Justo cuando tu zapatilla roza la alfombra del probador, Rina se acerca con una leve reverencia y señala la alfombrita de la entrada.',
         },
         npcLine: {
           ruby: 'あっ、お客様[きゃくさま]、恐[おそ]れ入[い]ります！靴[くつ]を 脱[ぬ]いで 入[はい]っていただけますか。',
@@ -1120,7 +1120,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Oops—classic Japan fitting-room etiquette! How do you react?',
-          es: '¡Ups, clásica etiqueta de probador en Japón! ¿Cómo reaccionas?',
+          es: '¡Uy, clásica norma de los probadores en Japón! ¿Cómo reaccionas?',
         },
         choices: [
           {
@@ -1138,7 +1138,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Oh, I am sorry! I will take off my shoes right away.',
-              es: '¡Ay, disculpa! Me quito los zapatos enseguida.',
+              es: '¡Ay, disculpe! Enseguida me quito los zapatos.',
             },
             tiles: [
               {
@@ -1184,7 +1184,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'A quick smile and すみません instantly melts any awkwardness—staff know foreign visitors are learning the local rhythm.',
-              es: 'Una sonrisa rápida y un すみません disuelven cualquier incomodidad al instante; el personal sabe que estás aprendiendo la costumbre.',
+              es: 'Una sonrisa y un すみません disipan cualquier incomodidad al instante; el personal entiende perfectamente que los viajeros están aprendiendo las costumbres locales.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -1192,7 +1192,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-4e-skip',
             intent: {
               en: 'Get flustered and say "Never mind, I will not try it on"',
-              es: 'Ponerte nervioso/a y decir "Mejor no, no me la pruebo"',
+              es: 'Incomodarte y decir "Mejor no, ya no me la pruebo"',
             },
             tone: 'direct',
             jp: {
@@ -1241,7 +1241,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'いいです sounds curt when paired with a sharp negative. No need to feel embarrassed—next time just slip off your shoes and smile!',
-              es: 'いいです suena cortante junto a una negativa seca. No hace falta apenarse: ¡la próxima vez solo quítate los zapatos y sonríe!',
+              es: 'いいです suena cortante cuando acompaña una negativa seca. No hace falta avergonzarse: ¡la próxima vez quítate los zapatos y sonríe!',
             },
             nextNodeId: 'ending_detour',
           },
@@ -1265,11 +1265,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'It suits you wonderfully! I can ring you up right here. Do you have any special requests?',
-          es: '¡Te queda increíble! Te cobro aquí mismo. ¿Tienes alguna petición especial?',
+          es: '¡Le queda espectacular! Le cobro por aquí mismo. ¿Necesita algo en especial?',
         },
         prompt: {
           en: 'Time to check out! Ask for gift wrapping, tax-free, or keep it simple.',
-          es: '¡Hora de pagar! Pide envoltura de regalo, tax-free o hazlo sencillo.',
+          es: '¡Hora de pasar por caja! Pide envoltorio para regalo, compra tax-free o llévalo así sin vueltas.',
         },
         choices: [
           {
@@ -1312,7 +1312,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'itadakemasuka',
                 jp: { ruby: 'いただけますか', kana: 'いただけますか', romaji: 'itadakemasu ka' },
                 role: 'expr',
-                gloss: { en: 'could you kindly?', es: '¿podría amablemente?' },
+                gloss: { en: 'could you kindly?', es: '¿podría, por favor?' },
               },
               {
                 id: 'dist-o',
@@ -1333,7 +1333,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Japanese gift wrapping (ラッピング / プレゼント用に包む) is an art form—often complimentary with crisp ribbons and a spare carry bag.',
-              es: 'Envolver regalos en Japón es todo un arte: suele ser gratuito e incluye listones impecables y una bolsita extra para entregarlo.',
+              es: 'Envolver regalos en Japón es todo un arte: suele ser gratuito e incluye cintas impecables y una bolsa extra para entregarlo.',
             },
             nextNodeId: 'ending_gold',
           },
@@ -1341,7 +1341,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-4c-taxfree',
             intent: {
               en: 'Ask if tax-free shopping is available with your passport',
-              es: 'Preguntar si tienen compra libre de impuestos con pasaporte',
+              es: 'Preguntar si ofrecen compra libre de impuestos con pasaporte',
             },
             tone: 'polite',
             jp: {
@@ -1352,7 +1352,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Is tax-free available? I have my passport.',
-              es: '¿Se puede hacer tax-free? Traigo mi pasaporte.',
+              es: '¿Se puede comprar tax-free? Tengo mi pasaporte conmigo.',
             },
             tiles: [
               {
@@ -1398,7 +1398,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Bring your physical passport (not a photo) for 免税 (tax-free) counters on purchases over ¥5,000!',
-              es: 'Lleva tu pasaporte físico (no foto) para usar 免税 (tax-free) en compras mayores a 5,000 yenes.',
+              es: 'Lleva siempre tu pasaporte físico (no una foto) para acceder al beneficio 免税 (tax-free) en compras superiores a 5000 yenes.',
             },
             nextNodeId: 'ending_gold',
           },
@@ -1406,7 +1406,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c13-4c-simple',
             intent: {
               en: 'Keep it simple—no wrapping needed, pay by card',
-              es: 'Hacerlo sencillo: sin envoltura, pagar con tarjeta',
+              es: 'Llevarlo sin vueltas: sin envoltorio y pagar con tarjeta',
             },
             tone: 'warm',
             jp: {
@@ -1457,7 +1457,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'そのままで大丈夫です ("as-is is fine") is magic at Japanese checkouts when you want to skip extra packaging or bags.',
-              es: 'そのままで大丈夫です ("así tal cual está bien") es ideal en cajas japonesas si no necesitas bolsas ni empaques extra.',
+              es: 'そのままで大丈夫です ("así tal cual está bien") es ideal en la caja cuando prefieres evitar bolsas o envoltorios extra.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -1471,11 +1471,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Perfect Fit, Ribbon-Wrapped',
-          es: 'Talla Perfecta y Listón de Regalo',
+          es: 'Talla perfecta y envuelto para regalo',
         },
         stampLabel: {
           en: 'Aoyama Boutique Ribbon',
-          es: 'Listón Boutique Aoyama',
+          es: 'Cinta de la boutique de Aoyama',
         },
         closingLine: {
           ruby: 'きれいに お包[つつ]みしました！すてきな 旅[たび]に なりますように。また お越[こ]しくださいませ！',
@@ -1486,15 +1486,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'I have wrapped it neatly for you! Wishing you a wonderful trip. Please visit us again!',
-          es: '¡Lo envolví con mucho cariño! Que tengas un viaje maravilloso. ¡Vuelve pronto!',
+          es: '¡Ya quedó envuelto con mucho cuidado! Le deseo un viaje maravilloso. ¡Vuelva pronto!',
         },
         summary: {
           en: 'Rina walks your ribboned paper bag all the way to the doorway and bows as the wooden chime rings behind you. You found the ideal fit and a thoughtful Tokyo keepsake!',
-          es: 'Rina te acompaña hasta la puerta con tu bolsa de papel decorada con listón y hace una reverencia al sonar la campanilla. ¡Encontraste la talla ideal y un recuerdo inolvidable de Tokio!',
+          es: 'Rina te acompaña hasta la puerta llevando tu bolsa de papel con cinta y hace una reverencia mientras suena la campanilla. ¡Encontraste la talla ideal y un recuerdo especial de Tokio!',
         },
         culturalTakeaway: {
           en: 'Japanese boutique staff often carry your bag to the shop exit (お見送り) as a warm send-off—just accept it with a smile and ありがとうございます!',
-          es: 'En boutiques japonesas es común que el personal te entregue la bolsa en la salida (お見送り) como gesto de hospitalidad; recíbela con una sonrisa y ありがとうございます.',
+          es: 'En las boutiques japonesas es habitual que el personal te acompañe y te entregue la bolsa en la salida (お見送り) como gesto de hospitalidad; recíbela con una sonrisa y un ありがとうございます.',
         },
         xpReward: 120,
       },
@@ -1504,11 +1504,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Stress-Free Shōtengai Find',
-          es: 'Hallazgo Sin Estrés en la Boutique',
+          es: 'Hallazgo sin estrés en la boutique',
         },
         stampLabel: {
           en: 'Indigo Keepsake Tag',
-          es: 'Etiqueta Índigo de Tokio',
+          es: 'Etiqueta índigo de Tokio',
         },
         closingLine: {
           ruby: 'ありがとうございました！お気[き]をつけて、ゆっくり 街[まち]歩[ある]きを 楽[たの]しんでくださいね。',
@@ -1519,15 +1519,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Thank you very much! Take care, and enjoy strolling around the neighborhood.',
-          es: '¡Muchas gracias! Cuídate mucho y disfruta paseando por el barrio.',
+          es: '¡Muchas gracias! Cuídese mucho y disfrute del paseo por el barrio.',
         },
         summary: {
           en: 'You navigated the shop at your own pace, recovered smoothly when needed, and walked out with a light, stylish souvenir tucked into your bag.',
-          es: 'Recorriste la tienda a tu propio ritmo, resolviste todo con soltura y saliste con un recuerdo ligero y con mucho estilo en tu bolso.',
+          es: 'Recorriste la tienda a tu propio ritmo, saliste adelante con soltura y te fuiste con un recuerdo liviano y con estilo guardado en tu bolso.',
         },
         culturalTakeaway: {
           en: 'Phrases like 見ているだけです and そのままで大丈夫です keep Tokyo shopping completely relaxed and pressure-free.',
-          es: 'Frases como 見ているだけです y そのままで大丈夫です hacen que comprar en Tokio sea súper relajado y sin presión.',
+          es: 'Frases como 見ているだけです y そのままで大丈夫です hacen que comprar en Tokio sea mucho más relajado y sin presión.',
         },
         xpReward: 90,
       },
@@ -1537,11 +1537,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'The Shoes-Off Fitting Room Lesson',
-          es: 'La Lección del Probador Sin Zapatos',
+          es: 'La lección del probador sin zapatos',
         },
         stampLabel: {
           en: 'Fitting Room Etiquette Note',
-          es: 'Nota de Etiqueta del Probador',
+          es: 'Nota de etiqueta del probador',
         },
         closingLine: {
           ruby: 'いえいえ、お気[き]になさらないでくださいね！また いつでも お気軽[きがる]に どうぞ。',
@@ -1552,15 +1552,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Oh, please do not worry about it at all! Feel free to drop by again anytime.',
-          es: '¡No te preocupes para nada! Siéntete libre de volver cuando quieras.',
+          es: '¡Por favor, no se preocupe para nada! Vuelva con toda confianza cuando quiera.',
         },
         summary: {
           en: 'You left empty-handed this time, laughing softly at yourself on the sidewalk—now you will never forget the shoes-off mat at Japanese fitting rooms!',
-          es: 'Saliste con las manos vacías esta vez, riéndote un poco en la banqueta; ¡ahora jamás olvidarás el tapete para quitarse los zapatos en los probadores japoneses!',
+          es: 'Esta vez saliste con las manos vacías, riéndote un poco al salir a la acera... ¡pero jamás volverás a olvidar la alfombrita para descalzarse en los probadores japoneses!',
         },
         culturalTakeaway: {
           en: 'Always ask 試着してもいいですか and slip off your shoes on the small mat before entering a Japanese fitting room—and keep a smile if reminded!',
-          es: 'Pregunta siempre 試着してもいいですか y quítate los zapatos en el tapete antes de pisar un probador en Japón; ¡y si te lo recuerdan, sonríe sin pena!',
+          es: 'Pregunta siempre 試着してもいいですか y quítate el calzado en la alfombrita antes de entrar a un probador en Japón; ¡y si te lo recuerdan, sonríe sin avergonzarte!',
         },
         xpReward: 70,
       },
@@ -1631,7 +1631,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Polite 〜ていただけますか request—great for gifts and souvenirs.',
-          es: 'Petición cortés con 〜ていただけますか, ideal para regalos y recuerdos.',
+          es: 'Pedido cortés con 〜ていただけますか, ideal para regalos y recuerdos.',
         },
       },
     ],
@@ -1647,7 +1647,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     difficulty: 'everyday',
     title: {
       en: 'Lanterns, Takoyaki & Shrine Fortunes',
-      es: 'Linternas, Takoyaki y Oráculo del Santuario',
+      es: 'Linternas, takoyaki y oráculos del santuario',
     },
     titleJp: {
       ruby: '神社[じんじゃ]の お祭[まつ]り',
@@ -1657,15 +1657,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Order sizzling street food, draw an omikuji fortune, and ask for a lantern-lit photo.',
-      es: 'Pide comida callejera recién hecha, saca un omikuji y pide una foto bajo las linternas.',
+      es: 'Pide comida callejera recién hecha, saca un omikuji y pide que te saquen una foto bajo las linternas.',
     },
     location: {
       en: 'Nezu Shrine Evening Matsuri, Tokyo',
-      es: 'Festival Nocturno del Santuario Nezu, Tokio',
+      es: 'Festival nocturno del santuario Nezu, Tokio',
     },
     timeOfDay: {
       en: 'Evening · 7:15 PM',
-      es: 'Noche · 7:15 PM',
+      es: 'Noche · 19:15',
     },
     backgroundUrl: 'art/scene-festival-night.jpg',
     npc: {
@@ -1677,7 +1677,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Festival stall vendor & neighborhood local',
-        es: 'Vendedor de puesto callejero y vecino local',
+        es: 'Vendedor de puesto callejero y vecino del barrio',
       },
       voice: 'male',
       avatarEmoji: '🏮',
@@ -1691,7 +1691,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Red paper lanterns sway above the stone shrine path. Steam and savory sauce drift from Kōta’s sizzling griddle.',
-          es: 'Linternas rojas de papel se mecen sobre el camino de piedra del santuario. El vapor y el aroma a salsa suben de la plancha de Kōta.',
+          es: 'Linternas rojas de papel se balancean sobre el camino de piedra del santuario. El vapor y un tentador aroma a salsa suben desde la plancha chisporroteante de Kōta.',
         },
         npcLine: {
           ruby: 'いらっしゃい！焼[や]きたての たこ焼[や]きと 焼[や]きそば、どうですか！',
@@ -1702,11 +1702,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Welcome! How about some piping-hot takoyaki or yakisoba!',
-          es: '¡Bienvenido/a! ¿Qué tal unos takoyaki o yakisoba recién salidos de la plancha?',
+          es: '¡Hola, pasa! ¿Qué tal unos takoyaki o un yakisoba recién salidos de la plancha?',
         },
         prompt: {
           en: 'The festival energy is electric. What do you do first?',
-          es: 'El ambiente del festival está increíble. ¿Qué haces primero?',
+          es: 'La energía del festival es contagiosa. ¿Qué haces primero?',
         },
         choices: [
           {
@@ -1724,7 +1724,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'One order of takoyaki, please.',
-              es: 'Unos takoyaki, por favor.',
+              es: 'Una porción de takoyaki, por favor.',
             },
             tiles: [
               {
@@ -1761,7 +1761,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'dist-ichimai',
                 jp: { ruby: '一[いち]枚[まい]', kana: 'いちまい', romaji: 'ichimai', tts: 'いちまい' },
                 role: 'noun',
-                gloss: { en: 'one flat sheet', es: 'una hoja/lámina' },
+                gloss: { en: 'one flat sheet', es: 'una hoja / lámina' },
               },
             ],
             acceptedTileSequences: [
@@ -1770,7 +1770,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'At matsuri stalls (屋台), [Food] + を一つお願いします works for almost every tray or skewer—and blowing on hot takoyaki saves your tongue!',
-              es: 'En puestos de festival (屋台), [Comida] + を一つお願いします sirve para casi todo; ¡y sopla los takoyaki porque queman!',
+              es: 'En los puestos de festival (屋台), [Comida] + を一つお願いします sirve para casi cualquier plato o brocheta; ¡y no olvides soplar los takoyaki, porque queman!',
             },
             nextNodeId: 'n2_food_stall',
           },
@@ -1814,7 +1814,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'kudasai',
                 jp: { ruby: 'ください。', kana: 'ください。', romaji: 'kudasai.' },
                 role: 'expr',
-                gloss: { en: 'please give me', es: 'por favor deme' },
+                gloss: { en: 'please give me', es: 'por favor, dame' },
               },
               {
                 id: 'karai',
@@ -1835,7 +1835,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Festival yakisoba is sweet-savory rather than spicy, though red pickled ginger (紅しょうが) adds a zesty kick.',
-              es: 'El yakisoba de festival es más bien agridulce y sabroso, aunque el jengibre rojo encurtido le da un toque fresco.',
+              es: 'El yakisoba de festival es más bien agridulce y sabroso que picante, aunque el jengibre rojo encurtido (紅しょうが) le da un toque intenso.',
             },
             nextNodeId: 'n2_food_stall',
           },
@@ -1843,7 +1843,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-1-shrine_first',
             intent: {
               en: 'Ask where to draw an omikuji fortune paper first',
-              es: 'Preguntar dónde sacar primero un papel de fortuna (omikuji)',
+              es: 'Preguntar dónde sacar primero un papel de la suerte (omikuji)',
             },
             tone: 'warm',
             jp: {
@@ -1867,7 +1867,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'omikuji',
                 jp: { ruby: 'おみくじを', kana: 'おみくじを', romaji: 'omikuji o' },
                 role: 'noun',
-                gloss: { en: 'fortune slip (obj)', es: 'papel de fortuna' },
+                gloss: { en: 'fortune slip (obj)', es: 'papel de la suerte' },
               },
               {
                 id: 'hikitai',
@@ -1894,7 +1894,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'In Japanese you "pull/draw" (引く) an omikuji fortune—おみくじを引く is the exact natural collocation.',
-              es: 'En japonés los omikuji se "jalan/sacan" con el verbo 引く (おみくじを引く).',
+              es: 'En japonés, para sacar un omikuji se usa el verbo 引く ("tirar / sacar"), por eso la expresión exacta es おみくじを引く.',
             },
             nextNodeId: 'n2_shrine_path',
           },
@@ -1907,7 +1907,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Kōta deftly brushes rich sauce over the steaming tray and grabs the squeeze bottle of mayo with a grin.',
-          es: 'Kōta pincela con destreza salsa sobre la charola humeante y toma la botella de mayonesa con una sonrisa.',
+          es: 'Kōta pincela con destreza una salsa bien sabrosa sobre la bandeja humeante y agarra el frasco de mayonesa con una sonrisa.',
         },
         npcLine: {
           ruby: 'はいよ！マヨネーズと 青[あお]のり、かけても いいですか。お祭[まつ]りは 初[はじ]めてですか。',
@@ -1918,11 +1918,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Coming right up! Is mayo and green seaweed okay on top? Is this your first festival?',
-          es: '¡Ahí va! ¿Le pongo mayonesa y alga verde encima? ¿Es tu primer festival?',
+          es: '¡Marchando! ¿Le pongo mayonesa y alga verde por encima? ¿Es tu primer festival?',
         },
         prompt: {
           en: 'Answer Kōta about your toppings and enjoy the stall chatter!',
-          es: '¡Respóndele a Kōta sobre los ingredientes y sigue la charla!',
+          es: '¡Respóndele a Kōta sobre los aderezos y sigue la charla en el puesto!',
         },
         choices: [
           {
@@ -1980,7 +1980,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Telling locals 初めてです ("it is my first time") almost always sparks joyful tips and extra warmth—Kōta immediately points you toward the lucky omikuji box!',
-              es: 'Contarles a los locales 初めてです ("es mi primera vez") casi siempre despierta consejos súper amables y buena onda.',
+              es: 'Contarles a los vecinos 初めてです ("es mi primera vez") casi siempre despierta calidez y consejos entusiastas; ¡Kōta te indica enseguida dónde está la caja de omikuji!',
             },
             nextNodeId: 'n3_omikuji_booth',
           },
@@ -2037,7 +2037,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: '[Item] + はなしでお願いします ("without [item], please") is the cleanest, friendliest way to customize food in Japan.',
-              es: '[Ingrediente] + はなしでお願いします ("sin [ingrediente], por favor") es la forma más limpia y amable de personalizar comida.',
+              es: '[Ingrediente] + はなしでお願いします ("sin [ingrediente], por favor") es la forma más clara y amable de pedir cambios en un plato en Japón.',
             },
             nextNodeId: 'n3_omikuji_booth',
           },
@@ -2045,7 +2045,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-2f-hurry',
             intent: {
               en: 'Rush him directly because you want to reach the shrine',
-              es: 'Apurarlo de forma directa porque quieres ir al santuario',
+              es: 'Apurarlo sin rodeos porque quieres llegar al santuario',
             },
             tone: 'direct',
             jp: {
@@ -2056,7 +2056,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Please hurry. I want to go to the shrine.',
-              es: 'Apúrese, por favor. Quiero ir al santuario.',
+              es: 'Apúrate, por favor. Quiero ir al santuario.',
             },
             tiles: [
               {
@@ -2069,7 +2069,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'shite',
                 jp: { ruby: 'してください。', kana: 'してください。', romaji: 'shite kudasai.' },
                 role: 'verb',
-                gloss: { en: 'please do', es: 'por favor haga' },
+                gloss: { en: 'please do', es: 'por favor haz' },
               },
               {
                 id: 'jinjae',
@@ -2094,7 +2094,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: '早くしてください ("hurry up") feels quite sharp at a festive night stall—slowing down is half the magic of a matsuri.',
-              es: '早くしてください ("apúrese") suena bastante brusco en un puesto festivo; bajar el ritmo es parte de la magia del matsuri.',
+              es: '早くしてください ("apúrate") suena bastante brusco en un puesto festivo; bajar el ritmo y disfrutar con calma es parte de la magia del matsuri.',
             },
             nextNodeId: 'n3_torii_rush',
           },
@@ -2107,7 +2107,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Kōta points past the glowing lanterns toward the vermilion torii gate, where visitors pause and walk lightly to the side.',
-          es: 'Kōta señala más allá de las linternas hacia el gran portal torii bermellón, donde la gente camina ligeramente por el costado.',
+          es: 'Kōta señala más allá de las linternas iluminadas hacia el gran portal torii bermellón, donde la gente se detiene un instante y camina por el costado.',
         },
         npcLine: {
           ruby: 'あの 鳥居[とりい]の すぐ 右[みぎ]ですよ！端[はし]を 歩[ある]くのが コツですね。',
@@ -2118,7 +2118,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'It is right to the right of that torii gate! Walking along the side is the little local tip.',
-          es: '¡Está justo a la derecha de ese torii! El consejo local es caminar por el costado.',
+          es: '¡Está justo a la derecha de ese torii! Un pequeño secreto local: conviene caminar por el costado.',
         },
         prompt: {
           en: 'How do you reply before heading toward the torii gate?',
@@ -2165,7 +2165,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'hikimasuka',
                 jp: { ruby: '引[ひ]きますか', kana: 'ひきますか', romaji: 'hikimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do you draw?', es: 'se saca?' },
+                gloss: { en: 'do you draw?', es: '¿se saca?' },
               },
               {
                 id: 'dist-doushite',
@@ -2180,7 +2180,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'どうやって ("how do you...") is a golden travel question—locals love explaining shrine traditions!',
-              es: 'どうやって ("¿cómo se hace...?") es una pregunta clave de viaje; ¡a los locales les encanta explicar las tradiciones del santuario!',
+              es: 'どうやって ("¿cómo se hace...?") es una pregunta clave al viajar; ¡a la gente local le encanta explicar las tradiciones del santuario!',
             },
             nextNodeId: 'n3_omikuji_booth',
           },
@@ -2188,7 +2188,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-2s-takoyaki_too',
             intent: {
               en: 'Give in to the delicious smell and order takoyaki too!',
-              es: 'Caer ante el aroma delicioso y pedir takoyaki también',
+              es: 'Tentarte con el aroma delicioso y pedir takoyaki también',
             },
             tone: 'playful',
             jp: {
@@ -2199,7 +2199,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Actually, one takoyaki too, please!',
-              es: '¡Mejor sí, unos takoyaki también, por favor!',
+              es: '¡Al final sí, una porción de takoyaki también, por favor!',
             },
             tiles: [
               {
@@ -2239,7 +2239,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Using やっぱり when changing your mind playfully makes your Japanese sound remarkably natural and warm!',
-              es: 'Usar やっぱり cuando cambias de idea con buen humor hace que tu japonés suene súper natural y cálido.',
+              es: 'Usar やっぱり cuando cambias de opinión con buen humor hace que tu japonés suene muy natural y cercano.',
             },
             nextNodeId: 'n3_omikuji_booth',
           },
@@ -2247,7 +2247,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-2s-center',
             intent: {
               en: 'Brush off the tip and stride right down the middle of the torii',
-              es: 'Ignorar el consejo y caminar justo por el centro del torii',
+              es: 'No hacer caso al consejo y cruzar justo por el medio del torii',
             },
             tone: 'casual',
             jp: {
@@ -2290,7 +2290,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'At Shinto shrines, the center of the path (正中) is reserved for the kami—walking slightly to the left or right is a thoughtful sign of respect.',
-              es: 'En santuarios sintoístas, el centro del camino (正中) se reserva para los espíritus; caminar a un lado es un gesto respetuoso.',
+              es: 'En los santuarios sintoístas, el centro del camino (正中) se reserva para los kami; caminar un poco hacia la izquierda o la derecha es una muestra de respeto.',
             },
             nextNodeId: 'n3_torii_rush',
           },
@@ -2303,7 +2303,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'On a quick break from his stall, Kōta watches eagerly beside the wooden omikuji box as you drop a ¥100 coin and unfold your crisp fortune paper.',
-          es: 'En un breve descanso de su puesto, Kōta observa emocionado junto a la caja de madera mientras depositas 100 yenes y despliegas tu papel de la fortuna.',
+          es: 'Aprovechando un respiro en su puesto, Kōta mira entusiasmado junto a la caja de madera mientras pones una moneda de 100 yenes y despliegas tu papel de la suerte.',
         },
         npcLine: {
           ruby: 'おおっ、何[なに]が 出[で]ましたか！見[み]せて、見[み]せて！',
@@ -2313,18 +2313,18 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Whoa, what did you draw! Show me, show me!',
-          es: '¡Guau, qué te salió! ¡Muéstrame, muéstrame!',
+          es: '¡Uy, a ver qué te salió! ¡Muéstrame, muéstrame!',
         },
         prompt: {
           en: 'You unfold the slip under the lantern glow. Share your fortune with Kōta!',
-          es: 'Abres el papel bajo la luz de las linternas. ¡Comparte tu fortuna con Kōta!',
+          es: 'Despliegas el papel bajo el resplandor de las linternas. ¡Cuéntale a Kōta qué te tocó!',
         },
         choices: [
           {
             id: 'c14-3o-daikichi',
             intent: {
               en: 'Beam proudly—you drew Daikichi (Great Luck)!',
-              es: 'Sonreír feliz: ¡te salió Daikichi (gran suerte)!',
+              es: 'Sonreír de oreja a oreja: ¡te salió daikichi (gran suerte)!',
             },
             tone: 'warm',
             jp: {
@@ -2335,7 +2335,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'It was Great Luck (daikichi)! I am so happy!',
-              es: '¡Me salió gran suerte (daikichi)! ¡Estoy súper feliz!',
+              es: '¡Me salió daikichi (gran suerte)! ¡Estoy muy feliz!',
             },
             tiles: [
               {
@@ -2354,7 +2354,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'sugoku',
                 jp: { ruby: 'すごく', kana: 'すごく', romaji: 'sugoku' },
                 role: 'expr',
-                gloss: { en: 'so / really', es: 'súper / muy' },
+                gloss: { en: 'so / really', es: 'muy / muchísimo' },
               },
               {
                 id: 'ureshii',
@@ -2375,7 +2375,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '大吉 (daikichi) is the luckiest omikuji tier! Keep good fortunes safely in your wallet or notebook as a travel charm.',
-              es: '大吉 (daikichi) es el nivel de mayor suerte; ¡guarda las buenas fortunas en tu cartera o libreta como amuleto de viaje!',
+              es: '大吉 (daikichi) es el nivel de mayor suerte; ¡guarda los papeles favorables en tu billetera o cuaderno como amuleto de viaje!',
             },
             nextNodeId: 'n4_torii_photo',
           },
@@ -2383,7 +2383,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-3o-meaning',
             intent: {
               en: 'Ask what Kichi (blessing) means on your fortune',
-              es: 'Preguntar qué significa Kichi en tu papel de fortuna',
+              es: 'Preguntar qué significa kichi en tu papel de la suerte',
             },
             tone: 'polite',
             jp: {
@@ -2394,7 +2394,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'It was Kichi. Does this have a good meaning?',
-              es: 'Me salió Kichi. ¿Esto tiene un buen significado?',
+              es: 'Me salió kichi. ¿Tiene un buen significado?',
             },
             tiles: [
               {
@@ -2419,7 +2419,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'imidesuka',
                 jp: { ruby: '意味[いみ]ですか', kana: 'いみですか', romaji: 'imi desu ka' },
                 role: 'noun',
-                gloss: { en: 'is it a meaning?', es: 'significa?' },
+                gloss: { en: 'is it a meaning?', es: '¿significa?' },
               },
               {
                 id: 'dist-warui',
@@ -2432,7 +2432,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: '吉 (kichi) means steady, reliable good fortune—asking いい意味ですか is a great way to learn kanji nuance from locals.',
-              es: '吉 (kichi) significa buena fortuna estable; preguntar いい意味ですか es una gran forma de aprender matices de kanji.',
+              es: '吉 (kichi) indica buena suerte estable y positiva; preguntar いい意味ですか es una excelente forma de aprender los matices de los kanji con la gente del lugar.',
             },
             nextNodeId: 'n4_torii_photo',
           },
@@ -2440,7 +2440,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-3o-tie',
             intent: {
               en: 'Ask where to tie your fortune slip on the wooden rack',
-              es: 'Preguntar dónde amarrar tu papel en la cuerda de madera',
+              es: 'Preguntar dónde atar tu papel en el soporte de madera',
             },
             tone: 'polite',
             jp: {
@@ -2451,7 +2451,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Where should I tie this?',
-              es: '¿Dónde debo amarrar esto?',
+              es: '¿Dónde tengo que atar esto?',
             },
             tiles: [
               {
@@ -2470,13 +2470,13 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'musubeba',
                 jp: { ruby: '結[むす]べば', kana: 'むすべば', romaji: 'musubeba' },
                 role: 'verb',
-                gloss: { en: 'if I tie', es: 'si amarro' },
+                gloss: { en: 'if I tie', es: 'si ato' },
               },
               {
                 id: 'iidesuka',
                 jp: { ruby: 'いいですか', kana: 'いいですか', romaji: 'ii desu ka' },
                 role: 'expr',
-                gloss: { en: 'should I / is it good?', es: 'debo / está bien?' },
+                gloss: { en: 'should I / is it good?', es: '¿debo / está bien?' },
               },
               {
                 id: 'dist-doko',
@@ -2489,7 +2489,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Tying an unlucky or modest slip onto the shrine rack (結ぶ) symbolically leaves bad luck behind at the shrine.',
-              es: 'Amarrar un papel de poca suerte en la cuerda del santuario (結ぶ) simboliza dejar la mala suerte ahí atrás.',
+              es: 'Atar un papel desfavorable o modesto en el soporte del santuario (結ぶ) simboliza dejar la mala suerte allí atrás.',
             },
             nextNodeId: 'n4_torii_photo',
           },
@@ -2502,7 +2502,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'curious',
         stageDirection: {
           en: 'Near the glowing torii, locals bow lightly on the side of the stone path. Kōta jogs up with an easygoing chuckle.',
-          es: 'Cerca del torii iluminado, la gente hace una leve inclinación al costado del camino. Kōta se acerca con una risa amistosa.',
+          es: 'Cerca del torii iluminado, la gente hace una leve reverencia a un costado del camino de piedra. Kōta se acerca al trote con una risa amistosa.',
         },
         npcLine: {
           ruby: 'あはは、鳥居[とりい]の 真[ま]ん中[なか]は 神様[かみさま]の 道[みち]なんですよ。端[はし]から 撮[と]ると きれいに 写[うつ]りますよ！',
@@ -2513,7 +2513,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Haha, the center of the torii path is for the spirits! Stepping to the side actually gives a prettier photo angle too!',
-          es: '¡Jaja, el centro del torii es el camino de los espíritus! Además, desde el costado la foto sale aún más bonita.',
+          es: '¡Jaja, el centro del torii es el camino de los espíritus! Además, desde el costado la foto sale mucho más linda.',
         },
         prompt: {
           en: 'Kōta gave you a super helpful local hint. How do you respond?',
@@ -2524,7 +2524,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-3r-recover',
             intent: {
               en: 'Thank him, step to the side, and politely ask for a photo',
-              es: 'Agradecerle, moverte al costado y pedirle una foto con cortesía',
+              es: 'Agradecerle, correrte a un costado y pedirle con cortesía que te saque una foto',
             },
             tone: 'polite',
             jp: {
@@ -2536,7 +2536,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I did not know that! Excuse me, could you possibly take a photo for me?',
-              es: '¡No lo sabía! Disculpa, ¿me podrías tomar una foto, por favor?',
+              es: '¡No lo sabía! Disculpa, ¿podrías sacarme una foto, por favor?',
             },
             tiles: [
               {
@@ -2561,13 +2561,13 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'totte',
                 jp: { ruby: '撮[と]って', kana: 'とって', romaji: 'totte' },
                 role: 'verb',
-                gloss: { en: 'take (photo)', es: 'tomar (foto)' },
+                gloss: { en: 'take (photo)', es: 'sacar (foto)' },
               },
               {
                 id: 'itadakemasenka',
                 jp: { ruby: 'いただけませんか', kana: 'いただけませんか', romaji: 'itadakemasen ka' },
                 role: 'expr',
-                gloss: { en: 'could you kindly?', es: '¿podrías amablemente?' },
+                gloss: { en: 'could you kindly?', es: '¿podrías, por favor?' },
               },
               {
                 id: 'dist-mite',
@@ -2590,7 +2590,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-3r-blunt',
             intent: {
               en: 'Hand him your phone abruptly ("Take my photo here, quick")',
-              es: 'Pasarle tu celular de golpe ("Tómame una foto aquí, rápido")',
+              es: 'Pasarle el celular de golpe ("Sácame una foto aquí, rápido")',
             },
             tone: 'direct',
             jp: {
@@ -2601,7 +2601,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Take a photo here. Hurry!',
-              es: 'Toma una foto aquí. ¡Rápido!',
+              es: 'Saca una foto aquí. ¡Rápido!',
             },
             tiles: [
               {
@@ -2620,7 +2620,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'totte',
                 jp: { ruby: '撮[と]って。', kana: 'とって。', romaji: 'totte.' },
                 role: 'verb',
-                gloss: { en: 'take (casual command)', es: 'toma (imperativo casual)' },
+                gloss: { en: 'take (casual command)', es: 'saca (imperativo informal)' },
               },
               {
                 id: 'hayaku',
@@ -2652,7 +2652,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Warm golden light spills across the vermilion torii behind you. Kōta gestures at the breathtaking lantern backdrop.',
-          es: 'Una luz dorada cálida baña el torii bermellón detrás de ti. Kōta señala el fondo mágico de linternas.',
+          es: 'Una cálida luz dorada baña el torii bermellón a tus espaldas. Kōta señala el espectacular telón de fondo de linternas.',
         },
         npcLine: {
           ruby: 'いい 景色[けしき]ですよね！せっかくですから、記念[きねん]に どうですか。',
@@ -2663,7 +2663,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'What a gorgeous view, right? Since you are here, how about a keepsake photo?',
-          es: '¡Qué vista tan bonita! Ya que estás aquí, ¿qué tal una foto de recuerdo?',
+          es: '¡Qué vista más linda! Ya que estás aquí, ¿qué tal una foto de recuerdo?',
         },
         prompt: {
           en: 'Capture the festival magic! What do you say to Kōta?',
@@ -2674,7 +2674,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-4p-polite',
             intent: {
               en: 'Politely ask Kōta to take your photo by the torii gate',
-              es: 'Pedirle con cortesía a Kōta que te tome una foto junto al torii',
+              es: 'Pedirle con cortesía a Kōta que te saque una foto junto al torii',
             },
             tone: 'polite',
             jp: {
@@ -2685,7 +2685,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me, could you please take my photo?',
-              es: 'Disculpa, ¿me podrías tomar una foto, por favor?',
+              es: 'Disculpa, ¿podrías sacarme una foto, por favor?',
             },
             tiles: [
               {
@@ -2710,13 +2710,13 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'totte',
                 jp: { ruby: '撮[と]って', kana: 'とって', romaji: 'totte' },
                 role: 'verb',
-                gloss: { en: 'take (photo)', es: 'tomar (foto)' },
+                gloss: { en: 'take (photo)', es: 'sacar (foto)' },
               },
               {
                 id: 'itadakemasenka',
                 jp: { ruby: 'いただけませんか', kana: 'いただけませんか', romaji: 'itadakemasen ka' },
                 role: 'expr',
-                gloss: { en: 'could you kindly?', es: '¿podrías amablemente?' },
+                gloss: { en: 'could you kindly?', es: '¿podrías, por favor?' },
               },
               {
                 id: 'dist-ga',
@@ -2731,7 +2731,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'すみません、写真を撮っていただけませんか is the gold-standard polite travel request—passersby in Japan almost always gladly snap two or three angles!',
-              es: 'すみません、写真を撮っていただけませんか es la frase de oro para pedir fotos en Japón; ¡casi siempre te toman dos o tres ángulos con gusto!',
+              es: 'すみません、写真を撮っていただけませんか es la frase ideal para pedir fotos en Japón; ¡casi siempre te sacan dos o tres tomas desde distintos ángulos con gusto!',
             },
             nextNodeId: 'ending_gold',
           },
@@ -2750,14 +2750,14 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'If you like, shall we take a photo together?',
-              es: 'Si gustas, ¿nos tomamos una foto juntos?',
+              es: 'Si quieres, ¿nos sacamos una foto juntos?',
             },
             tiles: [
               {
                 id: 'yokattara',
                 jp: { ruby: 'よかったら', kana: 'よかったら', romaji: 'yokattara' },
                 role: 'expr',
-                gloss: { en: 'if you like', es: 'si gustas' },
+                gloss: { en: 'if you like', es: 'si quieres / si te parece' },
               },
               {
                 id: 'isshoni',
@@ -2775,7 +2775,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'torimasenka',
                 jp: { ruby: '撮[と]りませんか', kana: 'とりませんか', romaji: 'torimasen ka' },
                 role: 'verb',
-                gloss: { en: 'shall we take?', es: '¿nos tomamos?' },
+                gloss: { en: 'shall we take?', es: '¿nos sacamos?' },
               },
               {
                 id: 'dist-hitoride',
@@ -2790,7 +2790,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'よかったら + 〜ませんか ("if you like, would you...?") gives the other person an easy, pressure-free way to say yes or decline.',
-              es: 'よかったら + 〜ませんか ("si gustas, ¿quieres...?") invita con calidez y sin ninguna presión.',
+              es: 'よかったら + 〜ませんか ("si quieres, ¿te animas a...?") es una invitación cálida que no genera ninguna presión.',
             },
             nextNodeId: 'ending_gold',
           },
@@ -2798,7 +2798,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c14-4p-eat',
             intent: {
               en: 'Thank him and dive into your piping-hot street food instead',
-              es: 'Agradecerle y disfrutar tu comida callejera mientras está caliente',
+              es: 'Agradecerle y disfrutar de tu comida callejera mientras está bien caliente',
             },
             tone: 'casual',
             jp: {
@@ -2849,7 +2849,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: '熱いうちに ("while it is still hot") is a classic Japanese foodie phrase that makes any stall cook grin.',
-              es: '熱いうちに ("mientras está calientito") es una frase clásica que le saca una sonrisa a cualquier cocinero.',
+              es: '熱いうちに ("mientras está bien caliente") es una expresión clásica que le saca una sonrisa a cualquier cocinero.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -2862,7 +2862,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         stageDirection: {
           en: 'Kōta blinks in surprise at the abrupt command and holds your phone slightly awkwardly with a polite laugh.',
-          es: 'Kōta parpadea sorprendido por la orden brusca y sostiene tu celular un poco incómodo con una risa cortés.',
+          es: 'Kōta parpadea sorprendido ante el pedido tan brusco y sostiene tu celular algo incómodo, con una risa nerviosa.',
         },
         npcLine: {
           ruby: 'おっ、はい、わかりました…！えーと、ここ、押[お]せば いいですか。',
@@ -2872,11 +2872,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Oh, sure, got it...! Um, do I just press right here?',
-          es: '¡Oh, sí, claro...! Este... ¿solo presiono aquí?',
+          es: '¡Ah, sí, claro...! Eh... ¿solo aprieto aquí?',
         },
         prompt: {
           en: 'You notice his hesitant smile. Do you soften your tone or rush through?',
-          es: 'Notas su sonrisa dudosa. ¿Suavizas el tono o sigues apurado/a?',
+          es: 'Notas su sonrisa algo incómoda. ¿Suavizas el tono o sigues con el apuro?',
         },
         choices: [
           {
@@ -2894,7 +2894,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Oh, I am sorry! Could I ask for one more photo, please?',
-              es: '¡Ay, perdona! ¿Te puedo pedir una foto más, por favor?',
+              es: '¡Ay, perdón! ¿Te puedo pedir una foto más, por favor?',
             },
             tiles: [
               {
@@ -2934,7 +2934,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Photos use the flat counter 枚 (いちまい). Switching back to polite 〜お願いできますか instantly repairs the vibe!',
-              es: 'Las fotos usan el contador 枚 (いちまい). Volver al tono cortés con 〜お願いできますか arregla el ambiente al instante.',
+              es: 'Para contar fotos se usa el contador de objetos planos 枚 (いちまい). Retomar el tono cortés con 〜お願いできますか recupera el buen clima al instante.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -2953,7 +2953,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Yeah, press there. Alright, thanks.',
-              es: 'Sí, presiona ahí. Bueno, gracias.',
+              es: 'Sí, aprieta ahí. Bueno, gracias.',
             },
             tiles: [
               {
@@ -2972,7 +2972,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'oshite',
                 jp: { ruby: '押[お]して。', kana: 'おして。', romaji: 'oshite.' },
                 role: 'verb',
-                gloss: { en: 'press (casual)', es: 'presiona' },
+                gloss: { en: 'press (casual)', es: 'aprieta / presiona' },
               },
               {
                 id: 'ja',
@@ -2984,14 +2984,14 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'dist-hiite',
                 jp: { ruby: '引[ひ]いて。', kana: 'ひいて。', romaji: 'hiite.' },
                 role: 'verb',
-                gloss: { en: 'pull (casual)', es: 'jala' },
+                gloss: { en: 'pull (casual)', es: 'tira' },
               },
             ],
             acceptedTileSequences: [['un', 'soko', 'oshite', 'ja']],
             rapportDelta: -1,
             culturalNote: {
               en: 'Casual うん and bare て-form to someone you just met creates instant awkwardness—resulting in a hilariously rushed, half-cropped snapshot!',
-              es: 'Usar うん y forma て directa con alguien recién conocido crea incomodidad... ¡y una foto apurada con el torii medio cortado!',
+              es: 'Usar うん y la forma て a secas con alguien que acabas de conocer genera incomodidad al instante... ¡y termina en una foto apurada y medio cortada!',
             },
             nextNodeId: 'ending_detour',
           },
@@ -3005,11 +3005,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Daikichi Night Under the Lanterns',
-          es: 'Noche de Daikichi Bajo las Linternas',
+          es: 'Noche de daikichi bajo las linternas',
         },
         stampLabel: {
           en: 'Vermilion Torii & Lantern Seal',
-          es: 'Sello Torii y Linternas',
+          es: 'Sello de torii y linternas',
         },
         closingLine: {
           ruby: 'バッチリ 撮[と]れましたよ！今夜[こんや]の お祭[まつ]り、最[さい]高[こう]の 思[おも]い出[で]に なりますね！',
@@ -3024,7 +3024,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You check the screen: warm glowing lanterns, the red torii framed to perfection, your lucky fortune tucked in your pocket, and piping-hot takoyaki in hand!',
-          es: 'Miras la pantalla: linternas doradas, el torii bermellón perfectamente encuadrado, tu papel de la suerte en el bolsillo y unos takoyaki calientitos en la mano.',
+          es: 'Miras la pantalla: linternas doradas, el torii bermellón perfectamente encuadrado, tu papel de la suerte en el bolsillo y unos takoyaki bien calientes en la mano.',
         },
         culturalTakeaway: {
           en: 'Polite photo requests (写真を撮っていただけませんか) and embracing little customs like omikuji turn a night matsuri into pure magic.',
@@ -3038,11 +3038,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Warm Festival Stroll',
-          es: 'Paseo Sabroso por el Festival',
+          es: 'Paseo sabroso por el festival',
         },
         stampLabel: {
           en: 'Matsuri Yatai Stamp',
-          es: 'Sello Puesto de Matsuri',
+          es: 'Sello de puesto de matsuri',
         },
         closingLine: {
           ruby: '楽[たの]しんでいってくださいね！また お腹[なか]が すいたら 寄[よ]ってください！',
@@ -3053,15 +3053,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Have a great time! Stop by again if you get hungry!',
-          es: '¡Pásala súper bien! ¡Vuelve a pasar si te vuelve a dar hambre!',
+          es: '¡Que disfrutes mucho! ¡Date otra vuelta por aquí si te vuelve a dar hambre!',
         },
         summary: {
           en: 'Taiko drums echo gently through the trees as you stroll beneath the lanterns, savoring every savory bite of street food at your own unhurried pace.',
-          es: 'Los tambores taiko resuenan suavemente entre los árboles mientras caminas bajo las linternas disfrutando cada bocado de comida callejera sin prisa.',
+          es: 'Los tambores taiko resuenan suavemente entre los árboles mientras caminas bajo las linternas, disfrutando sin prisa cada bocado de comida callejera.',
         },
         culturalTakeaway: {
           en: 'Eat festival stall snacks neatly near the stall or in a quiet side corner—walking while eating (食べ歩き) is generally avoided in crowded shrine lanes.',
-          es: 'Come tus antojitos cerca del puesto o a un costadito: caminar mientras comes (食べ歩き) suele evitarse en los pasillos llenos del santuario.',
+          es: 'Disfruta la comida cerca del puesto o en un rincón tranquilo a un costado: comer mientras caminas (食べ歩き) suele evitarse en los senderos concurridos del santuario.',
         },
         xpReward: 90,
       },
@@ -3071,11 +3071,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'The Blinking Torii Snapshot',
-          es: 'La Foto Parpadeando en el Torii',
+          es: 'La foto parpadeando frente al torii',
         },
         stampLabel: {
           en: 'Matsuri Politeness Tip',
-          es: 'Consejo de Cortesía en Matsuri',
+          es: 'Consejo de cortesía en el matsuri',
         },
         closingLine: {
           ruby: 'えへへ、ちょっと 急[いそ]ぎすぎちゃったかも…！また ゆっくり 撮[と]り直[なお]してくださいね！',
@@ -3086,15 +3086,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Hehe, maybe I rushed the shot a little...! Feel free to retake it slowly!',
-          es: 'Jeje, ¡tal vez la tomé un poco rápido...! ¡Vuélvela a tomar con calma!',
+          es: 'Jeje, ¡creo que la saqué un poco a las apuradas...! ¡Vuelve a sacarla con calma!',
         },
         summary: {
           en: 'You glance at your phone and burst out laughing: half your forehead, a blurry lantern, and a very lopsided torii! Next time, slow down, step to the side of the gate, and use 〜ていただけませんか.',
-          es: 'Miras tu celular y te echas a reír: ¡media frente, una linterna borrosa y el torii chueco! La próxima vez baja el ritmo, camina por el costado y usa 〜ていただけませんか.',
+          es: 'Miras el celular y sueltas una carcajada: ¡media frente, una linterna borrosa y el torii torcido! La próxima vez baja el ritmo, ve por el costado y usa 〜ていただけませんか.',
         },
         culturalTakeaway: {
           en: 'Slowing down for a polite すみません、写真を撮っていただけませんか—and respecting the side of the shrine path—pays off in both warmth and better photos!',
-          es: 'Tomarte un segundo para decir すみません、写真を撮っていただけませんか y respetar el costado del camino te regala más calidez ¡y mucho mejores fotos!',
+          es: 'Tomarte un segundo para decir すみません、写真を撮っていただけませんか y respetar el costado del camino te regala más calidez, ¡y fotos mucho mejores!',
         },
         xpReward: 70,
       },
@@ -3110,11 +3110,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'One order of takoyaki, please.',
-          es: 'Una orden de takoyaki, por favor.',
+          es: 'Una porción de takoyaki, por favor.',
         },
         note: {
           en: 'Works at any festival stall—swap in 焼きそば, かき氷 (shaved ice), etc.',
-          es: 'Funciona en cualquier puesto: cámbialo por 焼きそば o かき氷 (raspado).',
+          es: 'Sirve en cualquier puesto: cámbialo por 焼きそば o かき氷 (hielo raspado).',
         },
       },
       {
@@ -3127,11 +3127,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'I want to draw a shrine fortune.',
-          es: 'Quiero sacar un papel de fortuna (omikuji).',
+          es: 'Quiero sacar un papel de la suerte (omikuji).',
         },
         note: {
           en: '引きます (to draw/pull) is the verb for omikuji.',
-          es: '引きます (jalar/sacar) es el verbo exacto para los omikuji.',
+          es: '引きます (sacar / tirar) es el verbo exacto que se usa para los omikuji.',
         },
       },
       {
@@ -3144,11 +3144,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'Excuse me, could you possibly take my photo?',
-          es: 'Disculpa, ¿me podrías tomar una foto, por favor?',
+          es: 'Disculpa, ¿podrías sacarme una foto, por favor?',
         },
         note: {
           en: 'Super polite and warmly received anywhere in Japan.',
-          es: 'Súper cortés y siempre bien recibida en todo Japón.',
+          es: 'Muy cortés y siempre bien recibida en todo Japón.',
         },
       },
     ],
@@ -3164,7 +3164,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     difficulty: 'nuanced',
     title: {
       en: 'Rainy-Day Curveball: Pharmacy or Lost Item',
-      es: 'Imprevisto Bajo la Lluvia: Farmacia u Objeto Perdido',
+      es: 'Imprevisto bajo la lluvia: farmacia u objeto perdido',
     },
     titleJp: {
       ruby: '薬局[やっきょく]と 忘[わす]れ物[もの]',
@@ -3174,15 +3174,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Pick your travel curveball on Turn 1—describe symptoms for non-drowsy medicine, or recover a lost umbrella.',
-      es: 'Elige tu imprevisto en el Turno 1: describe síntomas para medicina que no dé sueño o recupera un paraguas olvidado.',
+      es: 'Elige tu imprevisto desde el primer turno: explica tus síntomas para pedir un medicamento que no dé sueño o recupera un paraguas olvidado.',
     },
     location: {
       en: 'Shinjuku Station Concourse & Pharmacy, Tokyo',
-      es: 'Vestíbulo y Farmacia de la Estación Shinjuku, Tokio',
+      es: 'Vestíbulo y farmacia de la estación Shinjuku, Tokio',
     },
     timeOfDay: {
       en: 'Rainy Afternoon · 4:10 PM',
-      es: 'Tarde Lluviosa · 4:10 PM',
+      es: 'Tarde lluviosa · 16:10',
     },
     backgroundUrl: 'art/scene-office-rain.jpg',
     npc: {
@@ -3209,7 +3209,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'neutral',
         stageDirection: {
           en: 'Rain sheets down outside the station glass. You step up to the bright service counter beside the concourse drugstore, where Takahashi greets you calmly.',
-          es: 'La lluvia cae fuerte afuera del ventanal de la estación. Te acercas al mostrador junto a la farmacia del vestíbulo, donde Takahashi te recibe con calma.',
+          es: 'Afuera cae una lluvia intensa contra los ventanales de la estación. Te acercas al mostrador de atención junto a la farmacia del vestíbulo, donde Takahashi te recibe con calma.',
         },
         npcLine: {
           ruby: 'いらっしゃいませ。どうなさいましたか。何[なに]か お困[こま]りですか。',
@@ -3220,11 +3220,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Hello. What happened? Is there anything I can help you with?',
-          es: 'Hola. ¿Qué sucedió? ¿En qué le puedo ayudar?',
+          es: 'Buenas tardes. ¿Qué ocurrió? ¿En qué puedo ayudarle?',
         },
         prompt: {
           en: 'Choose your real-life travel curveball: Pharmacy (Branch A) or Lost Item (Branch B)!',
-          es: 'Elige tu imprevisto de viaje: Farmacia (Rama A) u Objeto Perdido (Rama B).',
+          es: 'Elige qué imprevisto de viaje quieres resolver: farmacia (opción A) u objeto perdido (opción B).',
         },
         choices: [
           {
@@ -3343,7 +3343,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Japanese drugstores (ドラッグストア / 薬局) have dedicated staff who will match exact symptom relief once you name what hurts.',
-              es: 'Las farmacias japonesas (ドラッグストア / 薬局) tienen personal capacitado para recomendarte el alivio exacto si nombras qué te duele.',
+              es: 'Las farmacias japonesas (ドラッグストア / 薬局) cuentan con personal especializado que te recomienda el remedio exacto si indicas qué te duele.',
             },
             nextNodeId: 'n2_pharmacy',
           },
@@ -3351,7 +3351,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-1-umbrella',
             intent: {
               en: '[Lost Item] Calmly say you forgot your umbrella on the train',
-              es: '[Objeto Perdido] Decir con calma que olvidaste tu paraguas en el tren',
+              es: '[Objeto perdido] Contar con calma que olvidaste tu paraguas en el tren',
             },
             tone: 'polite',
             jp: {
@@ -3408,7 +3408,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Japanese train lost-and-found (忘れ物センター) is famous for high recovery rates—notice に marks the place where an item was left behind!',
-              es: 'Objetos perdidos en trenes de Japón (忘れ物センター) tiene tasas altísimas de recuperación; ¡fíjate que に marca el lugar donde dejaste algo!',
+              es: 'La oficina de objetos perdidos de los trenes en Japón (忘れ物センター) es famosa por su altísima tasa de recuperación; ¡fíjate en que に indica el lugar donde dejaste olvidado algo!',
             },
             nextNodeId: 'n2_lost_item',
           },
@@ -3433,7 +3433,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'That sounds rough. Do you have a fever? Do you have sightseeing or travel plans later today?',
-          es: 'Qué molestia. ¿Tiene fiebre? ¿Tiene planes de pasear o trasladarse más tarde hoy?',
+          es: 'Qué malestar, lo siento. ¿Tiene fiebre? ¿Piensa salir a pasear o viajar durante el resto del día?',
         },
         prompt: {
           en: 'You still have plans this evening and do not want to get sleepy! What do you ask?',
@@ -3444,7 +3444,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-2p-nondrowsy',
             intent: {
               en: 'Say no fever, and ask for non-drowsy medicine',
-              es: 'Decir que no tienes fiebre y pedir medicina que no dé sueño',
+              es: 'Decir que no tienes fiebre y pedir un medicamento que no dé sueño',
             },
             tone: 'polite',
             jp: {
@@ -3455,7 +3455,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I do not have a fever. Do you have medicine that will not make me drowsy?',
-              es: 'No tengo fiebre. ¿Tiene alguna medicina que no dé sueño?',
+              es: 'No tengo fiebre. ¿Tiene algún medicamento que no dé sueño?',
             },
             tiles: [
               {
@@ -3480,13 +3480,13 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'kusuri',
                 jp: { ruby: '薬[くすり]は', kana: 'くすりは', romaji: 'kusuri wa' },
                 role: 'noun',
-                gloss: { en: 'medicine (topic)', es: 'medicina' },
+                gloss: { en: 'medicine (topic)', es: 'medicamento' },
               },
               {
                 id: 'arimasuka',
                 jp: { ruby: 'ありますか', kana: 'ありますか', romaji: 'arimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do you have?', es: '¿tienen?' },
+                gloss: { en: 'do you have?', es: '¿tiene?' },
               },
               {
                 id: 'dist-nemuku_naru',
@@ -3501,7 +3501,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Many Japanese cold medicines include sedating antihistamines, so 眠くならない薬 ("medicine that does not make you sleepy") is an essential travel phrase!',
-              es: 'Muchas medicinas japonesas para el resfriado dan sueño, así que 眠くならない薬 ("medicina que no da sueño") es indispensable al viajar.',
+              es: 'Muchos medicamentos japoneses para el resfriado contienen antihistamínicos que producen somnolencia, así que 眠くならない薬 ("medicamento que no da sueño") es una frase clave al viajar.',
             },
             nextNodeId: 'n3_med_choice',
           },
@@ -3509,7 +3509,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-2p-morning',
             intent: {
               en: 'Explain it started this morning and ask what he recommends',
-              es: 'Explicar que empezó hoy en la mañana y pedir recomendación',
+              es: 'Explicar que empezó esta mañana y pedir una recomendación',
             },
             tone: 'warm',
             jp: {
@@ -3560,7 +3560,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Giving a timeline like 今朝から ("since this morning") or 昨日から ("since yesterday") helps pharmacists narrow down the right relief.',
-              es: 'Dar un tiempo como 今朝から ("desde esta mañana") o 昨日から ("desde ayer") ayuda al farmacéutico a elegir lo adecuado.',
+              es: 'Indicar desde cuándo tienes los síntomas, como 今朝から ("desde esta mañana") o 昨日から ("desde ayer"), ayuda al farmacéutico a elegir el remedio adecuado.',
             },
             nextNodeId: 'n3_med_choice',
           },
@@ -3568,7 +3568,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-2p-vague',
             intent: {
               en: 'Say vaguely "Anything strong is fine"',
-              es: 'Decir vagamente "Cualquier cosa fuerte está bien"',
+              es: 'Responder sin dar detalles: "Cualquier cosa fuerte está bien"',
             },
             tone: 'direct',
             jp: {
@@ -3579,7 +3579,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Strong medicine—anything is fine.',
-              es: 'Una medicina fuerte, la que sea está bien.',
+              es: 'Un medicamento fuerte, cualquiera está bien.',
             },
             tiles: [
               {
@@ -3592,7 +3592,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'kusuri',
                 jp: { ruby: '薬[くすり]、', kana: 'くすり、', romaji: 'kusuri,' },
                 role: 'noun',
-                gloss: { en: 'medicine', es: 'medicina' },
+                gloss: { en: 'medicine', es: 'medicamento' },
               },
               {
                 id: 'nandemo',
@@ -3617,7 +3617,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Japanese pharmacy rules require careful safety checks, so saying 何でもいいです makes staff pause and ask extra clarifying questions.',
-              es: 'Las farmacias en Japón son muy cuidadosas con la seguridad, así que decir 何でもいいです obliga al personal a hacer más preguntas.',
+              es: 'En Japón las normas de farmacia exigen controles estrictos de seguridad, así que decir 何でもいいです obliga al personal a detenerse y hacerte varias preguntas extra.',
             },
             nextNodeId: 'n3_med_choice',
           },
@@ -3630,7 +3630,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Takahashi selects a clean blue-and-white box of gentle, non-drowsy relief tablets and checks the back label carefully.',
-          es: 'Takahashi toma una caja blanca y azul de tabletas suaves que no producen sueño y revisa la etiqueta trasera con atención.',
+          es: 'Takahashi elige una caja blanca y azul de comprimidos suaves que no producen sueño y revisa el reverso con atención.',
         },
         npcLine: {
           ruby: 'こちらが 眠[ねむ]くなりにくい タイプです。アレルギーや 飲[の]んでいる 薬[くすり]は ありますか。',
@@ -3645,7 +3645,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Confirm allergies and ask clearly how to take the medicine.',
-          es: 'Confirma si tienes alergias y pregunta claramente cómo se toma.',
+          es: 'Confirma si tienes alergias y pregunta con claridad cómo se toma.',
         },
         choices: [
           {
@@ -3694,13 +3694,13 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'nomimasuka',
                 jp: { ruby: '飲[の]みますか', kana: 'のみますか', romaji: 'nomimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do I take/drink?', es: 'se toma?' },
+                gloss: { en: 'do I take/drink?', es: '¿se toma?' },
               },
               {
                 id: 'dist-tabemasuka',
                 jp: { ruby: '食[た]べますか', kana: 'たべますか', romaji: 'tabemasu ka' },
                 role: 'verb',
-                gloss: { en: 'do I eat?', es: 'se come?' },
+                gloss: { en: 'do I eat?', es: '¿se come?' },
               },
             ],
             acceptedTileSequences: [
@@ -3709,7 +3709,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'In Japanese, you always "drink" (飲む) pills and tablets—never 食べる! 一日に何回飲みますか is super clear.',
-              es: 'En japonés las pastillas siempre se "beben" con 飲む (¡nunca 食べる!). 一日に何回飲みますか es clarísimo.',
+              es: 'En japonés, para tomar pastillas siempre se usa el verbo "beber" (飲む), ¡nunca 食べる! Preguntar 一日に何回飲みますか resulta clarísimo.',
             },
             nextNodeId: 'n4_pharmacy_close',
           },
@@ -3753,7 +3753,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'nomimasuka',
                 jp: { ruby: '飲[の]みますか', kana: 'のみますか', romaji: 'nomimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do I take?', es: 'se toma?' },
+                gloss: { en: 'do I take?', es: '¿se toma?' },
               },
               {
                 id: 'dist-shokuzen',
@@ -3768,7 +3768,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '食後 (after meals) appears on almost every Japanese medicine box—usually meaning within 30 minutes of eating.',
-              es: '食後 (después de comer) aparece en casi todas las cajas de medicina japonesas y significa dentro de los 30 minutos tras comer.',
+              es: '食後 (después de las comidas) aparece en casi todas las cajas de medicamentos en Japón y suele indicar tomarlo dentro de los 30 minutos posteriores a comer.',
             },
             nextNodeId: 'n4_pharmacy_close',
           },
@@ -3776,7 +3776,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-3p-skip',
             intent: {
               en: 'Wave off the details ("It is fine, I will figure it out later")',
-              es: 'Restarle importancia ("Está bien, luego lo veo")',
+              es: 'Restarle importancia ("Está bien, después me fijo")',
             },
             tone: 'casual',
             jp: {
@@ -3819,7 +3819,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 0,
             culturalNote: {
               en: 'Japanese medicine leaflets are dense kanji—confirming dosage out loud at the counter saves guesswork back at your hotel!',
-              es: 'Los folletos de medicinas en Japón tienen mucho kanji; confirmar la dosis en voz alta en el mostrador te ahorra dudas luego.',
+              es: 'Los prospectos de los medicamentos en Japón están llenos de kanji; confirmar la dosis en el mostrador te ahorra tener que adivinar al volver al hotel.',
             },
             nextNodeId: 'n4_pharmacy_close',
           },
@@ -3832,7 +3832,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Takahashi jots "3x / after meals" clearly on the paper sleeve and sets a small bottle of water next to it.',
-          es: 'Takahashi anota claramente "3x / después de comer" en la bolsita de papel y pone una botellita de agua a un lado.',
+          es: 'Takahashi anota con letra clara "3 veces al día / después de comer" en el sobre de papel y apoya una botellita de agua al lado.',
         },
         npcLine: {
           ruby: '一日[いちにち]三回[さんかい]、食後[しょくご]に 飲[の]んでくださいね。ほかに 必要[ひつよう]な ものは ありますか。',
@@ -3843,11 +3843,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Please take it three times a day after meals. Is there anything else you need?',
-          es: 'Por favor tómela tres veces al día después de comer. ¿Necesita algo más?',
+          es: 'Tómelo tres veces al día después de las comidas, por favor. ¿Necesita algo más?',
         },
         prompt: {
           en: 'How do you wrap up at the pharmacy counter?',
-          es: '¿Cómo cierras la visita en el mostrador de la farmacia?',
+          es: '¿Cómo te despides en el mostrador de la farmacia?',
         },
         choices: [
           {
@@ -3878,7 +3878,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'tasukarimashita',
                 jp: { ruby: '助[たす]かりました！', kana: 'たすかりました！', romaji: 'tasukarimashita!' },
                 role: 'verb',
-                gloss: { en: 'was a huge help / saved me', es: 'me salvó / fue gran ayuda' },
+                gloss: { en: 'was a huge help / saved me', es: 'me salvó / fue de gran ayuda' },
               },
               {
                 id: 'arigatou',
@@ -3897,7 +3897,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '助かりました ("you really helped/saved me") carries deep, genuine gratitude whenever someone solves a real travel snag.',
-              es: '助かりました ("me salvaste / fue de enorme ayuda") expresa una gratitud súper genuina cuando alguien te saca de un apuro.',
+              es: '助かりました ("me salvó / fue de enorme ayuda") transmite una gratitud profunda y sincera cuando alguien te saca de un verdadero apuro de viaje.',
             },
             nextNodeId: 'ending_gold',
           },
@@ -3905,7 +3905,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-4p-lozenge',
             intent: {
               en: 'Ask to add throat lozenges and a memo slip just in case',
-              es: 'Pedir también unas pastillas para la garganta y la nota de dosis',
+              es: 'Pedir además unas pastillas para la garganta y la nota con las indicaciones por las dudas',
             },
             tone: 'polite',
             jp: {
@@ -3923,7 +3923,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'nodoame',
                 jp: { ruby: 'のど飴[あめ]も', kana: 'のどあめも', romaji: 'nodoame mo' },
                 role: 'noun',
-                gloss: { en: 'throat lozenges too', es: 'pastillas de garganta también' },
+                gloss: { en: 'throat lozenges too', es: 'pastillas para la garganta también' },
               },
               {
                 id: 'hitotsu',
@@ -3948,7 +3948,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Japanese のど飴 (herbal/honey throat drops) are famous among travelers for dry train air and long sightseeing days.',
-              es: 'Las のど飴 (pastillas de miel y hierbas para la garganta) son famosas entre viajeros para el aire seco de los trenes.',
+              es: 'Las のど飴 (pastillas de miel y hierbas para la garganta) son muy populares entre viajeros para aliviar el aire seco de los trenes y los días largos de caminata.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -3956,7 +3956,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-4p-uncertain',
             intent: {
               en: 'Admit you are still not sure which symptom to treat',
-              es: 'Admitir que todavía no sabes bien qué síntoma explicar',
+              es: 'Admitir que todavía no tienes claro qué síntoma tratar',
             },
             tone: 'direct',
             jp: {
@@ -3967,7 +3967,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Hmm, I am not really sure. I will think about it a little more.',
-              es: 'Mmm, no estoy muy seguro/a. Lo voy a pensar un poco más.',
+              es: 'Mmm, no lo tengo muy claro. Lo voy a pensar un poco más.',
             },
             tiles: [
               {
@@ -4007,7 +4007,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Being vague slows down pharmacy help, though Takahashi kindly hands you a bilingual symptom card so you can point next time!',
-              es: 'Ser muy vago retrasa la atención en farmacia, aunque Takahashi te entrega una tarjeta bilingüe de síntomas para la próxima.',
+              es: 'Hablar sin precisión demora la atención en la farmacia, aunque Takahashi te entrega amablemente una tarjeta bilingüe de síntomas para que puedas señalarlos la próxima vez.',
             },
             nextNodeId: 'ending_detour',
           },
@@ -4021,7 +4021,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Takahashi opens the station lost-and-found terminal smoothly and looks up with reassuring calm.',
-          es: 'Takahashi abre con tranquilidad el sistema de objetos perdidos de la estación y te mira con calma reconfortante.',
+          es: 'Takahashi abre con soltura el sistema de objetos perdidos de la estación y levanta la vista con una calma tranquilizadora.',
         },
         npcLine: {
           ruby: 'ご安心[あんしん]ください、すぐ 調[しら]べますね。どんな 傘[かさ]ですか。色[いろ]や 特徴[とくちょう]を 教[おし]えてください。',
@@ -4032,7 +4032,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Please do not worry, I will check right away. What kind of umbrella is it? Please tell me its color or any features.',
-          es: 'No se preocupe, lo reviso enseguida. ¿Cómo es su paraguas? Dígame el color o alguna característica.',
+          es: 'No se preocupe, enseguida lo busco en el sistema. ¿Cómo es su paraguas? Dígame el color o algún detalle que lo distinga.',
         },
         prompt: {
           en: 'Describe your lost item clearly so Takahashi can search the log!',
@@ -4094,7 +4094,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Chaining two い-adjectives with 〜くて (青くて小さい = "blue and small") lets you describe lost items sharply in one breath!',
-              es: 'Unir dos adjetivos-い con 〜くて (青くて小さい = "azul y pequeño") te permite describir objetos perdidos súper claro.',
+              es: 'Unir dos adjetivos en い con 〜くて (青くて小さい = "azul y pequeño") te permite describir objetos perdidos con total claridad en una sola frase.',
             },
             nextNodeId: 'n3_lost_details',
           },
@@ -4144,7 +4144,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'haitte',
                 jp: { ruby: '入[はい]っています', kana: 'はいっています', romaji: 'haitte imasu' },
                 role: 'verb',
-                gloss: { en: 'is inside', es: 'está metido' },
+                gloss: { en: 'is inside', es: 'está adentro' },
               },
               {
                 id: 'dist-kasao',
@@ -4159,7 +4159,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '中に [Item] が入っています ("there is [item] inside") is the gold phrase for proving ownership of a lost bag!',
-              es: '中に [Objeto] が入っています ("adentro hay [objeto]") es la frase clave para comprobar que un bolso perdido es tuyo.',
+              es: '中に [Objeto] が入っています ("adentro hay [objeto]") es la frase clave para demostrar que un bolso perdido te pertenece.',
             },
             nextNodeId: 'n3_lost_details',
           },
@@ -4167,7 +4167,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-2l-vague',
             intent: {
               en: 'Say vaguely "Just a normal umbrella, I do not remember well"',
-              es: 'Decir vagamente "Un paraguas normal, no recuerdo bien"',
+              es: 'Responder sin dar detalles: "Un paraguas común, no recuerdo bien"',
             },
             tone: 'casual',
             jp: {
@@ -4178,7 +4178,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Just a normal umbrella. I do not remember well.',
-              es: 'Es un paraguas normal. No recuerdo bien.',
+              es: 'Es un paraguas común. No recuerdo bien.',
             },
             tiles: [
               {
@@ -4216,7 +4216,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'On a rainy Tokyo day, hundreds of umbrellas get turned in—even naming color (青, 黒) or folding style speeds things up enormously!',
-              es: 'En un día lluvioso en Tokio llegan cientos de paraguas; ¡hasta decir el color (青, 黒) o si es plegable acelera muchísimo la búsqueda!',
+              es: 'En un día de lluvia en Tokio se acumulan cientos de paraguas olvidados; ¡incluso mencionar el color (青, 黒) o si es plegable acelera muchísimo la búsqueda!',
             },
             nextNodeId: 'n3_lost_details',
           },
@@ -4229,7 +4229,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'curious',
         stageDirection: {
           en: 'Takahashi taps briskly on his keyboard and perks up as a matching train report appears on screen.',
-          es: 'Takahashi teclea ágilmente y se anima al ver aparecer un reporte coincidente en la pantalla.',
+          es: 'Takahashi escribe rápido en el teclado y se entusiasma al ver aparecer un registro coincidente en la pantalla.',
         },
         npcLine: {
           ruby: 'あ、山手線[やまのてせん]で 似[に]た 届[とど]け出[で]が ありますよ！何時[なんじ]ごろ、どの 駅[えき]で 降[お]りましたか。',
@@ -4240,7 +4240,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Oh, there is a similar report on the Yamanote Line! Around what time and at which station did you get off?',
-          es: '¡Ah, hay un reporte parecido en la línea Yamanote! ¿Como a qué hora y en qué estación se bajó?',
+          es: '¡Ah, hay un aviso muy parecido en la línea Yamanote! ¿A qué hora aproximadamente y en qué estación se bajó?',
         },
         prompt: {
           en: 'Give Takahashi the train details to confirm the match!',
@@ -4251,7 +4251,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-3l-exact',
             intent: {
               en: 'Give the exact time and station—around 3 PM at Shinjuku',
-              es: 'Dar la hora y estación exactas: como a las 3 en Shinjuku',
+              es: 'Dar la hora y la estación exactas: alrededor de las 15:00 en Shinjuku',
             },
             tone: 'polite',
             jp: {
@@ -4262,14 +4262,14 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Around 3 o’clock, I got off at Shinjuku Station.',
-              es: 'Como a las tres, me bajé en la estación Shinjuku.',
+              es: 'Alrededor de las tres me bajé en la estación Shinjuku.',
             },
             tiles: [
               {
                 id: 'sanji',
                 jp: { ruby: '三時[さんじ]ごろ、', kana: 'さんじごろ、', romaji: 'sanji goro,', tts: 'さんじごろ' },
                 role: 'time',
-                gloss: { en: 'around 3:00', es: 'como a las 3:00' },
+                gloss: { en: 'around 3:00', es: 'alrededor de las 3:00' },
               },
               {
                 id: 'shinjuku',
@@ -4300,7 +4300,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Notice the pair: 駅で乗る (board at a station) vs 駅で降りる (get off at a station)—knowing both makes station counters effortless!',
-              es: 'Fíjate en el par: 駅で乗る (subirse en una estación) vs 駅で降りる (bajarse en una estación); ¡saber ambos facilita todo!',
+              es: 'Fíjate en este par: 駅で乗る (subirse en una estación) frente a 駅で降りる (bajarse en una estación); ¡conocer ambos hace todo más fácil en las estaciones!',
             },
             nextNodeId: 'n4_lost_claim',
           },
@@ -4308,7 +4308,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-3l-claim_how',
             intent: {
               en: 'Ask how to claim it if that report is yours',
-              es: 'Preguntar cómo reclamarlo si ese reporte es el tuyo',
+              es: 'Preguntar cómo retirarlo si ese aviso corresponde a tu objeto',
             },
             tone: 'polite',
             jp: {
@@ -4319,7 +4319,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'If it is there, how do I pick it up?',
-              es: 'Si aparece, ¿cómo hago para recogerlo?',
+              es: 'Si aparece, ¿cómo hago para retirarlo?',
             },
             tiles: [
               {
@@ -4338,20 +4338,20 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
                 id: 'uketori',
                 jp: { ruby: '受[う]け取[と]りますか', kana: 'うけとりますか', romaji: 'uketorimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do I receive/claim?', es: 'lo recojo?' },
+                gloss: { en: 'do I receive/claim?', es: '¿lo retiro?' },
               },
               {
                 id: 'dist-okurimasu',
                 jp: { ruby: '送[おく]りますか', kana: 'おくりますか', romaji: 'okurimasu ka' },
                 role: 'verb',
-                gloss: { en: 'do I send?', es: 'lo envío?' },
+                gloss: { en: 'do I send?', es: '¿lo envío?' },
               },
             ],
             acceptedTileSequences: [['moshi', 'douyatte', 'uketori']],
             rapportDelta: 1,
             culturalNote: {
               en: '受け取る (to receive / pick up) is the exact word station staff use for claiming lost items with an ID.',
-              es: '受け取る (recibir / recoger) es justo el verbo que usa el personal de estación al entregar objetos perdidos con identificación.',
+              es: '受け取る (recibir / retirar) es el verbo exacto que usa el personal ferroviario al entregar objetos perdidos contra presentación de documento.',
             },
             nextNodeId: 'n4_lost_claim',
           },
@@ -4359,7 +4359,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-3l-approx',
             intent: {
               en: 'Say it was about an hour ago, though you are unsure of the train car',
-              es: 'Decir que fue hace como una hora, aunque no sabes qué vagón era',
+              es: 'Decir que fue hace más o menos una hora, aunque no recuerdas en qué vagón ibas',
             },
             tone: 'casual',
             jp: {
@@ -4370,14 +4370,14 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'It was about an hour ago, though I do not know which car.',
-              es: 'Fue hace como una hora, pero no sé qué vagón era.',
+              es: 'Fue hace más o menos una hora, pero no sé en qué vagón.',
             },
             tiles: [
               {
                 id: 'ichijikan',
                 jp: { ruby: '一時間[いちじかん]くらい', kana: 'いちじかんくらい', romaji: 'ichijikan kurai', tts: 'いちじかんくらい' },
                 role: 'time',
-                gloss: { en: 'about one hour', es: 'como una hora' },
+                gloss: { en: 'about one hour', es: 'alrededor de una hora' },
               },
               {
                 id: 'maedesuga',
@@ -4410,7 +4410,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 0,
             culturalNote: {
               en: 'Even an approximate window like 一時間くらい前 ("about an hour ago") helps narrow down the train timetable!',
-              es: 'Incluso un tiempo aproximado como 一時間くらい前 ("hace como una hora") ayuda a ubicar el horario exacto del tren.',
+              es: 'Incluso una franja aproximada como 一時間くらい前 ("hace más o menos una hora") ayuda a rastrear el tren en el cronograma.',
             },
             nextNodeId: 'n4_lost_claim',
           },
@@ -4438,7 +4438,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'You are one step from recovering your item! How do you respond?',
-          es: '¡Estás a un paso de recuperar tu pertenencia! ¿Qué respondes?',
+          es: '¡Estás a un paso de recuperar lo que perdiste! ¿Qué respondes?',
         },
         choices: [
           {
@@ -4504,7 +4504,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-4l-slip',
             intent: {
               en: 'Ask for the claim slip so you can pick it up this evening',
-              es: 'Pedir el comprobante para pasar a recogerlo más tarde',
+              es: 'Pedir el comprobante para pasar a retirarlo al final de la tarde',
             },
             tone: 'polite',
             jp: {
@@ -4516,20 +4516,20 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'May I pick it up this evening? The reference number, please.',
-              es: '¿Puedo recogerlo al atardecer? El número de folio, por favor.',
+              es: '¿Puedo pasar a retirarlo al final de la tarde? El número de referencia, por favor.',
             },
             tiles: [
               {
                 id: 'yuugata',
                 jp: { ruby: '夕方[ゆうがた]に', kana: 'ゆうがたに', romaji: 'yuugata ni' },
                 role: 'time',
-                gloss: { en: 'in the evening', es: 'al atardecer' },
+                gloss: { en: 'in the evening', es: 'al final de la tarde' },
               },
               {
                 id: 'uketotte',
                 jp: { ruby: '受[う]け取[と]っても', kana: 'うけとっても', romaji: 'uketotte mo' },
                 role: 'verb',
-                gloss: { en: 'even if I pick up', es: 'si lo recojo' },
+                gloss: { en: 'even if I pick up', es: 'si lo retiro' },
               },
               {
                 id: 'iidesuka',
@@ -4562,7 +4562,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Station staff write down an inquiry number (お問い合わせ番号) on a slip so you can claim your item smoothly later in the day.',
-              es: 'El personal anota un número de referencia (お問い合わせ番号) en un papel para que puedas pasar por tu objeto sin problema.',
+              es: 'El personal anota un número de referencia (お問い合わせ番号) en un comprobante para que puedas pasar a retirar tu objeto sin problemas más tarde.',
             },
             nextNodeId: 'ending_silver',
           },
@@ -4570,7 +4570,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             id: 'c15-4l-unsure',
             intent: {
               en: 'Say you forgot your passport and are not sure if it is really yours',
-              es: 'Decir que olvidaste el pasaporte y no estás seguro/a si es el tuyo',
+              es: 'Decir que olvidaste el pasaporte y no sabes con certeza si es el tuyo',
             },
             tone: 'direct',
             jp: {
@@ -4581,7 +4581,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I do not have my passport. I am not sure of the color either.',
-              es: 'No traigo mi pasaporte. Tampoco recuerdo bien el color.',
+              es: 'No tengo mi pasaporte conmigo. Tampoco recuerdo bien el color.',
             },
             tiles: [
               {
@@ -4621,7 +4621,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Without ID or a specific description, staff cannot release an item right away—keeping a quick photo of your bag and carrying your passport helps!',
-              es: 'Sin identificación ni descripción clara, el personal no puede entregar el objeto; ¡lleva tu pasaporte y ten claro color y tamaño!',
+              es: 'Sin identificación ni una descripción precisa, el personal no puede entregar el objeto en el momento; ¡llevar el pasaporte y tener una foto de tu bolso ayuda muchísimo!',
             },
             nextNodeId: 'ending_detour',
           },
@@ -4635,11 +4635,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Crisis Solved with Calm Relief',
-          es: 'Imprevisto Resuelto con Total Alivio',
+          es: 'Imprevisto resuelto con total alivio',
         },
         stampLabel: {
           en: 'Shinjuku Rainy-Day Rescue',
-          es: 'Rescate Lluvioso en Shinjuku',
+          es: 'Rescate bajo la lluvia en Shinjuku',
         },
         closingLine: {
           ruby: 'よかったです！雨[あめ]で すべりやすいですから、お気[き]をつけて 楽[たの]しい ご旅[りょ]行[こう]を！',
@@ -4650,15 +4650,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'I am so glad! It is slippery in the rain, so please take care and have a wonderful trip!',
-          es: '¡Qué alegría! Con la lluvia el piso está resbaloso, así que cuídese mucho y disfrute su viaje.',
+          es: '¡Qué alivio! Con la lluvia el suelo está resbaladizo, así que cuídese mucho y disfrute de su viaje.',
         },
         summary: {
           en: 'You handled a real-world Japanese travel curveball like a pro! With clear, calm Japanese, you got the exact help you needed and stepped back into Tokyo with a huge sigh of relief.',
-          es: '¡Manejaste un imprevisto real de viaje en Japón como experto/a! Con un japonés claro y sereno conseguiste la ayuda exacta y seguiste tu camino en Tokio con un enorme suspiro de alivio.',
+          es: '¡Resolviste un imprevisto real de viaje en Japón con total soltura! Con un japonés claro y sereno conseguiste justo la ayuda que necesitabas y seguiste tu recorrido por Tokio con un gran suspiro de alivio.',
         },
         culturalTakeaway: {
           en: 'Clear specifics—naming symptoms (頭が痛い, 眠くならない薬) or colors/times (青くて小さい傘, 三時ごろ)—unlock Japan’s remarkably attentive service counters.',
-          es: 'Dar detalles precisos —síntomas (頭が痛い, 眠くならない薬) o colores y horas (青くて小さい傘, 三時ごろ)— saca el máximo provecho de la atención increíble en Japón.',
+          es: 'Dar detalles precisos —síntomas (頭が痛い, 眠くならない薬) o colores y horarios (青くて小さい傘, 三時ごろ)— te permite aprovechar al máximo la excelente atención al público en Japón.',
         },
         xpReward: 120,
       },
@@ -4668,11 +4668,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Helpful Lead & Memo Secured',
-          es: 'Buena Pista y Comprobante en Mano',
+          es: 'Buena pista y comprobante en mano',
         },
         stampLabel: {
           en: 'Station Counter Memo Slip',
-          es: 'Nota del Mostrador de Estación',
+          es: 'Nota del mostrador de la estación',
         },
         closingLine: {
           ruby: 'こちらの メモを お持[も]ちくださいね。何[なに]か ありましたら、いつでも お声[こえ]かけください！',
@@ -4683,15 +4683,15 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Please keep this memo slip with you. If anything comes up, feel free to speak to us anytime!',
-          es: 'Guarde esta nota consigo, por favor. Si necesita algo más, avísenos en cualquier momento.',
+          es: 'Conserve esta nota, por favor. Si surge cualquier otra cosa, avísenos en cualquier momento.',
         },
         summary: {
           en: 'Takahashi hands you a neatly written slip with every detail you need for the rest of your rainy afternoon—smooth, polite, and stress-free.',
-          es: 'Takahashi te entrega una nota escrita con todo cuidado con la información que necesitas para el resto de la tarde lluviosa: práctico, cortés y sin estrés.',
+          es: 'Takahashi te entrega un papel escrito con prolijidad con todos los datos que necesitas para el resto de la tarde lluviosa: práctico, cortés y sin estrés.',
         },
         culturalTakeaway: {
           en: 'Japanese station and pharmacy staff happily write down reference numbers or dosage notes—never hesitate to ask for a quick memo!',
-          es: 'El personal de estaciones y farmacias en Japón anota con gusto folios o dosis; ¡nunca dudes en pedir que te lo apunten!',
+          es: 'El personal de estaciones y farmacias en Japón anota con gusto números de referencia o indicaciones de dosis; ¡nunca dudes en pedir una nota escrita!',
         },
         xpReward: 90,
       },
@@ -4701,11 +4701,11 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'The Counter Checklist Lesson',
-          es: 'La Lección de los Detalles en el Mostrador',
+          es: 'La lección de los detalles en el mostrador',
         },
         stampLabel: {
           en: 'Clear Details Phrase Card',
-          es: 'Tarjeta de Frases Claras',
+          es: 'Tarjeta de frases clave',
         },
         closingLine: {
           ruby: '大[だい]丈[じょう]夫[ぶ]ですよ！こちらの カードに 症[しょう]状[じょう]や 色[いろ]を メモして、また お越[こ]しくださいね。',
@@ -4724,7 +4724,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Before stepping up to a pharmacy or lost-and-found desk, prep 2–3 clear Japanese words: what hurts (頭・のど) or color + size + time (青くて小さい・三時ごろ)!',
-          es: 'Antes de acercarte a una farmacia u objetos perdidos, prepara 2 o 3 palabras claras: qué duele (頭・のど) o color + tamaño + hora (青くて小さい・三時ごろ).',
+          es: 'Antes de acercarte a una farmacia o a objetos perdidos, ten a mano 2 o 3 palabras clave: qué te duele (頭・のど) o color, tamaño y hora (青くて小さい・三時ごろ).',
         },
         xpReward: 70,
       },
@@ -4757,7 +4757,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'Do you have non-drowsy medicine?',
-          es: '¿Tiene medicina que no dé sueño?',
+          es: '¿Tiene algún medicamento que no dé sueño?',
         },
         note: {
           en: 'Crucial at Japanese drugstores when you still have travel plans!',
@@ -4778,7 +4778,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Use に for the place where you left something behind.',
-          es: 'Usa に para el lugar donde dejaste olvidado el objeto.',
+          es: 'Usa に para indicar el lugar donde dejaste olvidado algo.',
         },
       },
       {
@@ -4795,7 +4795,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Link two い-adjectives with 〜くて to describe lost items clearly.',
-          es: 'Une dos adjetivos-い con 〜くて para describir objetos perdidos con precisión.',
+          es: 'Une dos adjetivos en い con 〜くて para describir objetos perdidos con precisión.',
         },
       },
     ],

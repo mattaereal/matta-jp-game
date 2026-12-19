@@ -265,7 +265,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I drink warm green tea.',
-      es: 'Tomo té verde calientito.',
+      es: 'Tomo té verde calentito.',
     },
     verbGroup: 'I',
     note: {
@@ -294,7 +294,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I read a book leisurely in my room.',
-      es: 'Leo un libro con calma en mi cuarto.',
+      es: 'Leo un libro con calma en mi habitación.',
     },
     verbGroup: 'I',
     note: {
@@ -323,7 +323,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I bought delicious bread at the bakery.',
-      es: 'Compré pan delicioso en la panadería.',
+      es: 'Compré un pan riquísimo en la panadería.',
     },
     verbGroup: 'I',
     note: {
@@ -442,11 +442,11 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'Japan’s cherry blossoms are very beautiful.',
-      es: 'Las flores de cerezo de Japón son muy bonitas.',
+      es: 'Las flores de cerezo de Japón son hermosas.',
     },
     note: {
       en: 'Remember: きれい (beautiful) looks like an い-adjective, but it is a な-adjective!',
-      es: 'Ojo: aunque きれい (bonito) termina en い, ¡es un adjetivo な!',
+      es: 'Ojo: aunque きれい (lindo / hermoso) termina en い, ¡es un adjetivo な!',
     },
   },
 
@@ -504,7 +504,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'There is a cat on top of the cushion.',
-      es: 'Hay un gato encima del cojín.',
+      es: 'Hay un gato sobre el almohadón.',
     },
     note: {
       en: 'Ch. 10 rule: animals and people use います (not あります!) to say they are somewhere.',
@@ -623,7 +623,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'Which do you like better, coffee or tea?',
-      es: '¿Cuál te gusta más, el café o el té?',
+      es: '¿Qué te gusta más, el café o el té?',
     },
     note: {
       en: 'Ch. 12 choice question: A と B と どちらが〜 compares two options.',
@@ -656,7 +656,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     note: {
       en: 'Ch. 12 comparison: A は B より [Adj] です ("A is more [Adj] than B"). Iconic view past Mt. Fuji!',
-      es: 'Comparación del Cap. 12: A は B より [Adj] です ("A es más [Adj] que B"). ¡Clásica vista del monte Fuji!',
+      es: 'Comparación del Cap. 12: A は B より [Adj.] です ("A es más [Adj.] que B"). ¡Clásica vista del monte Fuji!',
     },
   },
 
@@ -686,7 +686,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     note: {
       en: 'Ch. 13 core: use [Thing] が ほしいです to say you want an object!',
-      es: 'Base del Cap. 13: usa [Objeto] が ほしいです para decir que quieres una cosa.',
+      es: 'Base del Cap. 13: usa [Objeto] が ほしいです para decir que quieres tener algo.',
     },
   },
   {
@@ -715,7 +715,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'III',
     note: {
       en: 'Ch. 13 movement with purpose: 公園へ 散歩に 行きます ("go to the park to stroll").',
-      es: 'Movimiento con propósito (Cap. 13): 公園へ 散歩に 行きます ("ir al parque a pasear").',
+      es: 'Ir con un propósito (Cap. 13): 公園へ 散歩に 行きます ("ir al parque a pasear").',
     },
   },
   {
@@ -759,7 +759,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     meaning: {
       en: 'To take a photo',
-      es: 'Tomar una foto',
+      es: 'Sacar una foto',
     },
     example: {
       ruby: 'ここで 桜[さくら]の 写真[しゃしん]を とりたいです。',
@@ -768,7 +768,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I want to take photos of the cherry blossoms here.',
-      es: 'Quiero tomar fotos de las flores de cerezo aquí.',
+      es: 'Quiero sacar fotos de las flores de cerezo aquí.',
     },
     verbGroup: 'I',
     note: {
@@ -804,7 +804,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'I',
     note: {
       en: 'Ch. 14 Group I て-form rule: き → いて (書きます → 書いてください).',
-      es: 'Regla de forma て del Grupo I (Cap. 14): き → いて (書きます → 書いてください).',
+      es: 'Regla de la forma -te del Grupo I (Cap. 14): き → いて (書きます → 書いてください).',
     },
   },
   {
@@ -835,7 +835,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'II',
     note: {
       en: 'Group II て-form is easy: just swap ます for て (開けます → 開けて)!',
-      es: 'La forma て del Grupo II es directa: solo cambia ます por て (開けます → 開けて).',
+      es: 'La forma -te del Grupo II es directa: solo cambia ます por て (開けます → 開けて).',
     },
   },
   {
@@ -859,7 +859,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I am waiting for the bus at the bus stop.',
-      es: 'Estoy esperando el autobús en la parada.',
+      es: 'Estoy esperando el bus en la parada.',
     },
     verbGroup: 'I',
     note: {
@@ -888,12 +888,12 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'Mika is calling a friend right now.',
-      es: 'Mika está llamando a una amiga en este momento.',
+      es: 'Mika está llamando a una amiga ahora mismo.',
     },
     verbGroup: 'II',
     note: {
       en: 'In Japanese you "hang/place" a call (電話をかけます), a Group II verb → かけて.',
-      es: 'En japonés se dice 電話をかけます (verbo Grupo II → かけて) para hacer una llamada.',
+      es: 'En japonés se dice 電話をかけます (verbo del Grupo II → かけて) para hacer una llamada.',
     },
   },
   {
@@ -909,7 +909,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     meaning: {
       en: 'It rains / Rain falls',
-      es: 'Llueve / cae lluvia',
+      es: 'Llover',
     },
     example: {
       ruby: '外[そと]は 今[いま] 雨[あめ]が 降[ふ]って います。',
@@ -919,7 +919,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'It is raining outside right now.',
-      es: 'Está lloviendo afuera en este momento.',
+      es: 'Ahora está lloviendo afuera.',
     },
     verbGroup: 'I',
     note: {
@@ -955,7 +955,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     note: {
       en: 'Ch. 15 permission pattern: [て-form] も いいですか asks politely "May I...?"',
-      es: 'Patrón de permiso del Cap. 15: [Forma て] も いいですか pregunta con cortesía "¿Puedo...?"',
+      es: 'Patrón de permiso del Cap. 15: [forma -te] も いいですか pregunta con cortesía "¿Puedo...?".',
     },
   },
 
@@ -986,7 +986,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'III',
     note: {
       en: 'Ch. 17 obligation: drop い from ない-form + ければ なりません ("must / have to").',
-      es: 'Obligación del Cap. 17: forma ない sin い + ければ なりません ("tener que / deber").',
+      es: 'Obligación del Cap. 17: forma -nai sin い + ければ なりません ("tener que / deber").',
     },
   },
 
@@ -1019,7 +1019,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'I',
     note: {
       en: 'Ch. 18 ability: [Dictionary form] ことが できます ("can do"). 弾きます is used for stringed/keyboard instruments.',
-      es: 'Habilidad (Cap. 18): [Forma diccionario] ことが できます ("poder / saber hacer"). 弾きます se usa con instrumentos de cuerda o tecla.',
+      es: 'Habilidad (Cap. 18): [forma diccionario] ことが できます ("poder / saber hacer"). 弾きます se usa con instrumentos de cuerda o teclado.',
     },
   },
   {
@@ -1044,7 +1044,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I can drive a car along the coastal road.',
-      es: 'Sé manejar auto por la carretera junto al mar.',
+      es: 'Puedo manejar un auto por la ruta junto al mar.',
     },
     verbGroup: 'III',
     note: {
@@ -1082,7 +1082,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'I',
     note: {
       en: 'Ch. 19 experience pattern: [た-form] ことが あります ("have done before"). Note 山に (particle に)!',
-      es: 'Experiencias (Cap. 19): [Forma た] ことが あります ("haber hecho alguna vez"). ¡Recuerda 山に con に!',
+      es: 'Experiencias (Cap. 19): [forma -ta] ことが あります ("haber hecho alguna vez"). ¡Recuerda 山に con に!',
     },
   },
   {
@@ -1107,7 +1107,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'I have soaked in a Japanese hot spring in autumn.',
-      es: 'He ido a unas aguas termales japonesas en otoño.',
+      es: 'Alguna vez fui a unas aguas termales en Japón en otoño.',
     },
     note: {
       en: 'Ch. 19 favorite: 温泉に 入ります (enter a hot spring) → 入ったことがあります.',
@@ -1135,7 +1135,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     exampleTranslation: {
       en: 'On weekends, I do things like clean my room and read books.',
-      es: 'Los fines de semana hago cosas como limpiar mi cuarto y leer libros.',
+      es: 'Los fines de semana hago cosas como limpiar mi habitación y leer.',
     },
     verbGroup: 'III',
     note: {
@@ -1171,7 +1171,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     verbGroup: 'III',
     note: {
       en: 'Ch. 20 plain/casual style with friends: 料理します becomes 料理する. You can also say 料理を作ります!',
-      es: 'Estilo llano con amigos (Cap. 20): 料理します pasa a 料理する. ¡También se dice 料理を作ります!',
+      es: 'Estilo informal con amigos (Cap. 20): 料理します pasa a 料理する. ¡También se dice 料理を作ります!',
     },
   },
 
@@ -1202,7 +1202,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     },
     note: {
       en: 'Ch. 22 noun modification: plain-form verbs describe nouns right before them (ある めがね). In formal textbook style, smartphones are also 携帯電話 (けいたいでんわ).',
-      es: 'Modificación de sustantivos (Cap. 22): la forma llana describe al sustantivo justo antes (ある めがね). Para celular también verás 携帯電話 (けいたいでんわ).',
+      es: 'Modificación de sustantivos (Cap. 22): el estilo informal describe al sustantivo y va justo antes (ある めがね). Para celular también verás 携帯電話 (けいたいでんわ).',
     },
   },
 ];

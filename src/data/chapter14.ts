@@ -19,9 +19,9 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 1 · Rainy Morning at the Office',
-      es: 'Acto 1 · Mañana de Lluvia en la Oficina',
+      es: 'Acto 1 · Mañana de lluvia en la oficina',
     },
-    timeOfDay: { en: 'Tuesday · 9:30 AM', es: 'Martes · 9:30 AM' },
+    timeOfDay: { en: 'Tuesday · 9:30 AM', es: 'Martes · 9:30 a. m.' },
     location: { en: 'Marunouchi Office · 2F', es: 'Oficina de Marunouchi · Piso 2' },
     characterId: 'haruka',
     backgroundUrl: '/art/scene-office-rain.jpg',
@@ -38,12 +38,12 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     stampTitle: {
       en: 'Marunouchi Office Stamp',
-      es: 'Sello Oficina Marunouchi',
+      es: 'Sello: Oficina de Marunouchi',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 1 · Rainy Office Morning',
-        es: 'Postal 1 · Mañana de Lluvia en la Oficina',
+        es: 'Postal 1 · Mañana de lluvia en la oficina',
       },
       jp: {
         ruby: 'きょうは 朝[あさ]から 雨[あめ]が 降[ふ]っています。2階[にかい]の オフィスで はるかさんを 手伝[てつだ]いました。エアコンを つけました。それから、名前[なまえ]を 書[か]きました。',
@@ -80,7 +80,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Office Remote — the room is cool and comfortable thanks to you!',
-            es: 'Recuerdo: Control del aire — ¡la oficina quedó fresca y cómoda gracias a ti!',
+            es: 'Recuerdo: control del aire acondicionado. ¡La oficina quedó fresca y cómoda gracias a ti!',
           },
           challenge: {
             id: 'c14-branch-ac',
@@ -148,7 +148,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             },
             grammarNote: {
               en: 'Use V(ます-stem) + ましょうか to politely offer to do something for someone ("Shall I...?").',
-              es: 'Usa raíz ます + ましょうか para ofrecerte amablemente a hacer algo por alguien ("¿Quieres que...? / ¿Enciendo...?").',
+              es: 'Usa la raíz de la forma -masu + ましょうか para ofrecerte amablemente a hacer algo por alguien ("¿Quieres que...? / ¿Enciendo...?").',
             },
             mistakeHints: [
               {
@@ -190,7 +190,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Crisp Meeting Handouts — Haruka finished prep ahead of schedule!',
-            es: 'Recuerdo: Copias listas — ¡Haruka terminó de preparar la reunión antes de tiempo!',
+            es: 'Recuerdo: copias listas. ¡Haruka terminó de preparar la reunión antes de tiempo!',
           },
           challenge: {
             id: 'c14-branch-copy',
@@ -258,7 +258,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             },
             grammarNote: {
               en: 'コピーします (Group III) drops ます and adds ましょうか → コピーしましょうか ("Shall I copy it?").',
-              es: 'コピーします (Grupo III) quita ます y agrega ましょうか → コピーしましょうか ("¿Lo fotocopio?").',
+              es: 'En コピーします (Grupo III) se quita ます y se agrega ましょうか → コピーしましょうか ("¿Lo fotocopio?").',
             },
             mistakeHints: [
               {
@@ -300,7 +300,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Dry Window Sill — rain stays outside where it belongs!',
-            es: 'Recuerdo: Ventana cerrada — ¡la lluvia se quedó afuera y el escritorio está seco!',
+            es: 'Recuerdo: ventana cerrada. ¡La lluvia se quedó afuera y el escritorio está seco!',
           },
           challenge: {
             id: 'c14-branch-window',
@@ -501,7 +501,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
               isCorrect: true,
               feedback: {
                 en: 'Beep! Cool air fills the office — Haruka smiles with relief!',
-                es: '¡Bip! Sale aire fresco por toda la oficina — ¡Haruka sonríe aliviada!',
+                es: '¡Bip! Sale aire fresco por toda la oficina y Haruka sonríe aliviada.',
               },
             },
             {
@@ -535,7 +535,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ],
           rewardStamp: {
             en: 'Cool Office Stamp',
-            es: 'Sello Oficina Fresca',
+            es: 'Sello: Oficina fresca',
           },
         },
       },
@@ -630,7 +630,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'V(ます-stem) + ましょうか politely offers to do something for the listener ("Shall I...?").',
-          es: 'Raíz ます + ましょうか sirve para ofrecerte amablemente a hacer algo ("¿Quieres que...? / ¿Enciendo...?").',
+          es: 'La raíz de la forma -masu + ましょうか sirve para ofrecerte amablemente a hacer algo ("¿Quieres que...? / ¿Enciendo...?").',
         },
         mistakeHints: [
           {
@@ -676,7 +676,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Haruka: "Please write your name here."',
-          es: 'Dile a Haruka: "Por favor, escribe tu nombre aquí."',
+          es: 'Dile a Haruka: "Por favor, escribe tu nombre aquí".',
         },
         tiles: [
           {
@@ -750,7 +750,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           translation: {
             en: 'Got it! I will write it with a pen.',
-            es: '¡Entendido! Lo escribo con pluma.',
+            es: '¡Entendido! Lo escribo con lapicera.',
           },
         },
       },
@@ -769,7 +769,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Ask politely: "Excuse me, please wait a moment."',
-          es: 'Pide amablemente: "Disculpa, espera un momento, por favor."',
+          es: 'Pide amablemente: "Disculpa, espera un momento, por favor".',
         },
         tiles: [
           {
@@ -811,7 +811,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: '待ちます (Group I, ending in ち) replaces ち with small っ + て → 待って ください! Adding すみません makes requests warm and polite.',
-          es: '待ちます (Grupo I, termina en ち) cambia ち por っ + て → 待って ください. Agregar すみません hace el pedido más amable.',
+          es: '待ちます (Grupo I, termina en ち) cambia ち por っ + て → 待って ください. Agregar すみません hace que el pedido suene más amable.',
         },
         mistakeHints: [
           {
@@ -849,7 +849,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Haruka: "It is raining right now."',
-          es: 'Dile a Haruka: "Está lloviendo ahora mismo."',
+          es: 'Dile a Haruka: "Está lloviendo ahora mismo".',
         },
         tiles: [
           {
@@ -942,11 +942,11 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         npcTranslation: {
           en: 'Because of the rain, it is a bit dark inside the room.',
-          es: 'Con la lluvia, el cuarto está un poco oscuro, ¿no?',
+          es: 'Con la lluvia, la sala está un poco oscura, ¿no?',
         },
         prompt: {
           en: 'Ask Haruka: "Please turn on the light."',
-          es: 'Pídele a Haruka: "Por favor, enciende la luz."',
+          es: 'Pídele a Haruka: "Por favor, enciende la luz".',
         },
         tiles: [
           {
@@ -1039,9 +1039,9 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 2 · Rainy Alley & Taxi Corner',
-      es: 'Acto 2 · Callejón Bajo la Lluvia y Taxi',
+      es: 'Acto 2 · Callejón bajo la lluvia y taxi',
     },
-    timeOfDay: { en: 'Tuesday · 1:15 PM', es: 'Martes · 1:15 PM' },
+    timeOfDay: { en: 'Tuesday · 1:15 PM', es: 'Martes · 1:15 p. m.' },
     location: { en: 'Yanaka Rainy Corner', es: 'Esquina de Yanaka' },
     characterId: 'kenji',
     backgroundUrl: '/art/scene-rainy-alley.jpg',
@@ -1053,16 +1053,16 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     introTranslation: {
       en: 'Whoa, it is really raining! Since we have lots of bags, let us go to the station by taxi.',
-      es: '¡Uy, sigue lloviendo! Como traemos varias bolsas, vayamos en taxi hasta la estación.',
+      es: '¡Uy, está lloviendo fuerte! Como llevamos muchas bolsas, vayamos en taxi hasta la estación.',
     },
     stampTitle: {
       en: 'Yanaka Rainy Corner Stamp',
-      es: 'Sello Esquina de Yanaka',
+      es: 'Sello: Esquina de Yanaka',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 2 · Taxi in the Rain',
-        es: 'Postal 2 · Taxi bajo la Lluvia',
+        es: 'Postal 2 · Taxi bajo la lluvia',
       },
       jp: {
         ruby: '昼[ひる]も 雨[あめ]が 降[ふ]っています。けんじさんと タクシーで 駅[えき]へ 行[い]きました。あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がりました。けんじさんを 手伝[てつだ]いました。',
@@ -1098,7 +1098,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Warm Bakery Tote — carrying Kenji’s bag kept the bread dry!',
-            es: 'Recuerdo: Bolsa de panadería — ¡llevarle el bolso a Kenji salvó el pan de la lluvia!',
+            es: 'Recuerdo: bolsa de panadería. ¡Llevarle el bolso a Kenji salvó el pan de la lluvia!',
           },
           challenge: {
             id: 'c14-branch-bag',
@@ -1208,7 +1208,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Tokyo Taxi Receipt — you flagged down a cab right on the corner!',
-            es: 'Recuerdo: Boleto de taxi — ¡conseguiste un taxi justo en la esquina!',
+            es: 'Recuerdo: recibo de taxi de Tokio. ¡Conseguiste un taxi justo en la esquina!',
           },
           challenge: {
             id: 'c14-branch-taxi',
@@ -1276,7 +1276,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             },
             grammarNote: {
               en: '呼びます (to call, Group I) → 呼びましょうか ("Shall I call a taxi?"). Notice its て-form is 呼んで!',
-              es: '呼びます (llamar, Grupo I) → 呼びましょうか ("¿Llamo un taxi?"). ¡Recuerda que su forma て es 呼んで!',
+              es: '呼びます (llamar, Grupo I) → 呼びましょうか ("¿Llamo un taxi?"). ¡Recuerda que su forma -te es 呼んで!',
             },
             mistakeHints: [
               {
@@ -1318,7 +1318,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Clear Vinyl Umbrella — a classic Tokyo rainy-day lifesaver!',
-            es: 'Recuerdo: Paraguas transparente — ¡el salvavidas clásico de Tokio en días de lluvia!',
+            es: 'Recuerdo: paraguas transparente. ¡El clásico salvavidas de Tokio en días de lluvia!',
           },
           challenge: {
             id: 'c14-branch-umbrella',
@@ -1528,7 +1528,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ],
           rewardStamp: {
             en: 'Tokyo Taxi Navigator Stamp',
-            es: 'Sello Navegante de Taxi',
+            es: 'Sello: Guía de taxi en Tokio',
           },
         },
       },
@@ -1597,7 +1597,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell the driver: "Please go straight and turn right."',
-          es: 'Dile al chofer: "Por favor, siga derecho y doble a la derecha."',
+          es: 'Dile al chofer: "Por favor, siga derecho y doble a la derecha".',
         },
         tiles: [
           {
@@ -1657,14 +1657,14 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'Famous Group I exception! Even though 行きます ends in き, its て-form is 行って (never 行いて or 行きて). And pair directions with へ (右へ 曲がって)!',
-          es: '¡Famosa excepción del Grupo I! Aunque 行きます termina en き, su forma て es 行って (nunca 行いて ni 行きて). Y usa へ para la dirección del giro (右へ 曲がって).',
+          es: '¡Famosa excepción del Grupo I! Aunque 行きます termina en き, su forma -te es 行って (nunca 行いて ni 行きて). Y usa へ para la dirección del giro (右へ 曲がって).',
         },
         mistakeHints: [
           {
             triggerTileId: 'ikite',
             message: {
               en: 'Remember the #1 Group I exception: 行きます becomes 行って, never 行きて!',
-              es: 'Recuerda la excepción #1 del Grupo I: 行きます pasa a 行って, ¡nunca 行きて!',
+              es: 'Recuerda la excepción más famosa del Grupo I: 行きます pasa a 行って, ¡nunca 行きて!',
             },
           },
           {
@@ -1709,7 +1709,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell the driver: "Please stop at that corner."',
-          es: 'Dile al chofer: "Por favor, deténgase en esa esquina."',
+          es: 'Dile al chofer: "Por favor, deténgase en esa esquina".',
         },
         tiles: [
           {
@@ -1910,11 +1910,11 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         npcTranslation: {
           en: 'Oh, what are you doing right here?',
-          es: 'Oye, ¿qué estás haciendo aquí?',
+          es: 'Ah, ¿qué estás haciendo aquí?',
         },
         prompt: {
           en: 'Answer Kenji: "Right now I am waiting for a friend."',
-          es: 'Respóndele a Kenji: "Ahora estoy esperando a un amigo."',
+          es: 'Respóndele a Kenji: "Ahora estoy esperando a un amigo".',
         },
         tiles: [
           {
@@ -2015,9 +2015,9 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 3 · Rainy Evening Kissaten',
-      es: 'Acto 3 · Cafetería en la Noche de Lluvia',
+      es: 'Acto 3 · Cafetería en la noche de lluvia',
     },
-    timeOfDay: { en: 'Tuesday · 6:40 PM', es: 'Martes · 6:40 PM' },
+    timeOfDay: { en: 'Tuesday · 6:40 PM', es: 'Martes · 6:40 p. m.' },
     location: { en: 'Kagurazaka Kissaten', es: 'Cafetería de Kagurazaka' },
     characterId: 'mika',
     backgroundUrl: '/art/scene-evening-cafe.jpg',
@@ -2033,12 +2033,12 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
     },
     stampTitle: {
       en: 'Kagurazaka Kissaten Stamp',
-      es: 'Sello Cafetería Kagurazaka',
+      es: 'Sello: Cafetería de Kagurazaka',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 3 · Warm Coffee in the Rain',
-        es: 'Postal 3 · Café Calentito bajo la Lluvia',
+        es: 'Postal 3 · Café calentito bajo la lluvia',
       },
       jp: {
         ruby: '夜[よる]も まだ 雨[あめ]が 降[ふ]っています。みかさんと 喫茶店[きっさてん]で コーヒーを 飲[の]んでいます。みかさんの 写真[しゃしん]は とても きれいです。',
@@ -2056,7 +2056,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         id: 'hs14-rain-window',
         x: 28,
         y: 42,
-        label: { en: 'Rainy Arched Window', es: 'Ventana arqueada bajo la lluvia' },
+        label: { en: 'Rainy Arched Window', es: 'Ventana en arco bajo la lluvia' },
         word: {
           ruby: 'まだ 降[ふ]っています',
           kana: 'まだ ふっています',
@@ -2073,7 +2073,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: 'まだ (still) pairs naturally with V-ています to describe an ongoing state or weather!',
-          es: 'まだ (todavía) combina perfecto con V-ています para hablar de algo que sigue pasando.',
+          es: 'まだ (todavía) combina perfecto con la forma -te + います para hablar de algo que sigue pasando.',
         },
       },
       {
@@ -2144,7 +2144,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ],
           rewardStamp: {
             en: 'Sweet Coffee Stamp',
-            es: 'Sello Café Dulce',
+            es: 'Sello: Café dulce',
           },
         },
       },
@@ -2213,7 +2213,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Ask Mika politely: "Excuse me, please pass the salt."',
-          es: 'Pídele a Mika amablemente: "Disculpa, pásame la sal, por favor."',
+          es: 'Pídele a Mika amablemente: "Disculpa, pásame la sal, por favor".',
         },
         tiles: [
           {
@@ -2313,7 +2313,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Ask Mika: "Please tell me your address and phone number."',
-          es: 'Pídele a Mika: "Por favor, dime tu dirección y número de teléfono."',
+          es: 'Pídele a Mika: "Por favor, dime tu dirección y tu número de teléfono".',
         },
         tiles: [
           {
@@ -2380,7 +2380,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             triggerTileId: 'oshiette',
             message: {
               en: '教えます is Group II (e-sound stem 教え) — drop ます and add て directly: 教えて ください (no small っ)!',
-              es: '教えます es del Grupo II (raíz en -e: 教え): quita ます y agrega て directo: 教えて ください (sin っ).',
+              es: '教えます es del Grupo II (raíz en -e: 教え): quita ます y agrega て directamente: 教えて ください (sin っ).',
             },
           },
         ],
@@ -2412,7 +2412,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Reply: "Right now I am drinking coffee."',
-          es: 'Responde: "Ahora estoy tomando café."',
+          es: 'Responde: "Ahora estoy tomando café".',
         },
         tiles: [
           {
@@ -2509,11 +2509,11 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         },
         npcTranslation: {
           en: 'Oh, where was Kenji a moment ago?',
-          es: 'Oye, ¿dónde estaba Kenji hace un ratito?',
+          es: 'Ah, ¿dónde estaba Kenji hace un ratito?',
         },
         prompt: {
           en: 'Tell Mika: "Right now he is talking with his mother on the phone."',
-          es: 'Dile a Mika: "Ahora está hablando por teléfono con su mamá."',
+          es: 'Dile a Mika: "Ahora está hablando por teléfono con su mamá".',
         },
         tiles: [
           {
@@ -2758,7 +2758,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: 'V(ます形) → V(て形)（I・II・III）',
     title: {
       en: 'て-Form Conjugation (Groups I, II & III)',
-      es: 'Conjugación de la Forma て (Grupos I, II y III)',
+      es: 'Conjugación de la forma -te (Grupos I, II y III)',
     },
     explanation: {
       en: 'Group I: い・ち・り → って (待って), み・び・に → んで (飲んで), き → いて (書いて) [Exception: 行きます → 行って!], ぎ → いで (急いで), し → して (話して). Group II: drop ます + て (開けて). Group III: します → して, 来ます → 来て.',
@@ -2780,11 +2780,11 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: 'V(て形) + ください',
     title: {
       en: 'Polite Requests ("Please do...")',
-      es: 'Pedidos Amables ("Por favor...")',
+      es: 'Pedidos amables ("Por favor...")',
     },
     explanation: {
       en: 'Attach ください to the て-form of a verb to ask, instruct, or invite someone politely. Adding すみません at the start softens requests to strangers or colleagues.',
-      es: 'Agrega ください a la forma て de un verbo para pedir algo o dar una indicación de manera cortés. Sumar すみません al inicio suaviza el pedido.',
+      es: 'Agrega ください a la forma -te de un verbo para pedir algo o dar una indicación de manera cortés. Agregar すみません al inicio suaviza el pedido.',
     },
     example: {
       ruby: 'ここに 名前[なまえ]を 書[か]いて ください。',
@@ -2801,11 +2801,11 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: 'V(て形) + います',
     title: {
       en: 'Actions Happening Right Now',
-      es: 'Acciones en Curso (Ahora mismo)',
+      es: 'Acciones en curso (ahora mismo)',
     },
     explanation: {
       en: 'V(て-form) + います expresses an action in progress right now ("am / is / are doing"). Often paired with 今 (now) or まだ (still).',
-      es: 'Forma て + います expresa una acción que está ocurriendo en este momento ("estoy / está haciendo"). Suele ir con 今 (ahora) o まだ (todavía).',
+      es: 'La forma -te + います expresa una acción que está ocurriendo en este momento ("estoy / está haciendo"). Suele ir con 今 (ahora) o まだ (todavía).',
     },
     example: {
       ruby: '今[いま]、母[はは]と 電話[でんわ]で 話[はな]しています。',
@@ -2822,11 +2822,11 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: 'V(ます形) + ましょうか',
     title: {
       en: 'Offering Help Politely ("Shall I...?")',
-      es: 'Ofrecer Ayuda Amablemente ("¿Quieres que...?")',
+      es: 'Ofrecer ayuda amablemente ("¿Quieres que...?")',
     },
     explanation: {
       en: 'Attach ましょうか to the verb ます-stem to offer your help ("Shall I carry that?"). Accept warmly with ええ、お願いします or すみません、お願いします!',
-      es: 'Une ましょうか a la raíz ます del verbo para ofrecerte a ayudar ("¿Te llevo eso?"). Se acepta con ええ、お願いします o すみません、お願いします.',
+      es: 'Agrega ましょうか a la raíz de la forma -masu para ofrecerte a ayudar ("¿Te llevo eso?"). Se acepta con ええ、お願いします o すみません、お願いします.',
     },
     example: {
       ruby: '荷物[にもつ]を 持[も]ちましょうか。— すみません、お願[ねが]いします。',
@@ -2844,7 +2844,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: '雨・雪 が 降っています',
     title: {
       en: 'Natural Phenomena with が',
-      es: 'Fenómenos Naturales con が',
+      es: 'Fenómenos naturales con が',
     },
     explanation: {
       en: 'When describing weather or natural events you observe (rain falling, snow falling), mark the subject directly with particle が instead of は or を.',
@@ -2865,11 +2865,11 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
     formula: '[目印] を 右・左 へ 曲がって ください',
     title: {
       en: 'Taxi & Street Directions',
-      es: 'Indicaciones para Taxi y Calles',
+      es: 'Indicaciones para taxis y calles',
     },
     explanation: {
       en: 'Chain directions with て-form: まっすぐ 行って (go straight and...), mark the landmark with を (あの信号を), the turn direction with へ (右へ 曲がって), and the stopping spot with で (ここで 止めて ください).',
-      es: 'Encadena indicaciones con forma て: まっすぐ 行って (sigue derecho y...), marca la referencia con を (あの信号を), la dirección del giro con へ (右へ 曲がって) y el punto donde detenerse con で (ここで 止めて ください).',
+      es: 'Encadena indicaciones con la forma -te: まっすぐ 行って (sigue derecho y...), marca el punto de referencia con を (あの信号を), la dirección del giro con へ (右へ 曲がって) y el lugar donde detenerse con で (ここで 止めて ください).',
     },
     example: {
       ruby: 'まっすぐ 行[い]って、あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がって ください。',
@@ -2978,7 +2978,7 @@ export const CH14_VOCAB_LIST: VocabItem[] = [
   {
     id: 'v14-14',
     jp: { ruby: '見[み]せます', kana: 'みせます', romaji: 'misemasu' },
-    meaning: { en: 'to show', es: 'mostrar / enseñar' },
+    meaning: { en: 'to show', es: 'mostrar' },
     tag: { en: 'Verb II', es: 'Verbo II' },
     verbGroup: 'II',
   },

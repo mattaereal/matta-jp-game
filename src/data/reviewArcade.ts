@@ -92,7 +92,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 2,
     category: 'ch1-3',
     grammarTag: 'Ch. 2 · この N は だれの〜',
-    contextBadge: { en: 'Ch. 2 · Lost & Found', es: 'Cap. 2 · Objetos Perdidos' },
+    contextBadge: { en: 'Ch. 2 · Lost & Found', es: 'Cap. 2 · Objetos perdidos' },
     prompt: {
       en: 'Ask: "Whose umbrella is this?"',
       es: 'Pregunta: "¿De quién es este paraguas?"',
@@ -150,7 +150,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'kore',
         message: {
           en: 'When modifying a noun directly (this umbrella), use この, not これ!',
-          es: 'Cuando acompaña directo a un sustantivo (este paraguas), usa この, ¡no これ!',
+          es: 'Cuando va justo antes de un sustantivo (este paraguas), usa この, ¡no これ!',
         },
       },
     ],
@@ -160,7 +160,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 3,
     category: 'ch1-3',
     grammarTag: 'Ch. 3 · いくらですか',
-    contextBadge: { en: 'Ch. 3 · Department Store', es: 'Cap. 3 · Tienda Departamental' },
+    contextBadge: { en: 'Ch. 3 · Department Store', es: 'Cap. 3 · Tienda departamental' },
     prompt: {
       en: 'Ask the clerk: "How much is that bag over there?"',
       es: 'Pregúntale al vendedor: "¿Cuánto cuesta ese bolso de allá?"',
@@ -298,7 +298,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 4,
     category: 'ch4-6',
     grammarTag: 'Ch. 4 · Time に + Verb',
-    contextBadge: { en: 'Ch. 4 · Daily Routine', es: 'Cap. 4 · Rutina Diaria' },
+    contextBadge: { en: 'Ch. 4 · Daily Routine', es: 'Cap. 4 · Rutina diaria' },
     prompt: {
       en: 'Say: "Every morning I wake up at 7 o\'clock."',
       es: 'Di: "Todas las mañanas me levanto a las 7."',
@@ -442,7 +442,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 6,
     category: 'ch4-6',
     grammarTag: 'Ch. 6 · Place で + Object を',
-    contextBadge: { en: 'Ch. 6 · Action Place', es: 'Cap. 6 · Lugar de Acción' },
+    contextBadge: { en: 'Ch. 6 · Action Place', es: 'Cap. 6 · Lugar de la acción' },
     prompt: {
       en: 'Say: "I bought bread at the supermarket."',
       es: 'Di: "Compré pan en el supermercado."',
@@ -642,17 +642,17 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 7,
     category: 'ch7-9',
     grammarTag: 'Ch. 7 · あげます・もらいます',
-    contextBadge: { en: 'Ch. 7 · Giving & Receiving', es: 'Cap. 7 · Dar y Recibir' },
+    contextBadge: { en: 'Ch. 7 · Giving & Receiving', es: 'Cap. 7 · Dar y recibir' },
     prompt: {
       en: 'Say: "I gave flowers to my friend."',
-      es: 'Di: "Le di flores a mi amigo/a."',
+      es: 'Di: "Le regalé flores a un amigo."',
     },
     tiles: [
       {
         id: 'tomodachi',
         jp: { ruby: '友達[ともだち]', kana: 'ともだち', romaji: 'tomodachi' },
         role: 'noun',
-        gloss: { en: 'friend', es: 'amigo/a' },
+        gloss: { en: 'friend', es: 'amigo / amiga' },
       },
       {
         id: 'ni',
@@ -700,7 +700,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'moraimashita',
         message: {
           en: 'もらいました means "received (from)". Use あげました for "gave (to)"!',
-          es: 'もらいました significa "recibí (de)". ¡Usa あげました para "di (a)"!',
+          es: 'もらいました significa "recibí (de)". ¡Usa あげました para "di / regalé (a)"!',
         },
       },
     ],
@@ -710,7 +710,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 8,
     category: 'ch7-9',
     grammarTag: 'Ch. 8 · い-Adj Negative',
-    contextBadge: { en: 'Ch. 8 · い-Adjectives', es: 'Cap. 8 · Adjetivos-い' },
+    contextBadge: { en: 'Ch. 8 · い-Adjectives', es: 'Cap. 8 · Adjetivos い' },
     prompt: {
       en: 'Say: "This coffee is not hot."',
       es: 'Di: "Este café no está caliente."',
@@ -755,14 +755,14 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'い-adjectives negate by replacing い with くないです (熱い → 熱くないです). This exact same rule applies to Ch. 13 たい → たくないです!',
-      es: 'Los adjetivos-い se niegan cambiando い por くないです (熱い → 熱くないです). ¡Es exactamente la misma regla que たい → たくないです en el Cap. 13!',
+      es: 'Los adjetivos い se niegan cambiando い por くないです (熱い → 熱くないです). ¡Es exactamente la misma regla que たい → たくないです en el Cap. 13!',
     },
     mistakeHints: [
       {
         triggerTileId: 'atsujya',
         message: {
           en: 'Careful! 熱い is an い-adjective — never add じゃありません. Replace い with くないです → 熱くないです!',
-          es: '¡Cuidado! 熱い es un adjetivo-い: nunca agregues じゃありません. Cambia い por くないです → 熱くないです.',
+          es: '¡Cuidado! 熱い es un adjetivo い: nunca agregues じゃありません. Cambia い por くないです → 熱くないです.',
         },
       },
     ],
@@ -772,7 +772,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 8,
     category: 'ch7-9',
     grammarTag: 'Ch. 8 · な-Adj + Noun',
-    contextBadge: { en: 'Ch. 8 · な-Adjectives', es: 'Cap. 8 · Adjetivos-な' },
+    contextBadge: { en: 'Ch. 8 · な-Adjectives', es: 'Cap. 8 · Adjetivos な' },
     prompt: {
       en: 'Say: "Nara is a quiet town."',
       es: 'Di: "Nara es una ciudad tranquila."',
@@ -823,14 +823,14 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'な-adjectives (静か, きれい, 有名, 親切, 便利) MUST attach な when placed directly before a noun: 静かな 町です!',
-      es: 'Los adjetivos-な (静か, きれい, 有名, 親切, 便利) DEBEN llevar な justo antes de un sustantivo: 静かな 町です.',
+      es: 'Los adjetivos な (静か, きれい, 有名, 親切, 便利) DEBEN llevar な justo antes de un sustantivo: 静かな 町です.',
     },
     mistakeHints: [
       {
         triggerTileId: 'shizuka',
         message: {
           en: 'Don\'t forget な! When a な-adjective modifies a noun directly, add な: 静かな 町です.',
-          es: '¡No olvides な! Cuando un adjetivo-な describe directo a un sustantivo, agrega な: 静かな 町です.',
+          es: '¡No olvides な! Cuando un adjetivo な modifica directamente a un sustantivo, agrega な: 静かな 町です.',
         },
       },
     ],
@@ -899,7 +899,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'o',
         message: {
           en: '好き is a な-adjective (not an action verb), so it ALWAYS takes が, never を!',
-          es: '好き es un adjetivo-な (no un verbo de acción), así que SIEMPRE lleva が, ¡nunca を!',
+          es: '好き es un adjetivo な (no un verbo de acción), así que SIEMPRE lleva が, ¡nunca を!',
         },
       },
     ],
@@ -909,10 +909,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 9,
     category: 'ch7-9',
     grammarTag: 'Ch. 9 · Reason から',
-    contextBadge: { en: 'Ch. 9 · Giving Reasons', es: 'Cap. 9 · Dar Motivos' },
+    contextBadge: { en: 'Ch. 9 · Giving Reasons', es: 'Cap. 9 · Dar motivos' },
     prompt: {
       en: 'Say: "Because I have no time, I won\'t read the newspaper."',
-      es: 'Di: "Como no tengo tiempo, no voy a leer el periódico."',
+      es: 'Di: "Como no tengo tiempo, no voy a leer el diario."',
     },
     tiles: [
       {
@@ -929,7 +929,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'shinbun',
         jp: { ruby: '新聞[しんぶん]', kana: 'しんぶん', romaji: 'shinbun' },
         role: 'noun',
-        gloss: { en: 'newspaper', es: 'periódico' },
+        gloss: { en: 'newspaper', es: 'diario' },
       },
       {
         id: 'o',
@@ -1116,7 +1116,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     contextBadge: { en: 'Ch. 11 · Duration', es: 'Cap. 11 · Duración' },
     prompt: {
       en: 'Say: "It takes 2 hours from Tokyo to Kyoto."',
-      es: 'Di: "Toma 2 horas ir de Tokio a Kioto."',
+      es: 'Di: "De Tokio a Kioto se tarda 2 horas."',
     },
     tiles: [
       {
@@ -1147,7 +1147,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'kakarimasu',
         jp: { ruby: 'かかります', kana: 'かかります', romaji: 'kakarimasu' },
         role: 'verb',
-        gloss: { en: 'takes (time/money)', es: 'toma / tarda' },
+        gloss: { en: 'takes (time/money)', es: 'tarda / lleva' },
       },
     ],
     acceptedTileSequences: [['toukyoukara', 'kyoutomade', 'nijikan', 'kakarimasu']],
@@ -1159,7 +1159,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Durations (2時間, 15分, 3日) NEVER take particle に! Pair directly with かかります: 2時間 かかります.',
-      es: 'Las duraciones (2時間, 15分, 3日) NUNCA llevan la partícula に. Únelas directo a かかります: 2時間 かかります.',
+      es: 'Las duraciones (2時間, 15分, 3日) NUNCA llevan la partícula に. Úsalas directamente con かかります: 2時間 かかります.',
     },
     mistakeHints: [
       {
@@ -1176,7 +1176,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 12,
     category: 'ch10-12',
     grammarTag: 'Ch. 12 · Past Adj (〜かったです)',
-    contextBadge: { en: 'Ch. 12 · Past Adjectives', es: 'Cap. 12 · Adjetivos en Pasado' },
+    contextBadge: { en: 'Ch. 12 · Past Adjectives', es: 'Cap. 12 · Adjetivos en pasado' },
     prompt: {
       en: 'Say: "Yesterday\'s party was very fun."',
       es: 'Di: "La fiesta de ayer estuvo muy divertida."',
@@ -1227,14 +1227,14 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 12 past tense: い-adjectives replace い with かったです (楽しい → 楽しかったです), while nouns & な-adjectives use でした (静かでした, 雨でした)!',
-      es: 'Pasado del Cap. 12: los adjetivos-い cambian い por かったです (楽しい → 楽しかったです), mientras que los sustantivos y adjetivos-な usan でした (静かでした, 雨でした).',
+      es: 'Pasado del Cap. 12: los adjetivos い cambian い por かったです (楽しい → 楽しかったです), mientras que los sustantivos y adjetivos な usan でした (静かでした, 雨でした).',
     },
     mistakeHints: [
       {
         triggerTileId: 'tanoshiideshita',
         message: {
           en: '楽しい is an い-adjective — never attach でした directly! Drop い and add かったです → 楽しかったです.',
-          es: '楽しい es un adjetivo-い: nunca agregues でした directamente. Cambia い por かったです → 楽しかったです.',
+          es: '楽しい es un adjetivo い: nunca agregues でした directamente. Cambia い por かったです → 楽しかったです.',
         },
       },
     ],
@@ -1272,7 +1272,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'yori',
         jp: { ruby: 'より', kana: 'より', romaji: 'yori' },
         role: 'particle',
-        gloss: { en: 'than', es: 'que (compar.)' },
+        gloss: { en: 'than', es: 'que (comparativo)' },
       },
       {
         id: 'ookii',
@@ -1284,7 +1284,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'ichiban',
         jp: { ruby: 'いちばん', kana: 'いちばん', romaji: 'ichiban' },
         role: 'expr',
-        gloss: { en: 'most / #1', es: 'el más / #1' },
+        gloss: { en: 'most / #1', es: 'el más / el que más' },
       },
     ],
     acceptedTileSequences: [['toukyou', 'wa', 'kyouto', 'yori', 'ookii']],
@@ -1302,7 +1302,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'ichiban',
         message: {
           en: 'いちばん is for superlatives ("the most"). Comparing 2 cities uses A は B より [Adj]です!',
-          es: 'いちばん es para superlativos ("el más"). Para comparar 2 ciudades usa A は B より [Adj.]です.',
+          es: 'いちばん es para superlativos ("el más"). Para comparar dos ciudades, usa A は B より [Adj.]です.',
         },
       },
     ],
@@ -1312,7 +1312,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 12,
     category: 'ch10-12',
     grammarTag: 'Ch. 12 · Time で いちばん',
-    contextBadge: { en: 'Ch. 12 · Superlatives (Time)', es: 'Cap. 12 · Superlativos (Tiempo)' },
+    contextBadge: { en: 'Ch. 12 · Superlatives (Time)', es: 'Cap. 12 · Superlativos (tiempo)' },
     prompt: {
       en: 'Say: "In the whole year, spring is my favorite."',
       es: 'Di: "De todo el año, la primavera es lo que más me gusta."',
@@ -1340,7 +1340,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'ichiban',
         jp: { ruby: 'いちばん', kana: 'いちばん', romaji: 'ichiban' },
         role: 'expr',
-        gloss: { en: 'most / #1', es: 'el más / #1' },
+        gloss: { en: 'most / #1', es: 'el más / el que más' },
       },
       {
         id: 'suki',
@@ -1352,7 +1352,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'yori',
         jp: { ruby: 'より', kana: 'より', romaji: 'yori' },
         role: 'particle',
-        gloss: { en: 'than', es: 'que (compar.)' },
+        gloss: { en: 'than', es: 'que (comparativo)' },
       },
     ],
     acceptedTileSequences: [['ichinen', 'haru', 'ga', 'ichiban', 'suki']],
@@ -1371,7 +1371,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'yori',
         message: {
           en: 'より compares two things. For #1 out of a group, use [Scope] で [Item] が いちばん!',
-          es: 'より compara dos cosas. Para elegir el #1 de un grupo, usa [Grupo] で [Elemento] が いちばん.',
+          es: 'より compara dos cosas. Para destacar el favorito de un grupo, usa [Grupo] で [Elemento] が いちばん.',
         },
       },
     ],
@@ -1381,7 +1381,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 12,
     category: 'ch10-12',
     grammarTag: 'Ch. 12 · 〜の中で いちばん',
-    contextBadge: { en: 'Ch. 12 · Superlatives (Group)', es: 'Cap. 12 · Superlativos (Grupo)' },
+    contextBadge: { en: 'Ch. 12 · Superlatives (Group)', es: 'Cap. 12 · Superlativos (grupo)' },
     prompt: {
       en: 'Say: "Among the seasons, I like autumn the best."',
       es: 'Di: "De todas las estaciones, el otoño es lo que más me gusta."',
@@ -1409,7 +1409,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'ichiban',
         jp: { ruby: 'いちばん', kana: 'いちばん', romaji: 'ichiban' },
         role: 'expr',
-        gloss: { en: 'most / #1', es: 'el más / #1' },
+        gloss: { en: 'most / #1', es: 'el más / el que más' },
       },
       {
         id: 'suki',
@@ -1529,7 +1529,7 @@ export const STEM_FORGE_DRILLS: StemForgeItem[] = [
     result: { ruby: '行[い]きたかったです', kana: 'いきたかったです', romaji: 'ikitakatta desu' },
     tip: {
       en: 'Past desire uses い-adjective past tense: 行き + たかったです = 行きたかったです!',
-      es: 'El deseo en pasado sigue la regla de los adjetivos-い: 行き + たかったです = 行きたかったです.',
+      es: 'El deseo en pasado sigue la regla de los adjetivos い: 行き + たかったです = 行きたかったです.',
     },
   },
   {
@@ -1593,7 +1593,7 @@ export const STEM_FORGE_DRILLS: StemForgeItem[] = [
     },
     tip: {
       en: 'Negate 〜たい like an い-adjective: 働き + たくないです = 働きたくないです!',
-      es: 'Niega 〜たい como un adjetivo-い: 働き + たくないです = 働きたくないです.',
+      es: 'Niega 〜たい como un adjetivo い: 働き + たくないです = 働きたくないです.',
     },
   },
   {
@@ -1608,7 +1608,7 @@ export const STEM_FORGE_DRILLS: StemForgeItem[] = [
     result: { ruby: '見[み]たかったです', kana: 'みたかったです', romaji: 'mitakatta desu' },
     tip: {
       en: '見ます is a special 1-syllable Group II verb: stem 見 + たかったです = 見たかったです!',
-      es: '見ます es un verbo especial de 1 sílaba del Grupo II: raíz 見 + たかったです = 見たかったです.',
+      es: '見ます es un verbo especial de una sílaba del Grupo II: raíz 見 + たかったです = 見たかったです.',
     },
   },
   {
@@ -1905,7 +1905,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
     },
     tip: {
       en: 'Ch. 14 directions: Use へ after the turn direction (右へ 曲がって ください).',
-      es: 'Cap. 14 direcciones: Usa へ después de la dirección del giro (右へ 曲がって ください).',
+      es: 'Cap. 14 (direcciones): usa へ para indicar hacia dónde doblar (右へ 曲がって ください).',
     },
   },
   {
@@ -2022,7 +2022,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '待[ま]ちます', kana: 'まちます', romaji: 'machimasu' },
     stem: { ruby: '待[ま]', kana: 'ま', romaji: 'ma' },
-    targetMeaning: { en: 'wait (て-form)', es: 'esperar (forma て)' },
+    targetMeaning: { en: 'wait (て-form)', es: 'esperar (forma -te)' },
     targetEndingId: 'tte',
     endingOptions: [TE_OPT_TTE, TE_OPT_NDE, TE_OPT_ITE, TE_OPT_TE],
     result: { ruby: '待[ま]って', kana: 'まって', romaji: 'matte' },
@@ -2037,7 +2037,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '持[も]ちます', kana: 'もちます', romaji: 'mochimasu' },
     stem: { ruby: '持[も]', kana: 'も', romaji: 'mo' },
-    targetMeaning: { en: 'hold / carry (て-form)', es: 'llevar / sostener (forma て)' },
+    targetMeaning: { en: 'hold / carry (て-form)', es: 'llevar / sostener (forma -te)' },
     targetEndingId: 'tte',
     endingOptions: [TE_OPT_NDE, TE_OPT_TTE, TE_OPT_IDE, TE_OPT_TE],
     result: { ruby: '持[も]って', kana: 'もって', romaji: 'motte' },
@@ -2052,7 +2052,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '取[と]ります', kana: 'とります', romaji: 'torimasu' },
     stem: { ruby: '取[と]', kana: 'と', romaji: 'to' },
-    targetMeaning: { en: 'take / pass (て-form)', es: 'pasar / tomar (forma て)' },
+    targetMeaning: { en: 'take / pass (て-form)', es: 'pasar / tomar (forma -te)' },
     targetEndingId: 'tte',
     endingOptions: [TE_OPT_TE, TE_OPT_ITE, TE_OPT_TTE, TE_OPT_NDE],
     result: { ruby: '取[と]って', kana: 'とって', romaji: 'totte' },
@@ -2067,7 +2067,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '呼[よ]びます', kana: 'よびます', romaji: 'yobimasu' },
     stem: { ruby: '呼[よ]', kana: 'よ', romaji: 'yo' },
-    targetMeaning: { en: 'call (て-form)', es: 'llamar (forma て)' },
+    targetMeaning: { en: 'call (て-form)', es: 'llamar (forma -te)' },
     targetEndingId: 'nde',
     endingOptions: [TE_OPT_TTE, TE_OPT_NDE, TE_OPT_IDE, TE_OPT_TE],
     result: { ruby: '呼[よ]んで', kana: 'よんで', romaji: 'yonde' },
@@ -2082,7 +2082,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '飲[の]みます', kana: 'のみます', romaji: 'nomimasu' },
     stem: { ruby: '飲[の]', kana: 'の', romaji: 'no' },
-    targetMeaning: { en: 'drink (て-form)', es: 'tomar / beber (forma て)' },
+    targetMeaning: { en: 'drink (て-form)', es: 'tomar / beber (forma -te)' },
     targetEndingId: 'nde',
     endingOptions: [TE_OPT_ITE, TE_OPT_TTE, TE_OPT_NDE, TE_OPT_TE],
     result: { ruby: '飲[の]んで', kana: 'のんで', romaji: 'nonde' },
@@ -2097,7 +2097,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '書[か]きます', kana: 'かきます', romaji: 'kakimasu' },
     stem: { ruby: '書[か]', kana: 'か', romaji: 'ka' },
-    targetMeaning: { en: 'write (て-form)', es: 'escribir (forma て)' },
+    targetMeaning: { en: 'write (て-form)', es: 'escribir (forma -te)' },
     targetEndingId: 'ite',
     endingOptions: [TE_OPT_TTE, TE_OPT_ITE, TE_OPT_IDE, TE_OPT_NDE],
     result: { ruby: '書[か]いて', kana: 'かいて', romaji: 'kaite' },
@@ -2112,7 +2112,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '行[い]きます', kana: 'いきます', romaji: 'ikimasu' },
     stem: { ruby: '行[い]', kana: 'い', romaji: 'i' },
-    targetMeaning: { en: 'go — famous exception! (て-form)', es: 'ir — ¡excepción clave! (forma て)' },
+    targetMeaning: { en: 'go — famous exception! (て-form)', es: 'ir — ¡excepción clave! (forma -te)' },
     targetEndingId: 'tte',
     endingOptions: [TE_OPT_ITE, TE_OPT_IDE, TE_OPT_TTE, TE_OPT_TE],
     result: { ruby: '行[い]って', kana: 'いって', romaji: 'itte' },
@@ -2127,13 +2127,13 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '急[いそ]ぎます', kana: 'いそぎます', romaji: 'isogimasu' },
     stem: { ruby: '急[いそ]', kana: 'いそ', romaji: 'iso' },
-    targetMeaning: { en: 'hurry (て-form)', es: 'apurarse (forma て)' },
+    targetMeaning: { en: 'hurry (て-form)', es: 'apurarse (forma -te)' },
     targetEndingId: 'ide',
     endingOptions: [TE_OPT_ITE, TE_OPT_NDE, TE_OPT_TTE, TE_OPT_IDE],
     result: { ruby: '急[いそ]いで', kana: 'いそいで', romaji: 'isoide' },
     tip: {
       en: 'Group I verbs ending in voiced ぎ keep their voicing and become いで: 急ぎます → 急いで!',
-      es: 'Los verbos del Grupo I en ぎ conservan el sonido sonoro y pasan a いで: 急ぎます → 急いで.',
+      es: 'Los verbos del Grupo I en ぎ mantienen el sonido sonoro y pasan a いで: 急ぎます → 急いで.',
     },
   },
   {
@@ -2142,7 +2142,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '話[はな]します', kana: 'はなします', romaji: 'hanashimasu' },
     stem: { ruby: '話[はな]', kana: 'はな', romaji: 'hana' },
-    targetMeaning: { en: 'speak / talk (て-form)', es: 'hablar (forma て)' },
+    targetMeaning: { en: 'speak / talk (て-form)', es: 'hablar (forma -te)' },
     targetEndingId: 'shite',
     endingOptions: [TE_OPT_SHITE, TE_OPT_ITE, TE_OPT_TTE, TE_OPT_NDE],
     result: { ruby: '話[はな]して', kana: 'はなして', romaji: 'hanashite' },
@@ -2157,7 +2157,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'II',
     baseVerb: { ruby: '開[あ]けます', kana: 'あけます', romaji: 'akemasu' },
     stem: { ruby: '開[あ]け', kana: 'あけ', romaji: 'ake' },
-    targetMeaning: { en: 'open (て-form)', es: 'abrir (forma て)' },
+    targetMeaning: { en: 'open (て-form)', es: 'abrir (forma -te)' },
     targetEndingId: 'te',
     endingOptions: [TE_OPT_TTE, TE_OPT_TE, TE_OPT_NDE, TE_OPT_ITE],
     result: { ruby: '開[あ]けて', kana: 'あけて', romaji: 'akete' },
@@ -2172,7 +2172,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'III',
     baseVerb: { ruby: 'コピーします', kana: 'コピーします', romaji: 'kopii shimasu' },
     stem: { ruby: 'コピーし', kana: 'コピーし', romaji: 'kopii shi' },
-    targetMeaning: { en: 'make copies (て-form)', es: 'fotocopiar (forma て)' },
+    targetMeaning: { en: 'make copies (て-form)', es: 'fotocopiar (forma -te)' },
     targetEndingId: 'te',
     endingOptions: [TE_OPT_ITE, TE_OPT_TTE, TE_OPT_TE, TE_OPT_NDE],
     result: { ruby: 'コピーして', kana: 'コピーして', romaji: 'kopii shite' },
@@ -2187,7 +2187,7 @@ export const TE_FORM_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'III',
     baseVerb: { ruby: '来[き]ます', kana: 'きます', romaji: 'kimasu' },
     stem: { ruby: '来[き]', kana: 'き', romaji: 'ki' },
-    targetMeaning: { en: 'come (て-form)', es: 'venir (forma て)' },
+    targetMeaning: { en: 'come (て-form)', es: 'venir (forma -te)' },
     targetEndingId: 'te',
     endingOptions: [TE_OPT_ITE, TE_OPT_TTE, TE_OPT_NDE, TE_OPT_TE],
     result: { ruby: '来[き]て', kana: 'きて', romaji: 'kite' },

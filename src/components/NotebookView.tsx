@@ -513,7 +513,9 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
           <div>
             <div style={{ fontWeight: 700, fontSize: 15 }}>
               {dueItems.length > 0
-                ? `${dueItems.length} ${t(UI_TEXT.srsDueNow, lang)}`
+                ? lang === 'es'
+                  ? `${dueItems.length} ${dueItems.length === 1 ? 'tarjeta pendiente hoy' : 'tarjetas pendientes hoy'}`
+                  : `${dueItems.length} ${t(UI_TEXT.srsDueNow, lang)}`
                 : t(UI_TEXT.srsAllCaughtUp, lang)}
             </div>
             <div
@@ -779,7 +781,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                 <h3 className="section-heading" style={{ marginBottom: 4 }}>
                   <span>
                     {chPrefix} {selectedChapter.id} ·{' '}
-                    {lang === 'es' ? 'Gramática Clave' : 'Core Grammar'}
+                    {lang === 'es' ? 'Gramática clave' : 'Core Grammar'}
                   </span>
                   <span className="grammar-tag">
                     {selectedChapter.keyPattern}
@@ -858,7 +860,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                 <span>
                   {chPrefix} {selectedChapter.id} ·{' '}
                   {lang === 'es'
-                    ? 'Vocabulario Esencial'
+                    ? 'Vocabulario esencial'
                     : 'Essential Vocabulary'}
                 </span>
                 <span className="grammar-tag">

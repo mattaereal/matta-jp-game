@@ -14,11 +14,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     unit: 'u1',
     title: {
       en: 'Introductions & Basics',
-      es: 'Presentaciones y Bases',
+      es: 'Presentaciones y bases',
     },
     grammarSummary: {
       en: 'Introduce yourself and others with A は B です, negate with じゃありません, ask questions with か, and link affiliations using も and の.',
-      es: 'Preséntate y habla de otras personas con A は B です, niega con じゃありません, haz preguntas con か y une pertenencias con も y の.',
+      es: 'Preséntate y presenta a otras personas con A は B です, niega con じゃありません, haz preguntas con か y expresa "también" o pertenencia con も y の.',
     },
     keyPattern: 'A は B です ／ じゃありません ／ ですか ／ も ／ の',
     sceneTint: 'sakura',
@@ -34,12 +34,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · First Day in the Classroom',
-          es: 'Acto 1 · Primer Día en el Salón',
+          es: 'Acto 1 · Primer día en el aula',
         },
-        timeOfDay: { en: 'Monday · 9:00 AM', es: 'Lunes · 9:00 AM' },
+        timeOfDay: { en: 'Monday · 9:00 AM', es: 'Lunes · 9:00 a. m.' },
         location: {
           en: 'Sakura Japanese School · Classroom',
-          es: 'Escuela de Japonés Sakura · Salón',
+          es: 'Escuela de Japonés Sakura · Aula',
         },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-classroom.jpg',
@@ -56,12 +56,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Sakura Classroom Stamp',
-          es: 'Sello Salón Sakura',
+          es: 'Sello: Aula Sakura',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 1 · First Day in Tokyo',
-            es: 'Postal 1 · Primer Día en Tokio',
+            es: 'Postal 1 · Primer día en Tokio',
           },
           jp: {
             ruby: 'はじめまして。わたしは さくら大学[だいがく]の 学生[がくせい]です。はるかさんは 日本人[にほんじん]です。会社員[かいしゃいん]です。みかさんも 学生[がくせい]です。どうぞ よろしく お願[ねが]いします。',
@@ -72,7 +72,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           },
           translation: {
             en: 'Nice to meet you. I am a student at Sakura University. Haruka is Japanese and a company employee. Mika is also a student. Pleased to meet you!',
-            es: 'Mucho gusto. Soy estudiante de la Universidad Sakura. Haruka es japonesa y trabaja en una empresa. Mika también es estudiante. ¡Mucho gusto!',
+            es: 'Mucho gusto. Soy estudiante de la Universidad Sakura. Haruka es japonesa y trabaja en una empresa. Mika también es estudiante. ¡Un placer!',
           },
         },
         hotspots: [
@@ -80,7 +80,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs1-1',
             x: 61,
             y: 41,
-            label: { en: 'Classroom Blackboard', es: 'Pizarrón del salón' },
+            label: { en: 'Classroom Blackboard', es: 'Pizarrón del aula' },
             word: {
               ruby: '名前[なまえ]',
               kana: 'なまえ',
@@ -94,7 +94,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Excuse me, may I ask your name? — I am Haruka.',
-              es: 'Disculpa, ¿cuál es tu nombre? — Soy Haruka.',
+              es: 'Disculpe, ¿cuál es su nombre? — Soy Haruka.',
             },
             grammarTip: {
               en: 'Add polite お before 名前 when asking someone else’s name, and never put 〜さん after your own name!',
@@ -118,11 +118,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Ms. Yamada is a teacher at Sakura University.',
-              es: 'La profesora Yamada es maestra de la Universidad Sakura.',
+              es: 'La Sra. Yamada es profesora en la Universidad Sakura.',
             },
             grammarTip: {
               en: 'Use 先生 for teachers and instructors, and link an organization to a role with の (さくら大学の 先生).',
-              es: 'Usa 先生 para maestros o profesores, y une la institución con el cargo mediante の (さくら大学の 先生).',
+              es: 'Usa 先生 para profesores o maestros, y une la institución con el cargo mediante la partícula の (さくら大学の 先生).',
             },
           },
           {
@@ -153,7 +153,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs1-4',
             x: 42,
             y: 40,
-            label: { en: 'Class Roster Board', es: 'Tablero de la clase' },
+            label: { en: 'Class Roster Board', es: 'Cartelera de la clase' },
             word: {
               ruby: '会社員[かいしゃいん]',
               kana: 'かいしゃいん',
@@ -166,7 +166,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Kenji is a company employee. He is not a student.',
-              es: 'Kenji es empleado de oficina. No es estudiante.',
+              es: 'Kenji es empleado de empresa. No es estudiante.',
             },
             grammarTip: {
               en: 'Use 会社員 when stating the occupation in general; use [Company] の 社員 when naming the specific company.',
@@ -176,7 +176,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Read Kenji’s introduction card on the bulletin board. What is his occupation?',
-                es: 'Lee la tarjeta de presentación de Kenji en el tablero. ¿A qué se dedica?',
+                es: 'Lee la tarjeta de presentación de Kenji en la cartelera. ¿A qué se dedica?',
               },
               promptJp: {
                 ruby: 'けんじさんは 会社員[かいしゃいん]です。学生[がくせい]じゃありません。',
@@ -238,7 +238,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'First-Day Roster Stamp',
-                es: 'Sello Lista del Primer Día',
+                es: 'Sello: Lista del primer día',
               },
             },
           },
@@ -260,7 +260,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Introduce yourself politely: "I am a student."',
-              es: 'Preséntate con cortesía: "Soy estudiante."',
+              es: 'Preséntate con cortesía: "Soy estudiante".',
             },
             tiles: [
               {
@@ -295,7 +295,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 id: 'desu',
                 jp: { ruby: 'です', kana: 'です', romaji: 'desu' },
                 role: 'desire',
-                gloss: { en: 'am / is (desu)', es: 'ser (desu)' },
+                gloss: { en: 'am / is (desu)', es: 'soy / es (desu)' },
               },
               {
                 id: 'desuka',
@@ -313,14 +313,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             extraAcceptedInputs: ['私は学生です', 'わたしはがくせいです'],
             grammarNote: {
               en: 'The core Ch. 1 pattern is [Topic] は [Noun] です. Note that particle は is written は but pronounced "wa"!',
-              es: 'La estructura clave del Cap. 1 es [Tema] は [Sustantivo] です. Recuerda que la partícula は se escribe は pero se pronuncia "wa".',
+              es: 'La estructura clave del capítulo 1 es [Tema] は [Sustantivo] です. Recuerda que la partícula は se escribe は, pero se pronuncia "wa".',
             },
             mistakeHints: [
               {
                 triggerTileId: 'no',
                 message: {
                   en: 'Use topic particle は (pronounced "wa") after わたし, not の!',
-                  es: 'Usa la partícula de tema は (se pronuncia "wa") después de わたし, no の.',
+                  es: 'Usa la partícula de tema は (que se pronuncia "wa") después de わたし, no の.',
                 },
               },
               {
@@ -358,7 +358,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Clarify politely: "No, I am not a teacher."',
-              es: 'Aclara amablemente: "No, no soy profesor."',
+              es: 'Aclara con cortesía: "No, no soy profesor".',
             },
             tiles: [
               {
@@ -432,7 +432,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'To negate A は B です in polite speech, replace です with じゃありません (or the more formal ではありません).',
-              es: 'Para negar A は B です en registro cortés, cambia です por じゃありません (o el más formal ではありません).',
+              es: 'Para negar A は B です en registro cortés, reemplaza です por じゃありません (o por el más formal ではありません).',
             },
             mistakeHints: [
               {
@@ -446,7 +446,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'mo',
                 message: {
                   en: 'も means "also / too." Here, mark わたし simply as the topic with は!',
-                  es: 'も significa "también". Aquí marca a わたし simplemente como tema con は.',
+                  es: 'も significa "también". Aquí simplemente marca わたし como tema con la partícula は.',
                 },
               },
             ],
@@ -458,7 +458,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, excuse me! You are a student, right.',
-                es: '¡Ay, disculpa! Eres estudiante, claro.',
+                es: '¡Uy, disculpa! Eres estudiante, claro.',
               },
             },
           },
@@ -575,7 +575,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 ],
                 message: {
                   en: 'In Japanese, the modifier comes BEFORE the main noun: さくら大学の 学生 ("Sakura University’s student")!',
-                  es: 'En japonés el modificador va ANTES del sustantivo principal: さくら大学の 学生 ("estudiante de la Universidad Sakura").',
+                  es: 'En japonés, el modificador va ANTES del sustantivo principal: さくら大学の 学生 ("estudiante de la Universidad Sakura").',
                 },
               },
             ],
@@ -607,7 +607,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Confirm: "Yes, Kenji is also a company employee."',
-              es: 'Confirma: "Sí, Kenji también es empleado de empresa."',
+              es: 'Confirma: "Sí, Kenji también es empleado de empresa".',
             },
             tiles: [
               {
@@ -681,7 +681,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use も ("also") in place of は when the same statement applies to another person or thing: けんじさんも 会社員です.',
-              es: 'Usa も ("también") en lugar de は cuando se repite la misma condición para otra persona o cosa: けんじさんも 会社員です.',
+              es: 'Usa la partícula も ("también") en lugar de は cuando lo mismo aplica a otra persona o cosa: けんじさんも 会社員です.',
             },
             mistakeHints: [
               {
@@ -799,7 +799,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Ask someone’s age with 何歳ですか (or the softer, more polite おいくつですか). Watch special age readings: 1歳 (いっさい), 8歳 (はっさい), 10歳 (じゅっさい), and 20歳 (はたち)!',
-              es: 'Pregunta la edad con 何歳ですか (o el más cortés おいくつですか). ¡Ojo con las lecturas especiales: 1歳 (いっさい), 8歳 (はっさい), 10歳 (じゅっさい) y 20歳 (はたち)!',
+              es: 'Pregunta la edad con 何歳ですか (o con el más cortés おいくつですか). ¡Ojo con las lecturas especiales: 1歳 (いっさい), 8歳 (はっさい), 10歳 (じゅっさい) y 20歳 (はたち)!',
             },
             mistakeHints: [
               {
@@ -813,7 +813,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'desu',
                 message: {
                   en: 'Don’t forget か at the end to form the question: 何歳ですか!',
-                  es: 'No olvides か al final para formar la pregunta: 何歳ですか.',
+                  es: 'No te olvides de agregar か al final para formar la pregunta: 何歳ですか.',
                 },
               },
             ],
@@ -853,11 +853,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N1 は N2 です',
         title: {
           en: 'Basic Identity ("A is B")',
-          es: 'Identidad Básica ("A es B")',
+          es: 'Identidad básica ("A es B")',
         },
         explanation: {
           en: 'Particle は (pronounced "wa") marks the topic N1, and です politely finishes the sentence. Unlike English, Japanese has no "a/an" or plural endings.',
-          es: 'La partícula は (pronunciada "wa") marca el tema N1 y です cierra la oración con cortesía. En japonés no existen artículos ("un/una") ni conjugación según la persona.',
+          es: 'La partícula は (pronunciada "wa") marca el tema N1 y です cierra la oración con cortesía. En japonés no existen artículos ("un/una") ni terminaciones de plural.',
         },
         example: {
           ruby: 'わたしは さくら大学[だいがく]の 学生[がくせい]です。',
@@ -874,11 +874,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N1 は N2 じゃありません',
         title: {
           en: 'Polite Negative ("A is not B")',
-          es: 'Negación Cortés ("A no es B")',
+          es: 'Negación cortés ("A no es B")',
         },
         explanation: {
           en: 'Replace です with じゃありません in everyday conversation (or ではありません in formal writing and speeches) to say what someone or something is not.',
-          es: 'Cambia です por じゃありません en conversación diaria (o por ではありません en textos y discursos formales) para negar un sustantivo.',
+          es: 'Reemplaza です por じゃありません en la conversación cotidiana (o por ではありません en textos y discursos formales) para decir que algo o alguien no es B.',
         },
         example: {
           ruby: 'けんじさんは 先生[せんせい]じゃありません。',
@@ -895,7 +895,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'S + か ／ 何歳ですか',
         title: {
           en: 'Questions with か & Asking Age',
-          es: 'Preguntas con か y Preguntar la Edad',
+          es: 'Preguntas con か y cómo preguntar la edad',
         },
         explanation: {
           en: 'Simply add か to the end of a polite sentence to make a question — word order stays identical! Ask age with 何歳ですか (standard) or おいくつですか (extra polite).',
@@ -917,11 +917,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N1 も N2 です ／ N1 の N2',
         title: {
           en: '"Also" (も) & Affiliation (の)',
-          es: '"También" (も) y Pertenencia (の)',
+          es: '"También" (も) y pertenencia (の)',
         },
         explanation: {
           en: 'Use も instead of は when the same description applies to another topic ("also"). Use の to connect an organization or group to a person (IMC の 社員).',
-          es: 'Usa も en lugar de は cuando aplica la misma descripción ("también"). Usa の para unir una institución o empresa con una persona (IMC の 社員).',
+          es: 'Usa la partícula も en lugar de は cuando se aplica la misma descripción a otro tema ("también"). Usa la partícula の para unir una institución o empresa con una persona (IMC の 社員).',
         },
         example: {
           ruby: 'はるかさんは 会社員[かいしゃいん]です。けんじさんも 会社員[かいしゃいん]です。',
@@ -992,7 +992,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           romaji: 'Nihonjin',
           tts: 'にほんじん',
         },
-        meaning: { en: 'Japanese person', es: 'persona japonesa' },
+        meaning: { en: 'Japanese person', es: 'japonés / japonesa' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -1043,18 +1043,18 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         meaning: {
           en: 'pleased to meet you',
-          es: 'encantado / mucho gusto',
+          es: 'mucho gusto / un placer',
         },
         tag: { en: 'Expr', es: 'Expresión' },
       },
     ],
     completeTitle: {
       en: 'Chapter 1 Episode Complete!',
-      es: '¡Episodio del Cap. 1 Completado!',
+      es: '¡Episodio del capítulo 1 completado!',
     },
     completeBody: {
       en: 'You nailed polite introductions (A は B です / じゃありません), yes/no questions (ですか), も, の, and asking age in your Tokyo classroom!',
-      es: 'Dominaste las presentaciones corteses (A は B です / じゃありません), preguntas con ですか, も, の y cómo preguntar la edad en tu salón de Tokio.',
+      es: 'Dominaste las presentaciones corteses (A は B です / じゃありません), las preguntas con ですか, las partículas も y の, y cómo preguntar la edad en tu aula de Tokio.',
     },
   },
 
@@ -1066,11 +1066,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     unit: 'u1',
     title: {
       en: 'Objects & Ownership',
-      es: 'Objetos y Pertenencia',
+      es: 'Objetos y pertenencia',
     },
     grammarSummary: {
       en: 'Point out everyday items with これ・それ・あれ and この・その・あの N, ask "whose?" with だれの N, and offer choices using 〜か、〜か.',
-      es: 'Señala objetos diarios con これ・それ・あれ y この・その・あの N, pregunta de quién son con だれの N y ofrece opciones con 〜か、〜か.',
+      es: 'Señala objetos cotidianos con これ・それ・あれ y この・その・あの + sustantivo, pregunta de quién son con だれの N y plantea opciones con 〜か、〜か.',
     },
     keyPattern: 'これ・それ・あれ ／ この・その・あの N ／ だれの N ／ 〜か、〜か',
     sceneTint: 'warm',
@@ -1086,12 +1086,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Afternoon at Mika’s Apartment',
-          es: 'Acto 1 · Tarde en el Apartamento de Mika',
+          es: 'Acto 1 · Tarde en el departamento de Mika',
         },
-        timeOfDay: { en: 'Tuesday · 4:00 PM', es: 'Martes · 4:00 PM' },
+        timeOfDay: { en: 'Tuesday · 4:00 PM', es: 'Martes · 4:00 p. m.' },
         location: {
           en: 'Mika’s Tokyo Apartment',
-          es: 'Apartamento de Mika en Tokio',
+          es: 'Departamento de Mika en Tokio',
         },
         characterId: 'mika',
         backgroundUrl: '/art/scene-apartment.jpg',
@@ -1104,16 +1104,16 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Hello! Please come in. This is coffee. Um, is that a Japanese notebook?',
-          es: '¡Hola! Pasa, adelante. Esto es café. Oye, ¿ese es un cuaderno de japonés?',
+          es: '¡Hola! Pasa, adelante. Esto es café. Eh, ¿eso es un cuaderno de japonés?',
         },
         stampTitle: {
           en: 'Tokyo Apartment Stamp',
-          es: 'Sello Apartamento en Tokio',
+          es: 'Sello: Departamento en Tokio',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 2 · Study Afternoon at Mika’s',
-            es: 'Postal 2 · Tarde de Estudio con Mika',
+            es: 'Postal 2 · Tarde de estudio con Mika',
           },
           jp: {
             ruby: 'これは 日本語[にほんご]の 辞書[じしょ]です。それは カメラの 本[ほん]です。この ノートは わたしのです。あの かばんは みかさんのです。',
@@ -1124,7 +1124,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           },
           translation: {
             en: 'This is a Japanese dictionary. That is a camera book. This notebook is mine. That bag over there is Mika’s.',
-            es: 'Este es un diccionario de japonés. Ese es un libro de fotografía. Este cuaderno es mío. Ese bolso de allá es de Mika.',
+            es: 'Esto es un diccionario de japonés. Eso es un libro sobre cámaras. Este cuaderno es mío. Aquel bolso de allá es de Mika.',
           },
         },
         hotspots: [
@@ -1132,7 +1132,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs2-1',
             x: 48,
             y: 76,
-            label: { en: 'Notebook & Pen on Table', es: 'Cuaderno y pluma en la mesa' },
+            label: { en: 'Notebook & Pen on Table', es: 'Cuaderno y lapicera en la mesa' },
             word: {
               ruby: 'ノート',
               kana: 'ノート',
@@ -1146,18 +1146,18 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'This is a Japanese notebook.',
-              es: 'Este es un cuaderno de japonés.',
+              es: 'Esto es un cuaderno de japonés.',
             },
             grammarTip: {
               en: 'Use これ for objects close to the speaker, and link a topic/content with の (日本語の ノート).',
-              es: 'Usa これ para objetos cerca de quien habla y une el tema o contenido con の (日本語の ノート).',
+              es: 'Usa これ para objetos cercanos a quien habla y une el tema o contenido con la partícula の (日本語の ノート).',
             },
           },
           {
             id: 'hs2-2',
             x: 13,
             y: 77,
-            label: { en: 'Canvas Bag by the Shelf', es: 'Bolso junto al librero' },
+            label: { en: 'Canvas Bag by the Shelf', es: 'Bolso junto a la estantería' },
             word: {
               ruby: 'かばん',
               kana: 'かばん',
@@ -1170,7 +1170,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'That bag over there is mine.',
-              es: 'Ese bolso de allá es mío.',
+              es: 'Aquel bolso de allá es mío.',
             },
             grammarTip: {
               en: 'When the noun is clear from context, drop the repeated noun after の: わたしの かばんです → わたしのです ("It is mine").',
@@ -1205,7 +1205,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs2-4',
             x: 21,
             y: 58,
-            label: { en: 'Wooden Bookshelf', es: 'Librero de madera' },
+            label: { en: 'Wooden Bookshelf', es: 'Estantería de madera' },
             word: {
               ruby: '本[ほん]',
               kana: 'ほん',
@@ -1228,7 +1228,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Read the sticky note inside the book on Mika’s shelf. Whose book is it, and what is it about?',
-                es: 'Lee la nota adhesiva dentro del libro en el librero de Mika. ¿De quién es y de qué trata?',
+                es: 'Lee la nota adhesiva dentro del libro en la estantería de Mika. ¿De quién es y de qué trata?',
               },
               promptJp: {
                 ruby: 'この 本[ほん]は わたしのです。日本語[にほんご]の 辞書[じしょ]じゃありません。カメラの 本[ほん]です。— はるか',
@@ -1242,7 +1242,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   id: 'hs2-opt-1',
                   label: {
                     en: 'Haruka’s camera book',
-                    es: 'El libro de cámaras de Haruka',
+                    es: 'El libro sobre cámaras de Haruka',
                   },
                   jp: {
                     ruby: 'はるかさんの カメラの 本[ほん]',
@@ -1252,7 +1252,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Great reading! Signed by Haruka (わたしのです) and clearly labeled カメラの 本です.',
-                    es: '¡Muy bien leído! Está firmado por Haruka (わたしのです) y dice カメラの 本です.',
+                    es: '¡Muy bien leído! Está firmado por Haruka (わたしのです) y aclara que es カメラの 本です.',
                   },
                 },
                 {
@@ -1270,14 +1270,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Watch the negative! 日本語の 辞書じゃありません means it is NOT a Japanese dictionary.',
-                    es: '¡Ojo con la negación! 日本語の 辞書じゃありません dice que NO es un diccionario de japonés.',
+                    es: '¡Ojo con la negación! 日本語の 辞書じゃありません indica que NO es un diccionario de japonés.',
                   },
                 },
                 {
                   id: 'hs2-opt-3',
                   label: {
                     en: 'Mika’s camera book',
-                    es: 'El libro de cámaras de Mika',
+                    es: 'El libro sobre cámaras de Mika',
                   },
                   jp: {
                     ruby: 'みかさんの カメラの 本[ほん]',
@@ -1287,13 +1287,13 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Look at the signature at the end of the note — it says — はるか!',
-                    es: 'Mira la firma al final de la nota: dice — はるか.',
+                    es: 'Fíjate en la firma al final de la nota: dice "— はるか".',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Bookshelf Clue Stamp',
-                es: 'Sello Pista del Librero',
+                es: 'Sello: Pista de la estantería',
               },
             },
           },
@@ -1315,7 +1315,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer while holding it: "This is a Japanese dictionary."',
-              es: 'Responde mientras lo sostienes: "Este es un diccionario de japonés."',
+              es: 'Responde mientras lo sostienes: "Esto es un diccionario de japonés".',
             },
             tiles: [
               {
@@ -1377,14 +1377,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use stand-alone これ directly before は (これは). Link the subject matter with の: 日本語の 辞書 ("Japanese dictionary").',
-              es: 'Usa これ solo, directo antes de は (これは). Une el contenido con の: 日本語の 辞書 ("diccionario de japonés").',
+              es: 'Usa これ solo, directamente antes de は (これは). Une el contenido con la partícula の: 日本語の 辞書 ("diccionario de japonés").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kono',
                 message: {
                   en: 'この cannot go directly before は — it needs a noun right after it! Use これ for standalone "this."',
-                  es: 'この no puede ir directo antes de は: siempre necesita un sustantivo detrás. Usa これ cuando va solo.',
+                  es: 'この no puede ir directamente antes de は: siempre necesita un sustantivo detrás. Usa これ cuando va solo.',
                 },
               },
               {
@@ -1404,7 +1404,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'I see, a Japanese dictionary!',
-                es: '¡Ah, con razón, un diccionario de japonés!',
+                es: '¡Ah, ya veo, un diccionario de japonés!',
               },
             },
           },
@@ -1492,14 +1492,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'kore',
                 message: {
                   en: 'Mika is holding the item, so from your side refer to it as それ ("that" near the listener)!',
-                  es: 'Mika tiene el objeto en la mano, así que desde tu lado señálalo con それ ("eso" cerca de quien escucha).',
+                  es: 'Mika tiene el objeto en la mano, así que desde tu lado señálalo con それ ("eso", cerca de quien escucha).',
                 },
               },
               {
                 triggerTileId: 'nootodesu',
                 message: {
                   en: 'Both options in an "A or B?" choice question need ですか: 本ですか、ノートですか!',
-                  es: 'Las dos opciones de una pregunta con alternativa llevan ですか: 本ですか、ノートですか.',
+                  es: 'Las dos opciones de una pregunta de elección llevan ですか: 本ですか、ノートですか.',
                 },
               },
             ],
@@ -1530,7 +1530,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Ask about the bag across the room: "Whose bag is that over there?"',
-              es: 'Pregunta por el bolso que está al otro lado del cuarto: "¿De quién es aquel bolso?"',
+              es: 'Pregunta por el bolso que está al otro lado de la habitación: "¿De quién es aquel bolso?"',
             },
             tiles: [
               {
@@ -1591,7 +1591,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Before a noun like かばん, use あの (not あれ). Attach の to だれ to ask "whose?": だれのですか (or だれの かばんですか).',
-              es: 'Antes de un sustantivo como かばん usa あの (nunca あれ). Agrega の a だれ para preguntar "¿de quién?": だれのですか.',
+              es: 'Antes de un sustantivo como かばん usa あの (nunca あれ). Agrega la partícula の a だれ para preguntar "¿de quién?": だれのですか (o だれの かばんですか).',
             },
             mistakeHints: [
               {
@@ -1617,7 +1617,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'That bag over there is mine! It is my camera bag.',
-                es: '¡Ese bolso de allá es mío! Es el bolso de mi cámara.',
+                es: '¡Aquel bolso de allá es mío! Es el bolso de mi cámara.',
               },
             },
           },
@@ -1632,11 +1632,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Whose ballpoint pen is that?',
-              es: '¿De quién es esa pluma?',
+              es: '¿De quién es esa lapicera?',
             },
             prompt: {
               en: 'Reply naturally: "This ballpoint pen is mine."',
-              es: 'Responde con naturalidad: "Esta pluma es mía."',
+              es: 'Responde con naturalidad: "Esta lapicera es mía".',
             },
             tiles: [
               {
@@ -1659,7 +1659,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   romaji: 'boorupen',
                 },
                 role: 'noun',
-                gloss: { en: 'ballpoint pen', es: 'pluma / bolígrafo' },
+                gloss: { en: 'ballpoint pen', es: 'lapicera' },
               },
               {
                 id: 'wa',
@@ -1700,21 +1700,21 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Notice how その in the question flips to この in your answer because the pen is right next to YOU! And わたしのです neatly means "it is mine."',
-              es: 'Nota cómo その en la pregunta cambia a この en tu respuesta porque la pluma está junto a TI. Además, わたしのです significa directamente "es mía".',
+              es: 'Fíjate cómo その en la pregunta cambia a この en tu respuesta porque la lapicera está junto a ti. Además, わたしのです significa directamente "es mía".',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kore',
                 message: {
                   en: 'Because ボールペン follows right after, use この ボールペン (not これ ボールペン)!',
-                  es: 'Como ボールペン va enseguida, usa この ボールペン (nunca これ ボールペン).',
+                  es: 'Como ボールペン va justo detrás, usa この ボールペン (nunca これ ボールペン).',
                 },
               },
               {
                 triggerTileId: 'watashi',
                 message: {
                   en: 'Without の, わたしです means "This pen IS me"! Add の → わたしのです ("is mine").',
-                  es: 'Sin の, わたしです diría "¡Esta pluma SOY yo!". Agrega の → わたしのです ("es mía").',
+                  es: 'Sin の, わたしです diría "¡Esta lapicera SOY yo!". Agrega の → わたしのです ("es mía").',
                 },
               },
             ],
@@ -1745,7 +1745,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Correct Mika politely: "No, it is not. It is Haruka’s."',
-              es: 'Corrige a Mika con amabilidad: "No, no es así. Es de Haruka."',
+              es: 'Corrige a Mika con amabilidad: "No, no es así. Es de Haruka".',
             },
             tiles: [
               {
@@ -1822,7 +1822,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'For noun yes/no questions, reply はい、そうです ("Yes, that’s right") or いいえ、そうじゃありません ("No, it is not"), then add the right owner with [Person] の です!',
-              es: 'Ante preguntas de sí/no con sustantivos, responde はい、そうです ("Sí, así es") o いいえ、そうじゃありません ("No, no es así") y agrega el dueño correcto con [Persona] の です.',
+              es: 'Ante preguntas de sí o no con sustantivos, responde はい、そうです ("Sí, así es") o いいえ、そうじゃありません ("No, no es así"), y luego indica el dueño correcto con [Persona] の です.',
             },
             mistakeHints: [
               {
@@ -1836,7 +1836,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'harukasan',
                 message: {
                   en: 'Remember possessive の! Say はるかさんのです ("It is Haruka’s"), not はるかさんです!',
-                  es: '¡No olvides el posesivo の! Di はるかさんのです ("Es de Haruka"), no はるかさんです.',
+                  es: '¡No te olvides de la partícula posesiva の! Di はるかさんのです ("Es de Haruka"), no はるかさんです.',
                 },
               },
             ],
@@ -1875,11 +1875,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'これ・それ・あれ は N です',
         title: {
           en: 'Stand-Alone Demonstratives (これ / それ / あれ)',
-          es: 'Demostrativos Independientes (これ / それ / あれ)',
+          es: 'Demostrativos independientes (これ / それ / あれ)',
         },
         explanation: {
           en: 'これ = near the speaker ("this"), それ = near the listener ("that"), あれ = far from both ("that over there"). They act as full nouns right before は.',
-          es: 'これ = cerca de quien habla ("esto"), それ = cerca de quien escucha ("eso"), あれ = lejos de ambos ("aquello"). Funcionan como sustantivos completos directo antes de は.',
+          es: 'これ = cerca de quien habla ("esto"), それ = cerca de quien escucha ("eso"), あれ = lejos de ambos ("aquello"). Funcionan como sustantivos independientes directamente antes de は.',
         },
         example: {
           ruby: 'これは 日本語[にほんご]の 辞書[じしょ]です。',
@@ -1889,7 +1889,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'This is a Japanese dictionary.',
-          es: 'Este es un diccionario de japonés.',
+          es: 'Esto es un diccionario de japonés.',
         },
       },
       {
@@ -1897,11 +1897,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'この・その・あの + N',
         title: {
           en: 'Noun-Modifying Demonstratives (この / その / あの)',
-          es: 'Demostrativos con Sustantivo (この / その / あの)',
+          es: 'Demostrativos con sustantivo (この / その / あの)',
         },
         explanation: {
           en: 'Follow the exact same distance logic as これ・それ・あれ, but always attach a noun directly afterward: この 本 (this book), その 傘 (that umbrella), あの かばん (that bag over there).',
-          es: 'Siguen la misma lógica de distancia que これ・それ・あれ, pero siempre van pegados a un sustantivo: この 本 (este libro), その 傘 (ese paraguas), あの かばん (aquel bolso).',
+          es: 'Siguen la misma lógica de distancia que これ・それ・あれ, pero siempre acompañan a un sustantivo: この 本 (este libro), その 傘 (ese paraguas), あの かばん (aquel bolso).',
         },
         example: {
           ruby: 'この ボールペンは わたしのです。',
@@ -1910,7 +1910,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'This ballpoint pen is mine.',
-          es: 'Esta pluma es mía.',
+          es: 'Esta lapicera es mía.',
         },
       },
       {
@@ -1918,11 +1918,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N1 の N2 ／ だれの N',
         title: {
           en: 'Topic Content, Possession & "Whose?"',
-          es: 'Contenido, Posesión y "¿De quién?"',
+          es: 'Contenido, posesión y "¿de quién?"',
         },
         explanation: {
           en: 'の connects content to an item (カメラの 本 = book about cameras) AND owner to an item (はるかさんの 傘). You can omit the repeated noun after の (わたしの です = "mine").',
-          es: 'の conecta el tema con un objeto (カメラの 本 = libro sobre cámaras) Y al dueño con su pertenencia (はるかさんの 傘). Si el objeto ya está claro, puedes omitirlo después de の (わたしのです = "es mío").',
+          es: 'La partícula の conecta el tema con un objeto (カメラの 本 = libro sobre cámaras) y al dueño con su pertenencia (はるかさんの 傘). Si el objeto ya se sobreentiende, puedes omitirlo después de の (わたしのです = "es mío").',
         },
         example: {
           ruby: 'あの かばんは だれのですか。— みかさんのです。',
@@ -1940,11 +1940,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'S1 か、S2 か ／ そうです・そうじゃありません',
         title: {
           en: 'Choice Questions & Confirming',
-          es: 'Preguntas con Alternativa y Confirmación',
+          es: 'Preguntas de opción y confirmación',
         },
         explanation: {
           en: 'Ask "A or B?" by chaining two ですか clauses: 本ですか、ノートですか. To answer standard noun yes/no questions concisely, say はい、そうです or いいえ、そうじゃありません.',
-          es: 'Pregunta "¿A o B?" uniendo dos preguntas con ですか: 本ですか、ノートですか. Para confirmar o negar preguntas de sí/no con sustantivos, responde はい、そうです o いいえ、そうじゃありません.',
+          es: 'Pregunta "¿A o B?" uniendo dos preguntas con ですか: 本ですか、ノートですか. Para confirmar o negar preguntas de sí o no con sustantivos, responde はい、そうです o いいえ、そうじゃありません.',
         },
         example: {
           ruby: 'それは 本[ほん]ですか、ノートですか。— ノートです。',
@@ -2016,7 +2016,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       {
         id: 'v2-10',
         jp: { ruby: 'ボールペン', kana: 'ボールペン', romaji: 'boorupen' },
-        meaning: { en: 'ballpoint pen', es: 'pluma / bolígrafo' },
+        meaning: { en: 'ballpoint pen', es: 'lapicera' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -2046,11 +2046,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 2 Episode Complete!',
-      es: '¡Episodio del Cap. 2 Completado!',
+      es: '¡Episodio del capítulo 2 completado!',
     },
     completeBody: {
       en: 'You practiced これ・それ・あれ vs. この・その・あの N, asking ownership with だれのですか, and choice questions (〜か、〜か) at Mika’s apartment!',
-      es: 'Practicaste これ・それ・あれ frente a この・その・あの N, cómo preguntar pertenencia con だれのですか y preguntas con alternativa (〜か、〜か) en el apartamento de Mika.',
+      es: 'Practicaste これ・それ・あれ frente a この・その・あの + sustantivo, cómo preguntar por el dueño con だれのですか y las preguntas de opción (〜か、〜か) en el departamento de Mika.',
     },
   },
 
@@ -2062,11 +2062,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     unit: 'u1',
     title: {
       en: 'Places & Prices',
-      es: 'Lugares y Precios',
+      es: 'Lugares y precios',
     },
     grammarSummary: {
       en: 'Locate floors and rooms with ここ・そこ・あそこ and polite こちら・そちら・あちら, ask where (どこ) and how much (いくら), and state origin with [Country] の N.',
-      es: 'Ubica pisos y lugares con ここ・そこ・あそこ y las formas corteses こちら・そちら・あちら, pregunta dónde (どこ) y cuánto cuesta (いくら), y di el origen con [País] の N.',
+      es: 'Ubica pisos y lugares con ここ・そこ・あそこ y las formas corteses こちら・そちら・あちら, pregunta dónde (どこ) y cuánto cuesta (いくら), e indica el origen con [País] の N.',
     },
     keyPattern: 'ここ・そこ・あそこ ／ こちら ／ どこですか ／ いくらですか',
     sceneTint: 'warm',
@@ -2082,12 +2082,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Shopping at the Department Store',
-          es: 'Acto 1 · De Compras en la Tienda Departamental',
+          es: 'Acto 1 · De compras en la tienda departamental',
         },
-        timeOfDay: { en: 'Wednesday · 2:00 PM', es: 'Miércoles · 2:00 PM' },
+        timeOfDay: { en: 'Wednesday · 2:00 PM', es: 'Miércoles · 2:00 p. m.' },
         location: {
           en: 'Ginza Department Store · 1F',
-          es: 'Tienda Departamental de Ginza · Piso 1',
+          es: 'Tienda departamental de Ginza · Piso 1',
         },
         characterId: 'kenji',
         backgroundUrl: '/art/scene-department-store.jpg',
@@ -2104,12 +2104,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Ginza Department Store Stamp',
-          es: 'Sello Tienda de Ginza',
+          es: 'Sello: Tienda de Ginza',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 3 · Ginza Department Store',
-            es: 'Postal 3 · Tienda Departamental de Ginza',
+            es: 'Postal 3 · Tienda departamental de Ginza',
           },
           jp: {
             ruby: 'ここは 銀座[ぎんざ]の デパートです。1階[いっかい]は かばん売[う]り場[ば]です。靴売[くつう]り場[ば]は 3階[さんがい]です。この ワインは フランスのです。3000円[さんぜんえん]です。',
@@ -2120,7 +2120,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           },
           translation: {
             en: 'This is the Ginza department store. The 1st floor is the bag department. The shoe department is on the 3rd floor. This wine is from France. It is 3,000 yen.',
-            es: 'Esta es la tienda departamental de Ginza. El primer piso es la sección de bolsos. La sección de calzado está en el tercer piso. Este vino es de Francia. Cuesta 3,000 yenes.',
+            es: 'Esta es la tienda departamental de Ginza. En el primer piso está la sección de bolsos. La sección de calzado está en el tercer piso. Este vino es de Francia. Cuesta 3000 yenes.',
           },
         },
         hotspots: [
@@ -2145,7 +2145,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Combine any product noun + 売り場 to name a department store counter: 靴売り場 (shoes), ワイン売り場 (wine)!',
-              es: 'Combina cualquier producto + 売り場 para nombrar una sección de tienda: 靴売り場 (calzado), ワイン売り場 (vinos).',
+              es: 'Combina cualquier producto + 売り場 para nombrar una sección de la tienda: 靴売り場 (calzado), ワイン売り場 (vinos).',
             },
           },
           {
@@ -2166,18 +2166,18 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'How much is this watch? — It is 8,000 yen.',
-              es: '¿Cuánto cuesta este reloj? — Cuesta 8,000 yenes.',
+              es: '¿Cuánto cuesta este reloj? — Cuesta 8000 yenes.',
             },
             grammarTip: {
               en: 'Watch sound changes in hundreds and thousands: 300円 (さんびゃくえん), 600円 (ろっぴゃくえん), 800円 (はっぴゃくえん), 3000円 (さんぜんえん), 8000円 (はっせんえん)!',
-              es: 'Ojo con los cambios de sonido en cientos y miles: 300円 (さんびゃくえん), 600円 (ろっぴゃくえん), 800円 (はっぴゃくえん), 3000円 (さんぜんえん), 8000円 (はっせんえん).',
+              es: 'Ojo con los cambios de pronunciación en cientos y miles: 300円 (さんびゃくえん), 600円 (ろっぴゃくえん), 800円 (はっぴゃくえん), 3000円 (さんぜんえん), 8000円 (はっせんえん).',
             },
           },
           {
             id: 'hs3-3',
             x: 69,
             y: 46,
-            label: { en: 'Grand Escalators', es: 'Escaleras eléctricas' },
+            label: { en: 'Grand Escalators', es: 'Escaleras mecánicas' },
             word: {
               ruby: 'エスカレーター',
               kana: 'エスカレーター',
@@ -2190,7 +2190,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'The escalator is over there (polite).',
-              es: 'Las escaleras eléctricas están por allá (cortés).',
+              es: 'Las escaleras mecánicas están por allá (cortés).',
             },
             grammarTip: {
               en: 'こちら・そちら・あちら・どちら are the polite equivalents of ここ・そこ・あそこ・どこ — store staff use them all day!',
@@ -2219,7 +2219,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'This is Japanese tea. It is 1,500 yen.',
-              es: 'Este es té de Japón. Cuesta 1,500 yenes.',
+              es: 'Esto es té japonés. Cuesta 1500 yenes.',
             },
             grammarTip: {
               en: 'State where a product is made with [Country] の N (日本の お茶, フランスの ワイン, イタリアの 靴).',
@@ -2229,7 +2229,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Check the store price card in Japanese! Which gift costs 3,000 yen (3000円)?',
-                es: '¡Revisa la etiqueta de precios de la tienda! ¿Qué regalo cuesta 3,000 yenes (3000円)?',
+                es: 'Revisa la etiqueta de precios de la tienda. ¿Qué regalo cuesta 3000 yenes (3000円)?',
               },
               promptJp: {
                 ruby: 'イタリアの かばん：9800円[きゅうせんはっぴゃくえん] ／ フランスの ワイン：3000円[さんぜんえん]',
@@ -2264,7 +2264,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Check the price tag — イタリアの かばん is 9800円 (9,800 yen)!',
-                    es: 'Revisa la etiqueta: イタリアの かばん cuesta 9800円 (9,800 yenes).',
+                    es: 'Revisa la etiqueta: イタリアの かばん cuesta 9800円 (9800 yenes).',
                   },
                 },
                 {
@@ -2285,7 +2285,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Ginza Shopper Stamp',
-                es: 'Sello Compras en Ginza',
+                es: 'Sello: Compras en Ginza',
               },
             },
           },
@@ -2307,7 +2307,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Ask politely: "Excuse me, where is the elevator?"',
-              es: 'Pregunta con cortesía: "Disculpe, ¿dónde está el elevador?"',
+              es: 'Pregunta con cortesía: "Disculpe, ¿dónde está el ascensor?"',
             },
             tiles: [
               {
@@ -2328,7 +2328,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   romaji: 'erebeetaa',
                 },
                 role: 'noun',
-                gloss: { en: 'elevator', es: 'elevador / ascensor' },
+                gloss: { en: 'elevator', es: 'ascensor' },
               },
               {
                 id: 'wa',
@@ -2401,7 +2401,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'The elevator is over there. The escalator is over there too!',
-                es: '¡El elevador está allá! Las escaleras eléctricas también están allá.',
+                es: '¡El ascensor está allá! Las escaleras mecánicas también están allá.',
               },
             },
           },
@@ -2420,7 +2420,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Point politely across the hall: "The restroom is over there (polite)."',
-              es: 'Señala con cortesía hacia el fondo: "El baño está por allá (cortés)."',
+              es: 'Señala con cortesía hacia el fondo: "El baño está por allá" (cortés).',
             },
             tiles: [
               {
@@ -2488,7 +2488,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'are',
                 message: {
                   en: 'あれ points to objects (Ch. 2). For a place or direction over there, use あちら!',
-                  es: 'あれ señala objetos (Cap. 2). Para un lugar o dirección allá, usa あちら.',
+                  es: 'あれ señala objetos (capítulo 2). Para un lugar o una dirección allá, usa あちら.',
                 },
               },
               {
@@ -2526,7 +2526,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Kenji: "That is French wine."',
-              es: 'Dile a Kenji: "Ese es vino de Francia."',
+              es: 'Dile a Kenji: "Eso es vino francés".',
             },
             tiles: [
               {
@@ -2539,7 +2539,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 id: 'soko',
                 jp: { ruby: 'そこ', kana: 'そこ', romaji: 'soko' },
                 role: 'expr',
-                gloss: { en: 'there / place (soko)', es: 'allí / lugar (soko)' },
+                gloss: { en: 'there / place (soko)', es: 'ahí / lugar (soko)' },
               },
               {
                 id: 'wa',
@@ -2583,14 +2583,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             extraAcceptedInputs: ['それはフランスのです', 'sore wa furansu no desu'],
             grammarNote: {
               en: 'Use [Country / Maker] の [Product] to answer どこの N ですか: フランスの ワイン ("French wine").',
-              es: 'Usa [País / Marca] の [Producto] para responder どこの N ですか: フランスの ワイン ("vino de Francia").',
+              es: 'Usa [País / Marca] の [Producto] para responder a どこの N ですか: フランスの ワイン ("vino francés").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'soko',
                 message: {
                   en: 'そこ refers to a place ("there"). Since you mean the bottle Kenji is holding, use それ!',
-                  es: 'そこ se refiere a un lugar ("allí"). Como hablas de la botella que sostiene Kenji, usa それ.',
+                  es: 'そこ se refiere a un lugar ("ahí"). Como hablas de la botella que sostiene Kenji, usa それ.',
                 },
               },
               {
@@ -2609,7 +2609,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'Ooh, French wine!',
-                es: '¡Oh, vino de Francia!',
+                es: '¡Ah, vino francés!',
               },
             },
           },
@@ -2711,7 +2711,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'It is 9,800 yen.',
-                es: 'Cuesta 9,800 yenes.',
+                es: 'Cuesta 9800 yenes.',
               },
             },
           },
@@ -2731,7 +2731,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Reply clearly: "The shoe department is on the 3rd floor."',
-              es: 'Responde con claridad: "La sección de calzado está en el tercer piso."',
+              es: 'Responde con claridad: "La sección de calzado está en el tercer piso".',
             },
             tiles: [
               {
@@ -2800,7 +2800,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Floors use the counter 〜階: 1階 (いっかい), 2階 (にかい), and watch the voiced reading for 3階 (さんがい) and 何階 (なんがい)!',
-              es: 'Los pisos usan el contador 〜階: 1階 (いっかい), 2階 (にかい), ¡y recuerda el sonido sonoro en 3階 (さんがい) y 何階 (なんがい)!',
+              es: 'Para los pisos se usa el contador 〜階: 1階 (いっかい), 2階 (にかい), ¡y recuerda el cambio a "g" en 3階 (さんがい) y 何階 (なんがい)!',
             },
             mistakeHints: [
               {
@@ -2853,7 +2853,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'ここ・そこ・あそこ ／ こちら・そちら・あちら',
         title: {
           en: 'Place Demonstratives (Standard & Polite)',
-          es: 'Demostrativos de Lugar (Estándar y Cortés)',
+          es: 'Demostrativos de lugar (estándar y cortés)',
         },
         explanation: {
           en: 'ここ (here), そこ (there), and あそこ (over there) refer to places. Their polite counterparts こちら・そちら・あちら also point politely toward directions or people.',
@@ -2866,7 +2866,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'The restroom is over that way. The escalator is over there.',
-          es: 'El baño está por allá. Las escaleras eléctricas están allá.',
+          es: 'El baño está por allá. Las escaleras mecánicas están allá.',
         },
       },
       {
@@ -2874,7 +2874,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N は どこ・どちら ですか',
         title: {
           en: 'Asking Locations & Organizations',
-          es: 'Preguntar Ubicación y Procedencia',
+          es: 'Preguntar ubicación y procedencia',
         },
         explanation: {
           en: 'Ask where a place is with N は どこですか. Use polite どちらですか to ask someone’s home country (お国は どちらですか) or company/school (会社は どちらですか).',
@@ -2887,7 +2887,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Excuse me, where is the elevator?',
-          es: 'Disculpe, ¿dónde está el elevador?',
+          es: 'Disculpe, ¿dónde está el ascensor?',
         },
       },
       {
@@ -2895,11 +2895,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'どこの N ／ [国・会社] の N',
         title: {
           en: 'Asking Origin & Brand',
-          es: 'Preguntar Origen y Marca',
+          es: 'Preguntar origen y marca',
         },
         explanation: {
           en: 'Place a country or brand before の to say where an item is made (イタリアの 靴 = Italian shoes). Ask with どこの N ですか ("where is it from / what brand?").',
-          es: 'Coloca un país o marca antes de の para indicar el origen de un producto (イタリアの 靴 = zapatos de Italia). Pregunta con どこの N ですか.',
+          es: 'Coloca un país o marca antes de la partícula の para indicar el origen de un producto (イタリアの 靴 = zapatos italianos). Pregunta con どこの N ですか.',
         },
         example: {
           ruby: 'これは どこの ワインですか。— フランスの ワインです。',
@@ -2917,7 +2917,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N は いくらですか ／ 〜円・〜階',
         title: {
           en: 'Asking Prices & Store Floors',
-          es: 'Preguntar Precios y Pisos',
+          es: 'Preguntar precios y pisos',
         },
         explanation: {
           en: 'Use いくらですか to ask prices (reply with 〜円です) and 何階ですか (なんがいですか) to ask which floor (1階 いっかい, 2階 にかい, 3階 さんがい, 地下1階 ちかいっかい).',
@@ -2931,7 +2931,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'How much is this bag? — It is 9,800 yen.',
-          es: '¿Cuánto cuesta este bolso? — Cuesta 9,800 yenes.',
+          es: '¿Cuánto cuesta este bolso? — Cuesta 9800 yenes.',
         },
       },
     ],
@@ -2994,7 +2994,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           kana: 'エレベーター',
           romaji: 'erebeetaa',
         },
-        meaning: { en: 'elevator', es: 'elevador / ascensor' },
+        meaning: { en: 'elevator', es: 'ascensor' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -3004,13 +3004,13 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           kana: 'エスカレーター',
           romaji: 'esukareetaa',
         },
-        meaning: { en: 'escalator', es: 'escalera eléctrica' },
+        meaning: { en: 'escalator', es: 'escalera mecánica' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
         id: 'v3-11',
         jp: { ruby: 'トイレ', kana: 'トイレ', romaji: 'toire' },
-        meaning: { en: 'restroom / toilet', es: 'baño / sanitario' },
+        meaning: { en: 'restroom / toilet', es: 'baño' },
         tag: { en: 'Place', es: 'Lugar' },
       },
       {
@@ -3039,11 +3039,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 3 Episode Complete!',
-      es: '¡Episodio del Cap. 3 Completado!',
+      es: '¡Episodio del capítulo 3 completado!',
     },
     completeBody: {
       en: 'You navigated the Ginza department store using ここ・そこ・あそこ, polite こちら・あちら, asking prices (いくらですか), floors (〜階), and origins ([Country] の N)!',
-      es: 'Recorriste la tienda departamental de Ginza usando ここ・そこ・あそこ, las formas corteses こちら・あちら, precios (いくらですか), pisos (〜階) y países de origen ([País] の N).',
+      es: 'Recorriste la tienda departamental de Ginza usando ここ・そこ・あそこ, las formas corteses こちら y あちら, cómo preguntar precios (いくらですか), pisos (〜階) y países de origen ([País] の N).',
     },
   },
 
@@ -3055,11 +3055,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     unit: 'u1',
     title: {
       en: 'Time & Daily Verbs',
-      es: 'Horas y Verbos Diarios',
+      es: 'La hora y verbos cotidianos',
     },
     grammarSummary: {
       en: 'Tell clock time with 今 〜時 〜分です, give schedules with 〜から 〜まで, and conjugate your first verbs in polite present, negative, and past (ます / ません / ました / ませんでした).',
-      es: 'Di la hora con 今 〜時 〜分です, indica horarios con 〜から 〜まで y conjuga tus primeros verbos en forma cortés presente, negativa y pasada (ます / ません / ました / ませんでした).',
+      es: 'Di la hora con 今 〜時 〜分です, indica horarios con 〜から 〜まで y conjuga tus primeros verbos en la forma -masu: presente, negativa y pasada (ます / ません / ました / ませんでした).',
     },
     keyPattern: '今 〜時 〜分 ／ 〜から 〜まで ／ [時刻] に V-ます・ました',
     sceneTint: 'sakura',
@@ -3075,12 +3075,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Daily Schedule in the Classroom',
-          es: 'Acto 1 · Horario Diario en el Salón',
+          es: 'Acto 1 · Horario diario en el aula',
         },
-        timeOfDay: { en: 'Thursday · 9:15 AM', es: 'Jueves · 9:15 AM' },
+        timeOfDay: { en: 'Thursday · 9:15 AM', es: 'Jueves · 9:15 a. m.' },
         location: {
           en: 'Sakura Japanese School · Classroom',
-          es: 'Escuela de Japonés Sakura · Salón',
+          es: 'Escuela de Japonés Sakura · Aula',
         },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-classroom.jpg',
@@ -3093,16 +3093,16 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Good morning! Today is Thursday, right? School is from 9:00 to 12:00.',
-          es: '¡Buenos días! Hoy es jueves, ¿verdad? La escuela es de 9:00 a 12:00.',
+          es: '¡Buenos días! Hoy es jueves, ¿verdad? Las clases son de 9:00 a 12:00.',
         },
         stampTitle: {
           en: 'Daily Rhythm Stamp',
-          es: 'Sello Rutina Diaria',
+          es: 'Sello: Rutina diaria',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 4 · My Tokyo Routine',
-            es: 'Postal 4 · Mi Rutina en Tokio',
+            es: 'Postal 4 · Mi rutina en Tokio',
           },
           jp: {
             ruby: 'きょうは 木曜日[もくようび]です。毎朝[まいあさ] 7時[しちじ]に 起[お]きます。学校[がっこう]は 9時[くじ]から 12時[じゅうにじ]までです。きのうの 晩[ばん] 8時[はちじ]から 10時[じゅうじ]まで 勉強[べんきょう]しました。',
@@ -3113,7 +3113,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           },
           translation: {
             en: 'Today is Thursday. Every morning I wake up at 7:00. School is from 9:00 to 12:00. Last night I studied from 8:00 to 10:00.',
-            es: 'Hoy es jueves. Todas las mañanas me levanto a las 7:00. La escuela es de 9:00 a 12:00. Anoche estudié de 8:00 a 10:00.',
+            es: 'Hoy es jueves. Todas las mañanas me levanto a las 7:00. El horario de clases es de 9:00 a 12:00. Anoche estudié de 8:00 a 10:00.',
           },
         },
         hotspots: [
@@ -3121,7 +3121,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs4-1',
             x: 61,
             y: 23,
-            label: { en: 'Classroom Wall Clock', es: 'Reloj de pared del salón' },
+            label: { en: 'Classroom Wall Clock', es: 'Reloj de pared del aula' },
             word: {
               ruby: '7時[しちじ]半[はん]',
               kana: 'しちじはん',
@@ -3149,7 +3149,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             y: 40,
             label: {
               en: 'Class Schedule Board',
-              es: 'Tablero de horarios',
+              es: 'Cartelera de horarios',
             },
             word: {
               ruby: '9時[くじ]から 12時[じゅうにじ]まで',
@@ -3175,7 +3175,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Read the school schedule pinned to the board. Which days are holidays (休み)?',
-                es: 'Lee el horario escolar del tablero. ¿Qué días hay descanso (休み)?',
+                es: 'Lee el horario escolar en la cartelera. ¿Qué días no hay clases (休み)?',
               },
               promptJp: {
                 ruby: '学校[がっこう]：月曜日[げつようび]から 金曜日[きんようび]まで ／ 休[やす]み：土曜日[どようび]と 日曜日[にちようび]',
@@ -3199,7 +3199,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Right on! 休み (days off) is 土曜日と 日曜日 — particle と connects nouns as "and."',
-                    es: '¡Correcto! 休み (descanso) es 土曜日と 日曜日: la partícula と une sustantivos como "y".',
+                    es: '¡Correcto! 休み (día libre / descanso) es 土曜日と 日曜日: la partícula と une sustantivos como "y".',
                   },
                 },
                 {
@@ -3239,7 +3239,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Timetable Pro Stamp',
-                es: 'Sello Horario Maestro',
+                es: 'Sello: Experto en horarios',
               },
             },
           },
@@ -3247,7 +3247,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             id: 'hs4-3',
             x: 83,
             y: 46,
-            label: { en: 'Study Bookshelf', es: 'Estante de estudio' },
+            label: { en: 'Study Bookshelf', es: 'Estantería de estudio' },
             word: {
               ruby: '勉強[べんきょう]します',
               kana: 'べんきょうします',
@@ -3265,7 +3265,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarTip: {
               en: 'All polite verbs follow the same 4 endings: ます (present/future), ません (negative), ました (past), ませんでした (past negative)!',
-              es: 'Todos los verbos corteses siguen las mismas 4 terminaciones: ます (presente/futuro), ません (negativo), ました (pasado) y ませんでした (pasado negativo).',
+              es: 'Todos los verbos en la forma -masu siguen las mismas 4 terminaciones: ます (presente/futuro), ません (negativo), ました (pasado) y ませんでした (pasado negativo).',
             },
           },
           {
@@ -3290,7 +3290,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Specific clock times take に (6時に), whereas relative time words like きょう, あした, きのう, and 毎日 NEVER take に!',
-              es: 'Las horas exactas llevan に (6時に), pero las palabras relativas como きょう, あした, きのう y 毎日 NUNCA llevan に.',
+              es: 'Las horas exactas llevan la partícula に (6時に), pero las expresiones de tiempo relativas como きょう, あした, きのう y 毎日 NUNCA llevan に.',
             },
           },
         ],
@@ -3311,7 +3311,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer after checking the clock: "It is 9:15 right now."',
-              es: 'Responde al ver el reloj: "Ahora son las 9:15."',
+              es: 'Responde al mirar el reloj: "Ahora son las 9:15".',
             },
             tiles: [
               {
@@ -3429,7 +3429,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "The bank is from 9:00 to 3:00."',
-              es: 'Dile a Haruka: "El banco es de 9:00 a 3:00."',
+              es: 'Dile a Haruka: "El banco atiende de 9:00 a 3:00".',
             },
             tiles: [
               {
@@ -3513,7 +3513,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 triggerTileId: 'ni',
                 message: {
                   en: 'For a time span ("from ... to ..."), use から and まで instead of に!',
-                  es: 'Para un rango de tiempo ("de ... a ..."), usa から y まで en lugar de に.',
+                  es: 'Para un rango de tiempo ("de... a..."), usa から y まで en lugar de に.',
                 },
               },
               {
@@ -3561,7 +3561,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer Haruka: "Every morning I wake up at 7:00."',
-              es: 'Respóndele a Haruka: "Todas las mañanas me levanto a las 7:00."',
+              es: 'Respóndele a Haruka: "Todas las mañanas me levanto a las 7:00".',
             },
             tiles: [
               {
@@ -3597,7 +3597,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 id: 'okimasu',
                 jp: { ruby: '起[お]きます', kana: 'おきます', romaji: 'okimasu' },
                 role: 'verb',
-                gloss: { en: 'wake up (okimasu)', es: 'levantarse (okimasu)' },
+                gloss: { en: 'wake up (okimasu)', es: 'me levanto (okimasu)' },
               },
               {
                 id: 'okimashita',
@@ -3627,7 +3627,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Mark a specific clock time before a verb with に (7時に 起きます), and remember 毎朝 (every morning) takes NO に! Daily habits use non-past V-ます.',
-              es: 'Marca una hora exacta antes de un verbo con に (7時に 起きます), y recuerda que 毎朝 (todas las mañanas) NO lleva に. Los hábitos diarios usan V-ます.',
+              es: 'Marca una hora exacta antes de un verbo con la partícula に (7時に 起きます), y recuerda que 毎朝 (todas las mañanas) NO lleva に. Los hábitos diarios usan la forma -masu.',
             },
             mistakeHints: [
               {
@@ -3674,7 +3674,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Reply in the past tense: "Yesterday I worked until 6:00."',
-              es: 'Responde en pasado: "Ayer trabajé hasta las 6:00."',
+              es: 'Responde en pasado: "Ayer trabajé hasta las 6:00".',
             },
             tiles: [
               {
@@ -3749,7 +3749,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Change ます → ました for polite past affirmative: 働きます → 働きました. Notice まで can be used by itself without から ("until 6:00").',
-              es: 'Cambia ます → ました para el pasado afirmativo cortés: 働きます → 働きました. Nota que まで puede usarse solo, sin から ("hasta las 6:00").',
+              es: 'Cambia ます → ました para el pasado afirmativo cortés: 働きます → 働きました. Fíjate en que まで puede usarse solo, sin から ("hasta las 6:00").',
             },
             mistakeHints: [
               {
@@ -3776,7 +3776,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'Until 6:00! Great job working hard.',
-                es: '¡Hasta las 6:00! Qué buen trabajo hiciste.',
+                es: '¡Hasta las 6:00! ¡Buen trabajo!',
               },
             },
           },
@@ -3795,7 +3795,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Admit honestly: "No, I did not study last night."',
-              es: 'Admite con sinceridad: "No, anoche no estudié."',
+              es: 'Admite con sinceridad: "No, anoche no estudié".',
             },
             tiles: [
               {
@@ -3875,7 +3875,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Polite past negative adds でした after ません: 勉強しませんでした ("did not study"). And relative time phrases like きのうの 晩 never take particle に!',
-              es: 'El pasado negativo cortés agrega でした después de ません: 勉強しませんでした ("no estudié"). Además, expresiones relativas como きのうの 晩 nunca llevan に.',
+              es: 'El pasado negativo de la forma -masu agrega でした después de ません: 勉強しませんでした ("no estudié"). Además, las expresiones de tiempo relativas como きのうの 晩 nunca llevan la partícula に.',
             },
             mistakeHints: [
               {
@@ -3936,7 +3936,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: '今 〜時 〜分 です',
         title: {
           en: 'Telling Clock Time (Watch 4時・7時・9時!)',
-          es: 'Decir la Hora (¡Ojo con 4時・7時・9時!)',
+          es: 'Decir la hora (¡ojo con 4時・7時・9時!)',
         },
         explanation: {
           en: 'Ask the time with 今 何時ですか (なんじですか) and answer with 今 〜時 〜分です. Memorize the three irregular hours: 4時 (よじ), 7時 (しちじ), and 9時 (くじ), plus 半 (はん) for ":30."',
@@ -3958,7 +3958,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'N1 から N2 まで',
         title: {
           en: 'Starting & Ending Points ("From ... Until ...")',
-          es: 'Inicio y Fin ("Desde ... Hasta ...")',
+          es: 'Inicio y fin ("desde... hasta...")',
         },
         explanation: {
           en: 'Use から after the start time/day and まで after the end time/day. Either particle can also stand alone with a verb (6時まで 働きます = I work until 6:00).',
@@ -3980,11 +3980,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'V-ます ／ V-ません ／ V-ました ／ V-ませんでした',
         title: {
           en: 'Four Polite Verb Tenses',
-          es: 'Los Cuatro Tiempos Verbales Corteses',
+          es: 'Las cuatro formas verbales corteses',
         },
         explanation: {
           en: 'V-ます expresses both habits and future actions; V-ません is non-past negative; V-ました is past affirmative; V-ませんでした is past negative. Every Japanese verb shares these four polite endings!',
-          es: 'V-ます expresa tanto hábitos como acciones futuras; V-ません es negativo presente/futuro; V-ました es pasado afirmativo; V-ませんでした es pasado negativo. ¡Todos los verbos comparten estas cuatro terminaciones!',
+          es: 'La forma -masu (V-ます) expresa tanto hábitos como acciones futuras; V-ません es negativo (presente/futuro); V-ました es pasado afirmativo y V-ませんでした es pasado negativo. ¡Todos los verbos en japonés comparten estas cuatro terminaciones corteses!',
         },
         example: {
           ruby: 'きのう 勉強[べんきょう]しました。きょうは 勉強[べんきょう]しません。',
@@ -4001,11 +4001,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: '[時刻] に V-ます',
         title: {
           en: 'Specific Time Particle に (vs. Relative Time)',
-          es: 'La Partícula に para Horas Exactas (vs. Tiempo Relativo)',
+          es: 'La partícula に para horas exactas (frente al tiempo relativo)',
         },
         explanation: {
           en: 'Put に after specific numerical times (7時に, 10時半に). Do NOT put に after relative time words like きょう (today), あした (tomorrow), きのう (yesterday), 今 (now), or 毎日 (every day).',
-          es: 'Pon に después de horas numéricas exactas (7時に, 10時半に). NO uses に después de palabras relativas como きょう (hoy), あした (mañana), きのう (ayer), 今 (ahora) o 毎日 (todos los días).',
+          es: 'Usa la partícula に después de horas exactas (7時に, 10時半に). NO uses に después de expresiones relativas como きょう (hoy), あした (mañana), きのう (ayer), 今 (ahora) o 毎日 (todos los días).',
         },
         example: {
           ruby: '毎朝[まいあさ] 7時[しちじ]に 起[お]きます。',
@@ -4066,7 +4066,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       {
         id: 'v4-6',
         jp: { ruby: '終[お]わります', kana: 'おわります', romaji: 'owarimasu' },
-        meaning: { en: 'to finish / end', es: 'terminar / acabarse' },
+        meaning: { en: 'to finish / end', es: 'terminar / finalizar' },
         tag: { en: 'Verb I', es: 'Verbo I' },
         verbGroup: 'I',
       },
@@ -4079,7 +4079,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       {
         id: 'v4-8',
         jp: { ruby: '〜時[じ]', kana: '〜じ', romaji: '~ji', tts: 'じ' },
-        meaning: { en: 'o’clock', es: 'hora(s) en punto' },
+        meaning: { en: 'o’clock', es: 'hora(s) (en punto)' },
         tag: { en: 'Counter', es: 'Contador' },
       },
       {
@@ -4097,7 +4097,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       {
         id: 'v4-11',
         jp: { ruby: '朝[あさ]', kana: 'あさ', romaji: 'asa' },
-        meaning: { en: 'morning', es: 'mañana (horario)' },
+        meaning: { en: 'morning', es: 'mañana (parte del día)' },
         tag: { en: 'Time', es: 'Tiempo' },
       },
       {
@@ -4121,11 +4121,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 4 Episode Complete!',
-      es: '¡Episodio del Cap. 4 Completado!',
+      es: '¡Episodio del capítulo 4 completado!',
     },
     completeBody: {
       en: 'You mastered telling time (今 〜時 〜分), schedules (〜から 〜まで), particle に with clock times, and all four polite verb endings (ます / ません / ました / ませんでした)!',
-      es: 'Dominaste cómo decir la hora (今 〜時 〜分), horarios (〜から 〜まで), la partícula に con horas exactas y los cuatro tiempos verbales corteses (ます / ません / ました / ませんでした).',
+      es: 'Dominaste cómo decir la hora (今 〜時 〜分), los horarios (〜から 〜まで), la partícula に con horas exactas y las cuatro terminaciones de la forma -masu (ます / ません / ました / ませんでした).',
     },
   },
 
@@ -4137,11 +4137,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     unit: 'u1',
     title: {
       en: 'Movement & Transport',
-      es: 'Transporte y Desplazamiento',
+      es: 'Movimiento y transporte',
     },
     grammarSummary: {
       en: 'Express going, coming, and returning with 場所 へ 行きます・来ます・帰ります, specify transport with で (and 歩いて), companions with と, ask when (いつ), and say "nowhere" with どこも 行きません.',
-      es: 'Expresa ir, venir y volver con 場所 へ 行きます・来ます・帰ります, indica el transporte con で (y 歩いて), la compañía con と, pregunta cuándo (いつ) y di "a ningún lugar" con どこも 行きません.',
+      es: 'Expresa ir, venir y volver con 場所 へ 行きます・来ます・帰ります, indica el transporte con で (y caminando con 歩いて), la compañía con と, pregunta cuándo (いつ) y di "a ningún lado" con どこも 行きません.',
     },
     keyPattern: '場所 へ 行きます・来ます・帰ります ／ 交通手段 で ／ 人 と ／ いつ',
     sceneTint: 'sakura',
@@ -4157,12 +4157,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Trip Plans at the Station Plaza',
-          es: 'Acto 1 · Planes de Viaje en la Plaza de la Estación',
+          es: 'Acto 1 · Planes de viaje en la plaza de la estación',
         },
-        timeOfDay: { en: 'Friday · 10:30 AM', es: 'Viernes · 10:30 AM' },
+        timeOfDay: { en: 'Friday · 10:30 AM', es: 'Viernes · 10:30 a. m.' },
         location: {
           en: 'Sakura-machi Station Plaza',
-          es: 'Plaza de la Estación Sakura-machi',
+          es: 'Plaza de la estación Sakura-machi',
         },
         characterId: 'mika',
         backgroundUrl: '/art/scene-station.jpg',
@@ -4179,12 +4179,12 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Sakura Station Transit Stamp',
-          es: 'Sello Estación Sakura',
+          es: 'Sello: Estación Sakura',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard 5 · Weekend Trip Plans',
-            es: 'Postal 5 · Planes de Fin de Semana',
+            es: 'Postal 5 · Planes de fin de semana',
           },
           jp: {
             ruby: 'きょう 電車[でんしゃ]で 駅[えき]へ 来[き]ました。あした 友達[ともだち]と 新幹線[しんかんせん]で 京都[きょうと]へ 行[い]きます。日曜日[にちようび]に 東京[とうきょう]へ 帰[かえ]ります。',
@@ -4195,7 +4195,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           },
           translation: {
             en: 'Today I came to the station by train. Tomorrow I will go to Kyoto by Shinkansen with my friend. On Sunday I will return to Tokyo.',
-            es: 'Hoy vine a la estación en tren. Mañana iré a Kioto en Shinkansen con mi amigo. El domingo regreso a Tokio.',
+            es: 'Hoy vine a la estación en tren. Mañana voy a ir a Kioto en Shinkansen con un amigo. El domingo vuelvo a Tokio.',
           },
         },
         hotspots: [
@@ -4220,7 +4220,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Mark the vehicle with で (電車で, バスで) and the destination with へ (pronounced "e"): 東京へ 行きます!',
-              es: 'Marca el transporte con で (電車で, バスで) y el destino con へ (pronunciado "e"): 東京へ 行きます.',
+              es: 'Marca el medio de transporte con la partícula で (電車で, バスで) y el destino con へ (que se pronuncia "e"): 東京へ 行きます.',
             },
           },
           {
@@ -4244,14 +4244,14 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Vehicles take で (自転車で), but going on foot is 歩いて — NEVER add で after 歩いて!',
-              es: 'Los vehículos llevan で (自転車で), pero ir caminando es 歩いて: ¡NUNCA agregues で después de 歩いて!',
+              es: 'Los vehículos llevan la partícula で (自転車で), pero ir caminando se dice 歩いて: ¡NUNCA agregues で después de 歩いて!',
             },
           },
           {
             id: 'hs5-3',
             x: 48,
             y: 61,
-            label: { en: 'Station Ticket Gates', es: 'Torniquetes de la estación' },
+            label: { en: 'Station Ticket Gates', es: 'Puertas de acceso de la estación' },
             word: {
               ruby: '駅[えき]',
               kana: 'えき',
@@ -4302,7 +4302,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               type: 'clue',
               prompt: {
                 en: 'Read Mika’s trip memo pinned to the station map. How is she traveling to Kyoto?',
-                es: 'Lee el apunte de viaje de Mika en el mapa de la estación. ¿En qué va a viajar a Kioto?',
+                es: 'Lee la nota de viaje de Mika pegada en el mapa de la estación. ¿En qué va a viajar a Kioto?',
               },
               promptJp: {
                 ruby: '土曜日[どようび]に 友達[ともだち]と 新幹線[しんかんせん]で 京都[きょうと]へ 行[い]きます。',
@@ -4330,7 +4330,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 },
                 {
                   id: 'hs5-opt-2',
-                  label: { en: 'By bus', es: 'En autobús' },
+                  label: { en: 'By bus', es: 'En bus' },
                   jp: {
                     ruby: 'バスで 行[い]きます',
                     kana: 'バスで いきます',
@@ -4339,7 +4339,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Look right before particle で in Mika’s memo — it says 新幹線で, not バスで!',
-                    es: 'Fíjate en la palabra antes de で en el apunte de Mika: dice 新幹線で, no バスで.',
+                    es: 'Fíjate en la palabra antes de で en la nota de Mika: dice 新幹線で, no バスで.',
                   },
                 },
                 {
@@ -4353,13 +4353,13 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Walking from Tokyo to Kyoto would take weeks! She wrote 友達と 新幹線で (with a friend, by Shinkansen).',
-                    es: '¡Caminar de Tokio a Kioto tomaría semanas! Ella escribió 友達と 新幹線で (con un amigo, en Shinkansen).',
+                    es: '¡Caminar de Tokio a Kioto llevaría semanas! Ella escribió 友達と 新幹線で (con un amigo, en Shinkansen).',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Route Map Explorer Stamp',
-                es: 'Sello Explorador de Rutas',
+                es: 'Sello: Explorador de rutas',
               },
             },
           },
@@ -4381,7 +4381,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Mika: "I am going to Kyoto by Shinkansen."',
-              es: 'Dile a Mika: "Voy a Kioto en Shinkansen."',
+              es: 'Dile a Mika: "Voy a Kioto en Shinkansen".',
             },
             tiles: [
               {
@@ -4422,7 +4422,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 id: 'ikimasu',
                 jp: { ruby: '行[い]きます', kana: 'いきます', romaji: 'ikimasu' },
                 role: 'verb',
-                gloss: { en: 'go (ikimasu)', es: 'ir (ikimasu)' },
+                gloss: { en: 'go (ikimasu)', es: 'voy (ikimasu)' },
               },
             ],
             acceptedTileSequences: [
@@ -4486,7 +4486,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer Mika: "I came to Tokyo with my friend."',
-              es: 'Respóndele a Mika: "Vine a Tokio con un amigo."',
+              es: 'Respóndele a Mika: "Vine a Tokio con un amigo".',
             },
             tiles: [
               {
@@ -4593,11 +4593,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Next month I am going back to Osaka.',
-              es: 'El mes que viene regreso a Osaka.',
+              es: 'El mes que viene vuelvo a Osaka.',
             },
             prompt: {
               en: 'Ask Mika: "When are you going back to Osaka?"',
-              es: 'Pregúntale a Mika: "¿Cuándo regresas a Osaka?"',
+              es: 'Pregúntale a Mika: "¿Cuándo vuelves a Osaka?"',
             },
             tiles: [
               {
@@ -4634,7 +4634,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 role: 'verb',
                 gloss: {
                   en: 'return? (kaerimasu ka)',
-                  es: '¿regresas? (kaerimasu ka)',
+                  es: '¿vuelves? (kaerimasu ka)',
                 },
               },
               {
@@ -4647,7 +4647,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                 role: 'verb',
                 gloss: {
                   en: 'returned? (kaerimashita ka)',
-                  es: '¿regresaste? (kaerimashita ka)',
+                  es: '¿volviste? (kaerimashita ka)',
                 },
               },
             ],
@@ -4692,7 +4692,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'I’m going back on the 10th of next month!',
-                es: '¡Regreso el 10 del mes que viene!',
+                es: '¡Vuelvo el 10 del mes que viene!',
               },
             },
           },
@@ -4707,11 +4707,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Where did you go yesterday?',
-              es: '¿A dónde fuiste ayer?',
+              es: '¿Adónde fuiste ayer?',
             },
             prompt: {
               en: 'Answer: "I did not go anywhere."',
-              es: 'Responde: "No fui a ningún lado."',
+              es: 'Responde: "No fui a ningún lado".',
             },
             tiles: [
               {
@@ -4782,7 +4782,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Question word + も + Negative verb totally negates the question: どこ[へ]も 行きませんでした ("didn’t go anywhere")! Notice へ can be omitted before も.',
-              es: 'Palabra interrogativa + も + verbo negativo expresa negación total: どこ[へ]も 行きませんでした ("no fui a ningún lado"). Nota que へ se puede omitir antes de も.',
+              es: 'La estructura palabra interrogativa + も + verbo negativo expresa negación total: どこ[へ]も 行きませんでした ("no fui a ningún lado"). Fíjate en que へ se puede omitir antes de も.',
             },
             mistakeHints: [
               {
@@ -4831,11 +4831,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'How are you going home today?',
-              es: '¿En qué te vas a casa hoy?',
+              es: '¿En qué vuelves a casa hoy?',
             },
             prompt: {
               en: 'Answer Mika: "I am going home on foot."',
-              es: 'Respóndele a Mika: "Regreso a casa caminando."',
+              es: 'Respóndele a Mika: "Vuelvo a casa caminando".',
             },
             tiles: [
               {
@@ -4870,13 +4870,13 @@ export const CHAPTERS_01_05: ChapterModule[] = [
                   romaji: 'kaerimasu',
                 },
                 role: 'verb',
-                gloss: { en: 'return home (kaerimasu)', es: 'volver (kaerimasu)' },
+                gloss: { en: 'return home (kaerimasu)', es: 'vuelvo (kaerimasu)' },
               },
               {
                 id: 'ikimasu',
                 jp: { ruby: '行[い]きます', kana: 'いきます', romaji: 'ikimasu' },
                 role: 'verb',
-                gloss: { en: 'go (ikimasu)', es: 'ir (ikimasu)' },
+                gloss: { en: 'go (ikimasu)', es: 'voy (ikimasu)' },
               },
             ],
             acceptedTileSequences: [['aruite', 'uchi', 'e', 'kaerimasu']],
@@ -4893,7 +4893,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Classic Ch. 5 rule: vehicles take で (電車で, 自転車で), while 歩いて ("on foot / walking") NEVER takes で! And returning home uses 帰ります.',
-              es: 'Regla clásica del Cap. 5: los vehículos llevan で (電車で, 自転車で), pero 歩いて ("a pie / caminando") NUNCA lleva で. Y volver a casa usa 帰ります.',
+              es: 'Regla clásica del capítulo 5: los vehículos llevan la partícula で (電車で, 自転車で), pero 歩いて ("a pie / caminando") NUNCA lleva で. Además, para volver a casa se usa 帰ります.',
             },
             mistakeHints: [
               {
@@ -4919,7 +4919,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               },
               translation: {
                 en: 'Walking home! I am walking home too.',
-                es: '¡Te vas caminando! Yo también regreso caminando.',
+                es: '¡Vuelves caminando! Yo también vuelvo caminando.',
               },
             },
           },
@@ -4946,7 +4946,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: '[場所] へ 行きます・来ます・帰ります',
         title: {
           en: 'Movement Verbs & Destination Particle へ',
-          es: 'Verbos de Desplazamiento y Partícula へ',
+          es: 'Verbos de movimiento y partícula へ',
         },
         explanation: {
           en: 'Particle へ (written へ, pronounced "e") marks the direction or destination of 行きます (go), 来ます (come), and 帰ります (return home / to one’s hometown).',
@@ -4959,7 +4959,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Tomorrow I will go to Kyoto. On Sunday I will return home.',
-          es: 'Mañana voy a Kioto. El domingo regreso a casa.',
+          es: 'Mañana voy a Kioto. El domingo vuelvo a casa.',
         },
       },
       {
@@ -4967,11 +4967,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: '[交通手段] で V-ます ／ 歩いて V-ます',
         title: {
           en: 'Means of Transport (で vs. 歩いて)',
-          es: 'Medios de Transporte (で frente a 歩いて)',
+          es: 'Medios de transporte (で frente a 歩いて)',
         },
         explanation: {
           en: 'Attach で to any vehicle (電車で, バスで, 自転車で, タクシーで) to say how you travel. Exception: "on foot" is 歩いて with NO で!',
-          es: 'Agrega で a cualquier vehículo (電車で, バスで, 自転車で, タクシーで) para indicar cómo viajas. Excepción: "a pie / caminando" se dice 歩いて, ¡SIN で!',
+          es: 'Agrega la partícula で a cualquier vehículo (電車で, バスで, 自転車で, タクシーで) para indicar cómo te trasladas. Excepción: "a pie / caminando" se dice 歩いて, ¡SIN で!',
         },
         example: {
           ruby: '新幹線[しんかんせん]で 京都[きょうと]へ 行[い]きます。歩[ある]いて うちへ 帰[かえ]ります。',
@@ -4980,7 +4980,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I go to Kyoto by Shinkansen. I walk home on foot.',
-          es: 'Voy a Kioto en Shinkansen. Regreso a casa caminando.',
+          es: 'Voy a Kioto en Shinkansen. Vuelvo a casa caminando.',
         },
       },
       {
@@ -4988,7 +4988,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: '[人] と V-ます ／ ひとりで V-ます',
         title: {
           en: 'Companions (と) vs. Alone (ひとりで)',
-          es: 'Compañía (と) frente a Solo (ひとりで)',
+          es: 'Compañía (と) frente a "solo" (ひとりで)',
         },
         explanation: {
           en: 'Use [Person] と to say who you travel or do an activity with (友達と, 家族と). If you do it alone, use ひとりで (no と!).',
@@ -5001,7 +5001,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I came to Tokyo with my friend.',
-          es: 'Vine a Tokio con mi amigo.',
+          es: 'Vine a Tokio con un amigo.',
         },
       },
       {
@@ -5009,7 +5009,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         formula: 'いつ V-ますか ／ どこ[へ]も 行きません',
         title: {
           en: 'Asking "When?" (いつ) & "Nowhere" (どこも + Negative)',
-          es: 'Preguntar "¿Cuándo?" (いつ) y "A ningún lado" (どこも)',
+          es: 'Preguntar "¿cuándo?" (いつ) y decir "a ningún lado" (どこも)',
         },
         explanation: {
           en: 'いつ ("when") never takes に. To negate a question word completely, attach も and end with a negative verb: どこ[へ]も 行きません / 行きませんでした ("not anywhere").',
@@ -5023,7 +5023,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Where did you go yesterday? — I didn’t go anywhere.',
-          es: '¿A dónde fuiste ayer? — No fui a ningún lado.',
+          es: '¿Adónde fuiste ayer? — No fui a ningún lado.',
         },
       },
     ],
@@ -5122,11 +5122,11 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 5 Episode Complete!',
-      es: '¡Episodio del Cap. 5 Completado!',
+      es: '¡Episodio del capítulo 5 completado!',
     },
     completeBody: {
       en: 'You mastered movement verbs (行きます・来ます・帰ります), destinations (へ), transport (で vs. 歩いて), companions (と), いつ, and どこも 行きません — completing Unit 1!',
-      es: 'Dominaste los verbos de desplazamiento (行きます・来ます・帰ります), destinos (へ), transporte (で frente a 歩いて), compañía (と), いつ y どこも 行きません. ¡Completaste la Unidad 1!',
+      es: 'Dominaste los verbos de movimiento (行きます・来ます・帰ります), los destinos (へ), el transporte (で frente a 歩いて), la compañía (と), いつ y どこも 行きません. ¡Completaste la Unidad 1!',
     },
   },
 ];

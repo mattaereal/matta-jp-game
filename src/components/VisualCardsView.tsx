@@ -86,11 +86,11 @@ interface QuizSessionState {
 const LOCAL_TEXT: Record<string, BilingualText> = {
   hideMeanings: {
     en: 'Hide Meanings',
-    es: 'Ocultar Significados',
+    es: 'Ocultar significados',
   },
   showMeanings: {
     en: 'Show Meanings',
-    es: 'Mostrar Significados',
+    es: 'Mostrar significados',
   },
   meaningHiddenHint: {
     en: 'Tap card to reveal',
@@ -110,11 +110,11 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   audioHint: {
     en: 'Audio Hint',
-    es: 'Pista de Audio',
+    es: 'Pista de audio',
   },
   exampleLabel: {
     en: 'Example Sentence',
-    es: 'Oración de Ejemplo',
+    es: 'Oración de ejemplo',
   },
   readingLabel: {
     en: 'Reading',
@@ -130,15 +130,15 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   quizWrongTitle: {
     en: 'Not quite — check the match!',
-    es: '¡Casi! Mira la asociación correcta:',
+    es: '¡Casi! Esta es la respuesta correcta:',
   },
   paddedBadge: {
     en: 'Mixed choices from Ch. 1–{n}',
-    es: 'Opciones de apoyo Cap. 1–{n}',
+    es: 'Opciones mezcladas (Cap. 1–{n})',
   },
   paddedBadgeAll: {
     en: 'Mixed choices from Full Book',
-    es: 'Opciones de apoyo de todo el libro',
+    es: 'Opciones mezcladas de todo el libro',
   },
   shortcutsQuiz: {
     en: 'Keys: 1–4 choose · R audio · Enter next',
@@ -150,23 +150,23 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   emptyLearnTitle: {
     en: 'No visual cards in this filter yet.',
-    es: 'Aún no hay tarjetas visuales en este filtro.',
+    es: 'Todavía no hay tarjetas en este filtro.',
   },
   emptyLearnBody: {
     en: 'Try switching to "All Cards", opening the Full Book (1–25), or updating your class chapter in the Map.',
-    es: 'Prueba cambiar a "Todas", abrir Todo el Libro (1–25) o actualizar tu capítulo actual en el Mapa.',
+    es: 'Prueba cambiar a "Todas", abrir Libro (1–25) o actualizar tu capítulo actual en el mapa.',
   },
   switchToAllCards: {
     en: 'Show All Cards',
-    es: 'Ver Todas las Categorías',
+    es: 'Ver todas las categorías',
   },
   switchToFullBook: {
     en: 'Full Book (1–25)',
-    es: 'Todo el Libro (1–25)',
+    es: 'Todo el libro (1–25)',
   },
   changeClassChapter: {
     en: 'Open Chapter Map',
-    es: 'Abrir Mapa de Capítulos',
+    es: 'Abrir mapa de capítulos',
   },
   tapArtToListen: {
     en: 'Tap illustration to listen',
@@ -174,11 +174,11 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   visualQuizOption: {
     en: 'Illustration option {n}',
-    es: 'Opción de ilustración {n}',
+    es: 'Ilustración {n}',
   },
   mysteryIllustration: {
     en: 'Watercolor illustration to identify',
-    es: 'Ilustración en acuarela por identificar',
+    es: 'Ilustración en acuarela para identificar',
   },
   listenExample: {
     en: 'Listen to example sentence',
@@ -198,7 +198,7 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   openDetails: {
     en: 'Open Details',
-    es: 'Ver Detalles',
+    es: 'Ver detalles',
   },
 };
 

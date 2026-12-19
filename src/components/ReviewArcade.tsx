@@ -94,19 +94,19 @@ const LOCAL_ARCADE_TEXT: Record<string, BilingualText> = {
   },
   forgeAdvancedPrompt: {
     en: 'Conjugate to the target form:',
-    es: 'Conjuga a la forma pedida:',
+    es: 'Pasa el verbo a esta forma:',
   },
   forgeAdvancedSubtitle: {
     en: 'Practice ない-form (Ch. 17), dictionary form (Ch. 18), た-form (Ch. 19), and たら conditionals (Ch. 25).',
-    es: 'Practica forma ない (Cap. 17), forma diccionario (Cap. 18), forma た (Cap. 19) y condicional たら (Cap. 25).',
+    es: 'Practica la forma ない (Cap. 17), la forma diccionario (Cap. 18), la forma た (Cap. 19) y el condicional たら (Cap. 25).',
   },
   blitzScopeAria: {
     en: 'Particle Rush chapter scope',
-    es: 'Rango de capítulos para Lluvia de Partículas',
+    es: 'Rango de capítulos para Contrarreloj de partículas',
   },
   blitzItemsCount: {
     en: 'sentences in pool',
-    es: 'oraciones en el bloque',
+    es: 'oraciones disponibles',
   },
   changeClassBtn: {
     en: 'Change',

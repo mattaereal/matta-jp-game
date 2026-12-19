@@ -9,11 +9,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     unit: 'u2',
     title: {
       en: 'Transitive Verbs & Invitations',
-      es: 'Verbos Transitivos e Invitaciones',
+      es: 'Verbos transitivos e invitaciones',
     },
     grammarSummary: {
       en: 'Mark direct objects with を, action places with で, and invite friends warmly with V-ませんか and V-ましょう.',
-      es: 'Marca objetos directos con を, lugares de acción con で e invita a tus amigos con V-ませんか y V-ましょう.',
+      es: 'Marca objetos directos con を, el lugar de la acción con で e invita a tus amigos con calidez usando V-ませんか y V-ましょう.',
     },
     keyPattern: 'N を V-ます ／ 場所 で V-ます ／ V-ませんか・ましょう',
     sceneTint: 'warm',
@@ -29,12 +29,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Stroll Down the Shotengai',
-          es: 'Acto 1 · Paseo por la Calle Comercial',
+          es: 'Acto 1 · Paseo por la calle comercial',
         },
-        timeOfDay: { en: 'Saturday · 12:30 PM', es: 'Sábado · 12:30 PM' },
+        timeOfDay: { en: 'Saturday · 12:30 PM', es: 'Sábado · 12:30 p. m.' },
         location: {
           en: 'Sakura-machi Shotengai',
-          es: 'Calle Comercial Sakura-machi',
+          es: 'Calle comercial Sakura-machi',
         },
         characterId: 'kenji',
         backgroundUrl: '/art/scene-shotengai.jpg',
@@ -51,12 +51,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Shotengai Stroll Stamp',
-          es: 'Sello Paseo Comercial',
+          es: 'Sello: Paseo comercial',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Saturday in the Shotengai',
-            es: 'Postal · Sábado en la Calle Comercial',
+            es: 'Postal · Sábado en la calle comercial',
           },
           jp: {
             ruby: '土曜日[どようび]に けんじさんと 商店街[しょうてんがい]へ 行[い]きました。店[みせ]で ラーメンを 食[た]べました。それから、いっしょに コーヒーを 飲[の]みました。',
@@ -115,7 +115,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarTip: {
               en: '撮ります (Group I) means "take (a photo)" and marks 写真 with を: 写真を 撮ります.',
-              es: '撮ります (Grupo I) significa "tomar/sacar (una foto)" y marca 写真 con を: 写真を 撮ります.',
+              es: '撮ります (Grupo I) significa "sacar (una foto)" y marca 写真 con la partícula を: 写真を 撮ります.',
             },
           },
           {
@@ -159,7 +159,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Won’t you drink coffee together?',
-              es: '¿No quieres tomar un café juntos?',
+              es: '¿Quieres que tomemos un café juntos?',
             },
             grammarTip: {
               en: 'Invite someone politely with V-ませんか ("Won’t you...?") and accept warmly with ええ、V-ましょう ("Yes, let’s!").',
@@ -191,7 +191,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Warm and natural! Answering V-ませんか with ええ、V-ましょう accepts an invitation enthusiastically.',
-                    es: '¡Cálido y natural! Responder a V-ませんか con ええ、V-ましょう acepta la invitación con entusiasmo.',
+                    es: '¡Amable y natural! Responder a V-ませんか con ええ、V-ましょう acepta la invitación con entusiasmo.',
                   },
                 },
                 {
@@ -231,7 +231,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Shotengai Coffee Stamp',
-                es: 'Sello Café Comercial',
+                es: 'Sello: Café en la calle comercial',
               },
             },
           },
@@ -249,11 +249,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'What do you usually eat in the morning?',
-              es: '¿Qué desayunas normalmente por la mañana?',
+              es: '¿Qué comes normalmente por la mañana?',
             },
             prompt: {
               en: 'Answer Kenji: "I eat bread and eggs."',
-              es: 'Respóndele a Kenji: "Como pan y huevos."',
+              es: 'Respóndele a Kenji: "Como pan y huevos".',
             },
             tiles: [
               {
@@ -359,7 +359,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I bought apples at the supermarket."',
-              es: 'Dile a Kenji: "Compré manzanas en el supermercado."',
+              es: 'Dile a Kenji: "Compré manzanas en el supermercado".',
             },
             tiles: [
               {
@@ -431,7 +431,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'e',
                 message: {
                   en: 'へ is for going/coming (行きます・来ます). For buying AT the supermarket, use で (スーパーで)!',
-                  es: 'へ se usa con ir/venir (行きます・来ます). Para comprar EN el supermercado, usa で (スーパーで).',
+                  es: 'へ se usa para ir o venir (行きます・来ます). Para comprar EN el supermercado, usa で (スーパーで).',
                 },
               },
             ],
@@ -463,7 +463,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I will meet a friend at the station."',
-              es: 'Dile a Kenji: "Voy a encontrarme con un amigo en la estación."',
+              es: 'Dile a Kenji: "Voy a encontrarme con un amigo en la estación".',
             },
             tiles: [
               {
@@ -521,7 +521,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Key Ch. 6 exception! The verb 会います ("meet") marks the person with particle に (友達に 会います), while the meeting place still takes で (駅で).',
-              es: '¡Excepción clave del Cap. 6! El verbo 会います ("verse/encontrarse con") marca a la persona con に (友達に 会います), mientras el lugar lleva で (駅で).',
+              es: '¡Excepción clave del Cap. 6! El verbo 会います ("encontrarse con") marca a la persona con la partícula に (友達に 会います), mientras que el lugar lleva で (駅で).',
             },
             mistakeHints: [
               {
@@ -535,7 +535,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'e',
                 message: {
                   en: 'Use で for the place where you meet someone: 駅で 友達に 会います!',
-                  es: 'Usa で para el lugar donde se ven: 駅で 友達に 会います.',
+                  es: 'Usa で para el lugar donde se encuentran: 駅で 友達に 会います.',
                 },
               },
               {
@@ -574,7 +574,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Invite Kenji politely: "Won’t you eat ramen together?"',
-              es: 'Invita amablemente a Kenji: "¿No quieres comer ramen juntos?"',
+              es: 'Invita amablemente a Kenji: "¿Quieres que comamos ramen juntos?"',
             },
             tiles: [
               {
@@ -643,14 +643,14 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'V-ませんか ("Won’t you...?") is the warm, polite way to invite someone while respecting their choice. Add いっしょに ("together") to make it extra friendly!',
-              es: 'V-ませんか ("¿No quieres...? / ¿Te gustaría...?") es la forma cortés de invitar a alguien respetando su decisión. Suma いっしょに ("juntos") para darle calidez.',
+              es: 'V-ませんか ("¿Te gustaría...? / ¿Quieres que...?") es la forma cortés de invitar a alguien respetando su decisión. Agrega いっしょに ("juntos") para que suene todavía más cercano.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'tabemashou',
                 message: {
                   en: '食べましょう means "Let’s eat!" (a direct suggestion). For a polite invitation ("Won’t you...?"), use 食べませんか!',
-                  es: '食べましょう significa "¡Comamos!" (propuesta directa). Para invitar con cortesía ("¿No quieres...?"), usa 食べませんか.',
+                  es: '食べましょう significa "¡Comamos!" (una propuesta directa). Para invitar con cortesía ("¿Te gustaría...?"), usa 食べませんか.',
                 },
               },
               {
@@ -691,7 +691,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'After that, won’t you drink coffee at that shop?',
-              es: 'Después, ¿te animas a tomar café en ese local?',
+              es: 'Después, ¿te gustaría tomar un café en ese local?',
             },
             prompt: {
               en: 'Accept warmly: "Yes, let’s drink coffee together!"',
@@ -760,7 +760,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Replace ます with ましょう to suggest doing something together ("Let’s...!") or to cheerfully accept a V-ませんか invitation.',
-              es: 'Cambia ます por ましょう para proponer hacer algo juntos ("¡Hagamos...!") o para aceptar con alegría una invitación con V-ませんか.',
+              es: 'Cambia ます por ましょう para proponer hacer algo juntos ("¡Hagamos...!") o para aceptar con entusiasmo una invitación con V-ませんか.',
             },
             mistakeHints: [
               {
@@ -813,7 +813,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N を V(ます)',
         title: {
           en: 'Direct Object Particle を',
-          es: 'Partícula de Objeto Directo を',
+          es: 'Partícula de objeto directo を',
         },
         explanation: {
           en: 'Place を right after the noun that receives the action of a transitive verb (eating, drinking, reading, buying, taking photos). Written を, pronounced "o".',
@@ -834,11 +834,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: '場所 で V(ます)',
         title: {
           en: 'Action Location Particle で',
-          es: 'Lugar de la Acción con で',
+          es: 'Lugar de la acción con で',
         },
         explanation: {
           en: 'Use で after a place to show where an activity happens (eating, buying, reading, meeting). Note: the person you meet with 会います takes に (駅で 友達に 会います).',
-          es: 'Usa で después de un lugar para señalar dónde ocurre una actividad (comer, comprar, leer, reunirse). Ojo: la persona con 会います lleva に (駅で 友達に 会います).',
+          es: 'Usa で después de un lugar para señalar dónde ocurre una actividad (comer, comprar, leer, encontrarse con alguien). Ojo: la persona con la que te encuentras (会います) lleva la partícula に (駅で 友達に 会います).',
         },
         example: {
           ruby: 'スーパーで りんごを 買[か]いました。',
@@ -855,7 +855,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'V(ます形) + ませんか',
         title: {
           en: 'Polite Invitations ("Won’t you...?")',
-          es: 'Invitaciones Corteses ("¿No quieres...?")',
+          es: 'Invitaciones corteses ("¿Te gustaría...?")',
         },
         explanation: {
           en: 'Turn a verb into negative question form ませんか to invite someone politely without being pushy. Often paired with いっしょに ("together").',
@@ -868,7 +868,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Won’t you watch a movie together?',
-          es: '¿No quieres ver una película juntos?',
+          es: '¿Quieres que veamos una película juntos?',
         },
       },
       {
@@ -876,11 +876,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'V(ます形) + ましょう',
         title: {
           en: 'Suggesting & Accepting ("Let’s...!")',
-          es: 'Proponer y Aceptar ("¡Hagamos...!")',
+          es: 'Proponer y aceptar ("¡Hagamos...!")',
         },
         explanation: {
           en: 'Replace ます with ましょう to positively suggest doing something together ("Let’s take a break!") or to warmly accept a V-ませんか invitation.',
-          es: 'Cambia ます por ましょう para proponer hacer algo juntos ("¡Descansemos un rato!") o para aceptar con buena onda una invitación con V-ませんか.',
+          es: 'Cambia ます por ましょう para proponer hacer algo juntos ("¡Descansemos un rato!") o para aceptar con entusiasmo una invitación con V-ませんか.',
         },
         example: {
           ruby: 'ちょっと 休[やす]みましょう。',
@@ -990,11 +990,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 6 Complete!',
-      es: '¡Capítulo 6 Completado!',
+      es: '¡Capítulo 6 completado!',
     },
     completeBody: {
       en: 'You practiced direct objects with を, action places with で, and friendly invitations with V-ませんか and V-ましょう along the Shotengai.',
-      es: 'Practicaste objetos directos con を, lugares de acción con で e invitaciones amables con V-ませんか y V-ましょう por la calle comercial.',
+      es: 'Practicaste el objeto directo con を, el lugar de la acción con で y las invitaciones corteses con V-ませんか y V-ましょう por la calle comercial.',
     },
   },
 
@@ -1006,11 +1006,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     unit: 'u2',
     title: {
       en: 'Tools, Languages & Giving/Receiving',
-      es: 'Herramientas, Idiomas y Dar/Recibir',
+      es: 'Herramientas, idiomas y dar/recibir',
     },
     grammarSummary: {
       en: 'State tools and languages with で, give with 人に あげます, receive with 人に・から もらいます, and ask "already?" with もう V-ましたか.',
-      es: 'Indica herramientas e idiomas con で, da con 人に あげます, recibe con 人に・から もらいます y pregunta si ya pasó algo con もう V-ましたか.',
+      es: 'Indica herramientas e idiomas con で, expresa dar con 人に あげます y recibir con 人に・から もらいます, y pregunta si ya hiciste algo con もう V-ましたか.',
     },
     keyPattern: '道具・言語 で V ／ 人 に あげます ／ 人 に・から もらいます',
     sceneTint: 'warm',
@@ -1026,9 +1026,9 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Lunch at Haruka’s Home',
-          es: 'Acto 1 · Almuerzo en Casa de Haruka',
+          es: 'Acto 1 · Almuerzo en casa de Haruka',
         },
-        timeOfDay: { en: 'Sunday · 1:00 PM', es: 'Domingo · 1:00 PM' },
+        timeOfDay: { en: 'Sunday · 1:00 PM', es: 'Domingo · 1:00 p. m.' },
         location: {
           en: 'Haruka’s Family Home · Yanaka',
           es: 'Casa de Haruka · Yanaka',
@@ -1047,12 +1047,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Yanaka Home Stamp',
-          es: 'Sello Casa de Yanaka',
+          es: 'Sello: Casa en Yanaka',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Sunday Lunch in Yanaka',
-            es: 'Postal · Almuerzo de Domingo en Yanaka',
+            es: 'Postal · Almuerzo de domingo en Yanaka',
           },
           jp: {
             ruby: '日曜日[にちようび]に はるかさんの うちへ 行[い]きました。はしで 昼[ひる]ごはんを 食[た]べました。はるかさんに 花[はな]を あげました。はるかさんの お母[かあ]さんから お茶[ちゃ]を もらいました。',
@@ -1156,7 +1156,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Chopstick Master Stamp',
-                es: 'Sello Maestro de Palillos',
+                es: 'Sello: Maestro de los palillos',
               },
             },
           },
@@ -1231,7 +1231,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarTip: {
               en: 'With あげます ("give"), mark the recipient with に (母に) and the gift with を (花を).',
-              es: 'Con あげます ("dar/regalar"), marca a quien recibe con に (母に) y el regalo con を (花を).',
+              es: 'Con あげます ("dar" o "regalar"), marca a quien recibe con に (母に) y lo que das con を (花を).',
             },
           },
         ],
@@ -1252,7 +1252,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "I eat rice with chopsticks."',
-              es: 'Dile a Haruka: "Como arroz con palillos."',
+              es: 'Dile a Haruka: "Como arroz con palillos".',
             },
             tiles: [
               {
@@ -1306,7 +1306,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Particle で marks the tool or method used for an action: はしで 食べます ("eat with chopsticks"), パソコンで 書きます ("write on a computer").',
-              es: 'La partícula で marca la herramienta o medio de una acción: はしで 食べます ("comer con palillos"), パソコンで 書きます ("escribir en computadora").',
+              es: 'La partícula で marca la herramienta o el medio de una acción: はしで 食べます ("comer con palillos"), パソコンで 書きます ("escribir en la computadora").',
             },
             mistakeHints: [
               {
@@ -1462,7 +1462,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "I gave Kenji a shirt."',
-              es: 'Dile a Haruka: "Le regalé una camisa a Kenji."',
+              es: 'Dile a Haruka: "Le regalé una camisa a Kenji".',
             },
             tiles: [
               {
@@ -1527,7 +1527,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'With verbs of giving or doing something for someone (あげます, 貸します, 教えます, 送ります), mark the recipient with に and the item with を.',
-              es: 'Con verbos de dar o dirigir algo hacia alguien (あげます, 貸します, 教えます, 送ります), marca al destinatario con に y el objeto con を.',
+              es: 'Con verbos que expresan dar o hacer algo hacia otra persona (あげます, 貸します, 教えます, 送ります), marca al destinatario con に y el objeto con を.',
             },
             mistakeHints: [
               {
@@ -1568,11 +1568,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Whoa, when did you buy that camera?',
-              es: '¡Uy! ¿Cuándo compraste esa cámara?',
+              es: '¡Qué linda cámara! ¿Cuándo la compraste?',
             },
             prompt: {
               en: 'Tell Haruka: "I received this camera from my father."',
-              es: 'Dile a Haruka: "Recibí esta cámara de mi papá."',
+              es: 'Dile a Haruka: "Recibí esta cámara de mi papá".',
             },
             tiles: [
               {
@@ -1650,7 +1650,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'With もらいます ("receive"), 借ります ("borrow"), and 習います ("learn"), mark the giver with either から or に: 父から / 父に もらいました. (For institutions like a company or bank, use から.)',
-              es: 'Con もらいます ("recibir"), 借ります ("pedir prestado") y 習います ("aprender"), marca a quien da con から o に: 父から / 父に もらいました. (Con instituciones como una empresa o banco, usa から).',
+              es: 'Con もらいます ("recibir"), 借ります ("pedir prestado") y 習います ("aprender"), marca a la persona de quien recibes con から o に: 父から / 父に もらいました. (Con instituciones como una empresa o un banco, usa から).',
             },
             mistakeHints: [
               {
@@ -1696,7 +1696,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Ask Haruka: "Have you eaten lunch yet?"',
-              es: 'Pregúntale a Haruka: "¿Ya comiste el almuerzo?"',
+              es: 'Pregúntale a Haruka: "¿Ya almorzaste?"',
             },
             tiles: [
               {
@@ -1769,7 +1769,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'tabemasuka',
                 message: {
                   en: 'もう ("already") asks about a completed action, so always pair it with past tense ましたか (食べましたか)!',
-                  es: 'もう ("ya") pregunta por una acción completada, así que siempre va con pasado ましたか (食べましたか).',
+                  es: 'もう ("ya") pregunta por una acción terminada, así que siempre va con el pasado ましたか (食べましたか).',
                 },
               },
               {
@@ -1812,7 +1812,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         tr: {
           en: 'Thank you for visiting today! Let’s share a meal at home again soon.',
-          es: '¡Gracias por venir hoy! Volvamos a compartir una comida en casa pronto.',
+          es: '¡Gracias por venir hoy! Volvamos a comer juntos en casa pronto.',
         },
       },
     },
@@ -1822,11 +1822,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: '道具・言語 で V(ます)',
         title: {
           en: 'Tools, Means & Languages with で',
-          es: 'Herramientas, Medios e Idiomas con で',
+          es: 'Herramientas, medios e idiomas con で',
         },
         explanation: {
           en: 'Particle で marks the tool, device, or language used to do something: はしで 食べます (eat with chopsticks), 日本語で 書きます (write in Japanese).',
-          es: 'La partícula で indica la herramienta, aparato o idioma usado para hacer algo: はしで 食べます (comer con palillos), 日本語で 書きます (escribir en japonés).',
+          es: 'La partícula で indica la herramienta, el aparato o el idioma que usas para hacer algo: はしで 食べます (comer con palillos), 日本語で 書きます (escribir en japonés).',
         },
         example: {
           ruby: 'パソコンで メールを 送[おく]りました。',
@@ -1843,11 +1843,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: '人 に N を あげます・貸します・教えます',
         title: {
           en: 'Giving to Someone with に',
-          es: 'Dar, Prestar o Enseñar con に',
+          es: 'Dar, prestar o enseñar con に',
         },
         explanation: {
           en: 'With outward actions directed toward a person (あげます give, 貸します lend, 教えます teach, かけます call), mark the recipient with particle に.',
-          es: 'Con acciones dirigidas hacia otra persona (あげます dar, 貸します prestar, 教えます enseñar, かけます llamar), marca al destinatario con に.',
+          es: 'Con acciones dirigidas hacia otra persona (あげます dar, 貸します prestar, 教えます enseñar, かけます llamar), marca al destinatario con la partícula に.',
         },
         example: {
           ruby: '友達[ともだち]に 日本語[にほんご]を 教[おし]えました。',
@@ -1865,11 +1865,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: '人 に・から N を もらいます・借ります・習います',
         title: {
           en: 'Receiving from Someone with に / から',
-          es: 'Recibir, Pedir Prestado o Aprender con に / から',
+          es: 'Recibir, pedir prestado o aprender con に / から',
         },
         explanation: {
           en: 'With inward actions (もらいます receive, 借ります borrow, 習います learn), mark the person with either に or から. When the source is a company, school, or bank, use から.',
-          es: 'Con acciones que recibes (もらいます recibir, 借ります pedir prestado, 習います aprender), marca a la persona con に o から. Si el origen es una empresa, escuela o banco, usa から.',
+          es: 'Con acciones que recibes de alguien (もらいます recibir, 借ります pedir prestado, 習います aprender), marca a la persona con に o から. Si el origen es una empresa, escuela o banco, usa から.',
         },
         example: {
           ruby: 'はるかさんに 辞書[じしょ]を 借[か]りました。',
@@ -1886,11 +1886,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'もう V-ましたか ／ はい、もう V-ました ／ いいえ、まだです',
         title: {
           en: 'Asking "Already?" & Answering "Not Yet"',
-          es: 'Preguntar "¿Ya...?" y Responder "Todavía no"',
+          es: 'Preguntar "¿Ya...?" y responder "Todavía no"',
         },
         explanation: {
           en: 'もう + V-ましたか asks whether something has already been completed. For a negative answer, always say いいえ、まだです ("No, not yet") rather than V-ませんでした.',
-          es: 'もう + V-ましたか pregunta si algo ya se realizó. Para responder que no, di siempre いいえ、まだです ("No, todavía no") en lugar de V-ませんでした.',
+          es: 'もう + V-ましたか pregunta si una acción ya se realizó. Para responder que no, di siempre いいえ、まだです ("No, todavía no") en lugar de V-ませんでした.',
         },
         example: {
           ruby: 'もう 切符[きっぷ]を 買[か]いましたか。— いいえ、まだです。',
@@ -2000,11 +2000,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 7 Complete!',
-      es: '¡Capítulo 7 Completado!',
+      es: '¡Capítulo 7 completado!',
     },
     completeBody: {
       en: 'You mastered tools and languages with で, giving and receiving with あげます・もらいます, and もう V-ましたか at Haruka’s home.',
-      es: 'Dominaste herramientas e idiomas con で, dar y recibir con あげます・もらいます, y もう V-ましたか en casa de Haruka.',
+      es: 'Dominaste las herramientas y los idiomas con で, dar y recibir con あげます y もらいます, y la forma もう V-ましたか en casa de Haruka.',
     },
   },
 
@@ -2016,11 +2016,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     unit: 'u2',
     title: {
       en: 'い-Adjectives & な-Adjectives',
-      es: 'Adjetivos い y Adjetivos な',
+      es: 'Adjetivos -い y adjetivos -な',
     },
     grammarSummary: {
       en: 'Describe people and places with い- and な-adjectives, ask impressions with どうですか and どんな N, and connect contrasts with 〜が、〜.',
-      es: 'Describe personas y lugares con adjetivos い y な, pregunta impresiones con どうですか y どんな N, y conecta contrastes con 〜が、〜.',
+      es: 'Describe personas y lugares con adjetivos -い y -な, pide opiniones con どうですか y どんな N, y expresa contrastes con 〜が、〜.',
     },
     keyPattern: 'い／くないです ・ な／じゃありません ・ どうですか ・ 〜が、〜',
     sceneTint: 'golden',
@@ -2036,9 +2036,9 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Autumn Afternoon in Kyoto',
-          es: 'Acto 1 · Tarde de Otoño en Kioto',
+          es: 'Acto 1 · Tarde de otoño en Kioto',
         },
-        timeOfDay: { en: 'Saturday · 3:30 PM', es: 'Sábado · 3:30 PM' },
+        timeOfDay: { en: 'Saturday · 3:30 PM', es: 'Sábado · 3:30 p. m.' },
         location: {
           en: 'Higashiyama Temple · Kyoto',
           es: 'Templo de Higashiyama · Kioto',
@@ -2053,16 +2053,16 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Whoa, this is a famous temple in Kyoto! It is so quiet. How do you find Kyoto?',
-          es: '¡Guau, este es un templo famoso de Kioto! Es súper tranquilo. ¿Qué tal te parece Kioto?',
+          es: '¡Mira, este es un templo famoso de Kioto! Es muy tranquilo. ¿Qué te parece Kioto?',
         },
         stampTitle: {
           en: 'Kyoto Pagoda Stamp',
-          es: 'Sello Pagoda de Kioto',
+          es: 'Sello: Pagoda de Kioto',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Golden Temple in Kyoto',
-            es: 'Postal · Templo Dorado en Kioto',
+            es: 'Postal · Templo dorado en Kioto',
           },
           jp: {
             ruby: 'みかさんと 京都[きょうと]へ 行[い]きました。京都[きょうと]の お寺[てら]は 古[ふる]いですが、とても きれいです。庭[にわ]は 静[しず]かです。そして、京都[きょうと]の 食[た]べ物[もの]は おいしいです。',
@@ -2072,7 +2072,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           },
           translation: {
             en: 'I went to Kyoto with Mika. Kyoto’s temples are old, yet very beautiful. The garden is quiet. And Kyoto’s food is delicious.',
-            es: 'Fui a Kioto con Mika. Los templos de Kioto son antiguos, pero muy bonitos. El jardín es tranquilo. Además, la comida de Kioto es deliciosa.',
+            es: 'Fui a Kioto con Mika. Los templos de Kioto son antiguos, pero muy lindos. El jardín es tranquilo. Además, la comida de Kioto es deliciosa.',
           },
         },
         hotspots: [
@@ -2093,18 +2093,18 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Kyoto’s temples are old, but very beautiful.',
-              es: 'Los templos de Kioto son antiguos, pero muy bonitos.',
+              es: 'Los templos de Kioto son antiguos, pero muy lindos.',
             },
             grammarTip: {
               en: '有名 (famous) ends in an "-i" sound, yet it is a な-adjective! Always link it to a noun with な: 有名な お寺.',
-              es: '有名 (famoso) termina en sonido "i", pero es un adjetivo な. Únelo siempre al sustantivo con な: 有名な お寺.',
+              es: '有名 (famoso) termina en sonido "i", pero es un adjetivo -な. Únelo siempre al sustantivo con な: 有名な お寺.',
             },
           },
           {
             id: 'hs8-2',
             x: 24,
             y: 78,
-            label: { en: 'Koi Pond & Garden', es: 'Estanque de carpas y jardín' },
+            label: { en: 'Koi Pond & Garden', es: 'Estanque de carpas koi y jardín' },
             word: {
               ruby: '静[しず]かな 庭[にわ]',
               kana: 'しずかな にわ',
@@ -2141,17 +2141,17 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'That red tree is very pretty.',
-              es: 'Ese árbol rojo es muy bonito.',
+              es: 'Ese árbol rojo es muy lindo.',
             },
             grammarTip: {
               en: 'Watch the classic Ch. 8 trap! きれい looks like an い-adjective, but it is a な-adjective: きれいな 木, きれいじゃありません.',
-              es: '¡Ojo con la trampa clásica del Cap. 8! きれい parece adjetivo い, pero es adjetivo な: きれいな 木, きれいじゃありません.',
+              es: '¡Ojo con la trampa clásica del Cap. 8! きれい parece un adjetivo -い, pero es un adjetivo -な: きれいな 木, きれいじゃありません.',
             },
             puzzle: {
               type: 'camera',
               prompt: {
                 en: 'Mika frames the autumn temple in her camera! Pick the grammatically correct caption for "It is a pretty temple":',
-                es: '¡Mika encuadra el templo de otoño con su cámara! Elige el pie de foto correcto para "Es un templo bonito":',
+                es: '¡Mika encuadra el templo de otoño con su cámara! Elige el pie de foto correcto para "Es un templo lindo":',
               },
               promptJp: {
                 ruby: 'どんな お寺[てら]ですか。',
@@ -2173,7 +2173,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   isCorrect: true,
                   feedback: {
                     en: 'Click! Perfect shot! Even though きれい ends in い, it is a な-adjective and takes な before a noun.',
-                    es: '¡Clic, foto perfecta! Aunque きれい termina en い, es un adjetivo な y lleva な antes del sustantivo.',
+                    es: '¡Clic, foto perfecta! Aunque きれい termina en い, es un adjetivo -な y lleva な antes del sustantivo.',
                   },
                 },
                 {
@@ -2190,7 +2190,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Tricky trap! きれい is a な-adjective, so it needs な right before お寺: きれいな お寺です.',
-                    es: '¡Trampa clásica! きれい es un adjetivo な, así que necesita な antes de お寺: きれいな お寺です.',
+                    es: '¡Trampa clásica! きれい es un adjetivo -な, así que necesita な antes de お寺: きれいな お寺です.',
                   },
                 },
                 {
@@ -2207,13 +2207,13 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Remember: きれい is a な-adjective (negative: きれいじゃありません), never conjugated like an い-adjective!',
-                    es: 'Recuerda: きれい es adjetivo な (negativo: きれいじゃありません); nunca se conjuga como adjetivo い.',
+                    es: 'Recuerda: きれい es un adjetivo -な (negativo: きれいじゃありません); nunca se conjuga como adjetivo -い.',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Autumn Lens Stamp',
-                es: 'Sello Lente de Otoño',
+                es: 'Sello: Lente de otoño',
               },
             },
           },
@@ -2258,7 +2258,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Mika: "Kyoto is a quiet town."',
-              es: 'Dile a Mika: "Kioto es una ciudad tranquila."',
+              es: 'Dile a Mika: "Kioto es una ciudad tranquila".',
             },
             tiles: [
               {
@@ -2320,21 +2320,21 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'When a な-adjective comes directly before a noun, keep な to connect them: 静かな 町 ("a quiet town").',
-              es: 'Cuando un adjetivo な va directamente antes de un sustantivo, conserva な para unirlos: 静かな 町 ("una ciudad tranquila").',
+              es: 'Cuando un adjetivo -な va directamente antes de un sustantivo, conserva な para unirlos: 静かな 町 ("una ciudad tranquila").',
             },
             mistakeHints: [
               {
                 triggerTileId: 'shizuka',
                 message: {
                   en: 'Don’t forget な when placing a な-adjective before a noun: 静かな 町です!',
-                  es: 'No olvides な cuando el adjetivo な va antes de un sustantivo: 静かな 町です.',
+                  es: 'No olvides な cuando el adjetivo -な va antes de un sustantivo: 静かな 町です.',
                 },
               },
               {
                 triggerTileId: 'shizukano',
                 message: {
                   en: 'の connects two nouns — な-adjectives link to nouns with な (静かな 町), never の!',
-                  es: 'の conecta dos sustantivos; los adjetivos な se unen al sustantivo con な (静かな 町), nunca con の.',
+                  es: 'の conecta dos sustantivos; los adjetivos -な se unen al sustantivo con な (静かな 町), nunca con の.',
                 },
               },
             ],
@@ -2366,7 +2366,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer Mika: "No, it is not very hot."',
-              es: 'Respóndele a Mika: "No, no hace mucho calor."',
+              es: 'Respóndele a Mika: "No, no hace mucho calor".',
             },
             tiles: [
               {
@@ -2437,21 +2437,21 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'To negate an い-adjective, replace the final い with くないです (暑い → 暑くないです). Pair あまり ("not very") only with negative endings! (Exception: いいです → よくないです.)',
-              es: 'Para negar un adjetivo い, cambia la い final por くないです (暑い → 暑くないです). Combina あまり ("no mucho") solo con formas negativas. (Excepción: いいです → よくないです).',
+              es: 'Para negar un adjetivo -い, cambia la い final por くないです (暑い → 暑くないです). Combina あまり ("no mucho") solo con formas negativas. (Excepción: いいです → よくないです).',
             },
             mistakeHints: [
               {
                 triggerTileId: 'atsuijaarimasen',
                 message: {
                   en: '暑い is an い-adjective! Never attach じゃありません — drop い and add くないです: 暑くないです.',
-                  es: '暑い es un adjetivo い. Nunca uses じゃありません: quita la い y agrega くないです (暑くないです).',
+                  es: '暑い es un adjetivo -い. Nunca uses じゃありません: quita la い y agrega くないです (暑くないです).',
                 },
               },
               {
                 triggerTileId: 'totemo',
                 message: {
                   en: 'とても pairs with affirmative sentences. For "not very" with a negative, use あまり!',
-                  es: 'とても va con frases afirmativas. Para decir "no muy / no mucho" en negativo, usa あまり.',
+                  es: 'とても va con oraciones afirmativas. Para decir "no muy" o "no mucho" en negativo, usa あまり.',
                 },
               },
             ],
@@ -2463,7 +2463,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Right, it feels really nice!',
-                es: '¡Cierto, se siente súper agradable!',
+                es: '¡Es verdad, está muy agradable!',
               },
             },
           },
@@ -2482,7 +2482,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Answer Mika: "No, it is not lively."',
-              es: 'Respóndele a Mika: "No, no es bullicioso."',
+              es: 'Respóndele a Mika: "No, no es bullicioso".',
             },
             tiles: [
               {
@@ -2542,14 +2542,14 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'な-adjectives conjugate just like nouns! Drop な and add じゃありません (or ではありません): にぎやかじゃありません.',
-              es: 'Los adjetivos な se conjugan igual que los sustantivos: quita な y agrega じゃありません (o ではありません): にぎやかじゃありません.',
+              es: 'Los adjetivos -な se conjugan igual que los sustantivos: quita な y agrega じゃありません (o ではありません): にぎやかじゃありません.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kunaidesu',
                 message: {
                   en: 'くないです is only for い-adjectives! にぎやか is a な-adjective, so negate it with じゃありません.',
-                  es: 'くないです es solo para adjetivos い. にぎやか es un adjetivo な, así que se niega con じゃありません.',
+                  es: 'くないです es solo para adjetivos -い. にぎやか es un adjetivo -な, así que se niega con じゃありません.',
                 },
               },
               {
@@ -2568,7 +2568,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Yes, it’s so peaceful! Let’s take photos!',
-                es: '¡Sí, es súper tranquilo! ¡Saquemos fotos!',
+                es: '¡Sí, es muy tranquilo! ¡Saquemos fotos!',
               },
             },
           },
@@ -2587,7 +2587,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Ask Mika: "How is Japanese food?"',
-              es: 'Pregúntale a Mika: "¿Qué tal es la comida japonesa?"',
+              es: 'Pregúntale a Mika: "¿Qué te parece la comida japonesa?"',
             },
             tiles: [
               {
@@ -2625,7 +2625,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   romaji: 'dou desu ka',
                 },
                 role: 'expr',
-                gloss: { en: 'how is it? (dou desu ka)', es: '¿qué tal es? (dou desu ka)' },
+                gloss: { en: 'how is it? (dou desu ka)', es: '¿cómo es? / ¿qué te parece? (dou desu ka)' },
               },
               {
                 id: 'donna',
@@ -2660,21 +2660,21 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use N は どうですか ("How is N?") to ask someone’s opinion or impression. Contrast with どんな N ですか ("What kind of N is it?"), which always requires a noun right after どんな.',
-              es: 'Usa N は どうですか ("¿Qué tal es N?") para pedir una opinión o impresión. Compáralo con どんな N ですか ("¿Qué tipo de N es?"), donde どんな siempre lleva un sustantivo después.',
+              es: 'Usa N は どうですか ("¿Qué te parece N?" / "¿Cómo es N?") para pedir una opinión o impresión. Compáralo con どんな N ですか ("¿Qué tipo de N es?"), donde どんな siempre va seguido de un sustantivo.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'donna',
                 message: {
                   en: 'どんな always needs a noun after it (どんな 食べ物ですか). To ask "How is it?", use どうですか!',
-                  es: 'どんな siempre necesita un sustantivo detrás (どんな 食べ物ですか). Para preguntar "¿Qué tal es?", usa どうですか.',
+                  es: 'どんな siempre necesita un sustantivo después (どんな 食べ物ですか). Para preguntar "¿Qué te parece?" o "¿Cómo es?", usa どうですか.',
                 },
               },
               {
                 triggerTileId: 'nandesuka',
                 message: {
                   en: '何ですか asks "What is it?". To ask someone’s impression ("How is it?"), use どうですか!',
-                  es: '何ですか pregunta "¿Qué es?". Para pedir una opinión ("¿Qué tal es?"), usa どうですか.',
+                  es: '何ですか pregunta "¿Qué es?". Para pedir una opinión ("¿Qué te parece?"), usa どうですか.',
                 },
               },
               {
@@ -2712,7 +2712,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Mika: "It is old, but very pretty."',
-              es: 'Dile a Mika: "Es antiguo, pero muy bonito."',
+              es: 'Dile a Mika: "Es antiguo, pero muy lindo".',
             },
             tiles: [
               {
@@ -2739,7 +2739,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   romaji: 'kirei desu',
                 },
                 role: 'adj',
-                gloss: { en: 'pretty (kirei desu)', es: 'bonito (kirei desu)' },
+                gloss: { en: 'pretty (kirei desu)', es: 'lindo (kirei desu)' },
               },
               {
                 id: 'furuidesu',
@@ -2767,7 +2767,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 role: 'adj',
                 gloss: {
                   en: 'pretty (kirei na desu)',
-                  es: 'bonito (kirei na desu)',
+                  es: 'lindo (kirei na desu)',
                 },
               },
             ],
@@ -2839,11 +2839,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'い形容詞（〜いです ／ 〜くないです）',
         title: {
           en: 'い-Adjectives (Affirmative & Negative)',
-          es: 'Adjetivos い (Afirmativo y Negativo)',
+          es: 'Adjetivos -い (afirmativo y negativo)',
         },
         explanation: {
           en: 'い-adjectives keep their final い before です. To make them negative, replace the final い with くないです (高い → 高くないです). Irregular exception: いいです → よくないです.',
-          es: 'Los adjetivos い conservan su い final antes de です. Para negarlos, cambia la い final por くないです (高い → 高くないです). Excepción irregular: いいです → よくないです.',
+          es: 'Los adjetivos -い conservan su い final antes de です. Para negarlos, cambia la い final por くないです (高い → 高くないです). Excepción irregular: いいです → よくないです.',
         },
         example: {
           ruby: 'きょうは あまり 寒[さむ]くないです。',
@@ -2860,11 +2860,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'な形容詞（〜です ／ 〜じゃありません）',
         title: {
           en: 'な-Adjectives (Affirmative & Negative)',
-          es: 'Adjetivos な (Afirmativo y Negativo)',
+          es: 'Adjetivos -な (afirmativo y negativo)',
         },
         explanation: {
           en: 'At the end of a sentence, drop な and conjugate like a noun: 静かです / 静かじゃありません. Watch out for きれい (pretty) and 有名 (famous) — both are な-adjectives despite ending in "i"!',
-          es: 'Al final de la oración, quita な y conjuga igual que un sustantivo: 静かです / 静かじゃありません. ¡Ojo con きれい (bonito) y 有名 (famoso): son adjetivos な aunque terminen en sonido "i"!',
+          es: 'Al final de la oración, quita な y conjuga igual que un sustantivo: 静かです / 静かじゃありません. ¡Ojo con きれい (lindo/limpio) y 有名 (famoso): son adjetivos -な aunque terminen en sonido "i"!',
         },
         example: {
           ruby: 'この 町[まち]は にぎやかじゃありません。',
@@ -2881,11 +2881,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'い形容詞 + N ／ な形容詞 + な + N',
         title: {
           en: 'Modifying Nouns with Adjectives',
-          es: 'Modificar Sustantivos con Adjetivos',
+          es: 'Modificar sustantivos con adjetivos',
         },
         explanation: {
           en: 'Place い-adjectives directly in front of a noun (古い お寺). For な-adjectives, keep な right between the adjective and the noun (きれいな 庭, 有名な 山).',
-          es: 'Coloca los adjetivos い directamente antes del sustantivo (古い お寺). Con los adjetivos な, conserva な entre el adjetivo y el sustantivo (きれいな 庭, 有名な 山).',
+          es: 'Coloca los adjetivos -い directamente antes del sustantivo (古い お寺). Con los adjetivos -な, conserva な entre el adjetivo y el sustantivo (きれいな 庭, 有名な 山).',
         },
         example: {
           ruby: '奈良[なら]は 古[ふる]い 町[まち]です。静[しず]かな 所[ところ]です。',
@@ -2903,11 +2903,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'どうですか ／ どんな N ／ 〜が、〜',
         title: {
           en: 'Impressions & Contrasts ("How is...?" / "..., but ...")',
-          es: 'Impresiones y Contrastes ("¿Qué tal...?" / "..., pero ...")',
+          es: 'Opiniones y contrastes ("¿Qué te parece...?" / "..., pero ...")',
         },
         explanation: {
           en: 'Ask impressions with どうですか ("How is it?") or どんな N ですか ("What kind of N?"). Connect contrasting adjectives with 〜が、〜 ("..., but ..."), and pair とても with affirmatives vs あまり with negatives.',
-          es: 'Pide opiniones con どうですか ("¿Qué tal es?") o どんな N ですか ("¿Qué tipo de N?"). Conecta contrastes con 〜が、〜 ("..., pero ..."), y usa とても en afirmativo frente a あまり en negativo.',
+          es: 'Pide opiniones con どうですか ("¿Qué te parece?" / "¿Cómo es?") o どんな N ですか ("¿Qué tipo de N es?"). Conecta contrastes con 〜が、〜 ("..., pero ...") y usa とても en afirmativo frente a あまり en negativo.',
         },
         example: {
           ruby: '日本[にほん]の 食[た]べ物[もの]は おいしいですが、高[たか]いです。',
@@ -2925,68 +2925,68 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       {
         id: 'v8-1',
         jp: { ruby: 'きれい', kana: 'きれい', romaji: 'kirei' },
-        meaning: { en: 'pretty / clean', es: 'bonito / limpio' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        meaning: { en: 'pretty / clean', es: 'lindo / limpio' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v8-2',
         jp: { ruby: '静[しず]か', kana: 'しずか', romaji: 'shizuka' },
         meaning: { en: 'quiet / peaceful', es: 'tranquilo / silencioso' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v8-3',
         jp: { ruby: 'にぎやか', kana: 'にぎやか', romaji: 'nigiyaka' },
         meaning: { en: 'lively / bustling', es: 'animado / bullicioso' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v8-4',
         jp: { ruby: '有名[ゆうめい]', kana: 'ゆうめい', romaji: 'yuumei' },
         meaning: { en: 'famous', es: 'famoso' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v8-5',
         jp: { ruby: '親切[しんせつ]', kana: 'しんせつ', romaji: 'shinsetsu' },
         meaning: { en: 'kind / helpful', es: 'amable / atento' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v8-6',
         jp: { ruby: '大[おお]きい', kana: 'おおきい', romaji: 'ookii' },
         meaning: { en: 'big / large', es: 'grande' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-7',
         jp: { ruby: '新[あたら]しい', kana: 'あたらしい', romaji: 'atarashii' },
         meaning: { en: 'new', es: 'nuevo' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-8',
         jp: { ruby: '古[ふる]い', kana: 'ふるい', romaji: 'furui' },
         meaning: { en: 'old (things/places)', es: 'antiguo / viejo (cosas)' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-9',
         jp: { ruby: 'おいしい', kana: 'おいしい', romaji: 'oishii' },
         meaning: { en: 'delicious / tasty', es: 'delicioso / rico' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-10',
         jp: { ruby: '高[たか]い', kana: 'たかい', romaji: 'takai' },
         meaning: { en: 'expensive / tall', es: 'caro / alto' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-11',
         jp: { ruby: '冷[つめ]たい', kana: 'つめたい', romaji: 'tsumetai' },
         meaning: { en: 'cold (to the touch)', es: 'frío (al tacto)' },
-        tag: { en: 'い-Adj', es: 'Adj. い' },
+        tag: { en: 'い-Adj', es: 'Adj. -い' },
       },
       {
         id: 'v8-12',
@@ -3014,11 +3014,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 8 Complete!',
-      es: '¡Capítulo 8 Completado!',
+      es: '¡Capítulo 8 completado!',
     },
     completeBody: {
       en: 'You mastered い- and な-adjectives, noun modification, どうですか, and 〜が、〜 contrasts during an autumn afternoon in Kyoto.',
-      es: 'Dominaste los adjetivos い y な, cómo modifican sustantivos, どうですか y los contrastes con 〜が、〜 en una tarde de otoño en Kioto.',
+      es: 'Dominaste los adjetivos -い y -な, cómo modifican sustantivos, どうですか y los contrastes con 〜が、〜 en una tarde de otoño en Kioto.',
     },
   },
 
@@ -3030,11 +3030,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     unit: 'u2',
     title: {
       en: 'Likes, Skill & Reasons',
-      es: 'Gustos, Habilidades y Motivos',
+      es: 'Gustos, habilidades y motivos',
     },
     grammarSummary: {
       en: 'Express tastes, skills, understanding, and possession with が, nuance degree with よく・だいたい・あまり・ぜんぜん, and give reasons with 〜から.',
-      es: 'Expresa gustos, habilidades, comprensión y posesión con が, matiza el grado con よく・だいたい・あまり・ぜんぜん, y explica motivos con 〜から.',
+      es: 'Expresa gustos, habilidades, comprensión y posesión con la partícula が, matiza el grado con よく・だいたい・あまり・ぜんぜん y explica motivos con 〜から.',
     },
     keyPattern: 'N が 好き・上手・わかります・あります ／ 〜から',
     sceneTint: 'warm',
@@ -3050,9 +3050,9 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Evening Chat at the Kissaten',
-          es: 'Acto 1 · Charla Nocturna en la Cafetería',
+          es: 'Acto 1 · Charla nocturna en la cafetería',
         },
-        timeOfDay: { en: 'Friday · 7:30 PM', es: 'Viernes · 7:30 PM' },
+        timeOfDay: { en: 'Friday · 7:30 PM', es: 'Viernes · 7:30 p. m.' },
         location: {
           en: 'Kissa Kohaku · Shimokitazawa',
           es: 'Cafetería Kohaku · Shimokitazawa',
@@ -3071,12 +3071,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         stampTitle: {
           en: 'Kissa Kohaku Stamp',
-          es: 'Sello Cafetería Kohaku',
+          es: 'Sello: Cafetería Kohaku',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Coffee & Jazz Night',
-            es: 'Postal · Noche de Café y Jazz',
+            es: 'Postal · Noche de café y jazz',
           },
           jp: {
             ruby: '金曜日[きんようび]の 夜[よる]、けんじさんと 喫茶店[きっさてん]へ 行[い]きました。わたしは コーヒーと ジャズが 好[す]きです。けんじさんは 料理[りょうり]が とても 上手[じょうず]です。日本語[にほんご]が だいたい わかりますから、毎日[まいにち] 楽[たの]しいです。',
@@ -3087,7 +3087,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           },
           translation: {
             en: 'On Friday night I went to the kissaten with Kenji. I like coffee and jazz. Kenji is very good at cooking. Because I mostly understand Japanese, every day is fun.',
-            es: 'El viernes por la noche fui a la cafetería con Kenji. Me gustan el café y el jazz. Kenji cocina muy bien. Como entiendo el japonés en su mayoría, cada día es divertido.',
+            es: 'El viernes por la noche fui a la cafetería con Kenji. Me gustan el café y el jazz. Kenji cocina muy bien. Como entiendo la mayor parte del japonés, cada día es divertido.',
           },
         },
         hotspots: [
@@ -3113,7 +3113,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Put the reason clause FIRST and attach から to it: [Reason] から、[Result]!',
-              es: 'Coloca la causa PRIMERO y únele から: [Causa] から、[Resultado].',
+              es: 'Coloca la causa PRIMERO y agrégale から: [Causa] から、[Resultado].',
             },
           },
           {
@@ -3137,7 +3137,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarTip: {
               en: '好き (like) and 嫌い (dislike) are な-adjectives that mark the object of feeling with が (never を)!',
-              es: '好き (gustar) y 嫌い (disgustar) son adjetivos な que marcan lo que te gusta o disgusta con が (nunca を).',
+              es: '好き (gustar) y 嫌い (no gustar) son adjetivos -な que marcan el objeto con la partícula が (nunca を).',
             },
           },
           {
@@ -3158,11 +3158,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'Mika is very good at photography.',
-              es: 'Mika es muy buena con la fotografía.',
+              es: 'Mika es muy buena en fotografía.',
             },
             grammarTip: {
               en: 'Use 上手です warmly to praise others (not yourself!) — and always mark the skill with particle が.',
-              es: 'Usa 上手です con calidez para elogiar a otros (¡no a ti mismo!) y marca siempre la habilidad con が.',
+              es: 'Usa 上手です con calidez para elogiar a otros (¡no a ti mismo!) y marca siempre la habilidad con la partícula が.',
             },
           },
           {
@@ -3183,11 +3183,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'I understand hiragana well, but I do not understand kanji very well.',
-              es: 'Entiendo bien el hiragana, pero no entiendo mucho los kanji.',
+              es: 'Entiendo bien el hiragana, pero no entiendo muy bien los kanji.',
             },
             grammarTip: {
               en: 'Match degree adverbs carefully: よく / だいたい / すこし take affirmative わかります, while あまり / ぜんぜん ALWAYS take negative わかりません!',
-              es: 'Cuida la pareja de adverbios: よく / だいたい / すこし van con afirmativo わかります, mientras あまり / ぜんぜん SIEMPRE van con negativo わかりません.',
+              es: 'Cuida la combinación de adverbios: よく / だいたい / すこし van con el afirmativo わかります, mientras que あまり / ぜんぜん SIEMPRE van con el negativo わかりません.',
             },
             puzzle: {
               type: 'clue',
@@ -3232,7 +3232,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Careful! あまり cannot end with an affirmative verb — change わかります to わかりません!',
-                    es: '¡Ojo! あまり no puede terminar en verbo afirmativo: cambia わかります por わかりません.',
+                    es: '¡Ojo! あまり no puede ir con un verbo afirmativo: cambia わかります por わかりません.',
                   },
                 },
                 {
@@ -3255,7 +3255,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Kissaten Regular Stamp',
-                es: 'Sello Habitué del Café',
+                es: 'Sello: Habitué del café',
               },
             },
           },
@@ -3276,7 +3276,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I like jazz."',
-              es: 'Dile a Kenji: "Me gusta el jazz."',
+              es: 'Dile a Kenji: "Me gusta el jazz".',
             },
             tiles: [
               {
@@ -3317,7 +3317,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                   romaji: 'kirai desu',
                 },
                 role: 'adj',
-                gloss: { en: 'dislike (kirai desu)', es: 'disgustar (kirai desu)' },
+                gloss: { en: 'dislike (kirai desu)', es: 'no gustar (kirai desu)' },
               },
             ],
             acceptedTileSequences: [
@@ -3331,21 +3331,21 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'In Japanese, 好き (like) and 嫌い (dislike) are な-adjectives, so the thing you like takes particle が — never を!',
-              es: 'En japonés, 好き (gustar) y 嫌い (disgustar) son adjetivos な, por eso lo que te gusta lleva la partícula が y nunca を.',
+              es: 'En japonés, 好き (gustar) y 嫌い (no gustar) son adjetivos -な, por eso lo que te gusta o no te gusta lleva la partícula が y nunca を.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'o',
                 message: {
                   en: '好きです is a な-adjective, not a transitive verb — mark jazz with が (ジャズが 好きです), not を!',
-                  es: '好きです es un adjetivo な, no un verbo transitivo: marca el jazz con が (ジャズが 好きです), no con を.',
+                  es: '好きです es un adjetivo -な, no un verbo transitivo: marca el jazz con が (ジャズが 好きです), no con を.',
                 },
               },
               {
                 triggerTileId: 'kiraidesu',
                 message: {
                   en: '嫌いです means "dislike"! To say you LIKE jazz, choose 好きです.',
-                  es: '嫌いです significa "no me gusta / detesto". Para decir que te GUSTA el jazz, elige 好きです.',
+                  es: '嫌いです significa "no me gusta". Para decir que te GUSTA el jazz, elige 好きです.',
                 },
               },
             ],
@@ -3376,7 +3376,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Agree with Kenji: "Yes, Haruka is good at cooking."',
-              es: 'Coincide con Kenji: "Sí, Haruka es buena para la cocina."',
+              es: 'Coincide con Kenji: "Sí, Haruka es buena en la cocina".',
             },
             tiles: [
               {
@@ -3491,7 +3491,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I mostly understand Japanese."',
-              es: 'Dile a Kenji: "Entiendo el japonés en su mayoría."',
+              es: 'Dile a Kenji: "Entiendo la mayor parte del japonés".',
             },
             tiles: [
               {
@@ -3515,7 +3515,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 id: 'daitai',
                 jp: { ruby: 'だいたい', kana: 'だいたい', romaji: 'daitai' },
                 role: 'expr',
-                gloss: { en: 'mostly (daitai)', es: 'en su mayoría (daitai)' },
+                gloss: { en: 'mostly (daitai)', es: 'la mayor parte (daitai)' },
               },
               {
                 id: 'wakarimasu',
@@ -3566,7 +3566,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'zenzen',
                 message: {
                   en: 'ぜんぜん ("not at all") only pairs with negative わかりません! For "mostly", use だいたい.',
-                  es: 'ぜんぜん ("para nada") solo va con el negativo わかりません. Para "en su mayoría", usa だいたい.',
+                  es: 'ぜんぜん ("para nada") solo va con el negativo わかりません. Para decir "la mayor parte" o "más o menos", usa だいたい.',
                 },
               },
             ],
@@ -3579,7 +3579,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Whoa, your Japanese is really good!',
-                es: '¡Guau, hablas muy bien japonés!',
+                es: '¡Qué increíble, hablas muy bien japonés!',
               },
             },
           },
@@ -3594,11 +3594,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Won’t you go to a concert together tomorrow?',
-              es: '¿No quieres ir a un concierto juntos mañana?',
+              es: '¿Quieres que vayamos juntos a un concierto mañana?',
             },
             prompt: {
               en: 'Decline politely: "Sorry, I don’t have time at all."',
-              es: 'Declina con cortesía: "Lo siento, no tengo nada de tiempo."',
+              es: 'Rechaza la invitación con cortesía: "Lo siento, no tengo nada de tiempo".',
             },
             tiles: [
               {
@@ -3662,7 +3662,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use N が あります / ありません to express having time, money, plans, or tickets. Remember: ぜんぜん ("not at all") MUST pair with a negative verb (ありません)!',
-              es: 'Usa N が あります / ありません para decir si tienes tiempo, dinero, planes o boletos. Recuerda: ぜんぜん ("nada / para nada") SIEMPRE va con negativo (ありません).',
+              es: 'Usa N が あります / ありません para decir si tienes tiempo, dinero, planes o boletos. Recuerda: ぜんぜん ("nada / para nada") SIEMPRE va con el verbo en negativo (ありません).',
             },
             mistakeHints: [
               {
@@ -3707,7 +3707,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Explain to Kenji: "Because I have plans tomorrow, I am going home early."',
-              es: 'Explícale a Kenji: "Como mañana tengo un compromiso, me voy temprano a casa."',
+              es: 'Explícale a Kenji: "Como mañana tengo un compromiso, me voy temprano a casa".',
             },
             tiles: [
               {
@@ -3795,7 +3795,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'State the reason first and connect it with から ("because"): [Reason] から、[Result]. Remember: が means "but", while から means "because"!',
-              es: 'Di primero el motivo y conéctalo con から ("porque / como"): [Motivo] から、[Resultado]. Recuerda: が significa "pero", mientras から indica la causa.',
+              es: 'Di primero el motivo y conéctalo con から ("porque / como"): [Motivo] から、[Resultado]. Recuerda: が significa "pero", mientras que から indica la causa.',
             },
             mistakeHints: [
               {
@@ -3809,7 +3809,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'yakusokuo',
                 message: {
                   en: 'With あります ("have plans"), mark 約束 with が (約束が あります), not を!',
-                  es: 'Con あります ("tener planes/compromiso"), marca 約束 con が (約束が あります), no con を.',
+                  es: 'Con あります ("tener planes o un compromiso"), marca 約束 con が (約束が あります), no con を.',
                 },
               },
             ],
@@ -3838,7 +3838,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         tr: {
           en: 'Tonight is so much fun! Let’s share coffee together again next time.',
-          es: '¡Qué linda velada! Volvamos a tomar café juntos la próxima vez.',
+          es: '¡Qué linda noche! Volvamos a tomar café juntos la próxima vez.',
         },
       },
     },
@@ -3848,11 +3848,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N が 好き・嫌い・上手・下手 です',
         title: {
           en: 'Likes & Skills with Particle が',
-          es: 'Gustos y Habilidades con la Partícula が',
+          es: 'Gustos y habilidades con la partícula が',
         },
         explanation: {
           en: '好き (like), 嫌い (dislike), 上手 (good at), and 下手 (poor at) are な-adjectives. Always mark the thing you like or are skilled at with が — never を.',
-          es: '好き (gustar), 嫌い (disgustar), 上手 (bueno en) y 下手 (malo en) son adjetivos な. Marca siempre lo que te gusta o dominas con が, nunca con を.',
+          es: '好き (gustar), 嫌い (no gustar), 上手 (bueno en) y 下手 (malo en) son adjetivos -な. Marca siempre lo que te gusta o dominas con が, nunca con を.',
         },
         example: {
           ruby: 'わたしは スポーツが 好[す]きです。テニスが 上手[じょうず]じゃありません。',
@@ -3861,7 +3861,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I like sports. I am not good at tennis.',
-          es: 'Me gustan los deportes. No soy bueno jugando tenis.',
+          es: 'Me gustan los deportes. No soy bueno jugando al tenis.',
         },
       },
       {
@@ -3869,11 +3869,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N が わかります ／ N が あります',
         title: {
           en: 'Understanding & Having with が',
-          es: 'Entender y Tener con が',
+          es: 'Entender y tener con が',
         },
         explanation: {
           en: 'Both わかります ("understand") and あります ("have time, money, tickets, plans") mark their object with particle が instead of を.',
-          es: 'Tanto わかります ("entender") como あります ("tener tiempo, dinero, boletos, planes") marcan su objeto con la partícula が en lugar de を.',
+          es: 'Tanto わかります ("entender") como あります ("tener tiempo, dinero, boletos o planes") marcan su objeto con la partícula が en lugar de を.',
         },
         example: {
           ruby: '英語[えいご]が すこし わかります。きょうは 時間[じかん]が あります。',
@@ -3890,11 +3890,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'よく・だいたい・すこし・あまり・ぜんぜん',
         title: {
           en: 'Degree Adverbs (Affirmative vs Negative)',
-          es: 'Adverbios de Grado (Afirmativo vs Negativo)',
+          es: 'Adverbios de grado (afirmativo vs. negativo)',
         },
         explanation: {
           en: 'With わかります: よく (well), だいたい (mostly), and すこし (a little) take affirmative verbs; あまり (not very) and ぜんぜん (not at all) ALWAYS require a negative verb! With あります, use たくさん (a lot) instead of よく.',
-          es: 'Con わかります: よく (bien), だいたい (en su mayoría) y すこし (un poco) van en afirmativo; あまり (no mucho) y ぜんぜん (para nada) SIEMPRE exigen negativo. Con あります, usa たくさん (mucho) en lugar de よく.',
+          es: 'Con わかります: よく (bien), だいたい (la mayor parte) y すこし (un poco) van en afirmativo; あまり (no mucho) y ぜんぜん (para nada) SIEMPRE exigen negativo. Con あります, usa たくさん (mucho) en lugar de よく.',
         },
         example: {
           ruby: '漢字[かんじ]が ぜんぜん わかりません。',
@@ -3911,11 +3911,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'S1 から、S2 ／ どうしてですか',
         title: {
           en: 'Stating Reasons with から ("Because...")',
-          es: 'Explicar Motivos con から ("Porque / Como...")',
+          es: 'Explicar motivos con から ("porque / como...")',
         },
         explanation: {
           en: 'Attach から to the reason sentence and follow it with the result: [Reason] から、[Result]. When answering どうしてですか ("Why?"), you can finish concisely with 〜からです.',
-          es: 'Agrega から a la oración de causa y luego di el resultado: [Causa] から、[Resultado]. Al responder どうしてですか ("¿Por qué?"), puedes cerrar con 〜からです.',
+          es: 'Agrega から a la oración de causa y luego di el resultado: [Causa] から、[Resultado]. Al responder どうしてですか ("¿Por qué?"), puedes cerrar de forma breve con 〜からです.',
         },
         example: {
           ruby: '時間[じかん]が ありませんから、新聞[しんぶん]を 読[よ]みません。',
@@ -3924,7 +3924,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'Because I do not have time, I do not read the newspaper.',
-          es: 'Como no tengo tiempo, no leo el periódico.',
+          es: 'Como no tengo tiempo, no leo el diario.',
         },
       },
     ],
@@ -3947,13 +3947,13 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         id: 'v9-3',
         jp: { ruby: '好[す]き', kana: 'すき', romaji: 'suki' },
         meaning: { en: 'to like / favorite', es: 'gustar / favorito' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v9-4',
         jp: { ruby: '嫌[きら]い', kana: 'きらい', romaji: 'kirai' },
-        meaning: { en: 'to dislike', es: 'disgustar / no gustar' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        meaning: { en: 'to dislike', es: 'no gustar / desagradar' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v9-5',
@@ -3964,7 +3964,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           tts: 'じょうず',
         },
         meaning: { en: 'good at / skillful', es: 'bueno en / hábil' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v9-6',
@@ -3975,12 +3975,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           tts: 'へた',
         },
         meaning: { en: 'poor at / unskillful', es: 'malo en / poco hábil' },
-        tag: { en: 'な-Adj', es: 'Adj. な' },
+        tag: { en: 'な-Adj', es: 'Adj. -な' },
       },
       {
         id: 'v9-7',
         jp: { ruby: '料理[りょうり]', kana: 'りょうり', romaji: 'ryouri' },
-        meaning: { en: 'cooking / dish', es: 'cocina / platillo' },
+        meaning: { en: 'cooking / dish', es: 'cocina / plato' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
       {
@@ -4010,7 +4010,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       {
         id: 'v9-12',
         jp: { ruby: 'だいたい', kana: 'だいたい', romaji: 'daitai' },
-        meaning: { en: 'mostly / roughly', es: 'en su mayoría / más o menos' },
+        meaning: { en: 'mostly / roughly', es: 'en gran parte / más o menos' },
         tag: { en: 'Adverb', es: 'Adverbio' },
       },
       {
@@ -4028,7 +4028,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 9 Complete!',
-      es: '¡Capítulo 9 Completado!',
+      es: '¡Capítulo 9 completado!',
     },
     completeBody: {
       en: 'You practiced likes, skills, understanding, degree adverbs, and 〜から reasons over evening coffee with Kenji.',
@@ -4044,11 +4044,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     unit: 'u2',
     title: {
       en: 'Existence & Positions',
-      es: 'Existencia y Ubicaciones',
+      es: 'Existencia y ubicaciones',
     },
     grammarSummary: {
       en: 'Distinguish living います vs non-living あります, locate things with に and position nouns (上・下・前・後ろ・右・左・中・外・隣・近く・間), and list examples with 〜や〜など.',
-      es: 'Distingue います (seres vivos) y あります (objetos y lugares), ubica todo con に y sustantivos de posición (上・下・前・後ろ・右・左・中・外・隣・近く・間), y da ejemplos con 〜や〜など.',
+      es: 'Distingue います (seres vivos) y あります (objetos y lugares), ubica todo con に y los sustantivos de posición (上・下・前・後ろ・右・左・中・外・隣・近く・間) y da ejemplos con 〜や〜など.',
     },
     keyPattern: '場所 に N が います・あります ／ N の 上・下・隣・間 ／ 〜や〜など',
     sceneTint: 'warm',
@@ -4064,12 +4064,12 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Moving Into Your Tokyo Apartment',
-          es: 'Acto 1 · Tu Nuevo Departamento en Tokio',
+          es: 'Acto 1 · Tu nuevo departamento en Tokio',
         },
-        timeOfDay: { en: 'Sunday · 4:00 PM', es: 'Domingo · 4:00 PM' },
+        timeOfDay: { en: 'Sunday · 4:00 PM', es: 'Domingo · 4:00 p. m.' },
         location: {
           en: 'Sunlit Tatami Apartment · Kichijoji',
-          es: 'Departamento Tatami · Kichijoji',
+          es: 'Departamento con tatami · Kichijoji',
         },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-apartment.jpg',
@@ -4081,16 +4081,16 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         introTranslation: {
           en: 'Whoa, your new room is so clean and pretty! There are things like a desk and a shelf. Where is your bag?',
-          es: '¡Guau, tu cuarto nuevo está súper bonito y limpio! Hay escritorio, estante y demás. ¿Dónde está tu mochila?',
+          es: '¡Mira qué linda y limpia es tu nueva habitación! Hay un escritorio, un estante y demás. ¿Dónde está tu mochila?',
         },
         stampTitle: {
           en: 'Kichijoji Room Stamp',
-          es: 'Sello Cuarto Kichijoji',
+          es: 'Sello: Habitación en Kichijoji',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · My Sunny Tokyo Room',
-            es: 'Postal · Mi Cuarto Soleado en Tokio',
+            es: 'Postal · Mi habitación soleada en Tokio',
           },
           jp: {
             ruby: 'きょう はるかさんが わたしの 部屋[へや]へ 来[き]ました。机[つくえ]の 上[うえ]に パソコンや 時計[とけい]などが あります。かばんは 棚[たな]の 隣[となり]に あります。アパートの 近[ちか]くに 公園[こうえん]が ありますから、とても 便利[べんり]です。',
@@ -4101,7 +4101,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           },
           translation: {
             en: 'Today Haruka came to my room. On the desk there are things like a laptop and a clock. My bag is next to the shelf. Because there is a park near the apartment, it is very convenient.',
-            es: 'Hoy Haruka vino a mi cuarto. Encima del escritorio hay cosas como una computadora y un reloj. Mi mochila está al lado del estante. Como hay un parque cerca del departamento, es muy práctico.',
+            es: 'Hoy Haruka vino a mi habitación. Sobre el escritorio hay cosas como una computadora y un reloj. Mi mochila está al lado del estante. Como hay un parque cerca del departamento, es muy práctico.',
           },
         },
         hotspots: [
@@ -4148,7 +4148,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'On the table, there are things like a book and coffee.',
-              es: 'Encima de la mesa hay cosas como un libro y café.',
+              es: 'Sobre la mesa hay cosas como un libro y café.',
             },
             grammarTip: {
               en: 'Use 〜や〜など to give representative examples without listing every single item ("A, B, and so on").',
@@ -4159,7 +4159,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             id: 'hs10-3',
             x: 56,
             y: 56,
-            label: { en: 'Sunny Balcony Outside', es: 'Balcón soleado afuera' },
+            label: { en: 'Sunny Balcony Outside', es: 'Balcón soleado en el exterior' },
             word: {
               ruby: '外[そと]',
               kana: 'そと',
@@ -4176,7 +4176,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarTip: {
               en: 'Even though plants and trees grow, Japanese classifies them as inanimate (they don’t move on their own) — always use あります for 花 and 木!',
-              es: 'Aunque las flores y árboles están vivos, en japonés se clasifican con あります porque no se mueven por sí mismos.',
+              es: 'Aunque las flores y los árboles son seres vivos, en japonés se usan con あります porque no se mueven por sí mismos.',
             },
           },
           {
@@ -4185,7 +4185,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             y: 54,
             label: {
               en: 'Study Desk (Clock & Laptop)',
-              es: 'Escritorio (reloj y laptop)',
+              es: 'Escritorio (reloj y computadora)',
             },
             word: {
               ruby: '左[ひだり]・右[みぎ]',
@@ -4273,7 +4273,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Room Explorer Stamp',
-                es: 'Sello Explorador del Cuarto',
+                es: 'Sello: Explorador de la habitación',
               },
             },
           },
@@ -4294,7 +4294,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Point out to Haruka: "There is a cat under the tree."',
-              es: 'Señálale a Haruka: "Hay un gato debajo del árbol."',
+              es: 'Señálale a Haruka: "Hay un gato debajo del árbol".',
             },
             tiles: [
               {
@@ -4387,7 +4387,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, it really is! It’s a white cat!',
-                es: '¡Uy, de verdad! ¡Es un gato blanco!',
+                es: '¡Ah, es verdad! ¡Es un gato blanco!',
               },
             },
           },
@@ -4406,7 +4406,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "The bag is next to the shelf."',
-              es: 'Dile a Haruka: "La mochila está al lado del estante."',
+              es: 'Dile a Haruka: "La mochila está al lado del estante".',
             },
             tiles: [
               {
@@ -4482,7 +4482,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'de',
                 message: {
                   en: 'Location of existence takes particle に (棚の 隣に あります), not で!',
-                  es: 'La ubicación de existencia lleva la partícula に (棚の 隣に あります), no で.',
+                  es: 'El lugar donde está algo lleva la partícula に (棚の 隣に あります), no で.',
                 },
               },
             ],
@@ -4494,7 +4494,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Oh, there it is! That is a really nice shelf.',
-                es: '¡Ah, ahí está! Qué bonito estante.',
+                es: '¡Ah, ahí está! ¡Qué lindo estante!',
               },
             },
           },
@@ -4514,7 +4514,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "On the desk, there are things like a laptop and a clock."',
-              es: 'Dile a Haruka: "Encima del escritorio hay cosas como una computadora y un reloj."',
+              es: 'Dile a Haruka: "Encima del escritorio hay cosas como una computadora y un reloj".',
             },
             tiles: [
               {
@@ -4595,7 +4595,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'Use N1 や N2 など ("things like N1 and N2") to name representative items when other things are there too. Contrast with と, which lists EVERY item completely.',
-              es: 'Usa N1 や N2 など ("cosas como N1 y N2") para mencionar algunos ejemplos cuando hay más objetos. A diferencia de と, que enumera la lista completa.',
+              es: 'Usa N1 や N2 など ("cosas como N1 y N2") para mencionar algunos ejemplos cuando hay más objetos, a diferencia de と, que enumera la lista completa.',
             },
             mistakeHints: [
               {
@@ -4642,7 +4642,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             prompt: {
               en: 'Tell Haruka: "The bookstore is between the station and the park."',
-              es: 'Dile a Haruka: "La librería está entre la estación y el parque."',
+              es: 'Dile a Haruka: "La librería está entre la estación y el parque".',
             },
             tiles: [
               {
@@ -4752,7 +4752,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               },
               translation: {
                 en: 'Whoa, what a convenient neighborhood!',
-                es: '¡Guau, qué ubicación tan práctica!',
+                es: '¡Qué bueno, qué ubicación tan práctica!',
               },
             },
           },
@@ -4768,11 +4768,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Huh? Is Kenji inside the room?',
-              es: '¿Eh? ¿Kenji está adentro del cuarto?',
+              es: '¿Eh? ¿Kenji está adentro de la habitación?',
             },
             prompt: {
               en: 'Tell Haruka: "No, Kenji is in front of the station."',
-              es: 'Dile a Haruka: "No, Kenji está frente a la estación."',
+              es: 'Dile a Haruka: "No, Kenji está frente a la estación".',
             },
             tiles: [
               {
@@ -4848,7 +4848,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             },
             grammarNote: {
               en: 'When telling where a person is, put them as the topic with は, specify the spot with N の [Position] に, and finish with animate います!',
-              es: 'Al decir dónde está una persona, ponla como tema con は, indica el punto con N の [Posición] に y cierra con el verbo animado います.',
+              es: 'Al decir dónde está una persona, ponla como tema con は, indica el lugar con N の [Posición] に y cierra con います (el verbo para seres vivos).',
             },
             mistakeHints: [
               {
@@ -4869,7 +4869,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
                 triggerTileId: 'de',
                 message: {
                   en: 'Existence with います takes location particle に (already inside 前に), not で!',
-                  es: 'La ubicación con います lleva に (ya incluido en 前に), no で.',
+                  es: 'El lugar con います lleva la partícula に (ya incluida en 前に), no で.',
                 },
               },
             ],
@@ -4898,7 +4898,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         tr: {
           en: 'Your new apartment is so convenient! Let’s drink tea together again soon.',
-          es: '¡Tu nuevo departamento es súper práctico! Volvamos a tomar té pronto.',
+          es: '¡Tu nuevo departamento es muy práctico! Volvamos a tomar té juntos pronto.',
         },
       },
     },
@@ -4908,7 +4908,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N が います（人・動物） ／ N が あります（物・場所）',
         title: {
           en: 'Living います vs Non-Living あります',
-          es: 'Seres Vivos います vs Objetos y Lugares あります',
+          es: 'Seres vivos (います) vs. objetos y lugares (あります)',
         },
         explanation: {
           en: 'Use います (Group II) for things that move on their own — people and animals. Use あります (Group I) for objects, buildings, places, and plants (trees, flowers).',
@@ -4930,11 +4930,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: '場所 に N が います・あります ／ N は 場所 に います・あります',
         title: {
           en: '“There is N at Place” vs “N is at Place”',
-          es: '“Hay N en un Lugar” vs “N está en un Lugar”',
+          es: '“Hay N en un lugar” vs. “N está en un lugar”',
         },
         explanation: {
           en: 'Start with 場所 に N が when introducing what exists in a place. Start with N は 場所 に when answering where a known person or object is located. Both patterns mark the location with に!',
-          es: 'Empieza con 場所 に N が cuando presentas qué hay en un sitio. Empieza con N は 場所 に cuando dices dónde está alguien o algo ya conocido. En ambos casos, el lugar lleva に.',
+          es: 'Empieza con 場所 に N が cuando presentas qué hay en un lugar. Empieza con N は 場所 に cuando dices dónde está alguien o algo ya conocido. En ambos casos, el lugar lleva に.',
         },
         example: {
           ruby: '部屋[へや]に 机[つくえ]が あります。かばんは 棚[たな]の 隣[となり]に あります。',
@@ -4943,7 +4943,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'There is a desk in the room. The bag is next to the shelf.',
-          es: 'Hay un escritorio en el cuarto. La mochila está al lado del estante.',
+          es: 'Hay un escritorio en la habitación. La mochila está al lado del estante.',
         },
       },
       {
@@ -4951,7 +4951,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N の 上・下・前・後ろ・右・左・中・外・隣・近く・間',
         title: {
           en: '11 Essential Position Nouns',
-          es: '11 Sustantivos Esenciales de Posición',
+          es: '11 sustantivos esenciales de posición',
         },
         explanation: {
           en: 'Position words behave like nouns! Connect them with の: 上 (on/above), 下 (under), 前 (in front), 後ろ (behind), 右 (right), 左 (left), 中 (inside), 外 (outside), 隣 (next to), 近く (near), and A と B の 間 (between A and B).',
@@ -4972,11 +4972,11 @@ export const CHAPTERS_06_10: ChapterModule[] = [
         formula: 'N1 や N2 など',
         title: {
           en: 'Non-Exhaustive Examples (“A, B, and so on”)',
-          es: 'Ejemplos No Exhaustivos (“A, B y demás”)',
+          es: 'Ejemplos no exhaustivos (“A, B y demás”)',
         },
         explanation: {
           en: 'While と lists every single item completely, や (often paired with など at the end) names a few representative examples out of a larger group.',
-          es: 'Mientras と enumera todos los elementos sin dejar nada afuera, や (a menudo junto a など al final) menciona solo algunos ejemplos representativos.',
+          es: 'Mientras と enumera todos los elementos sin dejar nada afuera, や (a menudo acompañado de など al final) menciona solo algunos ejemplos representativos.',
         },
         example: {
           ruby: '箱[はこ]の 中[なか]に 手紙[てがみ]や 写真[しゃしん]などが あります。',
@@ -5086,7 +5086,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 10 Complete!',
-      es: '¡Capítulo 10 Completado!',
+      es: '¡Capítulo 10 completado!',
     },
     completeBody: {
       en: 'You mastered います vs あります, all 11 position nouns, and 〜や〜など examples while settling into your sunlit Tokyo apartment.',

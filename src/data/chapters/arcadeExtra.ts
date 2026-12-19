@@ -21,7 +21,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     contextBadge: { en: 'Ch. 15 · Permission', es: 'Cap. 15 · Permiso' },
     prompt: {
       en: 'Ask politely: "May I take a photo here?"',
-      es: 'Pregunta amablemente: "¿Puedo sacar una foto aquí?"',
+      es: 'Pregunta con cortesía: "¿Puedo sacar una foto aquí?"',
     },
     tiles: [
       {
@@ -69,7 +69,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 15 permission: V(て-form) + も いいですか asks politely "May I do V?".',
-      es: 'Permiso del Cap. 15: V(forma て) + も いいですか pregunta amablemente "¿Puedo hacer V?".',
+      es: 'Permiso (Cap. 15): V (forma -te) + も いいですか sirve para preguntar con cortesía "¿Puedo...?".',
     },
     mistakeHints: [
       {
@@ -144,7 +144,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 15 prohibition: V(て-form) + は いけません states a rule ("You must not..."). Remember は is pronounced "wa"!',
-      es: 'Prohibición del Cap. 15: V(forma て) + は いけません indica una regla ("No se puede / Está prohibido..."). Recuerda que は se pronuncia "wa".',
+      es: 'Prohibición (Cap. 15): V (forma -te) + は いけません expresa una regla ("No se puede / Está prohibido..."). Recuerda que は se pronuncia "wa".',
     },
     mistakeHints: [
       {
@@ -221,14 +221,14 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 16 V1-てから、V2 clearly marks sequence ("after doing V1, do V2"). Contrast with たから ("because")!',
-      es: 'En el Cap. 16, V1-てから、V2 indica secuencia clara ("después de V1, hago V2"). ¡No lo confundas con たから ("porque")!',
+      es: 'En el Cap. 16, V1-てから、V2 indica una secuencia clara ("después de V1, hago V2"). ¡No lo confundas con たから ("porque")!',
     },
     mistakeHints: [
       {
         triggerTileId: 'owattakara',
         message: {
           en: '終わったから means "because it finished". For sequence ("AFTER finishing"), use て-form + から: 終わってから!',
-          es: '終わったから significa "porque terminó". Para secuencia ("DESPUÉS de terminar"), usa forma て + から: 終わってから.',
+          es: '終わったから significa "porque terminó". Para secuencia ("DESPUÉS de terminar"), usa la forma -te + から: 終わってから.',
         },
       },
     ],
@@ -298,7 +298,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 17 obligation: drop い from ない-form and add ければ なりません (返さない → 返さなければ なりません). Deadlines always take までに!',
-      es: 'Obligación del Cap. 17: quita い de la forma ない y agrega ければ なりません (返さない → 返さなければ なりません). Los plazos límite siempre llevan までに.',
+      es: 'Obligación (Cap. 17): quita い de la forma -nai y agrega ければ なりません (返さない → 返さなければ なりません). Los plazos límite siempre llevan までに.',
     },
     mistakeHints: [
       {
@@ -356,13 +356,13 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'kotoga',
         jp: { ruby: 'ことが', kana: 'ことが', romaji: 'koto ga' },
         role: 'noun',
-        gloss: { en: 'doing (koto ga)', es: 'el hecho de (koto ga)' },
+        gloss: { en: 'doing (koto ga)', es: 'hacerlo (koto ga)' },
       },
       {
         id: 'kotoo',
         jp: { ruby: 'ことを', kana: 'ことを', romaji: 'koto o' },
         role: 'noun',
-        gloss: { en: 'doing (koto o)', es: 'el hecho de (koto o)' },
+        gloss: { en: 'doing (koto o)', es: 'hacerlo (koto o)' },
       },
       {
         id: 'dekimasu',
@@ -379,7 +379,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 18 ability: [V-辞書形] + ことが できます ("can do V"). Always use dictionary form (読む) and particle が before できます!',
-      es: 'Habilidad del Cap. 18: [V-diccionario] + ことが できます ("puedo hacer V"). Usa siempre la forma diccionario (読む) y la partícula が antes de できます.',
+      es: 'Habilidad (Cap. 18): [forma diccionario] + ことが できます ("puedo / sé hacer..."). Usa siempre la forma diccionario (読む) y la partícula が antes de できます.',
     },
     mistakeHints: [
       {
@@ -406,7 +406,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     contextBadge: { en: 'Ch. 19 · Experience', es: 'Cap. 19 · Experiencias' },
     prompt: {
       en: 'Say: "I have been to Hokkaido before."',
-      es: 'Di: "He ido a Hokkaido alguna vez."',
+      es: 'Di: "Alguna vez fui a Hokkaido."',
     },
     tiles: [
       {
@@ -455,21 +455,21 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 19 past experience: V(た-form) + ことが あります ("have done V before"). Keep あります in present tense—you still possess that life experience now!',
-      es: 'Experiencia del Cap. 19: V(forma た) + ことが あります ("he hecho V alguna vez"). Mantén あります en presente porque hoy tienes esa experiencia.',
+      es: 'Experiencias (Cap. 19): V (forma -ta) + ことが あります ("alguna vez hice..."). Mantén あります en presente porque es una experiencia que tienes hoy.',
     },
     mistakeHints: [
       {
         triggerTileId: 'iku',
         message: {
           en: 'Past experience ALWAYS uses the た-form before ことが あります: 行った ことが あります!',
-          es: 'Las experiencias pasadas SIEMPRE llevan la forma た antes de ことが あります: 行った ことが あります.',
+          es: 'Las experiencias pasadas SIEMPRE llevan la forma -ta antes de ことが あります: 行った ことが あります.',
         },
       },
       {
         triggerTileId: 'arimashita',
         message: {
           en: 'Keep the end in present tense あります (not ありました) when saying you have the experience!',
-          es: 'Mantén el final en presente あります (no ありました) al expresar experiencias de vida.',
+          es: 'Mantén el final en presente あります (no ありました) al hablar de experiencias que tienes.',
         },
       },
     ],
@@ -479,7 +479,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 20,
     category: 'ch16-20',
     grammarTag: 'Ch. 20 · 普通形の質問',
-    contextBadge: { en: 'Ch. 20 · Casual Style', es: 'Cap. 20 · Estilo Informal' },
+    contextBadge: { en: 'Ch. 20 · Casual Style', es: 'Cap. 20 · Estilo informal' },
     prompt: {
       en: 'Ask a close friend casually: "Did you watch that movie yesterday?"',
       es: 'Pregúntale a un amigo en confianza: "¿Viste esa película ayer?"',
@@ -529,7 +529,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     ],
     grammarNote: {
       en: 'Ch. 20 casual talk: use plain past 見た with rising intonation (no か!) and naturally drop を in friendly conversation.',
-      es: 'Charla informal del Cap. 20: usa el pasado plano 見た con entonación ascendente (¡sin か!) y omite を de forma natural entre amigos.',
+      es: 'Charla informal (Cap. 20): usa el pasado informal 見た con entonación ascendente (¡sin か!) y omite を de manera natural entre amigos.',
     },
     mistakeHints: [
       {
@@ -543,7 +543,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'mimashitaka',
         message: {
           en: '見ましたか is polite style! Switch to plain past 見た？ for a close friend.',
-          es: '見ましたか es estilo cortés. Cambia al pasado plano 見た？ con un amigo cercano.',
+          es: '見ましたか es estilo cortés. Cambia al pasado informal 見た？ con un amigo cercano.',
         },
       },
     ],
@@ -601,21 +601,21 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 21 opinions: い-adjectives drop です and attach directly to と 思います (NEVER add だ after an い-adjective!).',
-      es: 'Opiniones del Cap. 21: los adjetivos-い quitan です y se unen directo a と 思います (¡nunca agregues だ tras un adjetivo-い!).',
+      es: 'Opiniones (Cap. 21): los adjetivos い quitan です y se unen directo a と 思います (¡nunca agregues だ tras un adjetivo い!).',
     },
     mistakeHints: [
       {
         triggerTileId: 'omoshiroida',
         message: {
           en: 'Never add だ to an い-adjective! Only nouns and な-adjectives take だ before と 思います.',
-          es: '¡Nunca agregues だ a un adjetivo-い! Solo los sustantivos y adjetivos-な llevan だ antes de と 思います.',
+          es: '¡Nunca agregues だ a un adjetivo い! Solo los sustantivos y adjetivos な llevan だ antes de と 思います.',
         },
       },
       {
         triggerTileId: 'omoshiroidesu',
         message: {
           en: 'Use plain form おもしろい before と 思います, not polite おもしろいです!',
-          es: 'Usa la forma plana おもしろい antes de と 思います, no el cortés おもしろいです.',
+          es: 'Usa la forma informal おもしろい antes de と 思います, no el cortés おもしろいです.',
         },
       },
     ],
@@ -625,7 +625,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     chapter: 22,
     category: 'ch21-25',
     grammarTag: 'Ch. 22 · [普通形] + N',
-    contextBadge: { en: 'Ch. 22 · Relative Clauses', es: 'Cap. 22 · Relativas' },
+    contextBadge: { en: 'Ch. 22 · Relative Clauses', es: 'Cap. 22 · Oraciones relativas' },
     prompt: {
       en: 'Say: "This is the cake that my mother made."',
       es: 'Di: "Este es el pastel que hizo mi mamá."',
@@ -682,7 +682,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 22 relative clauses: mark the subject inside the modifying clause with が (母が) and put the verb in plain form (作った) right before ケーキ!',
-      es: 'Relativas del Cap. 22: marca el sujeto interno con が (母が) y pon el verbo en forma plana (作った) justo delante de ケーキ.',
+      es: 'Oraciones relativas (Cap. 22): marca el sujeto interno con が (母が) y pon el verbo en forma informal (作った) justo delante de ケーキ.',
     },
     mistakeHints: [
       {
@@ -696,7 +696,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
         triggerTileId: 'tsukurimashita',
         message: {
           en: 'Use plain past 作った right before ケーキです, not polite 作りました!',
-          es: 'Usa el pasado plano 作った antes de ケーキです, no el cortés 作りました.',
+          es: 'Usa el pasado informal 作った antes de ケーキです, no el cortés 作りました.',
         },
       },
     ],
@@ -709,7 +709,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     contextBadge: { en: 'Ch. 23 · Directions', es: 'Cap. 23 · Direcciones' },
     prompt: {
       en: 'Say: "If you turn right at that corner, there is a post office."',
-      es: 'Di: "Si doblas a la derecha en esa esquina, hay una oficina postal."',
+      es: 'Di: "Si doblas a la derecha en esa esquina, hay una oficina de correos."',
     },
     tiles: [
       {
@@ -746,7 +746,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'yuubinkyokuga',
         jp: { ruby: '郵便局[ゆうびんきょく]が', kana: 'ゆうびんきょくが', romaji: 'yuubinkyoku ga' },
         role: 'noun',
-        gloss: { en: 'post office (subj.)', es: 'oficina postal (suj.)' },
+        gloss: { en: 'post office (subj.)', es: 'oficina de correos (suj.)' },
       },
       {
         id: 'arimasu',
@@ -763,14 +763,14 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 23 directions: mark the corner with を and attach と to the dictionary form (曲がると) to state what lies right ahead.',
-      es: 'Direcciones del Cap. 23: marca la esquina con を y une と a la forma diccionario (曲がると) para señalar lo que encontrarás enseguida.',
+      es: 'Direcciones (Cap. 23): marca la esquina con を y une と a la forma diccionario (曲がると) para indicar lo que encontrarás enseguida.',
     },
     mistakeHints: [
       {
         triggerTileId: 'magatta',
         message: {
           en: 'Conditional と ALWAYS follows dictionary form (曲がると), never past た-form!',
-          es: 'El condicional と SIEMPRE sigue a la forma diccionario (曲がると), nunca al pasado た.',
+          es: 'El condicional と SIEMPRE sigue a la forma diccionario (曲がると), nunca a la forma -ta.',
         },
       },
     ],
@@ -802,7 +802,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
         id: 'kashite',
         jp: { ruby: '貸[か]して', kana: 'かして', romaji: 'kashite' },
         role: 'verb',
-        gloss: { en: 'lend (te-form)', es: 'prestar (forma te)' },
+        gloss: { en: 'lend (te-form)', es: 'prestar (forma -te)' },
       },
       {
         id: 'kuremashita',
@@ -832,7 +832,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 24 gratitude: when someone kindly does an action FOR YOU as the subject (けんじさんが), use V-て くれました!',
-      es: 'Gratitud del Cap. 24: cuando otra persona es el sujeto (けんじさんが) y hace algo amablemente POR TI, usa V-て くれました.',
+      es: 'Gratitud (Cap. 24): cuando otra persona es el sujeto (けんじさんが) y hace un favor POR TI, usa V-て くれました.',
     },
     mistakeHints: [
       {
@@ -907,14 +907,14 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     },
     grammarNote: {
       en: 'Ch. 25 〜たら: form it by adding ら to the plain past た-form (あります → あった → あったら), and pair it freely with wishes like 行きたいです!',
-      es: 'Cap. 25 〜たら: fórmalo agregando ら al pasado plano た (あります → あった → あったら) y combínalo libremente con deseos como 行きたいです.',
+      es: 'Condicional -tara (Cap. 25): fórmalo agregando ら a la forma -ta (あります → あった → あったら) y combínalo libremente con deseos como 行きたいです.',
     },
     mistakeHints: [
       {
         triggerTileId: 'arutara',
         message: {
           en: 'Add ら to the past た-form (あった + ら = あったら), never to dictionary form ある!',
-          es: 'Agrega ら a la forma pasada た (あった + ら = あったら), nunca a la forma diccionario ある.',
+          es: 'Agrega ら a la forma -ta (あった + ら = あったら), nunca a la forma diccionario ある.',
         },
       },
       {
@@ -1066,7 +1066,7 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '買[か]います', kana: 'かいます', romaji: 'kaimasu' },
     stem: { ruby: '買[か]', kana: 'か', romaji: 'ka' },
-    targetMeaning: { en: 'not buy (ない-form)', es: 'no comprar (forma ない)' },
+    targetMeaning: { en: 'not buy (ない-form)', es: 'no comprar (forma -nai)' },
     targetEndingId: 'wanai',
     endingOptions: [NAI_OPT_WANAI, NAI_OPT_ANAI, NAI_OPT_RANAI, NAI_OPT_NAI],
     result: { ruby: '買[か]わない', kana: 'かわない', romaji: 'kawanai' },
@@ -1081,7 +1081,7 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '書[か]きます', kana: 'かきます', romaji: 'kakimasu' },
     stem: { ruby: '書[か]', kana: 'か', romaji: 'ka' },
-    targetMeaning: { en: 'not write (ない-form)', es: 'no escribir (forma ない)' },
+    targetMeaning: { en: 'not write (ない-form)', es: 'no escribir (forma -nai)' },
     targetEndingId: 'kanai',
     endingOptions: [NAI_OPT_KINAI, NAI_OPT_KANAI, NAI_OPT_GANAI, NAI_OPT_NAI],
     result: { ruby: '書[か]かない', kana: 'かかない', romaji: 'kakanai' },
@@ -1096,13 +1096,13 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'II',
     baseVerb: { ruby: '食[た]べます', kana: 'たべます', romaji: 'tabemasu' },
     stem: { ruby: '食[た]べ', kana: 'たべ', romaji: 'tabe' },
-    targetMeaning: { en: 'not eat (ない-form)', es: 'no comer (forma ない)' },
+    targetMeaning: { en: 'not eat (ない-form)', es: 'no comer (forma -nai)' },
     targetEndingId: 'nai',
     endingOptions: [NAI_OPT_RANAI, NAI_OPT_WANAI, NAI_OPT_NAI, NAI_OPT_KANAI],
     result: { ruby: '食[た]べない', kana: 'たべない', romaji: 'tabenai' },
     tip: {
       en: 'Group II verbs are super simple for ない-form: just drop ます and add ない (食べます → 食べない)!',
-      es: 'Los verbos del Grupo II son facilísimos en forma ない: solo quita ます y agrega ない (食べます → 食べない).',
+      es: 'Los verbos del Grupo II son facilísimos en forma -nai: solo quita ます y agrega ない (食べます → 食べない).',
     },
   },
 
@@ -1134,7 +1134,7 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     result: { ruby: '泳[およ]ぐ', kana: 'およぐ', romaji: 'oyogu' },
     tip: {
       en: 'Keep the voicing! Group I ぎ shifts cleanly to ぐ: 泳ぎます → 泳ぐ (泳ぐ ことが できます)!',
-      es: '¡Conserva el sonido sonoro! En el Grupo I, ぎ cambia directo a ぐ: 泳ぎます → 泳ぐ (泳ぐ ことが できます).',
+      es: '¡Mantén el sonido sonoro! En el Grupo I, ぎ cambia directo a ぐ: 泳ぎます → 泳ぐ (泳ぐ ことが できます).',
     },
   },
   {
@@ -1160,13 +1160,13 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '登[のぼ]ります', kana: 'のぼります', romaji: 'noborimasu' },
     stem: { ruby: '登[のぼ]', kana: 'のぼ', romaji: 'nobo' },
-    targetMeaning: { en: 'climbed (た-form)', es: 'subí / escalé (forma た)' },
+    targetMeaning: { en: 'climbed (た-form)', es: 'subí / escalé (forma -ta)' },
     targetEndingId: 'tta',
     endingOptions: [TA_OPT_TTA, TA_OPT_NDA, TA_OPT_ITA, TA_OPT_TA],
     result: { ruby: '登[のぼ]った', kana: 'のぼった', romaji: 'nobotta' },
     tip: {
       en: 'The Ch. 19 た-form mirrors the Ch. 14 て-form exactly (て→た, で→だ)! Group I り → った: 登ります → 登った!',
-      es: 'La forma た del Cap. 19 sigue la misma regla que la forma て (て→た, で→だ). Grupo I り → った: 登ります → 登った.',
+      es: 'La forma -ta del Cap. 19 sigue la misma regla que la forma -te (て → た, で → だ). Grupo I り → った: 登ります → 登った.',
     },
   },
   {
@@ -1175,13 +1175,13 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '飲[の]みます', kana: 'のみます', romaji: 'nomimasu' },
     stem: { ruby: '飲[の]', kana: 'の', romaji: 'no' },
-    targetMeaning: { en: 'drank (た-form)', es: 'tomé / bebí (forma た)' },
+    targetMeaning: { en: 'drank (た-form)', es: 'tomé / bebí (forma -ta)' },
     targetEndingId: 'nda',
     endingOptions: [TA_OPT_TTA, TA_OPT_ITA, TA_OPT_NDA, TA_OPT_TA],
     result: { ruby: '飲[の]んだ', kana: 'のんだ', romaji: 'nonda' },
     tip: {
       en: 'Since 飲みます → 飲んで (voiced んで), its た-form is voiced んだ: 飲んだ!',
-      es: 'Como 飲みます → 飲んで (sonoro んで), su forma た lleva んだ: 飲んだ.',
+      es: 'Como 飲みます → 飲んで (sonoro んで), su forma -ta lleva んだ: 飲んだ.',
     },
   },
 
@@ -1192,13 +1192,13 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'I',
     baseVerb: { ruby: '着[つ]きます', kana: 'つきます', romaji: 'tsukimasu' },
     stem: { ruby: '着[つ]', kana: 'つ', romaji: 'tsu' },
-    targetMeaning: { en: 'if / when arrive (たら-form)', es: 'si / cuando llegue (forma たら)' },
+    targetMeaning: { en: 'if / when arrive (たら-form)', es: 'si / cuando llegue (condicional -tara)' },
     targetEndingId: 'itara',
     endingOptions: [TARA_OPT_TTARA, TARA_OPT_ITARA, TARA_OPT_NDARA, TARA_OPT_TARA],
     result: { ruby: '着[つ]いたら', kana: 'ついたら', romaji: 'tsuitara' },
     tip: {
       en: 'Ch. 25 たら-form = た-form + ら! Group I き → いた + ら = 着いたら (駅に 着いたら、電話して ください)!',
-      es: 'Forma たら del Cap. 25 = forma た + ら. Grupo I き → いた + ら = 着いたら (駅に 着いたら、電話して ください).',
+      es: 'Condicional -tara (Cap. 25) = forma -ta + ら. Grupo I き → いた + ら = 着いたら (駅に 着いたら、電話して ください).',
     },
   },
   {
@@ -1207,13 +1207,13 @@ export const EXTRA_FORGE_DRILLS: StemForgeItem[] = [
     verbGroup: 'II',
     baseVerb: { ruby: '疲[つか]れます', kana: 'つかれます', romaji: 'tsukaremasu' },
     stem: { ruby: '疲[つか]れ', kana: 'つかれ', romaji: 'tsukare' },
-    targetMeaning: { en: 'if tired (たら-form)', es: 'si me canso (forma たら)' },
+    targetMeaning: { en: 'if tired (たら-form)', es: 'si me canso (condicional -tara)' },
     targetEndingId: 'tara',
     endingOptions: [TARA_OPT_TTARA, TARA_OPT_TARA, TARA_OPT_NDARA, TARA_OPT_ITARA],
     result: { ruby: '疲[つか]れたら', kana: 'つかれたら', romaji: 'tsukaretara' },
     tip: {
       en: 'Group II verbs drop ます and attach たら directly: 疲れます → 疲れた → 疲れたら!',
-      es: 'Los verbos del Grupo II quitan ます y agregan たら directo: 疲れます → 疲れた → 疲れたら.',
+      es: 'Los verbos del Grupo II quitan ます y agregan たら directamente: 疲れます → 疲れた → 疲れたら.',
     },
   },
 ];
@@ -1318,7 +1318,7 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     },
     tip: {
       en: 'Ch. 18: V-辞書形 ことが できます always uses が before できます!',
-      es: 'Cap. 18: V-diccionario ことが できます siempre lleva が antes de できます.',
+      es: 'Cap. 18: V (forma diccionario) + ことが できます siempre lleva が antes de できます.',
     },
   },
   {
@@ -1334,7 +1334,7 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     choices: ['が', 'を', 'は', 'に'],
     translation: {
       en: 'I have climbed Mt. Fuji before.',
-      es: 'He subido al monte Fuji alguna vez.',
+      es: 'Alguna vez subí al monte Fuji.',
     },
     tip: {
       en: 'Ch. 19: V-た ことが あります marks past life experience with が.',
@@ -1354,7 +1354,7 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     choices: ['けど', 'から', 'と', 'まで'],
     translation: {
       en: 'Tokyo is busy, but super fun!',
-      es: 'Tokio es ajetreado, ¡pero muy divertido!',
+      es: 'Tokio es muy movido, ¡pero muy divertido!',
     },
     tip: {
       en: 'Ch. 20: けど is the natural casual connector for "but".',
@@ -1412,11 +1412,11 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     choices: ['と', 'ても', 'から', 'に'],
     translation: {
       en: 'When you press this button, change comes out.',
-      es: 'Cuando presionas este botón, sale el cambio.',
+      es: 'Cuando aprietas este botón, sale el cambio.',
     },
     tip: {
       en: 'Ch. 23: V-辞書形 と connects an action to its automatic result (machines & directions).',
-      es: 'Cap. 23: V-diccionario と conecta una acción con su resultado automático (máquinas y direcciones).',
+      es: 'Cap. 23: V (forma diccionario) + と conecta una acción con su resultado automático (máquinas y direcciones).',
     },
   },
   {
@@ -1433,7 +1433,7 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     choices: ['に', 'が', 'を', 'で'],
     translation: {
       en: 'I had my teacher teach me Japanese.',
-      es: 'Mi profesora me enseñó japonés (recibí su favor).',
+      es: 'Mi profesora me enseñó japonés (me hizo el favor).',
     },
     tip: {
       en: 'Ch. 24: With わたしは ... V-て もらいます, mark the helpful person with に (先生に)!',
@@ -1454,11 +1454,11 @@ export const EXTRA_PARTICLE_BLITZ: ParticleBlitzItem[] = [
     choices: ['でも', 'ても', 'たら', 'と'],
     translation: {
       en: 'Even on Sunday, I study Japanese.',
-      es: 'Incluso en domingo, estudio japonés.',
+      es: 'Incluso los domingos estudio japonés.',
     },
     tip: {
       en: 'Ch. 25: Nouns and な-adjectives attach でも to mean "even if / even on" (日曜日でも).',
-      es: 'Cap. 25: Los sustantivos y adjetivos-な agregan でも para expresar "aunque / incluso en" (日曜日でも).',
+      es: 'Cap. 25: Los sustantivos y adjetivos な agregan でも para expresar "aunque / incluso" (日曜日でも).',
     },
   },
 ];

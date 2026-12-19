@@ -51,7 +51,7 @@ export const UI_TEXT = {
   },
   audioOn: {
     en: 'Voice On',
-    es: 'Voz Activa',
+    es: 'Voz activa',
   },
   audioOff: {
     en: 'Muted',
@@ -59,11 +59,11 @@ export const UI_TEXT = {
   },
   audioEngineNeural: {
     en: 'HD Japanese Voice',
-    es: 'Voz Japonesa HD',
+    es: 'Voz japonesa HD',
   },
   audioEngineWebSpeech: {
     en: 'Browser Voice',
-    es: 'Voz del Navegador',
+    es: 'Voz del navegador',
   },
   audioEngineNoJaVoice: {
     en: 'Browser voice (no ja-JP voice installed)',
@@ -91,7 +91,7 @@ export const UI_TEXT = {
   },
   speedSlow: {
     en: '0.75× Slow',
-    es: '0.75× Lento',
+    es: '0.75× lento',
   },
   listen: {
     en: 'Listen',
@@ -103,15 +103,15 @@ export const UI_TEXT = {
   },
   dialogueTab: {
     en: 'Story Dialogue',
-    es: 'Historia',
+    es: 'Diálogo',
   },
   exploreHint: {
     en: 'Click glowing spots in the scene to collect vocabulary stamps and hear Japanese.',
-    es: 'Toca los puntos iluminados del lugar para juntar sellos de vocabulario y escuchar japonés.',
+    es: 'Toca los puntos iluminados de la escena para juntar sellos de vocabulario y escuchar japonés.',
   },
   stampsCollected: {
     en: 'Scene Stamps',
-    es: 'Sellos del Lugar',
+    es: 'Sellos del lugar',
   },
   startDialogue: {
     en: 'Talk to',
@@ -119,7 +119,7 @@ export const UI_TEXT = {
   },
   introContinue: {
     en: 'Start Conversation',
-    es: 'Empezar Conversación',
+    es: 'Empezar conversación',
   },
   actClear: {
     en: 'Clear!',
@@ -131,11 +131,11 @@ export const UI_TEXT = {
   },
   answerModeTiles: {
     en: 'Color Tiles',
-    es: 'Con Colores',
+    es: 'Con colores',
   },
   answerModeClean: {
     en: 'Hard Tiles',
-    es: 'Sin Colores',
+    es: 'Sin colores',
   },
   answerModeType: {
     en: 'Type Answer',
@@ -143,23 +143,23 @@ export const UI_TEXT = {
   },
   hideTranslation: {
     en: 'Hide Translation',
-    es: 'Ocultar Traducción',
+    es: 'Ocultar traducción',
   },
   peekTranslation: {
     en: 'Peek Translation',
-    es: 'Ver Traducción',
+    es: 'Ver traducción',
   },
   listeningFirst: {
     en: 'Listening-First',
-    es: 'Modo Escucha',
+    es: 'Modo escucha',
   },
   showTileGlosses: {
     en: 'Glosses On',
-    es: 'Pistas en Fichas',
+    es: 'Con pistas',
   },
   hideTileGlosses: {
     en: 'Glosses Off',
-    es: 'Sin Pistas',
+    es: 'Sin pistas',
   },
   goldHankoBadge: {
     en: '特優 · 2× XP',
@@ -167,7 +167,7 @@ export const UI_TEXT = {
   },
   goldHankoEarned: {
     en: 'Gold Hanko! Solved cleanly without peeking or hints (2× XP).',
-    es: '¡Sello Dorado! Lo resolviste sin pistas ni traducciones (2× XP).',
+    es: '¡Sello dorado! Lo resolviste sin pistas ni traducción (2× XP).',
   },
   trayPlaceholder: {
     en: 'Tap word tiles below in Japanese order...',
@@ -183,7 +183,7 @@ export const UI_TEXT = {
   },
   trayInsertAtPos: {
     en: 'Inserting at position {n}',
-    es: 'Insertando en posición {n}',
+    es: 'Insertando en la posición {n}',
   },
   trayInsertEndAction: {
     en: 'Back to end',
@@ -219,15 +219,15 @@ export const UI_TEXT = {
   },
   showHint: {
     en: 'Grammar Tip',
-    es: 'Pista Gramatical',
+    es: 'Pista gramatical',
   },
   hideHint: {
     en: 'Hide Tip',
-    es: 'Ocultar Pista',
+    es: 'Ocultar pista',
   },
   saveToNotebook: {
     en: 'Save to Notebook',
-    es: 'Guardar en Cuaderno',
+    es: 'Guardar en cuaderno',
   },
   savedInNotebook: {
     en: 'Saved in Notebook',
@@ -243,15 +243,15 @@ export const UI_TEXT = {
   },
   addedToSrs: {
     en: 'Added to your Pocket SRS Notebook for quick review.',
-    es: 'Agregado a tu Cuaderno SRS para repasarlo pronto.',
+    es: 'Agregado a tu cuaderno de estudio para repasarlo pronto.',
   },
   showAnswer: {
     en: 'Show Answer',
-    es: 'Ver Respuesta',
+    es: 'Ver respuesta',
   },
   hideAnswerBanner: {
     en: 'Hide Answer',
-    es: 'Ocultar Respuesta',
+    es: 'Ocultar respuesta',
   },
   correctAnswerLabel: {
     en: 'Correct answer',
@@ -263,15 +263,15 @@ export const UI_TEXT = {
   },
   diagKeyCorrect: {
     en: 'Right spot',
-    es: 'Lugar correcto',
+    es: 'En su lugar',
   },
   diagKeyMisplaced: {
     en: 'Wrong order',
-    es: 'Orden incorrecto',
+    es: 'Fuera de lugar',
   },
   diagKeyExtra: {
     en: 'Wrong/extra',
-    es: 'Incorrecta/extra',
+    es: 'No va aquí',
   },
   nextStep: {
     en: 'Continue',
@@ -279,15 +279,15 @@ export const UI_TEXT = {
   },
   nextAct: {
     en: 'Next Location',
-    es: 'Siguiente Lugar',
+    es: 'Siguiente escena',
   },
   replayAct: {
     en: 'Replay Scene',
-    es: 'Repetir Escena',
+    es: 'Repetir escena',
   },
   episodeCompleteTitle: {
     en: 'Chapter 13 Episode Complete!',
-    es: '¡Completaste el Episodio del Capítulo 13!',
+    es: '¡Completaste el episodio del Cap. 13!',
   },
   episodeCompleteBody: {
     en: 'You practiced desires (ほしい / たい), movement with purpose (〜へ〜に行きます), and everyday expressions across Tokyo.',
@@ -295,7 +295,7 @@ export const UI_TEXT = {
   },
   ch14EpisodeCompleteTitle: {
     en: 'Chapter 14 Episode Complete!',
-    es: '¡Episodio del Cap. 14 Completado!',
+    es: '¡Completaste el episodio del Cap. 14!',
   },
   ch14EpisodeCompleteBody: {
     en: 'You mastered て-form requests (〜てください), ongoing actions (〜ています), and polite offers (〜ましょうか) across rainy Tokyo.',
@@ -303,7 +303,7 @@ export const UI_TEXT = {
   },
   goToArcade: {
     en: 'Open Review Arcade',
-    es: 'Ir al Arcade de Repaso',
+    es: 'Ir a Repaso',
   },
 
   // Branching Desires & Keepsakes
@@ -317,7 +317,7 @@ export const UI_TEXT = {
   },
   branchSubtitle: {
     en: 'Pick what you want — your choice becomes a keepsake carried into later acts!',
-    es: 'Escoge lo que prefieras: ¡tu elección se guarda como recuerdo para los próximos actos!',
+    es: 'Elige lo que prefieras: ¡tu elección queda como recuerdo para las próximas escenas!',
   },
   keepsakeLabel: {
     en: 'Keepsake',
@@ -325,13 +325,13 @@ export const UI_TEXT = {
   },
   changeChoice: {
     en: 'Change Choice',
-    es: 'Cambiar Elección',
+    es: 'Cambiar elección',
   },
 
   // Interactive Hotspot Puzzles
   puzzleTitle: {
     en: 'Interactive Scene Challenge',
-    es: 'Desafío Interactivo',
+    es: 'Desafío interactivo',
   },
   puzzleTryAgain: {
     en: 'Not quite — listen closely and try another option!',
@@ -339,7 +339,7 @@ export const UI_TEXT = {
   },
   puzzleSuccess: {
     en: 'Stamp Earned!',
-    es: '¡Ganaste un Sello!',
+    es: '¡Ganaste un sello!',
   },
   puzzleSolvedBadge: {
     en: 'Solved',
@@ -349,11 +349,11 @@ export const UI_TEXT = {
   // Tokyo Stamp Book & Diary Postcards
   stampBookTitle: {
     en: 'Tokyo Stamp Book (スタンプ帳)',
-    es: 'Álbum de Sellos de Tokio (スタンプ帳)',
+    es: 'Álbum de sellos de Tokio (スタンプ帳)',
   },
   stampBookSubtitle: {
     en: 'Collect scene stamps and clear acts to unlock Tokyo diary postcards.',
-    es: 'Junta los sellos de cada lugar y completa los actos para desbloquear postales de tu diario en Tokio.',
+    es: 'Junta los sellos de cada lugar y completa las escenas para desbloquear postales de tu diario en Tokio.',
   },
   stampBookButton: {
     en: 'Stamp Book',
@@ -361,11 +361,11 @@ export const UI_TEXT = {
   },
   diaryPostcardTitle: {
     en: 'Diary Postcard',
-    es: 'Postal del Diario',
+    es: 'Postal del diario',
   },
   stampLocked: {
     en: 'Explore scenes & solve challenges to earn this stamp.',
-    es: 'Explora el lugar y resuelve los desafíos para conseguir este sello.',
+    es: 'Explora la escena y resuelve los desafíos para conseguir este sello.',
   },
   closeLabel: {
     en: 'Close',
@@ -375,19 +375,19 @@ export const UI_TEXT = {
   // Review Arcade & Sub-Modes
   arcadeTitle: {
     en: 'Memory Flashback Arcade',
-    es: 'Arcade de Repaso (Cap. 1–25)',
+    es: 'Repaso y práctica (Cap. 1–25)',
   },
   arcadeSubtitle: {
     en: 'Keep every Minna no Nihongo chapter razor-sharp alongside your classes. Switch between Flashback, Verb Stem Forge, and Particle Rush!',
-    es: 'Mantén al día todos tus capítulos de Minna no Nihongo junto a tus clases. ¡Alterna entre Repaso Clásico, Forja de Raíces y Lluvia de Partículas!',
+    es: 'Mantén al día tus capítulos de Minna no Nihongo a la par de tus clases. Alterna entre Repaso mixto, Práctica de verbos y Partículas 60s.',
   },
   arcadeTabFlashback: {
     en: 'Flashback',
-    es: 'Repaso Clásico',
+    es: 'Repaso mixto',
   },
   arcadeTabStemForge: {
     en: 'Verb Stem Forge',
-    es: 'Forja de Raíces',
+    es: 'Práctica de verbos',
   },
   arcadeTabParticleRush: {
     en: 'Particle Rush 60s',
@@ -395,47 +395,47 @@ export const UI_TEXT = {
   },
   filterAll: {
     en: 'All Chapters (1–25)',
-    es: 'Todo el Libro (1–25)',
+    es: 'Todo el libro (1–25)',
   },
   filterCh13: {
     en: 'Ch. 1–3 · Basics & Places',
-    es: 'Cap. 1–3 · Bases y Lugares',
+    es: 'Cap. 1–3 · Bases y lugares',
   },
   filterCh46: {
     en: 'Ch. 4–6 · Time & Actions',
-    es: 'Cap. 4–6 · Horarios y Verbos',
+    es: 'Cap. 4–6 · Horarios y verbos',
   },
   filterCh79: {
     en: 'Ch. 7–9 · Adj & Likes',
-    es: 'Cap. 7–9 · Adj. y Gustos',
+    es: 'Cap. 7–9 · Adj. y gustos',
   },
   filterCh1012: {
     en: 'Ch. 10–12 · Counters & Comp.',
-    es: 'Cap. 10–12 · Contadores y Comp.',
+    es: 'Cap. 10–12 · Contadores y comp.',
   },
   arcadeFilterTailored: {
     en: 'Up to My Class',
-    es: 'Hasta mi Clase',
+    es: 'Hasta mi clase',
   },
   arcadeFilter15: {
     en: 'Ch. 1–5 · Basics & Rhythm',
-    es: 'Cap. 1–5 · Bases y Rutina',
+    es: 'Cap. 1–5 · Bases y rutina',
   },
   arcadeFilter610: {
     en: 'Ch. 6–10 · Verbs & Places',
-    es: 'Cap. 6–10 · Verbos y Lugares',
+    es: 'Cap. 6–10 · Verbos y lugares',
   },
   arcadeFilter1115: {
     en: 'Ch. 11–15 · Desires & て-Form',
-    es: 'Cap. 11–15 · Deseos y Forma て',
+    es: 'Cap. 11–15 · Deseos y forma て',
   },
   arcadeFilter1620: {
     en: 'Ch. 16–20 · Skills & Plain Form',
-    es: 'Cap. 16–20 · Habilidades y Llano',
+    es: 'Cap. 16–20 · Habilidades y simple',
   },
   arcadeFilter2125: {
     en: 'Ch. 21–25 · Opinions & Conditionals',
-    es: 'Cap. 21–25 · Opiniones y Cond.',
+    es: 'Cap. 21–25 · Opiniones y cond.',
   },
   streakLabel: {
     en: 'Streak',
@@ -453,31 +453,31 @@ export const UI_TEXT = {
   // Verb Stem Forge
   stemForgeTitle: {
     en: 'Verb Stem Forge',
-    es: 'Forja de Raíces Verbales',
+    es: 'Práctica de verbos',
   },
   stemForgeSubtitle: {
     en: 'Drop ます from each verb and attach the exact Chapter 13 desire or purpose ending.',
-    es: 'Quita ます de cada verbo y combínalo con la terminación correcta del Cap. 13 para expresar deseo o propósito.',
+    es: 'Quita ます de cada verbo y agrega la terminación correcta del Cap. 13 para expresar deseo o propósito.',
   },
   stemForgePrompt: {
     en: 'Forge this meaning:',
-    es: 'Arma este significado:',
+    es: 'Forma esta expresión:',
   },
   stemForgeNext: {
     en: 'Next Verb',
-    es: 'Siguiente Verbo',
+    es: 'Siguiente verbo',
   },
   stemForgeRestart: {
     en: 'Forge Again',
-    es: 'Practicar de Nuevo',
+    es: 'Practicar de nuevo',
   },
   stemForgeCompleted: {
     en: 'All stems forged!',
-    es: '¡Completaste todas las raíces!',
+    es: '¡Completaste todos los verbos!',
   },
   forgeDeckCh13: {
     en: 'Ch. 13 · Stems & Desires',
-    es: 'Cap. 13 · Raíces y Deseos',
+    es: 'Cap. 13 · Raíces y deseos',
   },
   forgeDeckCh14: {
     en: 'Ch. 14 · て-Form Forge',
@@ -485,25 +485,25 @@ export const UI_TEXT = {
   },
   teFormPromptLabel: {
     en: 'Convert to て-form:',
-    es: 'Convierte a forma て:',
+    es: 'Pasa a forma て:',
   },
 
   // Particle Rush 60s
   blitzTitle: {
     en: 'Particle Rush · 60s',
-    es: 'Lluvia de Partículas · 60s',
+    es: 'Contrarreloj de partículas · 60s',
   },
   blitzSubtitle: {
     en: 'Choose the right particle (は・が・を・に・で・へ) as fast as you can before 60 seconds run out!',
-    es: '¡Elige la partícula correcta (は・が・を・に・で・へ) tan rápido como puedas antes de que se acaben los 60 segundos!',
+    es: 'Elige la partícula correcta (は・が・を・に・で・へ) lo más rápido que puedas antes de que se terminen los 60 segundos.',
   },
   blitzStart: {
     en: 'Start 60s Blitz',
-    es: 'Empezar 60s',
+    es: 'Empezar (60s)',
   },
   blitzPlayAgain: {
     en: 'Play Again',
-    es: 'Jugar de Nuevo',
+    es: 'Jugar de nuevo',
   },
   blitzTimer: {
     en: 'Time',
@@ -519,21 +519,21 @@ export const UI_TEXT = {
   },
   blitzTimesUp: {
     en: "Time's Up!",
-    es: '¡Se acabó el tiempo!',
+    es: '¡Se terminó el tiempo!',
   },
   blitzNewRecord: {
     en: 'New Personal Best!',
-    es: '¡Nuevo Récord Personal!',
+    es: '¡Nuevo récord personal!',
   },
 
   // Pocket Notebook, Leitner SRS & Ch. 14 Bridge
   notebookTitle: {
     en: 'Pocket Notebook & Grammar Guide',
-    es: 'Cuaderno y Guía Gramatical',
+    es: 'Cuaderno de estudio y gramática',
   },
   srsSectionTitle: {
     en: 'Review Queue (SRS)',
-    es: 'Tarjetas de Repaso (SRS)',
+    es: 'Tarjetas de repaso (SRS)',
   },
   activeCount: {
     en: 'active',
@@ -545,19 +545,19 @@ export const UI_TEXT = {
   },
   srsDueNow: {
     en: 'Due Now',
-    es: 'Pendientes Hoy',
+    es: 'Pendiente hoy',
   },
   srsPracticeDue: {
     en: 'Practice Due Cards',
-    es: 'Practicar Pendientes',
+    es: 'Repasar pendientes',
   },
   srsMorningWarmup: {
     en: 'Morning Coffee Warmup',
-    es: 'Repaso Rápido',
+    es: 'Repaso rápido del día',
   },
   srsMorningWarmupDesc: {
     en: 'Clear 3 due SRS cards for a warm-up bonus before your Tokyo walk!',
-    es: '¡Completa 3 tarjetas pendientes para ganar un bono antes de recorrer Tokio!',
+    es: 'Repasa 3 tarjetas rápidas para entrar en ritmo antes de recorrer Tokio.',
   },
   srsLeitnerBox: {
     en: 'Box',
@@ -581,7 +581,7 @@ export const UI_TEXT = {
   },
   srsBackToNotebook: {
     en: 'Back to Notebook',
-    es: 'Volver al Cuaderno',
+    es: 'Volver al cuaderno',
   },
   srsSessionDone: {
     en: 'Review session complete!',
@@ -593,15 +593,15 @@ export const UI_TEXT = {
   },
   markMastered: {
     en: 'Mark Mastered',
-    es: 'Marcar Dominada',
+    es: 'Marcar dominada',
   },
   restoreReview: {
     en: 'Review Again',
-    es: 'Repasar de Nuevo',
+    es: 'Repasar de nuevo',
   },
   revealAnswer: {
     en: 'Show Japanese',
-    es: 'Ver en Japonés',
+    es: 'Ver en japonés',
   },
   hideAnswer: {
     en: 'Hide',
@@ -609,23 +609,23 @@ export const UI_TEXT = {
   },
   grammarRefTitle: {
     en: 'Chapter 13 Core Grammar Patterns',
-    es: 'Gramática Clave del Capítulo 13',
+    es: 'Gramática clave del Capítulo 13',
   },
   vocabRefTitle: {
     en: 'Chapter 13 Essential Vocabulary',
-    es: 'Vocabulario Esencial del Capítulo 13',
+    es: 'Vocabulario esencial del Capítulo 13',
   },
   ch14GrammarRefTitle: {
     en: 'Chapter 14 Core Grammar (て-Form)',
-    es: 'Gramática Clave del Cap. 14 (Forma て)',
+    es: 'Gramática clave del Cap. 14 (forma て)',
   },
   ch14VocabRefTitle: {
     en: 'Chapter 14 Essential Vocabulary',
-    es: 'Vocabulario Esencial del Cap. 14',
+    es: 'Vocabulario esencial del Cap. 14',
   },
   ch14BridgeTitle: {
     en: 'Chapter 14 Preview · Verb Groups & て-Form Bridge',
-    es: 'Adelanto Cap. 14 · Grupos Verbales y Forma て',
+    es: 'Adelanto Cap. 14 · Grupos verbales y forma て',
   },
   ch14BridgeSubtitle: {
     en: 'See how your Chapter 13 ます-stems connect directly to Chapter 14 て-form requests (〜てください) and ongoing actions (〜ています).',
@@ -649,15 +649,15 @@ export const UI_TEXT = {
   },
 
   // Legend & Save Data
-  legendNoun: { en: 'Noun / Place', es: 'Sustantivo / Lugar' },
+  legendNoun: { en: 'Noun / Place', es: 'Sustantivo / lugar' },
   legendParticle: { en: 'Particle', es: 'Partícula' },
-  legendVerb: { en: 'Verb / Adj', es: 'Verbo / Adj.' },
-  legendDesire: { en: 'Desire / Ending', es: 'Deseo / Final' },
-  legendTime: { en: 'Time / Expr', es: 'Tiempo / Expr.' },
-  exportSave: { en: 'Export Save', es: 'Exportar Progreso' },
-  importSave: { en: 'Import Save', es: 'Importar Progreso' },
+  legendVerb: { en: 'Verb / Adj', es: 'Verbo / adj.' },
+  legendDesire: { en: 'Desire / Ending', es: 'Deseo / final' },
+  legendTime: { en: 'Time / Expr', es: 'Tiempo / expr.' },
+  exportSave: { en: 'Export Save', es: 'Exportar progreso' },
+  importSave: { en: 'Import Save', es: 'Importar progreso' },
   resetSave: { en: 'Reset', es: 'Reiniciar' },
-  confirmReset: { en: 'Confirm Reset?', es: '¿Confirmar Reinicio?' },
+  confirmReset: { en: 'Confirm Reset?', es: '¿Seguro que quieres reiniciar?' },
   cancel: { en: 'Cancel', es: 'Cancelar' },
   importSuccess: {
     en: 'Progress imported successfully!',
@@ -680,7 +680,7 @@ export const UI_TEXT = {
   },
   ariaStoryActs: {
     en: 'Story acts',
-    es: 'Actos de la historia',
+    es: 'Escenas de la historia',
   },
   ariaArcadeCategories: {
     en: 'Review chapter categories',
@@ -688,7 +688,7 @@ export const UI_TEXT = {
   },
   ariaArcadeModes: {
     en: 'Arcade modes',
-    es: 'Modos del arcade',
+    es: 'Modos de repaso',
   },
   ariaProgress: { en: 'Progress', es: 'Progreso' },
   ariaAnswerMode: { en: 'Answer mode', es: 'Modo de respuesta' },
@@ -711,15 +711,15 @@ export const UI_TEXT = {
   // Chapter Map & Class Progress
   chapterMapTitle: {
     en: 'Minna no Nihongo I · Chapter Map (Ch. 1–25)',
-    es: 'Minna no Nihongo I · Mapa de Capítulos (Cap. 1–25)',
+    es: 'Minna no Nihongo I · Mapa de capítulos (Cap. 1–25)',
   },
   chapterMapSubtitle: {
     en: 'Pick any chapter to play its story, or mark where you are in class to tailor Visual Match and Review Arcade automatically.',
-    es: 'Elige cualquier capítulo para jugar su historia, o marca en qué capítulo vas en clase para adaptar automáticamente el modo Visual y el Repaso.',
+    es: 'Elige cualquier capítulo para jugar su historia o marca en cuál vas en clase para adaptar automáticamente el vocabulario visual y el repaso.',
   },
   currentClassBadge: {
     en: 'Your Class · Ch.',
-    es: 'Tu Clase · Cap.',
+    es: 'Tu clase · Cap.',
   },
   setCurrentChapter: {
     en: 'Set as My Current Class',
@@ -731,7 +731,7 @@ export const UI_TEXT = {
   },
   statusCurrent: {
     en: 'Current Class',
-    es: 'Clase Actual',
+    es: 'Clase actual',
   },
   statusReviewed: {
     en: 'Reviewed',
@@ -751,27 +751,27 @@ export const UI_TEXT = {
   },
   allBookChapters: {
     en: 'Full Book (1–25)',
-    es: 'Todo el Libro (1–25)',
+    es: 'Todo el libro (1–25)',
   },
   unit1: {
     en: 'Unit 1 · Ch. 1–5 · Foundations & Daily Rhythm',
-    es: 'Unidad 1 · Cap. 1–5 · Bases y Rutina Diaria',
+    es: 'Unidad 1 · Cap. 1–5 · Bases y rutina diaria',
   },
   unit2: {
     en: 'Unit 2 · Ch. 6–10 · Actions, Descriptions & Places',
-    es: 'Unidad 2 · Cap. 6–10 · Acciones, Adjetivos y Lugares',
+    es: 'Unidad 2 · Cap. 6–10 · Acciones, adjetivos y lugares',
   },
   unit3: {
     en: 'Unit 3 · Ch. 11–15 · Counters, Desires & て-Form',
-    es: 'Unidad 3 · Cap. 11–15 · Contadores, Deseos y Forma て',
+    es: 'Unidad 3 · Cap. 11–15 · Contadores, deseos y forma て',
   },
   unit4: {
     en: 'Unit 4 · Ch. 16–20 · Connections, Abilities & Plain Form',
-    es: 'Unidad 4 · Cap. 16–20 · Secuencias, Habilidades y Forma Llana',
+    es: 'Unidad 4 · Cap. 16–20 · Secuencias, habilidades y forma simple',
   },
   unit5: {
     en: 'Unit 5 · Ch. 21–25 · Opinions, Clauses & Conditionals',
-    es: 'Unidad 5 · Cap. 21–25 · Opiniones, Cláusulas y Condicionales',
+    es: 'Unidad 5 · Cap. 21–25 · Opiniones, cláusulas y condicionales',
   },
   openChapterMap: {
     en: 'Ch. {n} · Map',
@@ -781,15 +781,15 @@ export const UI_TEXT = {
   // Visual Match Studio
   visualTitle: {
     en: 'Visual Match Studio',
-    es: 'Estudio Visual',
+    es: 'Vocabulario visual',
   },
   visualSubtitle: {
     en: 'Associate watercolor illustrations directly with Japanese words, natural audio, and Minna no Nihongo example sentences.',
-    es: 'Asocia ilustraciones en acuarela directamente con palabras en japonés, audio natural y oraciones de ejemplo de Minna no Nihongo.',
+    es: 'Relaciona ilustraciones en acuarela con palabras en japonés, audio natural y ejemplos de Minna no Nihongo.',
   },
   visualTabLearn: {
     en: 'Learn & Associate',
-    es: 'Aprender y Asociar',
+    es: 'Explorar tarjetas',
   },
   visualTabImgToJp: {
     en: 'Image → Japanese',
@@ -829,27 +829,27 @@ export const UI_TEXT = {
   },
   visualMarkLearned: {
     en: 'Mark as Learned',
-    es: 'Marcar Aprendida',
+    es: 'Marcar aprendida',
   },
   visualNextCard: {
     en: 'Next Card',
-    es: 'Siguiente Tarjeta',
+    es: 'Siguiente tarjeta',
   },
   visualAudioPrompt: {
     en: 'Listen & Match',
-    es: 'Escucha y Asocia',
+    es: 'Escucha y elige',
   },
   visualNeedMoreCards: {
     en: 'This filter has fewer than 4 cards. Switch to a wider chapter scope or "All Cards" to start practicing!',
-    es: 'Este filtro tiene menos de 4 tarjetas. ¡Cambia a un rango más amplio o a "Todas" para empezar la práctica!',
+    es: 'Este filtro tiene menos de 4 tarjetas. Cambia a un rango más amplio o elige "Todas" para practicar.',
   },
   visualStreak: {
     en: 'Visual Streak',
-    es: 'Racha Visual',
+    es: 'Racha actual',
   },
   visualBestStreak: {
     en: 'Best Visual Streak',
-    es: 'Mejor Racha Visual',
+    es: 'Mejor racha',
   },
   visualChapterScope: {
     en: 'Chapter Scope',
@@ -867,15 +867,15 @@ export const UI_TEXT = {
   },
   cmdkTitle: {
     en: 'Quick Jump & Instant Dictionary',
-    es: 'Búsqueda Rápida y Diccionario',
+    es: 'Búsqueda rápida y diccionario',
   },
   cmdkPlaceholder: {
     en: 'Jump to chapter, grammar (て-form, ほしい), or word (くるま)...',
-    es: 'Ir a capítulo, gramática (て, ほしい) o palabra (くるま)...',
+    es: 'Busca un capítulo, gramática (て, ほしい) o palabra (くるま)...',
   },
   cmdkEmpty: {
     en: 'No matching chapters, grammar, or words found.',
-    es: 'No se encontraron capítulos, gramática ni palabras.',
+    es: 'No encontramos capítulos, gramática ni palabras con esa búsqueda.',
   },
   cmdkFooterNav: {
     en: '↑↓ Navigate · ↵ Select · Esc Close',
@@ -887,7 +887,7 @@ export const UI_TEXT = {
   },
   cmdkGroupQuick: {
     en: 'Quick Actions',
-    es: 'Accesos Rápidos',
+    es: 'Accesos rápidos',
   },
   cmdkGroupChapters: {
     en: 'Chapters (Minna no Nihongo I)',
@@ -895,15 +895,15 @@ export const UI_TEXT = {
   },
   cmdkGroupVocab: {
     en: 'Vocabulary & Audio',
-    es: 'Vocabulario y Audio',
+    es: 'Vocabulario y audio',
   },
   cmdkGroupGrammar: {
     en: 'Grammar Patterns',
-    es: 'Patrones Gramaticales',
+    es: 'Estructuras gramaticales',
   },
   cmdkGroupVisual: {
     en: 'Visual Match Cards',
-    es: 'Tarjetas Visuales',
+    es: 'Tarjetas visuales',
   },
   cmdkListenBadge: {
     en: 'Listen',
@@ -911,15 +911,15 @@ export const UI_TEXT = {
   },
   cmdkOpenNotebook: {
     en: 'Open in Notebook',
-    es: 'Abrir en Cuaderno',
+    es: 'Abrir en cuaderno',
   },
   cmdkOpenVisual: {
     en: 'Open Visual Card',
-    es: 'Abrir Tarjeta Visual',
+    es: 'Abrir tarjeta visual',
   },
   cmdkYourClassBadge: {
     en: 'Your Class',
-    es: 'Tu Clase',
+    es: 'Tu clase',
   },
   cmdkQuickStorySub: {
     en: 'Interactive Tokyo episodes & dialogues',
@@ -927,11 +927,11 @@ export const UI_TEXT = {
   },
   cmdkQuickVisualSub: {
     en: 'Watercolor flashcards & visual association',
-    es: 'Tarjetas en acuarela y asociación visual',
+    es: 'Tarjetas ilustradas y práctica de vocabulario',
   },
   cmdkQuickArcadeSub: {
     en: 'Flashback, Verb Stem Forge & Particle Rush',
-    es: 'Repaso clásico, Forja de Raíces y Partículas 60s',
+    es: 'Repaso mixto, práctica de verbos y partículas 60s',
   },
   cmdkQuickNotebookSub: {
     en: 'Grammar reference, vocabulary & Leitner SRS',
@@ -941,27 +941,27 @@ export const UI_TEXT = {
   // Toast Notifications (Sonner)
   toastGoldHanko: {
     en: 'Gold Hanko! +{xp} XP (2×)',
-    es: '¡Sello de Oro! +{xp} XP (2×)',
+    es: '¡Sello dorado! +{xp} XP (2×)',
   },
   toastAddedSrs: {
     en: 'Saved to Pocket SRS',
-    es: 'Guardado en Cuaderno SRS',
+    es: 'Guardado en el cuaderno',
   },
   toastRemovedSrs: {
     en: 'Removed from Pocket SRS',
-    es: 'Quitado del Cuaderno SRS',
+    es: 'Quitado del cuaderno',
   },
   toastStampUnlocked: {
     en: 'Tokyo Stamp Unlocked',
-    es: '¡Nuevo Sello Desbloqueado!',
+    es: '¡Nuevo sello desbloqueado!',
   },
   toastActComplete: {
     en: 'Act Completed!',
-    es: '¡Acto Completado!',
+    es: '¡Escena completada!',
   },
   toastChapterComplete: {
     en: 'Chapter Completed!',
-    es: '¡Capítulo Completado!',
+    es: '¡Capítulo completado!',
   },
   toastVisualMastered: {
     en: 'Card marked as learned',
@@ -973,7 +973,7 @@ export const UI_TEXT = {
   },
   toastUiStyleKeycap: {
     en: 'Switched to Tactile Keycap (6px) style',
-    es: 'Estilo cambiado a Tecla táctil (6px)',
+    es: 'Estilo cambiado a Relieve (6px)',
   },
 
   // UI Style Toggle (Woodblock 0px vs Tactile Keycap 6px)
@@ -987,7 +987,7 @@ export const UI_TEXT = {
   },
   uiStyleKeycap: {
     en: 'Keycap',
-    es: 'Tecla táctil',
+    es: 'Relieve',
   },
   cmdkUiStyleWoodblockLabel: {
     en: 'UI Style · Woodblock (0px)',
@@ -995,15 +995,15 @@ export const UI_TEXT = {
   },
   cmdkUiStyleWoodblockSub: {
     en: 'Sharp 0px print corners & offset ink-stamp shadows',
-    es: 'Bordes rectos de 0px y sombras de sello en tinta',
+    es: 'Bordes rectos de 0px y sombras estilo sello en tinta',
   },
   cmdkUiStyleKeycapLabel: {
     en: 'UI Style · Tactile Keycap (6px)',
-    es: 'Estilo visual · Tecla táctil (6px)',
+    es: 'Estilo visual · Relieve (6px)',
   },
   cmdkUiStyleKeycapSub: {
     en: 'Uniform 6px soft-square keycaps with subtle bottom lip',
-    es: 'Teclas suaves de 6px con relieve táctil uniforme',
+    es: 'Botones suaves de 6px con relieve sutil',
   },
   cmdkActiveBadge: {
     en: 'Active',
@@ -1013,7 +1013,7 @@ export const UI_TEXT = {
   // Visual Flip Cards Mode & Mobile Compact Labels
   visualFlipMode: {
     en: 'Flip Cards',
-    es: 'Tarjetas Giratorias',
+    es: 'Girar tarjetas',
   },
   visualFlipModeCompact: {
     en: 'Flip',
@@ -1029,7 +1029,7 @@ export const UI_TEXT = {
   },
   visualTabLearnCompact: {
     en: 'Learn',
-    es: 'Aprender',
+    es: 'Explorar',
   },
   visualTabImgToJpCompact: {
     en: 'Img → JP',
@@ -1045,7 +1045,7 @@ export const UI_TEXT = {
   },
   visualFiltersSheetTitle: {
     en: 'Filter Visual Cards',
-    es: 'Filtrar Tarjetas',
+    es: 'Filtrar tarjetas',
   },
   visualShowCards: {
     en: 'Show',
@@ -1082,7 +1082,7 @@ export const UI_TEXT = {
   },
   ariaVisualTabs: {
     en: 'Visual match study modes',
-    es: 'Modos del estudio visual',
+    es: 'Modos de vocabulario visual',
   },
   ariaVisualFilters: {
     en: 'Visual card categories',
@@ -1112,15 +1112,15 @@ export const UI_TEXT = {
   },
   cmdkQuickTravelSub: {
     en: 'Branching Japan travel encounters & real-world roleplay',
-    es: 'Encuentros interactivos de viaje por Japón y roleplay real',
+    es: 'Situaciones reales de viaje por Japón con diálogos interactivos',
   },
   travelTitle: {
     en: 'Travel Encounters',
-    es: 'Encuentros de Viaje',
+    es: 'Encuentros de viaje',
   },
   travelSubtitle: {
     en: 'Navigate real Japan moments with branching choices, natural reactions, and cultural nuance.',
-    es: 'Vive situaciones reales en Japón con decisiones ramificadas, reacciones naturales y matices culturales.',
+    es: 'Practica situaciones reales en Japón: elige cómo responder, descubre reacciones naturales y aprende sus matices culturales.',
   },
   travelCatAll: {
     en: 'All Encounters',
@@ -1128,23 +1128,23 @@ export const UI_TEXT = {
   },
   travelCatTransit: {
     en: 'Arrival & Transit',
-    es: 'Llegada y Traslados',
+    es: 'Llegada y traslados',
   },
   travelCatFood: {
     en: 'Food & Nightlife',
-    es: 'Comida y Salidas',
+    es: 'Comida y salidas',
   },
   travelCatSocial: {
     en: 'Social & Connections',
-    es: 'Vínculos y Gente',
+    es: 'Charlas y gente',
   },
   travelCatDaily: {
     en: 'Shopping & Curveballs',
-    es: 'Compras e Imprevistos',
+    es: 'Compras e imprevistos',
   },
   travelDiffSurvival: {
     en: 'Survival',
-    es: 'Supervivencia',
+    es: 'Esencial',
   },
   travelDiffEveryday: {
     en: 'Everyday',
@@ -1152,27 +1152,27 @@ export const UI_TEXT = {
   },
   travelDiffNuanced: {
     en: 'Social Nuance',
-    es: 'Matiz social',
+    es: 'Social',
   },
   travelModeLabel: {
     en: 'Play Mode',
-    es: 'Modo de juego',
+    es: 'Modo de práctica',
   },
   travelModeFlow: {
     en: 'Roleplay Flow',
-    es: 'Flujo libre',
+    es: 'Modo diálogo',
   },
   travelModePractice: {
     en: 'Practice Builder',
-    es: 'Práctica con fichas',
+    es: 'Armar respuestas',
   },
   travelModeFlowHint: {
     en: 'Pick your reply directly and stay immersed in the conversation.',
-    es: 'Elige tu respuesta directamente y mantente inmerso en la conversación.',
+    es: 'Elige cómo responder y sigue la conversación sin interrupciones.',
   },
   travelModePracticeHint: {
     en: 'Choose your intent, then assemble the Japanese reply with word tiles.',
-    es: 'Elige tu intención y arma la respuesta en japonés con fichas.',
+    es: 'Elige qué quieres decir y arma la respuesta en japonés con fichas.',
   },
   travelTonePolite: {
     en: 'Polite',
@@ -1192,7 +1192,7 @@ export const UI_TEXT = {
   },
   travelTonePlayful: {
     en: 'Playful',
-    es: 'Juguetón',
+    es: 'Con humor',
   },
   travelRapportLabel: {
     en: 'Comfort',
@@ -1200,7 +1200,7 @@ export const UI_TEXT = {
   },
   travelRapportWarm: {
     en: 'Warm Connection',
-    es: 'Gran sintonía',
+    es: 'Buena conexión',
   },
   travelRapportSteady: {
     en: 'Comfortable',
@@ -1224,7 +1224,7 @@ export const UI_TEXT = {
   },
   travelMoodHesitant: {
     en: 'Hesitant',
-    es: 'Dudoso',
+    es: 'Con dudas',
   },
   travelMoodDelighted: {
     en: 'Delighted',
@@ -1232,7 +1232,7 @@ export const UI_TEXT = {
   },
   travelCulturalTip: {
     en: 'Reading the Air',
-    es: 'Matiz cultural',
+    es: 'Nota cultural',
   },
   travelCulturalTakeaway: {
     en: 'Cultural Takeaway',
@@ -1276,7 +1276,7 @@ export const UI_TEXT = {
   },
   travelEndingGold: {
     en: 'Warm Connection',
-    es: 'Gran conexión',
+    es: 'Buena conexión',
   },
   travelEndingSilver: {
     en: 'Friendly Moment',
@@ -1284,23 +1284,23 @@ export const UI_TEXT = {
   },
   travelEndingDetour: {
     en: 'Polite Detour',
-    es: 'Desvío cultural',
+    es: 'Lección cultural',
   },
   travelPathRecap: {
     en: 'Path Recap',
-    es: 'Resumen del recorrido',
+    es: 'Resumen de la charla',
   },
   travelKeyPhrases: {
     en: 'Key Travel Phrases',
-    es: 'Frases clave del viaje',
+    es: 'Frases clave para tu viaje',
   },
   travelSaveToSrs: {
     en: 'Save to Notebook SRS',
-    es: 'Guardar en Cuaderno SRS',
+    es: 'Guardar en cuaderno',
   },
   travelSavedToSrs: {
     en: 'Saved in SRS',
-    es: 'Guardada en SRS',
+    es: 'Guardada',
   },
   travelEndingsUnlocked: {
     en: 'Endings Unlocked',
@@ -1312,7 +1312,7 @@ export const UI_TEXT = {
   },
   travelPlayedFlow: {
     en: 'Flow',
-    es: 'Flujo',
+    es: 'Diálogo',
   },
   travelPlayedPractice: {
     en: 'Practice',
@@ -1328,7 +1328,7 @@ export const UI_TEXT = {
   },
   ariaTravelPlayMode: {
     en: 'Travel encounter play mode',
-    es: 'Modo de juego en encuentros de viaje',
+    es: 'Modo de práctica en encuentros de viaje',
   },
   travelExploredCount: {
     en: '{explored} / {total} explored',
@@ -1348,11 +1348,11 @@ export const UI_TEXT = {
   },
   travelPreviewAudio: {
     en: 'Preview line audio',
-    es: 'Escuchar vista previa',
+    es: 'Escuchar frase',
   },
   travelIntentStepHint: {
     en: 'Choose what you want to say — you will build the Japanese reply next.',
-    es: 'Elige qué quieres decir; luego armarás la respuesta en japonés.',
+    es: 'Elige qué quieres decir y después arma la respuesta en japonés.',
   },
   travelToastEndingUnlocked: {
     en: 'New ending unlocked! +{xp} XP',

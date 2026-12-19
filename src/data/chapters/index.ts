@@ -82,7 +82,7 @@ const CHAPTER_13_MODULE: ChapterModule = {
   unit: 'u3',
   title: {
     en: 'Desires & Movement with Purpose',
-    es: 'Deseos y Propósito al Ir',
+    es: 'Deseos y propósito al ir',
   },
   grammarSummary: {
     en: 'Express what you want (N が ほしい) or want to do (V-たい), go somewhere with a purpose (〜へ〜に行きます), and use everyday polite phrases.',
@@ -96,7 +96,7 @@ const CHAPTER_13_MODULE: ChapterModule = {
   vocabList: CH13_VOCAB_LIST,
   completeTitle: {
     en: 'Chapter 13 Episode Complete!',
-    es: '¡Completaste el Episodio del Capítulo 13!',
+    es: '¡Completaste el episodio del Capítulo 13!',
   },
   completeBody: {
     en: 'You practiced desires (ほしい / たい), movement with purpose (〜へ〜に行きます), and everyday expressions across Tokyo.',
@@ -109,11 +109,11 @@ const CHAPTER_14_MODULE: ChapterModule = {
   unit: 'u3',
   title: {
     en: 'て-Form Requests & Ongoing Actions',
-    es: 'Forma て, Pedidos y Acciones en Curso',
+    es: 'Forma -te, pedidos y acciones en curso',
   },
   grammarSummary: {
     en: 'Master verb groups and て-form to make polite requests (〜てください), describe actions in progress (〜ています), and offer help (〜ましょうか).',
-    es: 'Domina los grupos verbales y la forma て para hacer pedidos amables (〜てください), hablar de acciones en curso (〜ています) y ofrecer ayuda (〜ましょうか).',
+    es: 'Domina los grupos verbales y la forma -te para hacer pedidos amables (〜てください), hablar de acciones en curso (〜ています) y ofrecer ayuda (〜ましょうか).',
   },
   keyPattern: 'V-て ください ・ V-て います ・ V-ましょうか',
   sceneTint: 'rain',
@@ -123,11 +123,11 @@ const CHAPTER_14_MODULE: ChapterModule = {
   vocabList: CH14_VOCAB_LIST,
   completeTitle: {
     en: 'Chapter 14 Episode Complete!',
-    es: '¡Episodio del Cap. 14 Completado!',
+    es: '¡Completaste el episodio del Capítulo 14!',
   },
   completeBody: {
     en: 'You mastered て-form requests (〜てください), ongoing actions (〜ています), and polite offers (〜ましょうか) across rainy Tokyo.',
-    es: 'Practicaste pedidos con forma て (〜てください), acciones en curso (〜ています) y ofrecimientos amables (〜ましょうか) por Tokio bajo la lluvia.',
+    es: 'Practicaste pedidos con la forma -te (〜てください), acciones en curso (〜ています) y ofrecimientos amables (〜ましょうか) en Tokio bajo la lluvia.',
   },
 };
 

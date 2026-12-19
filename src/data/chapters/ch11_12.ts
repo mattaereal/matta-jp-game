@@ -9,7 +9,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
     unit: 'u3',
     title: {
       en: 'Ch. 11 · Counters & Durations',
-      es: 'Cap. 11 · Contadores y Duraciones',
+      es: 'Cap. 11 · Contadores y duraciones',
     },
     grammarSummary: {
       en: 'Count items, people, machines, and flat objects (ひとつ〜とお, 〜人・〜台・〜枚), express frequency ([Period] に 〜回), ask travel durations (どのくらい かかりますか), and limit with だけ.',
@@ -29,15 +29,15 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         title: {
           en: "Act 1 · Lunch at Haruka's Home",
-          es: 'Acto 1 · Almuerzo en Casa de Haruka',
+          es: 'Acto 1 · Almuerzo en casa de Haruka',
         },
         timeOfDay: {
           en: 'Saturday · 12:30 PM',
-          es: 'Sábado · 12:30 PM',
+          es: 'Sábado · 12:30 p. m.',
         },
         location: {
           en: "Haruka's Family Home · Kitchen",
-          es: 'Casa de la Familia de Haruka · Cocina',
+          es: 'Casa de la familia de Haruka · Cocina',
         },
         characterId: 'haruka',
         backgroundUrl: '/art/scene-japanese-home.jpg',
@@ -54,12 +54,12 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         stampTitle: {
           en: "Haruka's Kitchen Stamp",
-          es: 'Sello Cocina de Haruka',
+          es: 'Sello: Cocina de Haruka',
         },
         diaryPostcard: {
           title: {
             en: "Postcard · Lunch at Haruka's Home",
-            es: 'Postal · Almuerzo en Casa de Haruka',
+            es: 'Postal · Almuerzo en casa de Haruka',
           },
           jp: {
             ruby: '土曜日[どようび]に はるかさんの 家[いえ]へ 行[い]きました。駅[えき]から バスで 15分[じゅうごふん] かかりました。はるかさんの 家族[かぞく]は 4人[よにん]です。テーブルの 上[うえ]に みかんが よっつ ありました。お皿[さら]も 5枚[ごまい] ありました。おいしい 昼[ひる]ごはんを たくさん 食[た]べました。',
@@ -70,7 +70,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           },
           translation: {
             en: "On Saturday I went to Haruka's house. It took 15 minutes by bus from the station. There are four people in Haruka's family. There were four tangerines on the table, and five plates too. We ate a big, delicious lunch.",
-            es: 'El sábado fui a casa de Haruka. Tardé 15 minutos en autobús desde la estación. En la familia de Haruka son cuatro personas. Había cuatro mandarinas sobre la mesa y también cinco platos. Comimos un almuerzo delicioso.',
+            es: 'El sábado fui a casa de Haruka. Tardé 15 minutos en bus desde la estación. En la familia de Haruka son cuatro personas. Había cuatro mandarinas sobre la mesa y también cinco platos. Disfrutamos un almuerzo abundante y delicioso.',
           },
         },
         hotspots: [
@@ -169,7 +169,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               ],
               rewardStamp: {
                 en: 'Counter Pro Stamp',
-                es: 'Sello Maestro de Contadores',
+                es: 'Sello: Maestro de contadores',
               },
             },
           },
@@ -237,7 +237,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             y: 92,
             label: {
               en: 'Family Floor Cushions',
-              es: 'Cojines del comedor',
+              es: 'Almohadones de piso del comedor',
             },
             word: {
               ruby: '家族[かぞく]・4人[よにん]',
@@ -274,7 +274,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'We are a family of four. How many siblings do you have?',
-              es: 'En mi casa somos cuatro en la familia. ¿Cuántos hermanos tienes?',
+              es: 'En mi familia somos cuatro. ¿Cuántos hermanos tienes?',
             },
             prompt: {
               en: 'Answer Haruka: "I have two siblings."',
@@ -398,14 +398,14 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             },
             prompt: {
               en: 'Reply: "I bought three postcards."',
-              es: 'Responde: "Compré tres tarjetas postales."',
+              es: 'Responde: "Compré tres postales."',
             },
             tiles: [
               {
                 id: 'hagaki',
                 jp: { ruby: 'はがき', kana: 'はがき', romaji: 'hagaki' },
                 role: 'noun',
-                gloss: { en: 'postcard', es: 'tarjeta postal' },
+                gloss: { en: 'postcard', es: 'postal' },
               },
               {
                 id: 'o',
@@ -480,7 +480,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                 triggerTileId: 'mittsu',
                 message: {
                   en: 'Postcards are thin and flat, so use the specific flat-item counter 3枚 (さんまい) instead of みっつ!',
-                  es: 'Las tarjetas postales son delgadas y planas, así que usa el contador específico 3枚 (さんまい) en lugar de みっつ.',
+                  es: 'Las postales son delgadas y planas, así que usa el contador específico 3枚 (さんまい) en lugar de みっつ.',
                 },
               },
               {
@@ -612,7 +612,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               },
               translation: {
                 en: 'Whoa, that sounds great! I love movies too.',
-                es: '¡Qué genial! A mí también me encantan las películas.',
+                es: '¡Qué bueno! A mí también me encantan las películas.',
               },
             },
           },
@@ -627,11 +627,11 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             },
             npcTranslation: {
               en: 'Every day I go from here to the office by train.',
-              es: 'Todos los días voy en tren desde aquí a la oficina.',
+              es: 'Todos los días voy desde aquí a la oficina en tren.',
             },
             prompt: {
               en: 'Ask Haruka: "How long does it take from here to the office?"',
-              es: 'Pregúntale a Haruka: "¿Cuánto tiempo tarda desde aquí hasta la oficina?"',
+              es: 'Pregúntale a Haruka: "¿Cuánto se tarda desde aquí hasta la oficina?"',
             },
             tiles: [
               {
@@ -722,7 +722,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               },
               translation: {
                 en: 'It takes about 40 minutes by train. But I read books on the way, so it goes by fast!',
-                es: 'Tarda unos 40 minutos en tren, pero como leo en el camino, se pasa rápido.',
+                es: 'Se tarda unos 40 minutos en tren, pero como leo en el camino, se pasa rápido.',
               },
             },
           },
@@ -858,7 +858,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: 'N を・が ＋ ひとつ〜とお ／ 〜人・〜台・〜枚',
         title: {
           en: 'Counters & Placement in the Sentence',
-          es: 'Contadores y su Posición en la Oración',
+          es: 'Contadores y su posición en la oración',
         },
         explanation: {
           en: 'Japanese pairs numbers with counters matching the shape or category: ひとつ〜とお (general 1–10, Q: いくつ), 〜人 (people: ひとり・ふたり・さんにん・よにん), 〜台 (machines/vehicles), and 〜枚 (flat items). Place the counter right after を or が with NO extra particle after it!',
@@ -872,7 +872,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'I bought three postcards. There are two bicycles.',
-          es: 'Compré tres tarjetas postales. Hay dos bicicletas.',
+          es: 'Compré tres postales. Hay dos bicicletas.',
         },
       },
       {
@@ -880,7 +880,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: '[期間] に 〜回 Vます',
         title: {
           en: 'Frequency ("[X] Times per [Period]")',
-          es: 'Frecuencia ("X Veces por Período")',
+          es: 'Frecuencia ("X veces por período")',
         },
         explanation: {
           en: 'Use [Time Period] に [Number]回 to say how often you do something ("twice a month", "three times a week"). Ask with 何回 (なんかい).',
@@ -902,7 +902,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: 'どのくらい かかりますか ／ [期間]（ぐらい）かかります',
         title: {
           en: 'Durations & Time Needed (No に!)',
-          es: 'Duraciones y Tiempo Necesario (¡Sin に!)',
+          es: 'Duraciones y tiempo necesario (¡sin に!)',
         },
         explanation: {
           en: 'Durations (〜時間, 〜分, 〜週間, 〜か月, 〜年) NEVER take particle に! Add ぐらい after a duration for "about / approximately", and use かかります for time or money required.',
@@ -916,7 +916,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         exampleTranslation: {
           en: 'It takes two and a half hours from Tokyo to Osaka by Shinkansen.',
-          es: 'Tarda dos horas y media de Tokio a Osaka en tren bala (Shinkansen).',
+          es: 'Se tarda dos horas y media de Tokio a Osaka en tren bala (Shinkansen).',
         },
       },
       {
@@ -924,7 +924,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: '[数量・名詞] ＋ だけ',
         title: {
           en: 'Limiting with だけ ("Only")',
-          es: 'Limitar con だけ ("Solo / Solamente")',
+          es: 'Limitar con だけ ("solo / solamente")',
         },
         explanation: {
           en: 'Place だけ directly after a counter, duration, or noun to mean "only / just". Before です, no extra particle is needed (日曜日 だけです).',
@@ -1061,17 +1061,17 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           romaji: 'hagaki / kitte',
           tts: 'はがき、きって',
         },
-        meaning: { en: 'postcard / postage stamp', es: 'tarjeta postal / estampilla' },
+        meaning: { en: 'postcard / postage stamp', es: 'postal / estampilla' },
         tag: { en: 'Noun', es: 'Sustantivo' },
       },
     ],
     completeTitle: {
       en: 'Chapter 11 Complete!',
-      es: '¡Capítulo 11 Completado!',
+      es: '¡Capítulo 11 completado!',
     },
     completeBody: {
       en: "You practiced Japanese counters (ひとつ〜とお, 〜人・〜台・〜枚), frequency ([Period] に 〜回), durations (どのくらい かかりますか), and だけ at Haruka's home.",
-      es: 'Practicaste contadores japoneses (ひとつ〜とお, 〜人・〜台・〜枚), frecuencias ([Período] に 〜回), duraciones (どのくらい かかりますか) y だけ en casa de Haruka.',
+      es: 'Practicaste los contadores japoneses (ひとつ〜とお, 〜人・〜台・〜枚), la frecuencia ([Período] に 〜回), las duraciones (どのくらい かかりますか) y だけ en casa de Haruka.',
     },
   },
 
@@ -1083,7 +1083,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
     unit: 'u3',
     title: {
       en: 'Ch. 12 · Past Adjectives & Comparisons',
-      es: 'Cap. 12 · Adjetivos en Pasado y Comparaciones',
+      es: 'Cap. 12 · Adjetivos en pasado y comparaciones',
     },
     grammarSummary: {
       en: 'Describe past weather and experiences (〜でした・〜かったです), compare two options (より / どちらが / のほうが), and name favorites (〜の中で いちばん).',
@@ -1103,15 +1103,15 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         title: {
           en: 'Act 1 · Summer Festival Night',
-          es: 'Acto 1 · Noche de Festival de Verano',
+          es: 'Acto 1 · Noche de festival de verano',
         },
         timeOfDay: {
           en: 'Sunday · 8:00 PM',
-          es: 'Domingo · 8:00 PM',
+          es: 'Domingo · 8:00 p. m.',
         },
         location: {
           en: 'Shrine Grounds · Summer Festival',
-          es: 'Santuario · Festival de Verano',
+          es: 'Santuario · Festival de verano',
         },
         characterId: 'mika',
         backgroundUrl: '/art/scene-festival-night.jpg',
@@ -1124,16 +1124,16 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         },
         introTranslation: {
           en: "Whoa, the fireworks are so pretty! Yesterday it was rainy, but today's weather is wonderful, isn't it?",
-          es: '¡Wow, los fuegos artificiales están hermosos! Ayer llovió, pero hoy hace muy buen tiempo, ¿verdad?',
+          es: '¡Qué hermosos los fuegos artificiales! Ayer llovió, pero hoy hace muy buen tiempo, ¿verdad?',
         },
         stampTitle: {
           en: 'Summer Festival Stamp',
-          es: 'Sello Festival de Verano',
+          es: 'Sello: Festival de verano',
         },
         diaryPostcard: {
           title: {
             en: 'Postcard · Summer Festival Under the Fireworks',
-            es: 'Postal · Festival de Verano Bajo los Fuegos Artificiales',
+            es: 'Postal · Festival de verano bajo los fuegos artificiales',
           },
           jp: {
             ruby: '日曜日[にちようび]の 夜[よる]、みかさんと 神社[じんじゃ]の お祭[まつ]りへ 行[い]きました。きのうは 雨[あめ]でしたが、きょうは 天気[てんき]が よかったです。かき氷[ごおり]は とても おいしかったです。今年[ことし]の 花火[はなび]は 去年[きょねん]より きれいでした。1年[いちねん]で 夏祭[なつまつ]りが いちばん 楽[たの]しかったです！',
@@ -1144,7 +1144,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           },
           translation: {
             en: "On Sunday night I went to the shrine festival with Mika. Yesterday it was rainy, but today the weather was great. The shaved ice was so delicious! This year's fireworks were prettier than last year's. Out of the whole year, the summer festival was the most fun!",
-            es: 'El domingo por la noche fui al festival del santuario con Mika. Ayer llovió, pero hoy hizo un tiempo excelente. ¡El raspado estuvo riquísimo! Los fuegos artificiales de este año fueron más bonitos que los del año pasado. ¡De todo el año, el festival de verano fue lo más divertido!',
+            es: 'El domingo por la noche fui al festival del santuario con Mika. Ayer llovió, pero hoy hizo un tiempo excelente. ¡El kakigori (hielo raspado) estuvo riquísimo! Los fuegos artificiales de este año fueron más lindos que los del año pasado. ¡De todo el año, el festival de verano fue lo más divertido!',
           },
         },
         hotspots: [
@@ -1182,7 +1182,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             y: 73,
             label: {
               en: 'Shaved Ice Stall',
-              es: 'Puesto de raspados (kakigori)',
+              es: 'Puesto de kakigori (hielo raspado)',
             },
             word: {
               ruby: 'かき氷[ごおり]',
@@ -1198,17 +1198,17 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             },
             exampleTranslation: {
               en: 'The shaved ice from earlier was so delicious!',
-              es: '¡El raspado de hace rato estuvo riquísimo!',
+              es: '¡El hielo raspado de hace un rato estuvo riquísimo!',
             },
             grammarTip: {
               en: 'い-adjectives form past tense by replacing final い with かったです: おいしい → おいしかったです!',
-              es: 'Los adjetivos-い forman el pasado cambiando la い final por かったです: おいしい → おいしかったです.',
+              es: 'Los adjetivos -い forman el pasado cambiando la い final por かったです: おいしい → おいしかったです.',
             },
             puzzle: {
               type: 'clue',
               prompt: {
                 en: 'Mika compares two festival snacks—hot takoyaki and icy kakigori. Pick the natural Japanese reply to her どちらが question:',
-                es: 'Mika compara dos antojitos del festival: el takoyaki caliente y el raspado frío (kakigori). Elige la respuesta natural a su pregunta con どちらが:',
+                es: 'Mika compara dos comidas clásicas del festival: el takoyaki caliente y el kakigori (hielo raspado) bien frío. Elige la respuesta natural a su pregunta con どちらが:',
               },
               promptJp: {
                 ruby: 'たこ焼[や]きと かき氷[ごおり]と どちらが 冷[つめ]たいですか。',
@@ -1221,7 +1221,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                   id: 'snack-kakigoori',
                   label: {
                     en: 'Shaved ice is colder (no hou ga)',
-                    es: 'El raspado es más frío (no hou ga)',
+                    es: 'El hielo raspado es más frío (no hou ga)',
                   },
                   jp: {
                     ruby: 'かき氷[ごおり]の ほうが 冷[つめ]たいです。',
@@ -1239,7 +1239,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                   id: 'snack-ichiban',
                   label: {
                     en: 'Shaved ice is the coldest (ichiban)',
-                    es: 'El raspado es el más frío (ichiban)',
+                    es: 'El hielo raspado es el más frío (ichiban)',
                   },
                   jp: {
                     ruby: 'かき氷[ごおり]が いちばん 冷[つめ]たいです。',
@@ -1268,13 +1268,13 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                   isCorrect: false,
                   feedback: {
                     en: 'Careful—takoyaki comes piping hot off the griddle! Shaved ice (かき氷) is the cold one.',
-                    es: '¡Cuidado! El takoyaki sale hirviendo de la plancha; el frío es el raspado (かき氷).',
+                    es: '¡Cuidado! El takoyaki sale hirviendo de la plancha; el frío es el hielo raspado (かき氷).',
                   },
                 },
               ],
               rewardStamp: {
                 en: 'Festival Foodie Stamp',
-                es: 'Sello Antojitos del Festival',
+                es: 'Sello: Sabores del festival',
               },
             },
           },
@@ -1304,7 +1304,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             },
             grammarTip: {
               en: 'な-adjectives and nouns form past tense with でした (and past negative with じゃありませんでした): にぎやかでした!',
-              es: 'Los adjetivos-な y sustantivos forman el pasado con でした (y el pasado negativo con じゃありませんでした): にぎやかでした.',
+              es: 'Los adjetivos -な y los sustantivos forman el pasado con でした (y el pasado negativo con じゃありませんでした): にぎやかでした.',
             },
           },
           {
@@ -1422,14 +1422,14 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'Nouns and な-adjectives negate the past with じゃありませんでした (or ではありませんでした): 静か じゃありませんでした.',
-              es: 'Los sustantivos y adjetivos-な niegan el pasado con じゃありませんでした (o ではありませんでした): 静か じゃありませんでした.',
+              es: 'Los sustantivos y adjetivos -な niegan el pasado con じゃありませんでした (o ではありませんでした): 静か じゃありませんでした.',
             },
             mistakeHints: [
               {
                 triggerTileId: 'kunakattadesu',
                 message: {
                   en: '静か is a な-adjective, so its past negative is じゃありませんでした (never くなかったです)!',
-                  es: '静か es un adjetivo-な, así que su pasado negativo es じゃありませんでした (nunca くなかったです).',
+                  es: '静か es un adjetivo -な, así que su pasado negativo es じゃありませんでした (nunca くなかったです).',
                 },
               },
               {
@@ -1535,7 +1535,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             ],
             grammarNote: {
               en: 'い-adjectives form past negative by dropping い and adding くなかったです (暑い → 暑くなかったです). Watch irregular いい → よかったです / よくなかったです!',
-              es: 'Los adjetivos-い forman el pasado negativo cambiando い por くなかったです (暑い → 暑くなかったです). ¡Recuerda el irregular いい → よかったです / よくなかったです!',
+              es: 'Los adjetivos -い forman el pasado negativo cambiando い por くなかったです (暑い → 暑くなかったです). ¡Recuerda la excepción いい → よかったです / よくなかったです!',
             },
             mistakeHints: [
               {
@@ -1563,7 +1563,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               },
               translation: {
                 en: 'How nice! Summer in Hokkaido is cool, so the weather must have been great too!',
-                es: '¡Qué rico! Como el verano en Hokkaido es fresco, seguro el clima también estuvo buenísimo.',
+                es: '¡Qué lindo! Como el verano en Hokkaido es fresco, seguro el clima también estuvo buenísimo.',
               },
             },
           },
@@ -1681,7 +1681,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               },
               translation: {
                 en: 'It really is! There are so many glowing lanterns too.',
-                es: '¡De verdad que sí! Además hay muchísimos faroles encendidos.',
+                es: '¡Es verdad! Además hay muchísimas linternas de papel encendidas.',
               },
             },
           },
@@ -1854,7 +1854,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                 id: 'ichiban',
                 jp: { ruby: 'いちばん', kana: 'いちばん', romaji: 'ichiban' },
                 role: 'expr',
-                gloss: { en: 'most / #1 (ichiban)', es: 'más / #1 (ichiban)' },
+                gloss: { en: 'most / #1 (ichiban)', es: 'el más / n.º 1 (ichiban)' },
               },
               {
                 id: 'yori',
@@ -1902,7 +1902,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                 triggerTileId: 'yori',
                 message: {
                   en: 'より only compares two things. For #1 out of a group ("the most"), use 〜の中で [Item] が いちばん!',
-                  es: 'より solo compara dos opciones. Para elegir el #1 de un grupo ("el más"), usa 〜の中で [Elemento] が いちばん.',
+                  es: 'より solo compara dos opciones. Para destacar el favorito ("el más") dentro de un grupo, usa 〜の中で [Elemento] が いちばん.',
                 },
               },
             ],
@@ -1944,11 +1944,11 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: 'N・な形容詞 ＋ でした ／ じゃありませんでした',
         title: {
           en: 'Past Tense: Nouns & な-Adjectives',
-          es: 'Pasado: Sustantivos y Adjetivos-な',
+          es: 'Pasado: sustantivos y adjetivos -な',
         },
         explanation: {
           en: 'Nouns and な-adjectives change です → でした (affirmative past) and じゃありません → じゃありませんでした (negative past; also ではありませんでした).',
-          es: 'Los sustantivos y adjetivos-な cambian です → でした (pasado afirmativo) y じゃありません → じゃありませんでした (pasado negativo; también ではありませんでした).',
+          es: 'Los sustantivos y adjetivos -な cambian です → でした (pasado afirmativo) y じゃありません → じゃありませんでした (pasado negativo; también ではありませんでした).',
         },
         example: {
           ruby: 'きのうは 雨[あめ]でした。神社[じんじゃ]は 静[しず]か じゃありませんでした。',
@@ -1966,7 +1966,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: 'い形容詞 → 〜かったです ／ 〜くなかったです',
         title: {
           en: 'Past Tense: い-Adjectives (+ Irregular よかった)',
-          es: 'Pasado: Adjetivos-い (+ Irregular よかった)',
+          es: 'Pasado: adjetivos -い (y la excepción よかった)',
         },
         explanation: {
           en: 'Drop the final い and add かったです (affirmative) or くなかったです (negative)—never 〜いでした or 〜ないでした! Exception: いい becomes よかったです / よくなかったです.',
@@ -1987,7 +1987,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: 'A は B より 形容詞 ／ A と B と どちらが 形容詞',
         title: {
           en: 'Comparing Two Things (より · どちらが · のほうが)',
-          es: 'Comparar Dos Cosas (より · どちらが · のほうが)',
+          es: 'Comparar dos cosas (より · どちらが · のほうが)',
         },
         explanation: {
           en: 'State a direct comparison with A は B より [Adj]です ("A is more Adj than B"). Ask someone to pick between two options with A と B と どちらが [Adj]ですか, and answer with A の ほうが [Adj]です (or どちらも [Adj]です for "both").',
@@ -2009,11 +2009,11 @@ export const CHAPTERS_11_12: ChapterModule[] = [
         formula: '[グループ] の 中で ／ [場所・時間] で 〜が いちばん 形容詞',
         title: {
           en: 'Superlatives ("The Most / #1")',
-          es: 'Superlativos ("El Más / Favorito")',
+          es: 'Superlativos ("el más / favorito")',
         },
         explanation: {
           en: 'For #1 out of 3 or more items, use [Category] の中で (e.g. 日本料理の中で) or simply [Place/Time] で (e.g. 1年で, この町で), followed by [Item] が いちばん [Adj]です.',
-          es: 'Para señalar el #1 entre 3 o más opciones, usa [Categoría] の中で (ej. 日本料理の中で) o solo [Lugar/Tiempo] で (ej. 1年で, この町で), seguido de [Elemento] が いちばん [Adj.]です.',
+          es: 'Para destacar el número uno entre 3 o más opciones, usa [Categoría] の中で (ej. 日本料理の中で) o simplemente [Lugar/Tiempo] で (ej. 1年で, この町で), seguido de [Elemento] が いちばん [Adj.]です.',
         },
         example: {
           ruby: '日本[にほん] 料理[りょうり]の 中[なか]で ラーメンが いちばん 好[す]きです。',
@@ -2167,7 +2167,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
     ],
     completeTitle: {
       en: 'Chapter 12 Complete!',
-      es: '¡Capítulo 12 Completado!',
+      es: '¡Capítulo 12 completado!',
     },
     completeBody: {
       en: 'You practiced past adjectives and nouns (〜でした・〜かったです), two-item comparisons (より・どちらが・のほうが), and superlatives (〜の中で いちばん) under the festival fireworks.',

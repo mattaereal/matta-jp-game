@@ -56,7 +56,7 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   tailorNotePrefix: {
     en: 'Review Arcade, Visual Match, and Morning Warmup automatically tailor to',
-    es: 'El Repaso, el Estudio Visual y el Repaso Rápido se adaptan automáticamente a',
+    es: 'El repaso, el vocabulario visual y el repaso rápido del día se adaptan automáticamente a',
   },
   chaptersCleared: {
     en: 'chapters cleared',
@@ -64,7 +64,7 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   setCurrentShort: {
     en: 'Set as Current',
-    es: 'Marcar Actual',
+    es: 'Marcar actual',
   },
   playingNow: {
     en: 'Viewing',
@@ -76,11 +76,11 @@ const LOCAL_TEXT: Record<string, BilingualText> = {
   },
   prevCurrentAria: {
     en: 'Decrease current class chapter',
-    es: 'Bajar capítulo actual de clase',
+    es: 'Capítulo anterior de clase',
   },
   nextCurrentAria: {
     en: 'Increase current class chapter',
-    es: 'Subir capítulo actual de clase',
+    es: 'Capítulo siguiente de clase',
   },
   selectCurrentAria: {
     en: 'Select your current class chapter',

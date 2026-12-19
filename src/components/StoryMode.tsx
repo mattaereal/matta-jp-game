@@ -535,7 +535,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                   >
                     <Pin size={11} aria-hidden="true" />
                     <span>
-                      {lang === 'es' ? 'Fijar clase' : 'Set as Class'}
+                      {lang === 'es' ? 'Marcar clase' : 'Set as Class'}
                     </span>
                   </button>
                   <button

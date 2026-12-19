@@ -20,7 +20,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Break the ice with your Japanese seatmate on the final stretch into Tokyo.',
-      es: 'Rompe el hielo con tu compañera de asiento japonesa en el tramo final hacia Tokio.',
+      es: 'Inicia una charla con tu compañera de asiento japonesa en el tramo final del vuelo a Tokio.',
     },
     location: {
       en: 'Flight to Tokyo · Row 24',
@@ -40,7 +40,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Tokyo local returning from abroad',
-        es: 'Chica de Tokio volviendo de un viaje',
+        es: 'Joven de Tokio volviendo de un viaje',
       },
       voice: 'female',
       avatarEmoji: '✈️',
@@ -75,7 +75,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's1-n1-c1',
             intent: {
               en: 'Break the ice warmly about the sunset view',
-              es: 'Romper el hielo con calidez comentando el atardecer',
+              es: 'Iniciar la charla con calidez comentando el atardecer',
             },
             tone: 'warm',
             jp: {
@@ -86,7 +86,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me—the sky is so gorgeous, isn’t it?',
-              es: 'Disculpa, el cielo está súper lindo, ¿verdad?',
+              es: 'Disculpa, el cielo está hermoso, ¿verdad?',
             },
             tiles: [
               {
@@ -199,7 +199,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Adding ちょっと before 〜てもいいですか softens any physical request on planes and trains in Japan.',
-              es: 'Agregar ちょっと antes de 〜てもいいですか suaviza muchísimo cualquier pedido de paso en aviones o trenes en Japón.',
+              es: 'Agregar ちょっと antes de 〜てもいいですか suaviza muchísimo cualquier pedido para pasar en aviones o trenes en Japón.',
             },
             nextNodeId: 's1-n2-origin',
           },
@@ -281,7 +281,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Yuki smiles warmly and turns toward you as the cabin glows orange. She notices your travel notebook.',
-          es: 'Yuki sonríe con calidez y se gira hacia ti mientras la cabina se tiñe de naranja. Nota tu cuaderno de viaje.',
+          es: 'Yuki sonríe con calidez y se vuelve hacia ti mientras la cabina se tiñe de naranja. Nota tu cuaderno de viaje.',
         },
         npcLine: {
           ruby: 'あ、はい！もうすぐ 東京[とうきょう]ですね。どちらから 来[き]ましたか。',
@@ -568,7 +568,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's1-n2-sleepy-c2',
             intent: {
               en: 'Skip the apology and ask for Tokyo recommendations right away',
-              es: 'Pasar por alto la disculpa y pedir recomendaciones de Tokio directo',
+              es: 'Pasar por alto la disculpa y pedirle recomendaciones de Tokio sin rodeos',
             },
             tone: 'direct',
             jp: {
@@ -579,7 +579,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Where are the good spots in Tokyo?',
-              es: '¿Dónde están los mejores lugares en Tokio?',
+              es: '¿Dónde quedan los mejores lugares de Tokio?',
             },
             tiles: [
               {
@@ -623,7 +623,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Firing casual questions without です while someone is half-asleep signals that you haven’t noticed their tiredness (空気を読む).',
-              es: 'Lanzar preguntas informales sin です mientras alguien está medio dormido da la sensación de no leer el ambiente (空気を読む).',
+              es: 'Hacer preguntas informales sin です mientras alguien está medio dormido da la sensación de no captar el clima del momento (空気を読む).',
             },
             nextNodeId: 's1-n3-tired',
           },
@@ -636,7 +636,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Yuki’s face lights up! She pulls her little Tokyo notebook from her seat pocket, excited to swap tips.',
-          es: '¡A Yuki se le ilumina la cara! Saca su libretita de Tokio del bolsillo del asiento, entusiasmada por compartir datos.',
+          es: '¡A Yuki se le ilumina la cara! Saca su libretita de Tokio del bolsillo del asiento, entusiasmada por pasarte recomendaciones.',
         },
         npcLine: {
           ruby: 'すごいですね！東京[とうきょう]で 一番[いちばん] 何[なに]が したいですか。',
@@ -781,7 +781,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: '静か is a な-adjective, so it links to 神社 with な (静かな神社). Locals appreciate travelers curious about quieter Tokyo neighborhoods.',
-              es: '静か es un adjetivo-な, por eso se une a 神社 con な (静かな神社). A los locales les encanta cuando un viajero busca barrios tranquilos.',
+              es: '静か es un adjetivo-な, por eso se une a 神社 con な (静かな神社). A la gente de Tokio le encanta cuando un viajero busca barrios tranquilos.',
             },
             nextNodeId: 's1-n4-descent',
           },
@@ -808,14 +808,14 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Notice her polite hint—how do you respond?',
-          es: 'Nota su señal cortés: ¿cómo respondes?',
+          es: 'Capta su indirecta amable: ¿cómo respondes?',
         },
         choices: [
           {
             id: 's1-n3-tired-c1',
             intent: {
               en: 'Read the room, apologize kindly, and let her rest',
-              es: 'Leer el ambiente, disculparte con amabilidad y dejarla descansar',
+              es: 'Captar la indirecta, disculparte con amabilidad y dejarla descansar',
             },
             tone: 'polite',
             jp: {
@@ -864,7 +864,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'ゆっくり休んでください is a wonderfully gracious phrase—picking up on a gentle cue like ちょっと眠くて earns genuine respect.',
-              es: 'ゆっくり休んでください es una frase sumamente considerada; captar una señal suave como ちょっと眠くて genera muchísimo respeto.',
+              es: 'ゆっくり休んでください es una frase sumamente considerada; captar una indirecta amable como ちょっと眠くて genera muchísimo respeto.',
             },
             nextNodeId: 's1-n4-descent',
           },
@@ -950,7 +950,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'We’re almost landing! There’s a ramen shop I recommend in Shimokitazawa. Here—I wrote it down for you!',
-          es: '¡Ya casi aterrizamos! Hay un local de ramen que recomiendo en Shimokitazawa. ¡Toma, te lo anoté!',
+          es: '¡Ya casi aterrizamos! Hay un local de ramen en Shimokitazawa que te recomiendo muchísimo. ¡Toma, te lo anoté!',
         },
         prompt: {
           en: 'Wrap up warmly before landing in Tokyo.',
@@ -1010,7 +1010,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'ぜひ 行ってみます ("I’ll definitely try going!") is the gold-standard warm response whenever a Japanese local recommends a spot.',
-              es: 'ぜひ 行ってみます ("¡Sin falta voy a probar ir!") es la mejor respuesta cuando un local en Japón te recomienda un lugar.',
+              es: 'ぜひ 行ってみます ("¡Sin falta voy a ir a probarlo!") es la mejor respuesta cuando alguien en Japón te recomienda un lugar.',
             },
             nextNodeId: 's1-end-gold',
           },
@@ -1233,7 +1233,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You broke the ice with genuine warmth and touched down in Tokyo with a hand-drawn Shimokitazawa ramen tip tucked into your passport.',
-          es: 'Rompiste el hielo con verdadera calidez y aterrizaste en Tokio con un dato de ramen en Shimokitazawa anotado a mano junto a tu pasaporte.',
+          es: 'Iniciaste la charla con verdadera calidez y aterrizaste en Tokio con el nombre de un local de ramen en Shimokitazawa anotado a mano junto a tu pasaporte.',
         },
         culturalTakeaway: {
           en: 'Softening openers with すみません and showing curiosity with ね and ぜひ 行ってみます turns brief travel moments into memorable connections.',
@@ -1279,11 +1279,11 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'Polite Quiet Zone',
-          es: 'Zona de silencio cortés',
+          es: 'Silencio cortés en la cabina',
         },
         stampLabel: {
           en: 'Air-Reading Lesson',
-          es: 'Lección de ambiente',
+          es: 'Lección de tacto',
         },
         closingLine: {
           ruby: 'すみません、ちょっと 休[やす]みますね。',
@@ -1301,7 +1301,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'In Japan, ちょっと… is a gentle shield. Starting with すみません and matching the other person’s energy keeps conversations effortless.',
-          es: 'En Japón, ちょっと… funciona como un escudo amable. Empezar con すみません y acompañar la energía de la otra persona hace que todo fluya mejor.',
+          es: 'En Japón, ちょっと… funciona como una pausa amable para marcar un límite. Empezar con すみません y respetar el ritmo de la otra persona hace que la charla fluya.',
         },
         xpReward: 60,
       },
@@ -1351,7 +1351,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'Do you know a delicious ramen shop?',
-          es: '¿Conoces un local de ramen rico?',
+          es: '¿Conoces algún buen local de ramen?',
         },
         note: {
           en: 'Use 知っていますか (not 知りますか) to ask locals for insider recommendations.',
@@ -1372,7 +1372,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'て-form + みます means "try doing"—warm and natural after receiving a tip.',
-          es: 'Forma て + みます significa "probar hacer algo"; suena cálido tras recibir un consejo.',
+          es: 'Forma て + みます significa "probar hacer algo"; suena muy cálido cuando te dan una recomendación.',
         },
       },
     ],
@@ -1398,7 +1398,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Get your IC card or airport express ticket, confirm the platform, and head into the city.',
-      es: 'Consigue tu tarjeta IC o boleto del expreso, confirma el andén y parte hacia la ciudad.',
+      es: 'Saca tu tarjeta IC o tu pasaje del expreso, confirma el andén y sal rumbo a la ciudad.',
     },
     location: {
       en: 'Tokyo Airport · JR & Express Counter',
@@ -1418,7 +1418,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Calm airport rail ticket agent',
-        es: 'Agente de boletos ferroviarios del aeropuerto',
+        es: 'Agente de boletería JR del aeropuerto',
       },
       voice: 'male',
       avatarEmoji: '🚆',
@@ -1446,7 +1446,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Tell the ticket agent where you need to go.',
-          es: 'Dile al agente de boletos adónde necesitas ir.',
+          es: 'Indícale a Satō adónde necesitas ir.',
         },
         choices: [
           {
@@ -1596,14 +1596,14 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me, a train ticket please.',
-              es: 'Disculpa, un boleto de tren por favor.',
+              es: 'Disculpe, un boleto de tren, por favor.',
             },
             tiles: [
               {
                 id: 'sumimasen',
                 jp: { ruby: 'すみません', kana: 'すみません', romaji: 'sumimasen' },
                 role: 'expr',
-                gloss: { en: 'excuse me', es: 'disculpa' },
+                gloss: { en: 'excuse me', es: 'disculpe' },
               },
               {
                 id: 'denshano',
@@ -1627,7 +1627,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
                 id: 'kudasai',
                 jp: { ruby: 'ください', kana: 'ください', romaji: 'kudasai' },
                 role: 'expr',
-                gloss: { en: 'please give me', es: 'dame por favor' },
+                gloss: { en: 'please give me', es: 'deme por favor' },
               },
               {
                 id: 'ga-dist',
@@ -1737,7 +1737,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's2-n2-express-c2',
             intent: {
               en: 'Choose the regular train instead',
-              es: 'Elegir el tren común en su lugar',
+              es: 'Optar por el tren común',
             },
             tone: 'polite',
             jp: {
@@ -1831,14 +1831,14 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Sorry about that—I want to go to Shinjuku Station.',
-              es: 'Disculpa, quiero ir hasta la estación de Shinjuku.',
+              es: 'Disculpe, quiero ir hasta la estación de Shinjuku.',
             },
             tiles: [
               {
                 id: 'sumimasen',
                 jp: { ruby: 'すみません', kana: 'すみません', romaji: 'sumimasen' },
                 role: 'expr',
-                gloss: { en: 'sorry', es: 'disculpa' },
+                gloss: { en: 'sorry', es: 'disculpe' },
               },
               {
                 id: 'shinjukueki',
@@ -1971,7 +1971,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me, which platform is it?',
-              es: 'Disculpe, ¿en qué andén es?',
+              es: 'Disculpe, ¿qué andén es?',
             },
             tiles: [
               {
@@ -2117,7 +2117,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Yes, Shibuya. Which platform is it?',
-              es: 'Sí, Shibuya. ¿En qué andén sale?',
+              es: 'Sí, Shibuya. ¿De qué andén sale?',
             },
             tiles: [
               {
@@ -2225,7 +2225,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         stageDirection: {
           en: 'Satō circles Platform 1 and 6:15 PM in neat red ink on your ticket folder.',
-          es: 'Satō encierra con tinta roja el Andén 1 y las 6:15 PM en tu funda de boleto.',
+          es: 'Satō marca con un círculo rojo el andén 1 y las 6:15 PM en el sobrecito de tu boleto.',
         },
         npcLine: {
           ruby: '一番線[いちばんせん]で、六時十五分[ろくじじゅうごふん] 発[はつ]です。あちらの エスカレーターを 下[お]りて くださいね。',
@@ -2246,7 +2246,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's2-n4-boarding-c1',
             intent: {
               en: 'Repeat Platform 1 and thank Satō warmly',
-              es: 'Confirmar el Andén 1 y agradecerle con calidez a Satō',
+              es: 'Confirmar el andén 1 y agradecerle con calidez a Satō',
             },
             tone: 'warm',
             jp: {
@@ -2365,7 +2365,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'neutral',
         stageDirection: {
           en: 'Satō patiently traces the commuter line on the handout map and underlines Platform 3.',
-          es: 'Satō traza con paciencia la línea común en el folleto y subraya el Andén 3.',
+          es: 'Satō traza con paciencia la línea común en el folleto y subraya el andén 3.',
         },
         npcLine: {
           ruby: '普通[ふつう]電車[でんしゃ]は 三番線[さんばんせん]です。あちらの 案内[あんない]カウンターでも 路線[ろせん]を 確認[かくにん] できますよ。',
@@ -2386,7 +2386,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's2-n4-local-c1',
             intent: {
               en: 'Confirm Platform 3 and thank him cleanly',
-              es: 'Confirmar el Andén 3 y agradecerle claramente',
+              es: 'Confirmar el andén 3 y agradecerle con cortesía',
             },
             tone: 'polite',
             jp: {
@@ -2524,7 +2524,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'With your fresh IC card tapped and reserved express seat confirmed on Platform 1, you glide smoothly toward Shinjuku ahead of schedule.',
-          es: 'Con tu tarjeta IC nueva lista y tu asiento reservado confirmado en el Andén 1, sales rumbo a Shinjuku con total tranquilidad.',
+          es: 'Con tu tarjeta IC nueva lista y tu asiento reservado confirmado en el andén 1, sales rumbo a Shinjuku con total tranquilidad.',
         },
         culturalTakeaway: {
           en: 'Leading with [Destination] + まで and confirming 何番線ですか ("Which platform?") makes navigating Japan’s busiest hubs effortless.',
@@ -2538,7 +2538,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Savvy Local Line Rider',
-          es: 'Viajero hábil en la línea común',
+          es: 'Al ritmo del tren común',
         },
         stampLabel: {
           en: 'Local Rail Clear',
@@ -2556,7 +2556,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You figured out the budget-friendly local line cleanly, grabbed an IC card, and boarded from Platform 3 like a seasoned commuter.',
-          es: 'Resolviste con claridad la opción económica del tren común, sacaste tu tarjeta IC y subiste en el Andén 3 como un viajero habitual.',
+          es: 'Resolviste con claridad la opción económica del tren común, sacaste tu tarjeta IC y subiste en el andén 3 como un viajero habitual.',
         },
         culturalTakeaway: {
           en: '普通電車 (regular train) + ICカード is a reliable fallback whenever you want to save money or skip reserved-seat surcharges.',
@@ -2570,11 +2570,11 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'The Terminal Counter Loop',
-          es: 'Vuelta por los mostradores de la terminal',
+          es: 'De mostrador en mostrador',
         },
         stampLabel: {
           en: 'Station Map Lesson',
-          es: 'Lección de mapa ferroviario',
+          es: 'Lección de estaciones',
         },
         closingLine: {
           ruby: 'まず 右手[みぎて]の 案内[あんない]カウンターで 行[い]き先[さき]を ご確認[かくにん] いただけますか。',
@@ -2689,7 +2689,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Politely ask a Tokyo local for directions near the station plaza and figure out the best way there.',
-      es: 'Pide indicaciones con cortesía a una chica local cerca de la estación y descubre cómo llegar mejor.',
+      es: 'Pide indicaciones con cortesía a una vecina de Tokio cerca de la estación y encuentra la mejor manera de llegar.',
     },
     location: {
       en: 'Station East Exit Plaza',
@@ -2709,7 +2709,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Kind Tokyo local near the station',
-        es: 'Chica local amable cerca de la estación',
+        es: 'Joven amable de Tokio cerca de la estación',
       },
       voice: 'female',
       avatarEmoji: '🗺️',
@@ -2801,7 +2801,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's3-n1-c2',
             intent: {
               en: 'Excuse yourself politely and ask for directions directly',
-              es: 'Disculparte con educación y pedir indicaciones de una vez',
+              es: 'Disculparte con educación y pedir indicaciones directamente',
             },
             tone: 'warm',
             jp: {
@@ -2864,7 +2864,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's3-n1-c3',
             intent: {
               en: 'Jump straight into a blunt question without saying excuse me',
-              es: 'Lanzar la pregunta directo y sin decir "disculpa"',
+              es: 'Hacer la pregunta de golpe sin decir "disculpa"',
             },
             tone: 'direct',
             jp: {
@@ -3150,7 +3150,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's3-n2-startled-c1',
             intent: {
               en: 'Apologize warmly and ask politely for the way',
-              es: 'Disculparte con amabilidad y pedir el camino con cortesía',
+              es: 'Disculparte con amabilidad y pedir indicaciones con cortesía',
             },
             tone: 'polite',
             jp: {
@@ -3289,7 +3289,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Clarify how far it is or whether walking or the subway is better.',
-          es: 'Pregunta cuánto queda o si conviene ir caminando o en subte.',
+          es: 'Pregunta a qué distancia queda o si conviene ir caminando o en subte.',
         },
         choices: [
           {
@@ -3345,7 +3345,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '歩いてどのくらいですか is pure travel gold—short, natural, and essential when deciding between strolling Tokyo backstreets or hopping on a train.',
-              es: '歩いてどのくらいですか es oro puro para viajar: corta, natural e ideal para decidir entre caminar por las callecitas de Tokio o tomar tren.',
+              es: '歩いてどのくらいですか vale oro al viajar: corta, natural e ideal para decidir entre caminar por las callecitas de Tokio o tomar el tren.',
             },
             nextNodeId: 's3-n4-walk',
           },
@@ -3499,7 +3499,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's3-n3-rushed-c2',
             intent: {
               en: 'Fire one more blunt question without thanking her',
-              es: 'Lanzar otra pregunta directa sin darle las gracias',
+              es: 'Hacerle otra pregunta brusca sin darle las gracias',
             },
             tone: 'direct',
             jp: {
@@ -3565,7 +3565,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'It’s only about a seven-minute walk! I’m heading that way anyway—shall we walk part of the way together?',
-          es: '¡Son solo unos siete minutos caminando! Justo voy para allá, ¿vamos juntos hasta la esquina?',
+          es: '¡Son solo unos siete minutos caminando! Justo voy para ese lado, ¿te acompaño un tramo?',
         },
         prompt: {
           en: 'Respond warmly to Aoi’s kindness.',
@@ -3627,7 +3627,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's3-n4-walk-c2',
             intent: {
               en: 'Thank her warmly and say you can find it easily from here',
-              es: 'Agradecerle con cariño y decir que desde aquí llegas bien',
+              es: 'Agradecerle con calidez y decirle que desde aquí llegas bien',
             },
             tone: 'polite',
             jp: {
@@ -3657,7 +3657,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
                 id: 'daijoubu',
                 jp: { ruby: '大丈夫[だいじょうぶ]です', kana: 'だいじょうぶです', romaji: 'daijoubu desu' },
                 role: 'adj',
-                gloss: { en: 'I’m all good / fine', es: 'estoy bien / no hace falta' },
+                gloss: { en: 'I’m all good / fine', es: 'así está bien / no hace falta' },
               },
               {
                 id: 'dame-dist',
@@ -3670,7 +3670,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'ご親切にありがとうございます ("Thank you for your kindness") is a lovely, graceful way to decline extra trouble while keeping things warm.',
-              es: 'ご親切にありがとうございます ("Gracias por tu amabilidad") es una forma preciosa de declinar molestias extra manteniendo total calidez.',
+              es: 'ご親切にありがとうございます ("Gracias por tu amabilidad") es una forma encantadora de agradecer sin dar más molestias y manteniendo toda la calidez.',
             },
             nextNodeId: 's3-end-silver',
           },
@@ -3812,7 +3812,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Guided to the Bakery Corner',
-          es: 'Guiado hasta la esquina de la panadería',
+          es: 'Camino compartido hasta la panadería',
         },
         stampLabel: {
           en: 'Local Kindness',
@@ -3844,7 +3844,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Clear Route Found',
-          es: 'Camino claro encontrado',
+          es: 'Rumbo claro hacia el santuario',
         },
         stampLabel: {
           en: 'Street Navigator',
@@ -3876,7 +3876,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'Rushed Crosswalk Detour',
-          es: 'Desvío apurado en el cruce',
+          es: 'Un rodeo apurado en el cruce',
         },
         stampLabel: {
           en: 'Cushion Phrase Lesson',
@@ -3952,7 +3952,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Swap 神社 for コンビニ (convenience store), 駅 (station), or カフェ (café).',
-          es: 'Cambia 神社 por コンビニ (tienda), 駅 (estación) o カフェ (café).',
+          es: 'Cambia 神社 por コンビニ (konbini), 駅 (estación) o カフェ (café).',
         },
       },
       {
@@ -3995,7 +3995,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Arrive ahead of check-in, politely store your bags, and ask about inn amenities and local sentō.',
-      es: 'Llega antes del horario de check-in, guarda tu equipaje con cortesía y pregunta por los servicios del lugar.',
+      es: 'Llega antes del horario de check-in, pide guardar tu equipaje con cortesía y pregunta por los servicios y baños termales del lugar.',
     },
     location: {
       en: 'Yanaka Maple Ryokan · Front Desk',
@@ -4003,7 +4003,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
     },
     timeOfDay: {
       en: 'Midday · 12:30 PM (Early Arrival)',
-      es: 'Mediodía · 12:30 PM (Llegada temprana)',
+      es: 'Mediodía · 12:30 PM (llegada temprana)',
     },
     backgroundUrl: 'art/scene-japanese-home.jpg',
     npc: {
@@ -4029,7 +4029,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'The wooden door slides open to the calm scent of tatami and cedar. Keiko bows gracefully behind the reception desk.',
-          es: 'La puerta de madera se desliza y te recibe el aroma tranquilo a tatami y cedro. Keiko hace una reverencia elegante desde la recepción.',
+          es: 'La puerta corrediza de madera se abre y te recibe un suave aroma a tatami y cedro. Keiko te saluda con una reverencia elegante desde la recepción.',
         },
         npcLine: {
           ruby: 'いらっしゃいませ。ご予約[よやく]の お客様[きゃくさま]でしょうか。',
@@ -4517,7 +4517,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Announcing ここに置きます ("I’m putting it here") instead of asking 預けてもいいですか skips permission and puts front-desk staff into formal boundary mode.',
-              es: 'Declarar ここに置きます ("Lo dejo aquí") en vez de pedir permiso con 預けてもいいですか salta la cortesía y activa el modo formal de recepción.',
+              es: 'Declarar ここに置きます ("Lo dejo aquí") en vez de pedir permiso con 預けてもいいですか omite la cortesía y hace que recepción adopte un trato más distante y formal.',
             },
             nextNodeId: 's4-n3-formal',
           },
@@ -4562,7 +4562,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Could you tell me the breakfast time and about the nearby hot spring?',
-              es: '¿Me podría indicar el horario del desayuno y el onsen cercano, por favor?',
+              es: '¿Me podría decir el horario del desayuno y contarme sobre el onsen cercano, por favor?',
             },
             tiles: [
               {
@@ -4606,7 +4606,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Ryokan hosts adore sharing bath etiquette (wash before soaking, keep towels out of the water) and morning breakfast details!',
-              es: 'A los anfitriones de ryokan les encanta compartir la etiqueta del baño termal (ducharse antes de entrar y no mojar la toalla) y el horario del desayuno.',
+              es: 'A los anfitriones de ryokan les encanta compartir la etiqueta del baño termal (ducharse antes de entrar y mantener la toalla fuera del agua) y el horario del desayuno.',
             },
             nextNodeId: 's4-n4-hospitality',
           },
@@ -4676,7 +4676,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         stageDirection: {
           en: 'Keiko steps smoothly from behind the counter, maintaining impeccable but slightly formal distance.',
-          es: 'Keiko sale con elegancia de detrás del mostrador, manteniendo una cordialidad impecable pero un poco más formal.',
+          es: 'Keiko da un paso adelante desde la recepción, manteniendo una cordialidad impecable aunque algo más distante.',
         },
         npcLine: {
           ruby: '恐れ入[おそれい]りますが、荷[に]物[もつ]は フロントの 奥[おく]で お預[あず]かり いたします。お名前[なまえ]を よろしいですか。',
@@ -4754,7 +4754,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             id: 's4-n3-formal-c2',
             intent: {
               en: 'Demand the Wi-Fi password briskly right now',
-              es: 'Pedir la contraseña del Wi-Fi de manera cortante ahora mismo',
+              es: 'Exigir la contraseña del Wi-Fi en tono cortante',
             },
             tone: 'direct',
             jp: {
@@ -4809,7 +4809,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Adding すぐ ("immediately") to ください sounds like an order—in Japanese hospitality, polite pacing unlocks much better service.',
-              es: 'Sumar すぐ ("enseguida") a ください suena como una orden; en la hospitalidad japonesa, pedir con calma siempre abre mejores puertas.',
+              es: 'Sumar すぐ ("enseguida") a ください suena como una orden; en la hospitalidad japonesa, pedir con calma siempre abre puertas y mejora la atención.',
             },
             nextNodeId: 's4-n4-evening',
           },
@@ -4832,7 +4832,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Breakfast starts at 7:30 AM. Actually, a nicer garden-view room will be ready very soon! Would you care to wait with some hot green tea?',
-          es: 'El desayuno empieza a las 7:30 AM. ¡De hecho, una habitación con vista al jardín estará lista muy pronto! ¿Le gustaría esperar tomando un té verde caliente?',
+          es: 'El desayuno empieza a las 7:30 AM. ¡Justamente, una habitación con vista al jardín estará lista muy pronto! ¿Le gustaría esperar tomando un té verde caliente?',
         },
         prompt: {
           en: 'Accept Keiko’s warm hospitality or head out to explore first.',
@@ -4892,7 +4892,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '〜をいただけますか ("May I kindly receive…?") is ultra-graceful at ryokan and hotels—hosts often respond with hidden neighborhood favorites.',
-              es: '〜をいただけますか ("¿Me podría dar amablemente…?") suena finísimo en hoteles y ryokan; suele animar al anfitrión a compartir sus rincones favoritos.',
+              es: '〜をいただけますか ("¿Me podría dar…?") suena muy refinado y cortés en hoteles y ryokan; suele animar al anfitrión a compartir sus rincones favoritos.',
             },
             nextNodeId: 's4-end-gold',
           },
@@ -4994,7 +4994,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Thank you very much. I’ll be back in the evening.',
-              es: 'Muchas gracias. Volveré nuevamente por la tarde.',
+              es: 'Muchas gracias. Volveré al atardecer.',
             },
             tiles: [
               {
@@ -5051,7 +5051,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Please hurry and get it ready, then call me.',
-              es: 'Apúrese a prepararla y llámeme por teléfono, por favor.',
+              es: 'Apúrese a prepararla y llámeme, por favor.',
             },
             tiles: [
               {
@@ -5107,7 +5107,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         stampLabel: {
           en: 'Omotenashi Glow',
-          es: 'Espíritu Omotenashi',
+          es: 'Espíritu omotenashi',
         },
         closingLine: {
           ruby: 'お待[ま]たせ いたしました！お庭[にわ]の 見[み]える お部屋[へや]に ご案内[あんない] いたしますね。',
@@ -5121,7 +5121,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'Over hot roasted green tea, Keiko hands you a hand-marked Yanaka sentō and bakery map—and upgrades you early into a sunlit garden-view tatami room.',
-          es: 'Mientras disfrutas un té verde tostado caliente, Keiko te regala un mapa de Yanaka con su sentō y panadería favoritos marcados, y te pasa temprano a una habitación de tatami con vista al jardín.',
+          es: 'Mientras disfrutas un té verde tostado caliente, Keiko te regala un mapa de Yanaka con su sentō y panadería favoritos marcados, y te adelanta el ingreso a una habitación de tatami con vista al jardín.',
         },
         culturalTakeaway: {
           en: 'Japanese omotenashi blooms when you ask with 〜てもいいですか and 〜をいただけますか—soft phrasing brings out extraordinary warmth.',
@@ -5153,7 +5153,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'With your suitcase safely tagged behind the desk, you explore Yanaka’s cat-lined alleys hands-free and return smoothly for check-in.',
-          es: 'Con tu valija guardada a resguardo detrás de recepción, recorres sin peso las callecitas de Yanaka y vuelves sin apuro para el check-in.',
+          es: 'Con tu valija a resguardo en recepción, recorres libre de peso las callecitas de Yanaka y vuelves sin apuro para el check-in.',
         },
         culturalTakeaway: {
           en: 'Storing bags politely with 荷物を預けてもいいですか + giving your return time lets you maximize your first afternoon in Tokyo.',
@@ -5167,11 +5167,11 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'Polite Front-Desk Boundary',
-          es: 'Límite cortés de recepción',
+          es: 'Cordialidad impecable, reglas firmes',
         },
         stampLabel: {
           en: 'Permission Phrase Lesson',
-          es: 'Lección de permisos',
+          es: 'El valor de pedir permiso',
         },
         closingLine: {
           ruby: '恐れ入[おそれい]りますが、三時[さんじ]からの ご案内[あんない]と なります。よろしく お願[ねが]いいたします。',
@@ -5185,7 +5185,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'Keiko’s tone stays velvet-smooth, yet her boundary is firm. You wait out the afternoon at a nearby café, realizing how much magic 〜てもいいですか holds in Japan.',
-          es: 'El tono de Keiko sigue siendo impecable, pero su límite es firme. Esperas en un café cercano hasta las tres, notando cuánto cambia todo cuando preguntas con 〜てもいいですか.',
+          es: 'El tono de Keiko sigue siendo impecable, pero su respuesta es firme. Esperas en un café cercano hasta las tres, notando cuánto cambia todo cuando preguntas con 〜てもいいですか.',
         },
         culturalTakeaway: {
           en: 'In Japan, 恐れ入りますが… ("I’m terribly sorry, but…") is the ultra-polite hotel way of saying no—asking permission with 〜てもいいですか keeps doors open.',

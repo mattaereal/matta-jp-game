@@ -19,9 +19,9 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 1 · Morning at the Station Plaza',
-      es: 'Acto 1 · Mañana en la Plaza de la Estación',
+      es: 'Acto 1 · Mañana en la plaza de la estación',
     },
-    timeOfDay: { en: 'Saturday · 10:00 AM', es: 'Sábado · 10:00 AM' },
+    timeOfDay: { en: 'Saturday · 10:00 AM', es: 'Sábado · 10:00 a. m.' },
     location: { en: 'Sakura-machi Station', es: 'Estación Sakura-machi' },
     characterId: 'haruka',
     backgroundUrl: '/art/scene-station.jpg',
@@ -36,12 +36,12 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     stampTitle: {
       en: 'Sakura-machi Station Stamp',
-      es: 'Sello Estación Sakura-machi',
+      es: 'Sello: Estación Sakura-machi',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 1 · Morning Breeze',
-        es: 'Postal 1 · Brisa de la Mañana',
+        es: 'Postal 1 · Brisa de la mañana',
       },
       jp: {
         ruby: 'きょうは いい 天気[てんき]でした。駅[えき]の 前[まえ]で はるかさんと 話[はな]しました。のどが かわきましたから、冷[つめ]たい お茶[ちゃ]を 飲[の]みました。',
@@ -51,14 +51,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       },
       translation: {
         en: 'Today was lovely weather. I chatted with Haruka in front of the station. Because I was thirsty, I drank cold green tea.',
-        es: 'Hoy estuvo un día muy lindo. Charlé con Haruka frente a la estación. Como me dio sed, tomé té verde frío.',
+        es: 'Hoy hizo un día muy lindo. Charlé con Haruka frente a la estación. Como tenía sed, tomé té verde frío.',
       },
     },
     branchPoint: {
       id: 'branch-act1-desire',
       prompt: {
         en: 'Haruka asks what you wish for most today! Pick your personal Ch. 13 desire to carry with you:',
-        es: 'Haruka te pregunta qué es lo que más quieres hoy. ¡Elige tu deseo personal del Cap. 13 para llevarlo contigo!',
+        es: '¡Haruka te pregunta qué es lo que más quieres hoy! Elige tu deseo del Cap. 13 para que te acompañe en el recorrido:',
       },
       promptJp: {
         ruby: 'きょう いちばん 何[なに]が ほしいですか。',
@@ -78,7 +78,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Film Camera — ready for sunset sakura photos at Sumida Park!',
-            es: 'Recuerdo: Cámara analógica — ¡lista para sacar fotos de los cerezos al atardecer en el Parque Sumida!',
+            es: 'Recuerdo: cámara analógica. ¡Lista para sacar fotos de los cerezos al atardecer en el parque Sumida!',
           },
           challenge: {
             id: 'c13-branch-camera',
@@ -96,7 +96,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             prompt: {
               en: 'Tell Haruka: "I want a new camera."',
-              es: 'Dile a Haruka: "Quiero una cámara nueva."',
+              es: 'Dile a Haruka: "Quiero una cámara nueva".',
             },
             tiles: [
               {
@@ -145,7 +145,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
                 triggerTileId: 'o',
                 message: {
                   en: 'ほしい is an い-adjective, so the thing you want takes が, never を!',
-                  es: 'ほしい es un adjetivo-い, así que lo que quieres lleva が, ¡nunca を!',
+                  es: 'ほしい es un adjetivo -い, así que lo que quieres lleva が, ¡nunca を!',
                 },
               },
             ],
@@ -173,7 +173,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Mint-Green Bicycle — ready to cruise along the Sumida River!',
-            es: 'Recuerdo: Bicicleta verde menta — ¡lista para pasear junto al río Sumida!',
+            es: 'Recuerdo: bicicleta verde menta. ¡Lista para pasear junto al río Sumida!',
           },
           challenge: {
             id: 'c13-branch-bicycle',
@@ -191,7 +191,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             prompt: {
               en: 'Tell Haruka: "I want a new bicycle."',
-              es: 'Dile a Haruka: "Quiero una bicicleta nueva."',
+              es: 'Dile a Haruka: "Quiero una bicicleta nueva".',
             },
             tiles: [
               {
@@ -268,7 +268,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Keepsake: Retro Headphones — soundtrack for your Saturday walk!',
-            es: 'Recuerdo: Auriculares retro — ¡la banda sonora para tu paseo de sábado!',
+            es: 'Recuerdo: auriculares retro. ¡La banda sonora ideal para tu paseo de sábado!',
           },
           challenge: {
             id: 'c13-branch-headphones',
@@ -286,7 +286,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             prompt: {
               en: 'Tell Haruka: "I want good headphones."',
-              es: 'Dile a Haruka: "Quiero unos buenos auriculares."',
+              es: 'Dile a Haruka: "Quiero unos buenos auriculares".',
             },
             tiles: [
               {
@@ -377,7 +377,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: 'のどが かわきました literally means "my throat dried" — used in past tense to mean "I am thirsty right now!"',
-          es: 'のどが かわきました significa literalmente "se me secó la garganta" y se usa en pasado para decir "¡tengo sed ahora!"',
+          es: 'のどが かわきました significa literalmente "se me secó la garganta", y se usa en pasado para decir "¡tengo sed ahora!".',
         },
         puzzle: {
           type: 'vending',
@@ -402,7 +402,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: true,
               feedback: {
                 en: 'Clunk! An icy bottle of green tea drops out — Haruka smiles happily!',
-                es: '¡Clonk! Cae una botella bien fría de té verde — ¡Haruka sonríe feliz!',
+                es: '¡Clonk! Cae una botella bien fría de té verde y Haruka sonríe feliz.',
               },
             },
             {
@@ -436,7 +436,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ],
           rewardStamp: {
             en: 'Station Refreshment Stamp',
-            es: 'Sello Bebida de la Estación',
+            es: 'Sello: Bebida de la estación',
           },
         },
       },
@@ -461,7 +461,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: 'Attach たいです to the verb ます-stem: 行きます → 行き + たいです = 行きたいです.',
-          es: 'Agrega たいです a la raíz ます del verbo: 行きます → 行き + たいです = 行きたいです.',
+          es: 'Agrega たいです a la raíz de la forma -masu: 行きます → 行き + たいです = 行きたいです.',
         },
       },
       {
@@ -509,7 +509,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: 'ほしいです is an い-adjective used for wanting NOUNS, and always takes particle が!',
-          es: 'ほしいです es un adjetivo-い que se usa para querer SUSTANTIVOS y siempre lleva la partícula が.',
+          es: 'ほしいです es un adjetivo -い que se usa para querer SUSTANTIVOS y siempre lleva la partícula が.',
         },
       },
     ],
@@ -530,7 +530,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Haruka: "I want a new camera."',
-          es: 'Dile a Haruka: "Quiero una cámara nueva."',
+          es: 'Dile a Haruka: "Quiero una cámara nueva".',
         },
         tiles: [
           {
@@ -578,14 +578,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'Use [Noun] + が + ほしいです to express wanting a thing. Never use を or たいです directly after a noun!',
-          es: 'Usa [Sustantivo] + が + ほしいです para decir que quieres un objeto. ¡Nunca uses を ni たいです directo después de un sustantivo!',
+          es: 'Usa [Sustantivo] + が + ほしいです para decir que quieres un objeto. ¡Nunca uses を ni たいです directamente después de un sustantivo!',
         },
         mistakeHints: [
           {
             triggerTileId: 'o',
             message: {
               en: 'Careful! ほしい is an い-adjective, so the thing you want ALWAYS takes が, never を.',
-              es: '¡Cuidado! ほしい es un adjetivo-い, así que lo que quieres SIEMPRE lleva が, nunca を.',
+              es: '¡Cuidado! ほしい es un adjetivo -い, así que lo que quieres SIEMPRE lleva が, nunca を.',
             },
           },
           {
@@ -623,7 +623,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "Yes, I want to drink something cold."',
-          es: 'Di: "Sí, quiero tomar algo frío."',
+          es: 'Di: "Sí, quiero tomar algo frío".',
         },
         tiles: [
           {
@@ -685,7 +685,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         ],
         grammarNote: {
           en: 'Verb ます-stem + たいです expresses "want to do". With transitive verbs + たい, BOTH を and が are correct in Minna no Nihongo!',
-          es: 'Raíz ます + たいです significa "querer hacer". Con verbos transitivos + たい, ¡tanto を como が son correctos en Minna no Nihongo!',
+          es: 'La raíz de la forma -masu + たいです significa "querer hacer". Con verbos transitivos + たい, ¡tanto を como が son correctos en Minna no Nihongo!',
         },
         mistakeHints: [
           {
@@ -724,7 +724,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "I want to go somewhere warm." (Tip: place へ right after 所!)',
-          es: 'Di: "Quiero ir a algún lugar cálido." (Pista: ¡pon へ justo después de 所!)',
+          es: 'Di: "Quiero ir a algún lugar cálido". (Pista: ¡pon へ justo después de 所!)',
         },
         tiles: [
           {
@@ -791,7 +791,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             pattern: ['dokoka', 'atatakai', 'tokoro', 'ikitai'],
             message: {
               en: 'Because 暖かい所 is a noun phrase ("a warm place"), include へ right after 所!',
-              es: 'Como 暖かい所 es un sustantivo ("un lugar cálido"), ¡agrega へ justo después de 所!',
+              es: 'Como 暖かい所 funciona como sustantivo ("un lugar cálido"), ¡agrega へ justo después de 所!',
             },
           },
           {
@@ -875,7 +875,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         ],
         grammarNote: {
           en: '〜たい conjugates exactly like an い-adjective! Drop the final い and add くないです (or くありません) for negative: 働きたい → 働きたくないです.',
-          es: '〜たい se conjuga igual que un adjetivo-い. Quita la い final y agrega くないです (o くありません) para negar: 働きたい → 働きたくないです.',
+          es: '〜たい se conjuga igual que un adjetivo -い. Quita la い final y agrega くないです (o くありません) para negar: 働きたい → 働きたくないです.',
         },
         mistakeHints: [
           {
@@ -920,7 +920,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Reply: "No, I do not want a car."',
-          es: 'Responde: "No, no quiero un auto."',
+          es: 'Responde: "No, no quiero un auto".',
         },
         tiles: [
           {
@@ -976,14 +976,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         ],
         grammarNote: {
           en: 'ほしい is an い-adjective, so its negative is ほしくないです (or ほしくありません) — never ほしいじゃありません! In negative replies, は naturally replaces が for contrast (both are accepted here).',
-          es: 'ほしい es un adjetivo-い, así que su negativo es ほしくないです (o ほしくありません), ¡nunca ほしいじゃありません! En respuestas negativas, は suele reemplazar a が por contraste (ambas opciones son válidas).',
+          es: 'ほしい es un adjetivo -い, así que su negativo es ほしくないです (o ほしくありません), ¡nunca ほしいじゃありません! En respuestas negativas, は suele reemplazar a が por contraste (ambas opciones son válidas).',
         },
         mistakeHints: [
           {
             triggerTileId: 'hoshijya',
             message: {
               en: 'ほしい is an い-adjective, not a noun! Drop い and add くないです → ほしくないです.',
-              es: 'ほしい es un adjetivo-い, no un sustantivo. Quita い y agrega くないです → ほしくないです.',
+              es: 'ほしい es un adjetivo -い, no un sustantivo. Quita い y agrega くないです → ほしくないです.',
             },
           },
         ],
@@ -1012,10 +1012,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 2 · Noon on the Shopping Street',
-      es: 'Acto 2 · Mediodía en la Calle Comercial',
+      es: 'Acto 2 · Mediodía en la calle comercial',
     },
-    timeOfDay: { en: 'Saturday · 12:30 PM', es: 'Sábado · 12:30 PM' },
-    location: { en: 'Yanaka Shotengai', es: 'Calle Comercial Yanaka' },
+    timeOfDay: { en: 'Saturday · 12:30 PM', es: 'Sábado · 12:30 p. m.' },
+    location: { en: 'Yanaka Shotengai', es: 'Calle comercial Yanaka' },
     characterId: 'kenji',
     backgroundUrl: '/art/scene-shotengai.jpg',
     introLine: {
@@ -1030,12 +1030,12 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     stampTitle: {
       en: 'Yanaka Shotengai Stamp',
-      es: 'Sello Calle Comercial Yanaka',
+      es: 'Sello: Calle comercial Yanaka',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 2 · Lanterns & Ramen',
-        es: 'Postal 2 · Faroles y Ramen',
+        es: 'Postal 2 · Linternas de papel y ramen',
       },
       jp: {
         ruby: '昼[ひる]に けんじさんと 商店街[しょうてんがい]へ 買[か]い物[もの]に 行[い]きました。おなかが すきましたから、おいしい ラーメンを 食[た]べました。とても 楽[たの]しかったです。',
@@ -1045,7 +1045,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       },
       translation: {
         en: 'At noon I went shopping with Kenji on the shopping street. Because I was hungry, I ate delicious ramen. It was so much fun.',
-        es: 'Al mediodía fui de compras con Kenji a la calle comercial. Como me dio hambre, comí un ramen delicioso. Estuvo muy divertido.',
+        es: 'Al mediodía fui de compras con Kenji a la calle comercial. Como tenía hambre, comí un ramen delicioso. Fue muy divertido.',
       },
     },
     branchPoint: {
@@ -1068,7 +1068,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           itemJp: { ruby: 'ラーメン', kana: 'ラーメン', romaji: 'raamen' },
           keepsakeNote: {
             en: 'Lunch Stamp: Steaming Soy-Sauce Ramen at Yanaka Ramen-ya!',
-            es: 'Recuerdo de almuerzo: ¡Ramen de soja humeante en el local de Yanaka!',
+            es: 'Recuerdo del almuerzo: ramen de soja humeante en el local de Yanaka.',
           },
           challenge: {
             id: 'c13-branch-ramen',
@@ -1086,7 +1086,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I want to eat ramen."',
-              es: 'Dile a Kenji: "Quiero comer ramen."',
+              es: 'Dile a Kenji: "Quiero comer ramen".',
             },
             tiles: [
               {
@@ -1166,7 +1166,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           },
           keepsakeNote: {
             en: 'Lunch Stamp: Sweet Matcha Parfait at the retro Kissaten!',
-            es: 'Recuerdo de almuerzo: ¡Parfait dulce de matcha en la cafetería retro!',
+            es: 'Recuerdo del almuerzo: delicioso parfait de matcha en la cafetería retro.',
           },
           challenge: {
             id: 'c13-branch-parfait',
@@ -1180,11 +1180,11 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             npcTranslation: {
               en: 'Matcha parfait! The retro café has a delicious parfait.',
-              es: '¡Parfait de matcha! En la cafetería venden uno riquísimo.',
+              es: '¡Parfait de matcha! En la cafetería preparan uno riquísimo.',
             },
             prompt: {
               en: 'Tell Kenji: "I want to eat a matcha parfait."',
-              es: 'Dile a Kenji: "Quiero comer un parfait de matcha."',
+              es: 'Dile a Kenji: "Quiero comer un parfait de matcha".',
             },
             tiles: [
               {
@@ -1236,7 +1236,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
                 triggerTileId: 'hoshii',
                 message: {
                   en: 'To say "want to EAT", use verb stem + たいです (食べたいです)!',
-                  es: 'Para decir "quiero COMER", usa la raíz del verbo + たいです (食べたいです).',
+                  es: 'Para decir "quiero COMER", usa la raíz de la forma -masu + たいです (食べたいです).',
                 },
               },
             ],
@@ -1260,7 +1260,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           itemJp: { ruby: 'カレー', kana: 'カレー', romaji: 'karee' },
           keepsakeNote: {
             en: 'Lunch Stamp: Cozy Homemade Curry from the Shotengai!',
-            es: 'Recuerdo de almuerzo: ¡Curry casero en la calle comercial!',
+            es: 'Recuerdo del almuerzo: curry casero en la calle comercial.',
           },
           challenge: {
             id: 'c13-branch-curry',
@@ -1278,7 +1278,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             },
             prompt: {
               en: 'Tell Kenji: "I want to eat curry."',
-              es: 'Dile a Kenji: "Quiero comer curry."',
+              es: 'Dile a Kenji: "Quiero comer curry".',
             },
             tiles: [
               {
@@ -1371,7 +1371,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: '食べます → 食べ + に 行きます (go in order to eat). The particle に marks the purpose of movement!',
-          es: '食べます → 食べ + に 行きます (ir a comer). ¡La partícula に marca para qué vas!',
+          es: '食べます → 食べ + に 行きます (ir a comer). ¡La partícula に indica el propósito del viaje!',
         },
       },
       {
@@ -1423,7 +1423,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: true,
               feedback: {
                 en: 'Spot on! 隣 (tonari = next to) + あります (for buildings & things) — you found it!',
-                es: '¡Exacto! 隣 (tonari = al lado) + あります (para edificios y objetos) — ¡la encontraste!',
+                es: '¡Exacto! 隣 (tonari = al lado) + あります (para edificios y objetos). ¡La encontraste!',
               },
             },
             {
@@ -1458,13 +1458,13 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: false,
               feedback: {
                 en: '下 means "under/below" — look for 隣 (next to)!',
-                es: '下 significa "debajo" — ¡busca 隣 (al lado)!',
+                es: '下 significa "debajo". ¡Busca 隣 (al lado)!',
               },
             },
           ],
           rewardStamp: {
             en: 'Yanaka Navigator Stamp',
-            es: 'Sello Explorador de Yanaka',
+            es: 'Sello: Explorador de Yanaka',
           },
         },
       },
@@ -1472,7 +1472,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         id: 'hs-lanterns',
         x: 35,
         y: 26,
-        label: { en: 'Paper Lanterns', es: 'Faroles de papel' },
+        label: { en: 'Paper Lanterns', es: 'Linternas de papel' },
         word: {
           ruby: 'お祭[まつ]り',
           kana: 'おまつり',
@@ -1496,7 +1496,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         id: 'hs-cafe',
         x: 84,
         y: 58,
-        label: { en: 'Kissaten Café', es: 'Cafetería Kissaten' },
+        label: { en: 'Kissaten Café', es: 'Cafetería kissaten' },
         word: {
           ruby: '喫茶店[きっさてん]',
           kana: 'きっさてん',
@@ -1513,7 +1513,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarTip: {
           en: '喫茶店 (kissaten) is a classic Japanese retro coffee shop! Use purpose に with 行きます・来ます・帰ります (or say 喫茶店に 入りましょう for "let\'s enter the café").',
-          es: '喫茶店 (kissaten) es una cafetería clásica japonesa. Usa に de propósito con 行きます・来ます・帰ります (o di 喫茶店に 入りましょう para "entremos a la cafetería").',
+          es: '喫茶店 (kissaten) es una cafetería clásica japonesa. Usa la partícula に de propósito con 行きます・来ます・帰ります (o di 喫茶店に 入りましょう para "entremos a la cafetería").',
         },
       },
     ],
@@ -1533,7 +1533,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Kenji: "Yes, I came to the shopping street to buy a camera."',
-          es: 'Dile a Kenji: "Sí, vine a la calle comercial a comprar una cámara."',
+          es: 'Dile a Kenji: "Sí, vine a la calle comercial a comprar una cámara".',
         },
         tiles: [
           {
@@ -1601,7 +1601,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'Pattern: [Place] へ [Object を + V-stem] に 行きます/来ます/帰ります. Notice how 買います shrinks to its stem 買い before に!',
-          es: 'Estructura: [Lugar] へ [Objeto を + raíz-ます] に 行きます/来ます/帰ります. ¡Mira cómo 買います queda en su raíz 買い antes de に!',
+          es: 'Estructura: [Lugar] へ [Objeto を + raíz de la forma -masu] に 行きます/来ます/帰ります. ¡Mira cómo 買います queda en su raíz 買い antes de に!',
         },
         mistakeHints: [
           {
@@ -1647,7 +1647,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "Because I am hungry, I want to eat ramen."',
-          es: 'Di: "Como tengo hambre, quiero comer ramen."',
+          es: 'Di: "Como tengo hambre, quiero comer ramen".',
         },
         tiles: [
           {
@@ -1745,7 +1745,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "I am going to the department store for shopping." (Use noun 買い物!)',
-          es: 'Di: "Voy a la tienda departamental de compras." (¡Usa el sustantivo 買い物!)',
+          es: 'Di: "Voy de compras a la tienda departamental". (¡Usa el sustantivo 買い物!)',
         },
         tiles: [
           {
@@ -1793,14 +1793,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'Action nouns (買い物, 勉強, 散歩, 花見, 食事) attach directly to に without needing し: 買い物に 行きます!',
-          es: 'Los sustantivos de acción (買い物, 勉強, 散歩, 花見, 食事) van directo con に sin necesitar し: 買い物に 行きます.',
+          es: 'Los sustantivos de acción (買い物, 勉強, 散歩, 花見, 食事) van directamente con に sin necesitar し: 買い物に 行きます.',
         },
         mistakeHints: [
           {
             triggerTileId: 'o',
             message: {
               en: '買い物 is an action noun here, so attach に directly (買い物に行きます) — no を needed!',
-              es: '買い物 funciona aquí como sustantivo, así que agrega に directo (買い物に行きます) sin を.',
+              es: '買い物 funciona aquí como sustantivo, así que agrega に directamente (買い物に行きます), sin を.',
             },
           },
         ],
@@ -1832,7 +1832,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Answer Kenji: "I came to study Japanese."',
-          es: 'Responde a Kenji: "Vine a estudiar japonés."',
+          es: 'Respóndele a Kenji: "Vine a estudiar japonés".',
         },
         tiles: [
           {
@@ -1896,14 +1896,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             pattern: ['nihongo', 'o', 'benkyouni', 'kimashita'],
             message: {
               en: 'Watch the pair! 勉強に is a noun phrase, so use の (日本語の 勉強に) — or pair を with the verb stem 勉強しに (日本語を 勉強しに)!',
-              es: '¡Ojo con la combinación! 勉強に es sustantivo y lleva の (日本語の 勉強に); con を usa la raíz verbal 勉強しに (日本語を 勉強しに).',
+              es: '¡Ojo con la combinación! 勉強に funciona como sustantivo y lleva の (日本語の 勉強に); con を usa la forma verbal 勉強しに (日本語を 勉強しに).',
             },
           },
           {
             pattern: ['nihongo', 'no', 'benkyoushini', 'kimashita'],
             message: {
               en: 'Watch the pair! 勉強しに is a verb stem, so mark 日本語 with を (日本語を 勉強しに) — or switch to noun 勉強に with の!',
-              es: '¡Ojo con la combinación! 勉強しに es raíz verbal y lleva を (日本語を 勉強しに); con の usa el sustantivo 勉強に.',
+              es: '¡Ojo con la combinación! 勉強しに viene del verbo y lleva を (日本語を 勉強しに); con の usa el sustantivo 勉強に.',
             },
           },
         ],
@@ -1934,7 +1934,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Kenji: "I am going to the airport to pick up a friend."',
-          es: 'Dile a Kenji: "Voy al aeropuerto a buscar a un amigo."',
+          es: 'Dile a Kenji: "Voy al aeropuerto a buscar a un amigo".',
         },
         tiles: [
           {
@@ -2003,7 +2003,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             triggerTileId: 'mukaemasu',
             message: {
               en: 'Use the ます-stem + に before 行きます: 迎えます → 迎えに 行きます!',
-              es: 'Usa la raíz ます + に antes de 行きます: 迎えます → 迎えに 行きます.',
+              es: 'Usa la raíz de la forma -masu + に antes de 行きます: 迎えます → 迎えに 行きます.',
             },
           },
           {
@@ -2039,10 +2039,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     title: {
       en: 'Act 3 · Sunset at the Riverside Park',
-      es: 'Acto 3 · Atardecer en el Parque del Río',
+      es: 'Acto 3 · Atardecer en el parque del río',
     },
-    timeOfDay: { en: 'Saturday · 5:15 PM', es: 'Sábado · 5:15 PM' },
-    location: { en: 'Sumida Riverside Park', es: 'Parque del Río Sumida' },
+    timeOfDay: { en: 'Saturday · 5:15 PM', es: 'Sábado · 5:15 p. m.' },
+    location: { en: 'Sumida Riverside Park', es: 'Parque del río Sumida' },
     characterId: 'mika',
     backgroundUrl: '/art/scene-park.jpg',
     introLine: {
@@ -2056,12 +2056,12 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
     },
     stampTitle: {
       en: 'Sumida Riverside Stamp',
-      es: 'Sello Parque del Río Sumida',
+      es: 'Sello: Parque del río Sumida',
     },
     diaryPostcard: {
       title: {
         en: 'Postcard 3 · Sunset Sakura',
-        es: 'Postal 3 · Cerezos al Atardecer',
+        es: 'Postal 3 · Cerezos al atardecer',
       },
       jp: {
         ruby: '夕方[ゆうがた]に 川[かわ]の 公園[こうえん]へ 散歩[さんぽ]に 行[い]きました。みかさんと 桜[さくら]の 写真[しゃしん]を たくさん とりました。また いつか 友達[ともだち]と 来[き]たいです。',
@@ -2148,7 +2148,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: true,
               feedback: {
                 en: 'Click! Golden-hour perfection — [Place] へ [Object を + V-stem] に 来ました!',
-                es: '¡Clic! Una foto perfecta al atardecer: [Lugar] へ [Objeto を + raíz-ます] に 来ました.',
+                es: '¡Clic! Una foto perfecta al atardecer: [Lugar] へ [Objeto を + raíz de la forma -masu] に 来ました.',
               },
             },
             {
@@ -2165,7 +2165,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: false,
               feedback: {
                 en: 'Two traps! Use へ (direction) and the ます-stem とり (not とる) before に.',
-                es: '¡Dos trampas! Usa へ (dirección) y la raíz ます とり (no とる) antes de に.',
+                es: '¡Dos trampas! Usa へ (dirección) y la raíz de la forma -masu とり (no とる) antes de に.',
               },
             },
             {
@@ -2182,13 +2182,13 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
               isCorrect: false,
               feedback: {
                 en: 'ほしい cannot attach directly to 来ました — use V-stem + に 来ました!',
-                es: 'ほしい no puede ir directo antes de 来ました: usa la raíz verbal + に 来ました.',
+                es: 'ほしい no puede ir directamente antes de 来ました: usa la raíz de la forma -masu + に 来ました.',
               },
             },
           ],
           rewardStamp: {
             en: 'Sumida Golden-Hour Stamp',
-            es: 'Sello Atardecer en Sumida',
+            es: 'Sello: Atardecer en Sumida',
           },
         },
       },
@@ -2257,7 +2257,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Mika: "Yes, I came to the park for a walk."',
-          es: 'Dile a Mika: "Sí, vine al parque a pasear."',
+          es: 'Dile a Mika: "Sí, vine al parque a pasear".',
         },
         tiles: [
           {
@@ -2349,7 +2349,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "I want to go to Kyoto with friends to see cherry blossoms (花見)."',
-          es: 'Di: "Quiero ir a Kioto con amigos a ver los cerezos (花見)."',
+          es: 'Di: "Quiero ir a Kioto con amigos a ver los cerezos (花見)".',
         },
         tiles: [
           {
@@ -2445,7 +2445,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Say: "I am tired, so let\'s rest a little here."',
-          es: 'Di: "Estoy cansado/a, así que descansemos un poco aquí."',
+          es: 'Di: "Estoy cansado/a, así que descansemos un poco aquí".',
         },
         tiles: [
           {
@@ -2533,7 +2533,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         prompt: {
           en: 'Tell Mika: "Yes, I always wanted to see the cherry blossoms."',
-          es: 'Dile a Mika: "Sí, siempre quise ver los cerezos."',
+          es: 'Dile a Mika: "Sí, siempre quise ver los cerezos".',
         },
         tiles: [
           {
@@ -2590,14 +2590,14 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         },
         grammarNote: {
           en: 'Because both 〜たい and ほしい conjugate like い-adjectives, their past forms drop い and add かったです: 見たい → 見たかったです, ほしい → ほしかったです!',
-          es: 'Como 〜たい y ほしい se conjugan como adjetivos-い, en pasado quitan い y agregan かったです: 見たい → 見たかったです, ほしい → ほしかったです.',
+          es: 'Como 〜たい y ほしい se conjugan como adjetivos -い, en pasado quitan い y agregan かったです: 見たい → 見たかったです, ほしい → ほしかったです.',
         },
         mistakeHints: [
           {
             triggerTileId: 'mitaideshita',
             message: {
               en: 'Never add でした directly to an い-adjective! Replace い with かったです → 見たかったです.',
-              es: '¡Nunca agregues でした directo a un adjetivo-い! Cambia い por かったです → 見たかったです.',
+              es: '¡Nunca agregues でした directamente a un adjetivo -い! Cambia い por かったです → 見たかったです.',
             },
           },
         ],
@@ -2715,10 +2715,10 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
   {
     id: 'gp-hoshii',
     formula: 'N が ほしいです',
-    title: { en: 'Wanting a Thing (Noun)', es: 'Querer algo (Sustantivo)' },
+    title: { en: 'Wanting a Thing (Noun)', es: 'Querer algo (sustantivo)' },
     explanation: {
       en: 'ほしい is an い-adjective used for objects or nouns you want. Always mark the desired noun with が (never を). Negative: ほしくないです; Past: ほしかったです.',
-      es: 'ほしい es un adjetivo-い para objetos o cosas que quieres. Marca siempre el sustantivo con が (nunca を). Negativo: ほしくないです; pasado: ほしかったです.',
+      es: 'ほしい es un adjetivo -い para objetos o cosas que quieres. Marca siempre el sustantivo con が (nunca を). Negativo: ほしくないです; pasado: ほしかったです.',
     },
     example: {
       ruby: 'わたしは 新[あたら]しい パソコンが ほしいです。',
@@ -2736,7 +2736,7 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
     title: { en: 'Wanting to Do Something', es: 'Querer hacer algo' },
     explanation: {
       en: 'Replace ます with たいです. Conjugates like an い-adjective (たくないです / たかったです / たくなかったです). The object particle を can optionally become が!',
-      es: 'Cambia ます por たいです. Se conjuga como un adjetivo-い (たくないです / たかったです / たくなかったです). ¡La partícula を del objeto puede cambiarse opcionalmente por が!',
+      es: 'Cambia ます por たいです. Se conjuga como un adjetivo -い (たくないです / たかったです / たくなかったです). ¡La partícula を del objeto puede cambiarse opcionalmente por が!',
     },
     example: {
       ruby: '日本[にほん]で 寿司[すし]を 食[た]べたいです。',
@@ -2755,7 +2755,7 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
     title: { en: 'Going / Coming for a Purpose', es: 'Ir o venir con un propósito' },
     explanation: {
       en: 'Put the purpose before に using either a verb ます-stem (食べに, 迎えに) or an action noun (買い物に, 勉強に, 散歩に). Pairs ONLY with directional motion verbs: 行きます, 来ます, 帰ります.',
-      es: 'Pon el propósito antes de に usando la raíz ます del verbo (食べに, 迎えに) o un sustantivo de acción (買い物に, 勉強に, 散歩に). Se usa SOLO con verbos de movimiento: 行きます, 来ます, 帰ります.',
+      es: 'Pon el propósito antes de に usando la raíz de la forma -masu (食べに, 迎えに) o un sustantivo de acción (買い物に, 勉強に, 散歩に). Se usa SOLO con verbos de movimiento: 行きます, 来ます, 帰ります.',
     },
     example: {
       ruby: '神戸[こうべ]へ インド料理[りょうり]を 食[た]べに 行[い]きます。',
@@ -2845,7 +2845,7 @@ export const CH13_VOCAB_LIST: VocabItem[] = [
   {
     id: 'v3',
     jp: { ruby: '入[はい]ります', kana: 'はいります', romaji: 'hairimasu' },
-    meaning: { en: 'to enter (e.g. a café)', es: 'entrar (por ej. a un café)' },
+    meaning: { en: 'to enter (e.g. a café)', es: 'entrar (por ej., a un café)' },
     tag: { en: 'Verb I', es: 'Verbo I' },
     verbGroup: 'I',
   },
@@ -2902,25 +2902,25 @@ export const CH13_VOCAB_LIST: VocabItem[] = [
     id: 'v11',
     jp: { ruby: '大変[たいへん]', kana: 'たいへん', romaji: 'taihen (na)', tts: 'たいへん' },
     meaning: { en: 'tough / hard', es: 'duro / difícil' },
-    tag: { en: 'な-Adj', es: 'Adj.-な' },
+    tag: { en: 'な-Adj', es: 'Adj. -な' },
   },
   {
     id: 'v12',
     jp: { ruby: 'ほしい', kana: 'ほしい', romaji: 'hoshii' },
     meaning: { en: 'want (a thing)', es: 'querer (algo)' },
-    tag: { en: 'い-Adj', es: 'Adj.-い' },
+    tag: { en: 'い-Adj', es: 'Adj. -い' },
   },
   {
     id: 'v13',
     jp: { ruby: '広[ひろ]い', kana: 'ひろい', romaji: 'hiroi' },
     meaning: { en: 'wide / spacious', es: 'amplio / espacioso' },
-    tag: { en: 'い-Adj', es: 'Adj.-い' },
+    tag: { en: 'い-Adj', es: 'Adj. -い' },
   },
   {
     id: 'v14',
     jp: { ruby: '狭[せま]い', kana: 'せまい', romaji: 'semai' },
     meaning: { en: 'narrow / cramped', es: 'angosto / pequeño' },
-    tag: { en: 'い-Adj', es: 'Adj.-い' },
+    tag: { en: 'い-Adj', es: 'Adj. -い' },
   },
   {
     id: 'v15',
@@ -3036,7 +3036,7 @@ export const CH14_BRIDGE_ITEMS: Ch14BridgeItem[] = [
     meaning: { en: 'to swim', es: 'nadar' },
     rule: {
       en: 'Group I stem ぎ keeps its voiced mark and becomes いで (泳ぎ → 泳いで).',
-      es: 'La raíz del Grupo I en ぎ conserva su sonido sonoro y pasa a いで (泳ぎ → 泳いで).',
+      es: 'La raíz del Grupo I en ぎ conserva su sonoridad y pasa a いで (泳ぎ → 泳いで).',
     },
   },
   {
@@ -3060,7 +3060,7 @@ export const CH14_BRIDGE_ITEMS: Ch14BridgeItem[] = [
     meaning: { en: 'to go to meet / pick up', es: 'ir a buscar / recibir' },
     rule: {
       en: 'Group II verbs (mostly e-sound stems + 見ます/起きます) are easiest: just attach て to the Ch. 13 stem (迎え → 迎えて)!',
-      es: 'Los verbos del Grupo II (raíz en sonido -e + 見ます/起きます) son los más fáciles: solo agrega て a la raíz del Cap. 13 (迎え → 迎えて).',
+      es: 'Los verbos del Grupo II (en su mayoría con raíz terminada en -e, más 見ます y 起きます) son los más fáciles: solo agrega て a la raíz de la forma -masu (迎え → 迎えて).',
     },
   },
   {
@@ -3072,7 +3072,7 @@ export const CH14_BRIDGE_ITEMS: Ch14BridgeItem[] = [
     meaning: { en: 'to shop', es: 'hacer compras' },
     rule: {
       en: 'Group III has only two irregulars: します → して and 来ます (きます) → 来て (きて) — just add て right onto the Ch. 13 stem!',
-      es: 'El Grupo III solo tiene dos irregulares: します → して y 来ます (きます) → 来て (きて). ¡Solo agrega て a la raíz del Cap. 13!',
+      es: 'El Grupo III solo tiene dos irregulares: します → して y 来ます (きます) → 来て (きて). ¡Solo agrega て a la raíz de la forma -masu!',
     },
   },
 ];

@@ -11,7 +11,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     difficulty: 'survival',
     title: {
       en: 'Konbini Rapid-Fire',
-      es: 'Fuego Rápido en el Konbini',
+      es: 'Caja exprés en el konbini',
     },
     titleJp: {
       ruby: 'コンビニの レジ対決[たいけつ]',
@@ -41,7 +41,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Brisk Konbini Clerk',
-        es: 'Cajero Ágil de Konbini',
+        es: 'Cajero veloz de konbini',
       },
       voice: 'male',
       avatarEmoji: '🏪',
@@ -69,7 +69,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Ren glances up with a friendly rhythm — bag or eco-bag?',
-          es: 'Ren te mira con ritmo ágil: ¿bolsa de la tienda o tu bolsa reutilizable?',
+          es: 'Ren levanta la vista con una sonrisa ágil: ¿pides bolsa o llevas tu bolsa reutilizable?',
         },
         choices: [
           {
@@ -87,14 +87,14 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I’m fine, thanks. I have my own bag.',
-              es: 'Estoy bien, gracias. Traigo mi propia bolsa.',
+              es: 'Así está bien, gracias. Traigo mi propia bolsa.',
             },
             tiles: [
               {
                 id: 'daijoubu',
                 jp: { ruby: '大丈夫[だいじょうぶ]です', kana: 'だいじょうぶです', romaji: 'daijoubu desu' },
                 role: 'expr',
-                gloss: { en: 'I’m good / no thanks', es: 'estoy bien / no, gracias' },
+                gloss: { en: 'I’m good / no thanks', es: 'así está bien / no, gracias' },
               },
               {
                 id: 'maibaggu',
@@ -340,7 +340,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'No, as-is is fine.',
-              es: 'No, así como está está bien.',
+              es: 'No, así tal cual está bien.',
             },
             tiles: [
               {
@@ -436,7 +436,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
                 id: 'obentou',
                 jp: { ruby: 'お弁当[べんとう]', kana: 'おべんとう', romaji: 'obentou' },
                 role: 'noun',
-                gloss: { en: 'bento lunchbox', es: 'bento / lonchera' },
+                gloss: { en: 'bento lunchbox', es: 'bento / vianda' },
               },
               {
                 id: 'o',
@@ -625,7 +625,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'No, I’m fine without chopsticks.',
-              es: 'No, estoy bien sin palillos.',
+              es: 'No, sin palillos está bien.',
             },
             tiles: [
               {
@@ -820,7 +820,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Your total is 860 yen. How will you be paying?',
-          es: 'Su total es de 860 yenes. ¿Cómo va a pagar?',
+          es: 'Son 860 yenes en total. ¿Cómo va a pagar?',
         },
         prompt: {
           en: 'Final step — choose your payment method!',
@@ -879,7 +879,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Particle で marks your payment method: スイカで, カードで, or 現金で (genkin de = cash). Tapping Suica or PASMO takes one crisp beep!',
-              es: 'La partícula で indica el medio de pago: スイカで, カードで o 現金で (efectivo). Pagar con Suica o PASMO toma un solo pitido.',
+              es: 'La partícula で indica el medio de pago: スイカで, カードで o 現金で (efectivo). Pagar con Suica o PASMO se resuelve en un segundo con un solo bip.',
             },
             nextNodeId: 'end-gold',
           },
@@ -1035,7 +1035,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'No, I don’t have one. Suica please.',
-              es: 'No, no tengo. Con Suica por favor.',
+              es: 'No, no tengo. Con Suica, por favor.',
             },
             tiles: [
               {
@@ -1149,7 +1149,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Konbini Checkout Pro',
-          es: 'Maestro del Konbini',
+          es: 'Experto en el konbini',
         },
         stampLabel: {
           en: 'SHIBUYA KONBINI · PRO',
@@ -1167,7 +1167,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You cleared all four konbini rapid-fire questions without missing a beat — hot bento safely packed, chopsticks tucked in, and a single crisp Suica tap.',
-          es: 'Superaste las cuatro preguntas rápidas del konbini sin perder el ritmo: bento calientito, palillos incluidos y un pago impecable con Suica.',
+          es: 'Superaste las cuatro preguntas rápidas del konbini sin perder el ritmo: bento calentito, palillos incluidos y un pago impecable con Suica.',
         },
         culturalTakeaway: {
           en: 'Remember the golden checkout pair: お願いします (yes please) and 大丈夫です (no thanks). Together they unlock 95% of Japanese convenience store interactions.',
@@ -1181,7 +1181,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Smooth Evening Grab',
-          es: 'Compra Nocturna Resuelta',
+          es: 'Compra nocturna sin sobresaltos',
         },
         stampLabel: {
           en: 'SHIBUYA KONBINI · CLEAR',
@@ -1213,7 +1213,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'The Missing-Chopsticks Detour',
-          es: 'El Desvío sin Palillos',
+          es: '¡Casi sin palillos!',
         },
         stampLabel: {
           en: 'KONBINI · SURVIVAL LESSON',
@@ -1251,7 +1251,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'No thank you / I’m all good.',
-          es: 'No, gracias / Estoy bien así.',
+          es: 'No, gracias / Así está bien.',
         },
         note: {
           en: 'The safest, friendliest way to decline bags, receipts, or utensils.',
@@ -1321,7 +1321,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     difficulty: 'survival',
     title: {
       en: 'Kissaten Custom Order',
-      es: 'Pedido Especial en el Café',
+      es: 'Tu café a medida',
     },
     titleJp: {
       ruby: '喫茶店[きっさてん]の こだわり注文[ちゅうもん]',
@@ -1335,7 +1335,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     },
     location: {
       en: 'Neighborhood Coffee Bar · Shimokitazawa',
-      es: 'Cafetería de Especialidad · Shimokitazawa',
+      es: 'Cafetería de especialidad · Shimokitazawa',
     },
     timeOfDay: {
       en: 'Late Afternoon · 4:15 PM',
@@ -1351,7 +1351,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Specialty Coffee Barista',
-        es: 'Barista de Café de Especialidad',
+        es: 'Barista de café de especialidad',
       },
       voice: 'female',
       avatarEmoji: '☕',
@@ -1397,7 +1397,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'What coffee do you recommend?',
-              es: '¿Cuál es el café recomendado?',
+              es: '¿Qué café recomienda?',
             },
             tiles: [
               {
@@ -1663,7 +1663,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I’ll go with a small iced.',
-              es: 'Voy a llevar un frío chico.',
+              es: 'Voy a pedir uno frío, tamaño chico.',
             },
             tiles: [
               {
@@ -1745,7 +1745,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Hot, medium size please.',
-              es: 'Caliente, tamaño mediano por favor.',
+              es: 'Caliente, tamaño mediano, por favor.',
             },
             tiles: [
               {
@@ -1851,7 +1851,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Specialty cafés in Tokyo increasingly stock オーツミルク (oat milk) and 豆乳 (tounyuu, soy milk). Always use ありますか for non-living things!',
-              es: 'Muchas cafeterías de Tokio ofrecen オーツミルク (leche de avena) y 豆乳 (leche de soya). Usa siempre ありますか para objetos y bebidas.',
+              es: 'Muchas cafeterías de Tokio ofrecen オーツミルク (leche de avena) y 豆乳 (leche de soja). Usa siempre ありますか para objetos y bebidas.',
             },
             nextNodeId: 'n3-stay-or-go',
           },
@@ -1896,7 +1896,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'For here (inside), please.',
-              es: 'Para tomar aquí adentro, por favor.',
+              es: 'Para tomar aquí, por favor.',
             },
             tiles: [
               {
@@ -2091,7 +2091,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Is the window seat okay? And do you have Wi-Fi too?',
-              es: '¿Está bien el asiento junto a la ventana? ¿Y también hay Wi-Fi?',
+              es: '¿Puedo sentarme junto a la ventana? ¿Y tienen Wi-Fi también?',
             },
             tiles: [
               {
@@ -2235,7 +2235,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Yes! Do you have a walking route you recommend?',
-              es: '¡Sí! ¿Tiene algún recorrido que recomiende para caminar?',
+              es: '¡Sí! ¿Me recomienda algún recorrido lindo para caminar?',
             },
             tiles: [
               {
@@ -2287,7 +2287,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             id: 'c4t-thanks',
             intent: {
               en: 'Thank her warmly and say you’re looking forward to it',
-              es: 'Agradecerle con calidez y decir que se ve delicioso',
+              es: 'Agradecerle con calidez y elogiar el aroma del café',
             },
             tone: 'polite',
             jp: {
@@ -2363,7 +2363,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Laugh it off and clarify clearly!',
-          es: '¡Ríete del enredo y acláralo con claridad!',
+          es: '¡Tómalo con humor y aclara tu pedido!',
         },
         choices: [
           {
@@ -2381,7 +2381,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Sorry about that! I’ll drink it inside.',
-              es: '¡Disculpe! Lo voy a tomar aquí adentro.',
+              es: '¡Disculpe! Lo voy a tomar aquí.',
             },
             tiles: [
               {
@@ -2484,7 +2484,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Window Seat & Seasonal Roast',
-          es: 'Asiento de Ventana y Tueste de Temporada',
+          es: 'Mesa junto a la ventana y tueste de temporada',
         },
         stampLabel: {
           en: 'SHIMOKITA CAFÉ · REGULAR',
@@ -2516,7 +2516,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Neighborhood Coffee Rhythm',
-          es: 'Ritmo Cafetero del Barrio',
+          es: 'Ritmo cafetero de barrio',
         },
         stampLabel: {
           en: 'SHIMOKITA CAFÉ · SMOOTH',
@@ -2538,7 +2538,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Most Tokyo cafés follow a simple 3-beat script: Drink → Hot/Iced & Size → 店内で (for here) or お持ち帰りで (to go).',
-          es: 'Casi todas las cafeterías de Tokio siguen un guion de 3 pasos: Bebida → ホット/アイス y tamaño → 店内で (aquí) u お持ち帰りで (para llevar).',
+          es: 'Casi todas las cafeterías de Tokio siguen el mismo ritmo de 3 pasos: bebida → ホット/アイス y tamaño → 店内で (aquí) u お持ち帰りで (para llevar).',
         },
         xpReward: 90,
       },
@@ -2548,7 +2548,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'The 8% vs. 10% Café Lesson',
-          es: 'La Lección del 8% vs. 10%',
+          es: 'La lección del 8% y el 10%',
         },
         stampLabel: {
           en: 'CAFÉ · TAX & SEATING TIP',
@@ -2656,7 +2656,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     difficulty: 'everyday',
     title: {
       en: 'Neighborhood Teishoku & Ramen',
-      es: 'Restaurante Local de Teishoku y Ramen',
+      es: 'Restaurante de barrio: teishoku y ramen',
     },
     titleJp: {
       ruby: '商店街[しょうてんがい]の 定食屋[ていしょくや]さん',
@@ -2670,7 +2670,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     },
     location: {
       en: 'Shotengai Eatery · Yanaka',
-      es: 'Restaurante del Shotengai · Yanaka',
+      es: 'Restaurante del shotengai · Yanaka',
     },
     timeOfDay: {
       en: 'Dinner · 7:15 PM',
@@ -2686,7 +2686,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Attentive Restaurant Waitress',
-        es: 'Mesera de Restaurante Local',
+        es: 'Mesera de restaurante de barrio',
       },
       voice: 'female',
       avatarEmoji: '🍜',
@@ -2721,7 +2721,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             id: 'c1-solo-counter',
             intent: {
               en: 'Say one person and mention the counter is totally fine',
-              es: 'Decir que es una persona y que la barra está súper bien',
+              es: 'Avisar que vienes solo y que no tienes problema en sentarte en la barra',
             },
             tone: 'warm',
             jp: {
@@ -2778,7 +2778,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             id: 'c1-solo',
             intent: {
               en: 'Greet her and say one person',
-              es: 'Saludarla y decir que es una persona',
+              es: 'Saludarla y decirle que vienes solo',
             },
             tone: 'polite',
             jp: {
@@ -2835,7 +2835,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             id: 'c1-number',
             intent: {
               en: 'Hold up one finger and say "one" using the plain number',
-              es: 'Levantar un dedo y decir el número "uno" simple',
+              es: 'Levantar un dedo y decir simplemente el número "uno"',
             },
             tone: 'casual',
             jp: {
@@ -3137,7 +3137,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Then I’ll have the shio ramen, please.',
-              es: 'Entonces quiero el ramen shio, por favor.',
+              es: 'Entonces voy a pedir el ramen shio, por favor.',
             },
             tiles: [
               {
@@ -3194,7 +3194,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I’ll go with the grilled fish set meal.',
-              es: 'Me decido por el teishoku de pescado a la parrilla.',
+              es: 'Voy a pedir el teishoku de pescado a la parrilla.',
             },
             tiles: [
               {
@@ -3255,7 +3255,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Yes, certainly. Would you like soy-sauce broth or spicy miso?',
-          es: 'Sí, enseguida. ¿Prefiere caldo de soya o miso picante?',
+          es: 'Sí, enseguida. ¿Prefiere caldo de soja o miso picante?',
         },
         prompt: {
           en: 'Soften your tone and pick mild shoyu, or keep rushing?',
@@ -3277,7 +3277,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Excuse me, spicy food is a bit much for me… Shoyu ramen, please.',
-              es: 'Disculpe, lo picante no es mucho lo mío… Ramen de shoyu, por favor.',
+              es: 'Disculpe, lo picante no es lo mío… Ramen shoyu, por favor.',
             },
             tiles: [
               {
@@ -3321,7 +3321,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Trailing off with ちょっと… (chotto…) is peak Japanese politeness — it softens a "no" so the atmosphere warms right back up.',
-              es: 'Dejar la frase en ちょっと… es pura cortesía japonesa: suaviza un "no" y vuelve a calentar el ambiente al instante.',
+              es: 'Dejar la frase en ちょっと… es pura cortesía japonesa: suaviza un "no" y devuelve la calidez al instante.',
             },
             nextNodeId: 'n4-meal-warm',
           },
@@ -3347,7 +3347,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
                 id: 'shouyu',
                 jp: { ruby: '醤油[しょうゆ]', kana: 'しょうゆ', romaji: 'shouyu' },
                 role: 'noun',
-                gloss: { en: 'soy sauce (broth)', es: 'shoyu (soya)' },
+                gloss: { en: 'soy sauce (broth)', es: 'shoyu (soja)' },
               },
               {
                 id: 'hayaku',
@@ -3512,7 +3512,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'In most casual Japanese restaurants you pay at the register near the exit rather than at the table — Yumi hands you the little slip to bring up front.',
-              es: 'En la mayoría de los restaurantes locales de Japón pagas en la caja junto a la salida y no en la mesa; Yumi te entrega el papelito para llevarlo al frente.',
+              es: 'En la mayoría de los restaurantes de barrio en Japón pagas en la caja junto a la salida y no en la mesa; Yumi te entrega el ticket para llevarlo al pagar.',
             },
             nextNodeId: 'end-silver',
           },
@@ -3525,7 +3525,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'neutral',
         stageDirection: {
           en: 'The shoyu ramen turns out deeply comforting. As you finish, Yumi walks past your table with a pitcher of cold water.',
-          es: 'El ramen shio resulta reconfortante. Al terminar, Yumi pasa junto a tu mesa con una jarra de agua fría.',
+          es: 'El ramen shoyu resulta muy reconfortante. Al terminar, Yumi pasa junto a tu mesa con una jarra de agua fría.',
         },
         npcLine: {
           ruby: '他[ほか]に ご注文[ちゅうもん]は よろしいですか。',
@@ -3557,7 +3557,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'No, I’m good. Check, please.',
-              es: 'No, estoy bien. La cuenta, por favor.',
+              es: 'No, así está bien. La cuenta, por favor.',
             },
             tiles: [
               {
@@ -3570,7 +3570,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
                 id: 'daijoubu',
                 jp: { ruby: '大丈夫[だいじょうぶ]です', kana: 'だいじょうぶです', romaji: 'daijoubu desu' },
                 role: 'expr',
-                gloss: { en: 'I’m fine', es: 'estoy bien' },
+                gloss: { en: 'I’m fine', es: 'así está bien' },
               },
               {
                 id: 'okaikei',
@@ -3601,7 +3601,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'A polite closing recovers the mood completely — Yumi smiles and guides you to the front counter.',
-              es: 'Un cierre amable recompone por completo el clima; Yumi sonríe y te guía a la caja del frente.',
+              es: 'Un cierre amable mejora el ambiente por completo; Yumi sonríe y te guía a la caja de la entrada.',
             },
             nextNodeId: 'end-silver',
           },
@@ -3697,7 +3697,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Thank you for the wonderful meal! I’ll be back.',
-              es: '¡Muchas gracias por la deliciosa comida! Volveré.',
+              es: '¡Muchas gracias por la comida! Voy a volver.',
             },
             tiles: [
               {
@@ -3799,7 +3799,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Kitchen Cheer & Warm Farewell',
-          es: 'Aplauso de Cocina y Gran Despedida',
+          es: 'Saludo desde la cocina y gran despedida',
         },
         stampLabel: {
           en: 'YANAKA TEISHOKU · FAVORITE',
@@ -3831,7 +3831,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Satisfying Local Dinner',
-          es: 'Cena Local Satisfactoria',
+          es: 'Una gran cena de barrio',
         },
         stampLabel: {
           en: 'YANAKA TEISHOKU · CLEAR',
@@ -3863,7 +3863,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Restaurant Etiquette Reset',
-          es: 'Ajuste de Etiqueta en Restaurante',
+          es: 'Lección de etiqueta en restaurantes',
         },
         stampLabel: {
           en: 'DINING · ETIQUETTE TIP',
@@ -3918,7 +3918,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'Spicy food is a bit much for me…',
-          es: 'Lo picante no es mucho lo mío…',
+          es: 'Lo picante no es lo mío…',
         },
         note: {
           en: 'Soft Japanese way to decline an ingredient or flavor without sounding harsh.',
@@ -3971,7 +3971,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     difficulty: 'nuanced',
     title: {
       en: 'Lantern-Lit Izakaya Counter',
-      es: 'Barra de Izakaya bajo los Faroles',
+      es: 'Barra de izakaya bajo los faroles',
     },
     titleJp: {
       ruby: '赤提灯[あかちょうちん]の カウンター席[せき]',
@@ -3985,7 +3985,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
     },
     location: {
       en: 'Yakitori Izakaya · Omoide Yokochō',
-      es: 'Izakaya de Yakitori · Omoide Yokochō',
+      es: 'Izakaya de yakitori · Omoide Yokochō',
     },
     timeOfDay: {
       en: 'Night · 9:00 PM',
@@ -4002,7 +4002,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
       },
       role: {
         en: 'Jovial Izakaya Master',
-        es: 'Maestro de Izakaya',
+        es: 'Maestro de izakaya',
       },
       voice: 'male',
       avatarEmoji: '🏮',
@@ -4200,7 +4200,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Unlike regular restaurants, izakaya are drinking pubs with a one-drink norm — ordering even a soft drink or oolong tea is expected.',
-              es: 'A diferencia de un restaurante común, los izakaya son tabernas con la costumbre de pedir al menos una bebida paga (aunque sea té o refresco).',
+              es: 'A diferencia de un restaurante común, los izakaya son tabernas con la costumbre de pedir al menos una bebida paga (aunque sea un té o una bebida sin alcohol).',
             },
             nextNodeId: 'n2-cautious',
           },
@@ -4390,7 +4390,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
                 id: 'chuumon',
                 jp: { ruby: '注文[ちゅうもん]していません', kana: 'ちゅうもんしていません', romaji: 'chuumon shite imasen' },
                 role: 'verb',
-                gloss: { en: 'haven’t ordered', es: 'no he pedido' },
+                gloss: { en: 'haven’t ordered', es: 'no pedí' },
               },
               {
                 id: 'chuumonshimasu',
@@ -4426,7 +4426,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Since we’re an izakaya, we’d love it if you ordered at least one drink — even a soft drink! And here’s your otoshi.',
-          es: 'Como somos un izakaya, nos alegra si pides al menos una bebida, ¡aunque sea sin alcohol! Y aquí tienes el otoshi.',
+          es: 'Como somos un izakaya, nos encantaría que pidas al menos una bebida, ¡aunque sea sin alcohol! Y aquí tienes el otoshi.',
         },
         prompt: {
           en: 'Course-correct smoothly with an oolong tea + yakitori, or ask about the mystery dish?',
@@ -4724,7 +4724,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Oh, this! It’s called "otoshi" — it’s like a Japanese izakaya table charge that comes with a small house snack.',
-          es: '¡Ah, esto! Se llama "otoshi" y es como un cubierto de mesa en los izakaya de Japón, que incluye un pequeño bocado de la casa.',
+          es: '¡Ah, esto! Se llama "otoshi" y es como el servicio de mesa en los izakaya de Japón: viene con un pequeño bocado de la casa.',
         },
         prompt: {
           en: 'Now it all makes sense! Laugh warmly and order skewers, or respond stiffly?',
@@ -4753,7 +4753,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
                 id: 'sounandesune',
                 jp: { ruby: 'そうなんですね', kana: 'そうなんですね', romaji: 'sou nan desu ne' },
                 role: 'expr',
-                gloss: { en: 'oh, is that so!', es: '¡ah, mira tú / ya veo!' },
+                gloss: { en: 'oh, is that so!', es: '¡ah, ya veo!' },
               },
               {
                 id: 'benkyou',
@@ -4864,7 +4864,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Whoa, you know how to make my night! This one’s on the house from the master. Take your time and enjoy!',
-          es: '¡Eh, qué lindo escuchar eso! Esto va por cuenta de la casa del maestro. ¡Disfrútalo sin apuro!',
+          es: '¡Ey, qué lindo escuchar eso! Esto es invitación mía, cortesía de la casa. ¡Disfrútalo sin apuro!',
         },
         prompt: {
           en: 'Taishō Ken just treated you to a house side dish — how do you react?',
@@ -4942,14 +4942,14 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Whoa, thank you so much! Let’s eat!',
-              es: '¡Guau, muchas gracias! ¡Buen provecho!',
+              es: '¡Oh, muchas gracias! ¡A comer!',
             },
             tiles: [
               {
                 id: 'waa',
                 jp: { ruby: 'わあ', kana: 'わあ', romaji: 'waa' },
                 role: 'expr',
-                gloss: { en: 'whoa / wow', es: '¡guau!' },
+                gloss: { en: 'whoa / wow', es: '¡oh! / ¡qué genial!' },
               },
               {
                 id: 'arigatou',
@@ -5076,7 +5076,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I love tare sauce! One more drink, please.',
-              es: '¡Me encanta la salsa tare! Otro vaso más, por favor.',
+              es: '¡Me encanta la salsa tare! Un vaso más, por favor.',
             },
             tiles: [
               {
@@ -5114,7 +5114,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'もう一杯お願いします (mou ippai onegaishimasu = "one more glass please") is pure izakaya gold.',
-              es: 'もう一杯お願いします ("un vaso más, por favor") es oro puro en cualquier izakaya.',
+              es: 'もう一杯お願いします ("un vaso más, por favor") vale oro en cualquier izakaya.',
             },
             nextNodeId: 'end-silver',
           },
@@ -5179,7 +5179,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Counter Regular for a Night',
-          es: 'Habitué de la Barra por una Noche',
+          es: 'Habitué de la barra por una noche',
         },
         stampLabel: {
           en: 'YOKOCHŌ IZAKAYA · VIP',
@@ -5193,7 +5193,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Hahaha, what a great trip! Whenever you’re back in Tokyo, drop by anytime!',
-          es: '¡Jajaja, qué gran viaje! Cuando vuelvas a Tokio, pásate por aquí cuando quieras.',
+          es: '¡Jajaja, qué gran viaje! Cuando vuelvas a Tokio, pasa por aquí cuando quieras.',
         },
         summary: {
           en: 'Between clinking glasses, smoky yakitori, and Taishō Ken’s complimentary side dish, you felt the true magic of a Tokyo lantern alley.',
@@ -5211,7 +5211,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         title: {
           en: 'Smoky Skewers & Easy Vibes',
-          es: 'Brochetas a las Brasas y Buena Onda',
+          es: 'Brochetas a las brasas y buena onda',
         },
         stampLabel: {
           en: 'YOKOCHŌ IZAKAYA · CLEAR',
@@ -5243,7 +5243,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'The Formal Butler at the Yakitori Bar',
-          es: 'El Mayordomo Formal en el Izakaya',
+          es: 'El mayordomo formal en el izakaya',
         },
         stampLabel: {
           en: 'IZAKAYA · CULTURE TIP',
@@ -5257,7 +5257,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Hahaha, you’re polite like a company president! You can relax your shoulders in here!',
-          es: '¡Jajaja, eres tan formal como presidente de empresa! ¡Aquí puedes relajar los hombros!',
+          es: '¡Jajaja, hablas tan formal como un gerente de empresa! ¡Aquí puedes relajarte y soltarte tranquilo!',
         },
         summary: {
           en: 'Your ultra-formal phrasing and お通し surprise drew warm chuckles across the whole counter — and taught you how relaxed izakaya Japanese really is.',
@@ -5265,7 +5265,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Two insider izakaya tips: (1) お通し is a normal ¥300–¥500 table appetizer, never a billing mistake. (2) Keep your register warm and friendly (です/ます) rather than stiff keigo!',
-          es: 'Dos claves de experto para izakaya: (1) el お通し es un cubierto normal de ¥300–¥500, nunca un error de cuenta; (2) usa un registro cálido (です/ます) en lugar de formalidad rígida.',
+          es: 'Dos claves de experto para izakaya: (1) el お通し es un servicio de mesa habitual de ¥300–¥500, nunca un error en la cuenta; (2) usa un registro cálido (です/ます) en lugar de formalidad rígida.',
         },
         xpReward: 70,
       },
@@ -5298,7 +5298,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'Small automatic izakaya appetizer (table charge).',
-          es: 'Pequeño aperitivo automático de izakaya (cubierto).',
+          es: 'Pequeño bocado de bienvenida en izakaya (servicio de mesa).',
         },
         note: {
           en: 'Usually ¥300–¥500 per person — standard custom at sit-down izakaya.',

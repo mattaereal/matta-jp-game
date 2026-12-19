@@ -37,11 +37,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Start a natural conversation outside a Tokyo bookshop—with warmth, politeness, and zero pushy energy.',
-      es: 'Inicia una charla natural afuera de una librería en Tokio: con calidez, cortesía y cero actitud insistente.',
+      es: 'Empieza una charla natural afuera de una librería en Tokio: con calidez, respeto y sin presionar.',
     },
     location: {
       en: 'Daikanyama Bookshop Corner, Tokyo',
-      es: 'Rincón de librería en Daikanyama, Tokio',
+      es: 'Rincón de una librería en Daikanyama, Tokio',
     },
     timeOfDay: {
       en: 'Saturday · 3:15 PM',
@@ -71,7 +71,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'neutral',
         stageDirection: {
           en: 'Outside a sunlit bookshop corner, Nana flips through an art-photo zine with a vintage silver film camera slung over her shoulder.',
-          es: 'Afuera de una librería soleada, Nana hojea un fanzine de fotografía con una cámara analógica plateada colgada al hombro.',
+          es: 'Afuera de una librería bañada por el sol, Nana hojea un fanzine de fotografía con una cámara analógica plateada al hombro.',
         },
         npcLine: {
           ruby: 'わあ、この 写真集[しゃしんしゅう]、色[いろ]が きれいだなあ…',
@@ -81,11 +81,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Whoa, the colors in this photo book are so pretty...',
-          es: 'Guau, qué lindos son los colores de este libro de fotos...',
+          es: '¡Uy, qué lindos son los colores de este libro de fotos…!',
         },
         prompt: {
           en: 'You would love to say hello naturally without making her uncomfortable. How do you open?',
-          es: 'Te gustaría saludarla con naturalidad sin incomodarla. ¿Cómo rompes el hielo?',
+          es: 'Te gustaría saludarla con naturalidad sin incomodarla. ¿Cómo inicias la charla?',
         },
         choices: [
           {
@@ -109,14 +109,14 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               tile('ra1a_2', 'その カメラ、', 'その カメラ、', 'sono kamera,', 'noun', 'that camera', 'esa cámara'),
               tile('ra1a_3', 'すごく', 'すごく', 'sugoku', 'adj', 'really / very', 'muy / súper'),
               tile('ra1a_4', 'すてきですね。', 'すてきですね。', 'suteki desu ne.', 'adj', 'is lovely, isn’t it', 'es lindísima'),
-              tile('ra1a_d1', 'この', 'この', 'kono', 'noun', 'this (near me)', 'esta (cerca mío)'),
+              tile('ra1a_d1', 'この', 'この', 'kono', 'noun', 'this (near me)', 'esta (cerca de mí)'),
               tile('ra1a_d2', 'すてきだよ。', 'すてきだよ。', 'suteki da yo.', 'adj', 'is lovely (too casual)', 'es linda (muy informal)'),
             ],
             acceptedTileSequences: [['ra1a_1', 'ra1a_2', 'ra1a_3', 'ra1a_4']],
             rapportDelta: 2,
             culturalNote: {
               en: 'Complimenting a specific object someone chose (like a camera or book) in polite です/ます feels thoughtful and safe—never intrusive.',
-              es: 'Elogiar algo específico que la persona eligió (como una cámara o un libro) en です/ます se siente atento y seguro, jamás invasivo.',
+              es: 'Elogiar un detalle concreto que la otra persona eligió (como una cámara o un libro) en です/ます transmite atención y respeto, sin resultar invasivo.',
             },
             nextNodeId: 'ra_n2_camera',
           },
@@ -149,7 +149,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Asking for a local recommendation is a classic low-pressure opener in Japan—it gives the other person an easy, comfortable role.',
-              es: 'Pedir una recomendación local es una apertura clásica sin presión en Japón: le da a la otra persona un rol cómodo y natural.',
+              es: 'Pedir una recomendación del barrio es una forma clásica y relajada de empezar a charlar en Japón: pone a la otra persona en un lugar cómodo y natural.',
             },
             nextNodeId: 'ra_n2_cafe',
           },
@@ -157,7 +157,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ra_n1_blunt',
             intent: {
               en: 'Jump straight in casually: “Hey, are you free? Wanna get tea?”',
-              es: 'Ir directo en tono muy informal: “Oye, ¿estás libre? ¿Tomamos algo?”',
+              es: 'Ir directo en tono muy informal: “Oye, ¿estás libre? ¿Vamos a tomar algo?”',
             },
             tone: 'direct',
             jp: {
@@ -177,13 +177,13 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               tile('ra1c_4', '一緒[いっしょ]に', 'いっしょに', 'issho ni', 'expr', 'together', 'juntos', 'いっしょに'),
               tile('ra1c_5', 'お茶[ちゃ]しない？', 'おちゃしない？', 'ocha shinai?', 'verb', 'wanna get tea?', '¿tomamos un té?', 'おちゃしない？'),
               tile('ra1c_d1', 'すみません、', 'すみません、', 'sumimasen,', 'expr', 'excuse me (polite)', 'disculpa (cortés)'),
-              tile('ra1c_d2', 'しませんか。', 'しませんか。', 'shimasen ka.', 'verb', 'shall we? (polite)', '¿gustas? (cortés)'),
+              tile('ra1c_d2', 'しませんか。', 'しませんか。', 'shimasen ka.', 'verb', 'shall we? (polite)', '¿te gustaría? (cortés)'),
             ],
             acceptedTileSequences: [['ra1c_1', 'ra1c_2', 'ra1c_3', 'ra1c_4', 'ra1c_5']],
             rapportDelta: -1,
             culturalNote: {
               en: 'Using casual ねえ / ひま？ with a stranger immediately triggers “nanpa” (pushy street pickup) alarms in Japan—most locals will politely guard up.',
-              es: 'Usar ねえ o ひま？ con alguien que no conoces activa de inmediato la alerta de “nanpa” (aborde insistente) en Japón y suele poner a la otra persona a la defensiva.',
+              es: 'Usar ねえ o ひま？ con alguien que no conoces activa enseguida la alerta de “nanpa” (acercamiento insistente en la calle) en Japón y suele poner a la otra persona a la defensiva.',
             },
             nextNodeId: 'ra_n2_guarded',
           },
@@ -210,7 +210,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'She opened the door to a real conversation. How do you keep the vibe warm and easy?',
-          es: 'Abrió la puerta a una charla real. ¿Cómo mantienes el ambiente cálido y relajado?',
+          es: 'Te dio pie para seguir charlando. ¿Cómo mantienes el diálogo cálido y relajado?',
         },
         choices: [
           {
@@ -242,7 +242,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Sharing a relatable personal detail without oversharing invites easy two-way curiosity.',
-              es: 'Compartir un detalle personal cercano sin excederse invita a una curiosidad mutua muy natural.',
+              es: 'Compartir un detalle personal sencillo, sin contar de más, despierta interés mutuo de forma muy natural.',
             },
             nextNodeId: 'ra_n3_spark',
           },
@@ -282,7 +282,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ra_n2_cam_pushy',
             intent: {
               en: 'Skip small talk and ask to hang out right now',
-              es: 'Saltarse la charla y proponer salir ahora mismo',
+              es: 'Saltarte la charla y proponerle salir ahora mismo',
             },
             tone: 'direct',
             jp: {
@@ -293,7 +293,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'More importantly, want to hang out together right now?',
-              es: 'Más allá de eso, ¿quieres que salgamos juntos ahora?',
+              es: 'Dejando eso de lado, ¿quieres que salgamos a dar una vuelta ahora?',
             },
             tiles: [
               tile('ra2c_1', 'それより、', 'それより、', 'sore yori,', 'expr', 'more importantly / anyway', 'dejando eso de lado'),
@@ -319,7 +319,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Nana smiles brightly and gestures down a quiet tree-lined side street.',
-          es: 'Nana sonríe amablemente y señala una callejuela tranquila llena de árboles.',
+          es: 'Nana sonríe con amabilidad y señala una callecita tranquila y arbolada.',
         },
         npcLine: {
           ruby: 'はい、この 先[さき]に 静[しず]かな コーヒー屋[や]さんが ありますよ。この 辺[あた]りは 初[はじ]めてですか。',
@@ -428,7 +428,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Saying 今すぐ (“right now”) to a stranger puts them on the spot; in Japan, always leave an easy graceful exit.',
-              es: 'Decir 今すぐ (“ahora mismo”) a alguien que acabas de conocer la pone en aprietos; en Japón conviene dejar siempre una salida cómoda.',
+              es: 'Decirle 今すぐ (“ahora mismo”) a alguien que acabas de conocer puede ponerlo en un aprieto; en Japón conviene dejar siempre una salida cómoda.',
             },
             nextNodeId: 'ra_n3_cautious',
           },
@@ -441,7 +441,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         stageDirection: {
           en: 'Nana blinks in surprise, hugs her photo book closer, and takes half a step back.',
-          es: 'Nana parpadea sorprendida, acerca el libro de fotos hacia ella y da medio paso atrás.',
+          es: 'Nana parpadea sorprendida, acerca el libro de fotos a su pecho y da medio paso atrás.',
         },
         npcLine: {
           ruby: 'えっ… あの、すみません、ちょっと 急[きゅう]で びっくりしました…',
@@ -455,7 +455,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'You read the discomfort immediately. How do you handle the moment?',
-          es: 'Notas su incomodidad de inmediato. ¿Cómo manejas el momento?',
+          es: 'Notas enseguida que se incomodó. ¿Cómo manejas la situación?',
         },
         choices: [
           {
@@ -473,7 +473,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'I’m so sorry, that was rude of me! I was actually just looking for a café around here.',
-              es: '¡Perdón, qué desubicado fui! En realidad solo estaba buscando un café por aquí.',
+              es: '¡Perdón, qué falta de tacto! En realidad solo estaba buscando un café por aquí.',
             },
             tiles: [
               tile('ra2g_1', 'すみません、', 'すみません、', 'sumimasen,', 'expr', 'I’m sorry', 'perdón'),
@@ -518,7 +518,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Doubling down with だけ (“just 10 minutes!”) after a hesitation cue is a classic social misstep—respecting the pause matters more than persistence.',
-              es: 'Insistir con だけ (“¡solo 10 minutos!”) después de una señal de incomodidad suele cerrar cualquier puerta; respetar la pausa vale más que insistir.',
+              es: 'Insistir con だけ (“¡solo 10 minutos!”) cuando alguien muestra incomodidad suele cerrar cualquier puerta; respetar su espacio vale mucho más que insistir.',
             },
             nextNodeId: 'ra_n3_cautious',
           },
@@ -531,7 +531,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Nana’s posture relaxes completely and she holds up the photo zine with a bright smile.',
-          es: 'Nana se relaja por completo y levanta el fanzine de fotografía con una sonrisa luminosa.',
+          es: 'Nana se relaja por completo y levanta el fanzine de fotografía con una gran sonrisa.',
         },
         npcLine: {
           ruby: 'うれしいです！実[じつ]は、このあと 近[ちか]くの カフェで コーヒーを 飲[の]みながら この 本[ほん]を 読[よ]もうと 思[おも]っていたんです。',
@@ -541,7 +541,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'I’m glad! Actually, I was just thinking of reading this book over coffee at a nearby café in a moment.',
-          es: '¡Qué lindo! De hecho, justo pensaba leer este libro tomando un café en una cafetería de acá cerca en un rato.',
+          es: '¡Qué bueno! De hecho, justo pensaba ir en un rato a leer este libro tomando un café en una cafetería de aquí cerca.',
         },
         prompt: {
           en: 'The conversation feels warm and natural. How do you respond?',
@@ -576,7 +576,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Showing genuine curiosity about what she is excited about—without rushing to ask her out—creates effortless comfort.',
-              es: 'Mostrar curiosidad genuina por lo que le entusiasma, sin apurarte a invitarla, crea comodidad sin esfuerzo.',
+              es: 'Mostrar interés genuino por lo que le entusiasma, sin apurarte a invitarla, genera confianza de forma muy natural.',
             },
             nextNodeId: 'ra_n4_coffee',
           },
@@ -584,7 +584,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ra_n3_spark_thanks',
             intent: {
               en: 'Keep it breezy and thank her warmly for the recommendation',
-              es: 'Mantener un tono ligero y agradecerle la recomendación',
+              es: 'Mantener un tono relajado y agradecerle la recomendación',
             },
             tone: 'polite',
             jp: {
@@ -608,7 +608,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Expressing warm gratitude without demanding anything makes people feel respected—and often makes them open up even more.',
-              es: 'Agradecer con calidez sin exigir nada hace que la otra persona se sienta respetada, y muchas veces hace que se abra aún más.',
+              es: 'Agradecer con calidez sin pedir nada a cambio hace que la otra persona se sienta respetada y, muchas veces, que se abra aún más.',
             },
             nextNodeId: 'ra_n4_coffee',
           },
@@ -642,7 +642,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ra_n3_caut_stepback',
             intent: {
               en: 'Read the air, thank her warmly, and step back gracefully',
-              es: 'Leer el ambiente, agradecerle con calidez y retirarte con elegancia',
+              es: 'Captar la señal, agradecerle con amabilidad y despedirte con elegancia',
             },
             tone: 'polite',
             jp: {
@@ -666,7 +666,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Knowing when to say おじゃましました and leave with a smile turns an awkward start into a genuinely respectful memory.',
-              es: 'Saber cuándo decir おじゃましました y despedirse con una sonrisa transforma un inicio tenso en un recuerdo verdaderamente respetuoso.',
+              es: 'Saber cuándo decir おじゃましました y despedirte con una sonrisa transforma un inicio tenso en un recuerdo verdaderamente respetuoso.',
             },
             nextNodeId: 'ra_end_silver',
           },
@@ -724,7 +724,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'She invited you herself! How do you close this moment?',
-          es: '¡Ella misma te invitó! ¿Cómo cierras este momento?',
+          es: '¡Ella misma te invitó! ¿Cómo le respondes?',
         },
         choices: [
           {
@@ -748,7 +748,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               tile('ra4a_1', 'ぜひ！', 'ぜひ！', 'zehi!', 'expr', 'yes, definitely!', '¡por supuesto!'),
               tile('ra4a_2', 'よろしく', 'よろしく', 'yoroshiku', 'expr', 'pleased / kindly', 'con gusto'),
               tile('ra4a_3', 'お願[ねが]いします。', 'おねがいします。', 'onegaishimasu.', 'expr', 'please / thank you', 'por favor / gracias', 'おねがいします。'),
-              tile('ra4a_d1', 'いいよ！', 'いいよ！', 'ii yo!', 'expr', 'sure (too casual)', 'dale (muy informal)'),
+              tile('ra4a_d1', 'いいよ！', 'いいよ！', 'ii yo!', 'expr', 'sure (too casual)', 'claro (muy informal)'),
               tile('ra4a_d2', 'ごちそうさまでした。', 'ごちそうさまでした。', 'gochisousama deshita.', 'expr', 'thanks for the meal', 'gracias por la comida'),
             ],
             acceptedTileSequences: [['ra4a_1', 'ra4a_2', 'ra4a_3']],
@@ -763,7 +763,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ra_n4_sweet_decline',
             intent: {
               en: 'Thank her sweetly, but leave her to enjoy her quiet reading time',
-              es: 'Agradecerle con dulzura pero dejarla disfrutar su lectura tranquila',
+              es: 'Agradecerle con amabilidad y dejarla disfrutar tranquila su lectura',
             },
             tone: 'polite',
             jp: {
@@ -787,7 +787,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Showing consideration for someone’s solo afternoon leaves a remarkably classy, memorable impression in Japan.',
-              es: 'Mostrar consideración por el rato a solas de otra persona deja una impresión sumamente elegante y memorable en Japón.',
+              es: 'Respetar el rato a solas de otra persona deja una impresión sumamente considerada y memorable en Japón.',
             },
             nextNodeId: 'ra_end_silver',
           },
@@ -811,7 +811,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             tiles: [
               tile('ra4c_1', 'やった！', 'やった！', 'yatta!', 'expr', 'score! / yay!', '¡sí! / ¡genial!'),
               tile('ra4c_2', 'じゃあ', 'じゃあ', 'jaa', 'expr', 'then', 'entonces'),
-              tile('ra4c_3', '夜[よる]まで ずっと', 'よるまで ずっと', 'yoru made zutto', 'time', 'all the way till night', 'hasta la noche sin parar', 'よるまでずっと'),
+              tile('ra4c_3', '夜[よる]まで ずっと', 'よるまで ずっと', 'yoru made zutto', 'time', 'all the way till night', 'todo el tiempo hasta la noche', 'よるまでずっと'),
               tile('ra4c_4', '一緒[いっしょ]に いようよ！', 'いっしょに いようよ！', 'issho ni iyou yo!', 'verb', 'let’s stay together!', '¡quedémonos juntos!', 'いっしょにいようよ！'),
               tile('ra4c_d1', 'よろしく お願[ねが]いします。', 'よろしく おねがいします。', 'yoroshiku onegaishimasu.', 'expr', 'pleased to (polite)', 'con gusto (cortés)', 'よろしくおねがいします。'),
             ],
@@ -819,7 +819,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Suddenly switching to casual speech and escalating a brief coffee walk into an all-day date breaks the gentle trust you built.',
-              es: 'Cambiar de golpe a tono informal y transformar un cafecito breve en un plan hasta la noche rompe la confianza tranquila que habías construido.',
+              es: 'Cambiar de golpe al trato informal y transformar un café breve en un plan hasta la noche rompe la confianza que habías construido.',
             },
             nextNodeId: 'ra_end_detour',
           },
@@ -851,11 +851,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You approached Nana with warmth, curiosity, and polite Japanese. She leads you to her favorite hidden roastery, where you trade Tokyo photo spots over hand-dripped coffee.',
-          es: 'Te acercaste a Nana con calidez, curiosidad y japonés cortés. Te lleva a su cafetería escondida favorita, donde intercambian rincones fotográficos de Tokio frente a un café de filtro.',
+          es: 'Te acercaste a Nana con calidez, interés y un japonés cortés. Te lleva a su cafetería escondida favorita, donde intercambian recomendaciones de rincones fotográficos de Tokio frente a un café de filtro.',
         },
         culturalTakeaway: {
           en: 'In Japan, respectful curiosity + polite です/ます + zero pressure lets genuine connection happen naturally on both sides.',
-          es: 'En Japón, combinar curiosidad respetuosa, です/ます y cero presión permite que la conexión genuina surja sola de ambos lados.',
+          es: 'En Japón, combinar interés respetuoso, です/ます y cero presión permite que surja una conexión genuina de ambos lados.',
         },
         xpReward: 120,
       },
@@ -869,7 +869,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         stampLabel: {
           en: 'Graceful Charm',
-          es: 'Encanto respetuoso',
+          es: 'Elegancia y respeto',
         },
         closingLine: {
           ruby: 'いいえ、こちらこそ！すてきな 旅[たび]に なりますように。また どこかで！',
@@ -883,11 +883,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'Even in just two minutes, your polite manners and good sense of timing left Nana smiling warmly—and gave you a hidden local café to enjoy.',
-          es: 'Aunque fueron solo dos minutos, tus buenos modales y tu lectura del momento dejaron a Nana sonriendo, y te llevaste una cafetería local secreta para disfrutar.',
+          es: 'Aunque fueron solo dos minutos, tus buenos modales y tu buen tacto dejaron a Nana sonriendo, y te llevaste el dato de una cafetería escondida para disfrutar.',
         },
         culturalTakeaway: {
           en: 'Knowing when to bow out with おじゃましました is a quiet superpower in Japan—people remember how comfortable you made them feel.',
-          es: 'Saber retirarte a tiempo con おじゃましました es un gran superpoder en Japón: la gente recuerda lo cómoda que se sintió contigo.',
+          es: 'Saber retirarte a tiempo con おじゃましました es una gran habilidad social en Japón: la gente recuerda lo cómoda que se sintió contigo.',
         },
         xpReward: 85,
       },
@@ -897,11 +897,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'Polite Japanese Brush-Off',
-          es: 'Despedida cortés japonesa',
+          es: 'Salida cortés a la japonesa',
         },
         stampLabel: {
           en: 'Reading the Air',
-          es: 'Leer el ambiente',
+          es: 'Captar las señales',
         },
         closingLine: {
           ruby: 'すみません、ちょっと 急[いそ]いでいますので… それでは、失礼[しつれい]します。',
@@ -915,11 +915,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'Nana bows politely and slips into the bookshop crowd. No harsh words—just a classic Japanese soft exit when an approach feels too fast or casual.',
-          es: 'Nana hace una leve reverencia cortés y se aleja entre la gente de la librería. Sin malas palabras: es la clásica salida suave japonesa cuando un acercamiento resulta demasiado brusco.',
+          es: 'Nana hace una leve reverencia cortés y se aleja entre la gente de la librería. Sin malos tratos ni escenas: es la clásica salida sutil japonesa cuando un acercamiento resulta demasiado brusco.',
         },
         culturalTakeaway: {
           en: '空気を読む (reading the air): In Japan, strangers open up to soft contextual openers (like noticing a camera or book) in polite です/ます, rather than abrupt casual invitations.',
-          es: '空気を読む (leer el ambiente): en Japón, la gente se abre ante comentarios suaves ligados al contexto (una cámara o un libro) en です/ます, y no ante invitaciones bruscas o demasiado informales.',
+          es: '空気を読む (percibir el clima de la situación): en Japón, la gente se abre ante comentarios suaves ligados al contexto (una cámara o un libro) en です/ます, y no ante invitaciones bruscas o demasiado informales.',
         },
         xpReward: 50,
       },
@@ -938,7 +938,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'A warm, non-intrusive contextual opener that works for cameras, books, bags, or art.',
-          es: 'Una apertura cálida y nada invasiva que sirve para cámaras, libros, bolsos o arte.',
+          es: 'Una forma cálida y nada invasiva de iniciar una charla, ideal para comentar sobre cámaras, libros, bolsos o arte.',
         },
       },
       {
@@ -1015,7 +1015,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Invite a classmate out—and learn to read Japan’s gentle indirect “chotto…” smoothly instead of pressing awkwardly.',
-      es: 'Invita a salir a una compañera y aprende a leer el suave “chotto…” japonés con soltura, sin insistir de forma incómoda.',
+      es: 'Invita a salir a una compañera y aprende a interpretar el sutil “chotto…” japonés con soltura, sin insistir de más.',
     },
     location: {
       en: 'Yoyogi Park Walk, Tokyo',
@@ -1136,7 +1136,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'is_n1_blunt',
             intent: {
               en: 'Ask abruptly: “Are you free Saturday? Let’s get ramen!”',
-              es: 'Preguntar de golpe: “¿Estás libre el sábado? ¡Vamos por ramen!”',
+              es: 'Preguntar de golpe: “¿Estás libre el sábado? ¡Vamos a comer ramen!”',
             },
             tone: 'direct',
             jp: {
@@ -1161,7 +1161,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Asking ひま？ (“got nothing to do?”) without softeners can sound pushy with a newer acquaintance—especially if she is already busy Saturday.',
-              es: 'Preguntar ひま？ (“¿estás sin hacer nada?”) sin suavizantes puede sonar algo brusco con alguien que recién conoces, más aún si ya tiene planes el sábado.',
+              es: 'Preguntar ひま？ (“¿no tienes nada que hacer?”) sin suavizar la frase puede sonar algo brusco con alguien que recién conoces, más aún si ya tiene planes el sábado.',
             },
             nextNodeId: 'is_n2_hesitant',
           },
@@ -1243,7 +1243,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             tiles: [
               tile('is2b_1', '土曜日[どようび]か', 'どようびか', 'doyoubi ka', 'time', 'Saturday or', 'sábado o', 'どようびか'),
               tile('is2b_2', '日曜日[にちようび]で、', 'にちようびで、', 'nichiyoubi de,', 'time', 'Sunday (among)', 'domingo (entre)', 'にちようびで、'),
-              tile('is2b_3', '都合[つごう]の いい 日[ひ]は', 'つごうの いい ひは', 'tsugou no ii hi wa', 'noun', 'a convenient day', 'un día conveniente', 'つごうのいいひは'),
+              tile('is2b_3', '都合[つごう]の いい 日[ひ]は', 'つごうの いい ひは', 'tsugou no ii hi wa', 'noun', 'a convenient day', 'un día que quede bien', 'つごうのいいひは'),
               tile('is2b_4', 'ありますか。', 'ありますか。', 'arimasu ka.', 'verb', 'is there?', '¿hay?'),
               tile('is2b_d1', '土曜日[どようび]と', 'どようびと', 'doyoubi to', 'particle', 'and (both days)', 'y (ambos días)', 'どようびと'),
             ],
@@ -1278,14 +1278,14 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Spot that classic Japanese “土曜日は ちょっと…”! How do you respond?',
-          es: '¡Atento a ese clásico “土曜日は ちょっと…” japonés! ¿Cómo respondes?',
+          es: '¡Atención a ese clásico “土曜日は ちょっと…” japonés! ¿Cómo respondes?',
         },
         choices: [
           {
             id: 'is_n2_hes_pivot',
             intent: {
               en: 'Read the cue smoothly and ask about Sunday in polite Japanese',
-              es: 'Leer la señal con soltura y preguntar con cortesía por el domingo',
+              es: 'Captar la señal con soltura y preguntar con cortesía por el domingo',
             },
             tone: 'polite',
             jp: {
@@ -1309,7 +1309,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Never interrogate a ちょっと…! Pivoting lightly with 〜なら どうですか immediately puts her back at ease.',
-              es: 'Nunca interrogues un ちょっと… Cambiar de día suavemente con 〜なら どうですか la vuelve a relajar de inmediato.',
+              es: 'Nunca indagues tras un ちょっと… Proponer otro día con tacto usando 〜なら どうですか la vuelve a relajar enseguida.',
             },
             nextNodeId: 'is_n3_sunday_open',
           },
@@ -1363,7 +1363,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Sorry, I actually have some errands on Saturday, so it’s a little...',
-          es: 'Perdón, el sábado tengo unos asuntos y está un poco complicado…',
+          es: 'Perdón, el sábado tengo unas cosas que hacer y está un poco complicado…',
         },
         prompt: {
           en: 'Saturday is clearly off the table. How do you pivot without making it awkward?',
@@ -1390,7 +1390,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             tiles: [
               tile('is3a_1', 'そうなんですね！', 'そうなんですね！', 'sou nan desu ne!', 'expr', 'oh, I see!', '¡ah, ya veo!'),
               tile('is3a_2', 'じゃあ、', 'じゃあ、', 'jaa,', 'expr', 'well then', 'entonces'),
-              tile('is3a_3', '日曜日[にちようび]の 午後[ごご]は', 'にちようびの ごごは', 'nichiyoubi no gogo wa', 'time', 'Sunday afternoon', 'el domingo a la tarde', 'にちようびのごごは'),
+              tile('is3a_3', '日曜日[にちようび]の 午後[ごご]は', 'にちようびの ごごは', 'nichiyoubi no gogo wa', 'time', 'Sunday afternoon', 'el domingo por la tarde', 'にちようびのごごは'),
               tile('is3a_4', 'どうですか。', 'どうですか。', 'dou desu ka.', 'expr', 'how about?', '¿qué tal?'),
               tile('is3a_d1', 'どうしてですか。', 'どうしてですか。', 'doushite desu ka.', 'expr', 'why?', '¿por qué?'),
             ],
@@ -1398,7 +1398,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Responding with a breezy そうなんですね！ shows zero disappointment or pressure—making it easy for her to say yes to Sunday.',
-              es: 'Responder con un ligero そうなんですね！ demuestra cero presión ni fastidio, lo que hace muy fácil que diga que sí al domingo.',
+              es: 'Responder con un relajado そうなんですね！ muestra que no hay presión ni fastidio, y hace muy fácil que acepte el domingo.',
             },
             nextNodeId: 'is_n4_sunday_lock',
           },
@@ -1417,7 +1417,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Please don’t overdo it! How about just a quick tea or coffee right now?',
-              es: '¡No te compliques! ¿Qué tal si tomamos un té o café rapidito ahora?',
+              es: '¡No te preocupes! ¿Qué tal si tomamos un té o un café un ratito ahora?',
             },
             tiles: [
               tile('is3b_1', '無理[むり]しないで ください！', 'むりしないで ください！', 'muri shinaide kudasai!', 'verb', 'please don’t push yourself', 'no te compliques', 'むりしないでください！'),
@@ -1543,7 +1543,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Sunday works great! How about meeting in front of the station at 2:00?',
-          es: '¡El domingo me queda bárbaro! ¿Qué tal si nos encontramos frente a la estación a las 2:00?',
+          es: '¡El domingo me viene genial! ¿Qué tal si nos encontramos frente a la estación a las 14:00?',
         },
         prompt: {
           en: 'She proposed a concrete time and meeting spot! How do you reply?',
@@ -1554,7 +1554,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'is_n4_sun_confirm',
             intent: {
               en: 'Confirm happily and tell her you’re looking forward to it',
-              es: 'Confirmar feliz y decirle que te hace mucha ilusión',
+              es: 'Confirmar con alegría y decirle que tienes muchas ganas',
             },
             tone: 'warm',
             jp: {
@@ -1565,12 +1565,12 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Yes, definitely! I’m really looking forward to it.',
-              es: '¡Sí, por supuesto! Me hace muchísima ilusión.',
+              es: '¡Sí, por supuesto! Tengo muchísimas ganas.',
             },
             tiles: [
               tile('is4a_1', 'はい、ぜひ！', 'はい、ぜひ！', 'hai, zehi!', 'expr', 'yes, definitely!', '¡sí, por supuesto!'),
               tile('is4a_2', 'すごく', 'すごく', 'sugoku', 'adj', 'really / very', 'muchísimo'),
-              tile('is4a_3', '楽[たの]しみに', 'たのしみに', 'tanoshimi ni', 'noun', 'looking forward to', 'con ilusión', 'たのしみに'),
+              tile('is4a_3', '楽[たの]しみに', 'たのしみに', 'tanoshimi ni', 'noun', 'looking forward to', 'con muchas ganas', 'たのしみに'),
               tile('is4a_4', 'しています。', 'しています。', 'shite imasu.', 'verb', 'I am doing', 'estoy esperando'),
               tile('is4a_d1', '楽[たの]しかったです。', 'たのしかったです。', 'tanoshikatta desu.', 'adj', 'it was fun (past)', 'fue divertido (pasado)', 'たのしかったです。'),
             ],
@@ -1578,7 +1578,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: '楽しみにしています (“I’m looking forward to it”) is the quintessential Japanese phrase to seal plans with genuine warmth.',
-              es: '楽しみにしています (“lo espero con mucha ilusión”) es la frase japonesa por excelencia para sellar un plan con calidez.',
+              es: '楽しみにしています (“tengo muchas ganas de que llegue”) es la frase japonesa por excelencia para sellar un plan con calidez.',
             },
             nextNodeId: 'is_end_gold',
           },
@@ -1586,7 +1586,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'is_n4_sun_awkward',
             intent: {
               en: 'Bring Saturday back up awkwardly: “Wait, what are you doing Saturday?”',
-              es: 'Volver a sacar el sábado con incomodidad: “¿Y qué haces el sábado?”',
+              es: 'Volver a sacar el tema del sábado de forma incómoda: “¿Y qué haces el sábado?”',
             },
             tone: 'direct',
             jp: {
@@ -1637,7 +1637,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'She’s up for a quick sunset coffee right now! How do you answer?',
-          es: '¡Se suma a un cafecito rápido al atardecer ahora mismo! ¿Cómo respondes?',
+          es: '¡Acepta tomar un café al atardecer ahora mismo! ¿Cómo respondes?',
         },
         choices: [
           {
@@ -1658,7 +1658,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               es: '¡Qué alegría! Vamos.',
             },
             tiles: [
-              tile('is4c_1', 'わあ、', 'わあ、', 'waa,', 'expr', 'oh! / yay!', '¡ay! / ¡genial!'),
+              tile('is4c_1', 'わあ、', 'わあ、', 'waa,', 'expr', 'oh! / yay!', '¡qué bien! / ¡genial!'),
               tile('is4c_2', 'うれしいです！', 'うれしいです！', 'ureshii desu!', 'adj', 'I’m glad!', '¡qué alegría!'),
               tile('is4c_3', '行[い]きましょう。', 'いきましょう。', 'ikimashou.', 'verb', 'let’s go!', '¡vamos!', 'いきましょう。'),
               tile('is4c_d1', '行[い]きません。', 'いきません。', 'ikimasen.', 'verb', 'I won’t go', 'no voy', 'いきません。'),
@@ -1668,7 +1668,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Matching her lighthearted energy keeps things warm and natural—sometimes a spontaneous 20-minute coffee builds the best friendship.',
-              es: 'Acompañar su energía relajada mantiene todo cálido y natural: a veces un café espontáneo de 20 minutos crea la mejor amistad.',
+              es: 'Seguir su ritmo relajado mantiene la charla cálida y natural: a veces un café espontáneo de 20 minutos es el mejor comienzo para una amistad.',
             },
             nextNodeId: 'is_end_silver',
           },
@@ -1700,7 +1700,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Pairing a relaxed right-now coffee with planning Sunday turns one smooth pivot into a double win.',
-              es: 'Unir un cafecito relajado ahora con organizar el domingo convierte un buen giro en una doble victoria.',
+              es: 'Combinar un café tranquilo ahora con organizar el domingo te deja lo mejor de los dos planes.',
             },
             nextNodeId: 'is_end_gold',
           },
@@ -1732,7 +1732,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Re-opening a day she already softened away with ちょっと… signals that you missed the indirect cue.',
-              es: 'Volver a insistir en un día que ya había descartado suavemente con ちょっと… da la impresión de que no leíste la señal.',
+              es: 'Volver a insistir en un día que ya había descartado con un suave ちょっと… da la impresión de que no captaste la indirecta.',
             },
             nextNodeId: 'is_end_detour',
           },
@@ -1764,11 +1764,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You invited Sora with natural Japanese grace, navigated her schedule effortlessly, and locked in Sunday afternoon plans with genuine excitement on both sides.',
-          es: 'Invitaste a Sora con total naturalidad en japonés, manejaste su agenda sin fricción y cerraron un plan para el domingo a la tarde con verdadero entusiasmo.',
+          es: 'Invitaste a Sora con total naturalidad en japonés, te adaptaste a sus horarios sin presión y cerraron un plan para el domingo por la tarde con verdadero entusiasmo.',
         },
         culturalTakeaway: {
           en: 'Combining よかったら〜ませんか with flexible day options turns Japanese scheduling into an effortless, warm exchange.',
-          es: 'Combinar よかったら〜ませんか con opciones flexibles de día convierte el coordinar planes en Japón en algo súper cálido y fluido.',
+          es: 'Combinar よかったら〜ませんか con más de una opción de día hace que coordinar planes en Japón sea cálido y natural.',
         },
         xpReward: 120,
       },
@@ -1792,7 +1792,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'The lattes here are so good! Let’s enjoy them while the sunset is still pretty.',
-          es: '¡Los lattes de acá son riquísimos! Tomémoslos mientras el atardecer sigue así de lindo.',
+          es: '¡Los lattes de aquí son riquísimos! Aprovechemos mientras el atardecer sigue así de lindo.',
         },
         summary: {
           en: 'You kept the invitation zero-pressure and scored a cozy twenty-minute coffee together under Yoyogi’s amber sunset sky.',
@@ -1810,7 +1810,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'hesitant',
         title: {
           en: 'The Polite “Mata Kondo” Raincheck',
-          es: 'El cortés “Mata kondo”',
+          es: 'El cortés “mata kondo” (otra vez será)',
         },
         stampLabel: {
           en: 'Soft-Decline Lesson',
@@ -1824,11 +1824,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Hmm, this week is actually a bit hectic for me... Maybe another time!',
-          es: 'Mmm, esta semana ando un poco a mil… ¡Será en otra ocasión!',
+          es: 'Mmm, esta semana ando muy ocupada… ¡Será en otra ocasión!',
         },
         summary: {
           en: 'Sora smiles politely and waves as she heads toward the station gates. Pressing past her gentle ちょっと… turned an open door into a polite raincheck.',
-          es: 'Sora sonríe con amabilidad y se despide rumbo a los molinetes de la estación. Insistir tras su suave ちょっと… convirtió una puerta abierta en un “otra vez será”.',
+          es: 'Sora sonríe con amabilidad y se despide rumbo a la entrada de la estación. Insistir tras su suave ちょっと… convirtió una buena oportunidad en un cortés “en otra ocasión”.',
         },
         culturalTakeaway: {
           en: 'In Japanese, ちょっと… trailing off is a polite, indirect “no” for that option—accepting it lightly and pivoting shows great cultural fluency.',
@@ -1886,7 +1886,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'なら cleanly pivots to an alternative option.',
-          es: 'なら sirve para girar suavemente hacia otra alternativa.',
+          es: 'なら sirve para proponer otra alternativa con naturalidad.',
         },
       },
       {
@@ -1899,7 +1899,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         meaning: {
           en: 'I’m really looking forward to it.',
-          es: 'Me hace muchísima ilusión.',
+          es: 'Tengo muchísimas ganas.',
         },
         note: {
           en: 'Warm, natural expression once plans are set.',
@@ -1929,7 +1929,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Wrap up a great café chat as evening rain starts—ask to swap LINE or Instagram and part with warm Japanese goodbyes.',
-      es: 'Cierra una gran charla de café cuando empieza la lluvia: pide intercambiar LINE o Instagram y despídete con calidez japonesa.',
+      es: 'Despídete tras una gran charla de café cuando empieza a llover: propón intercambiar LINE o Instagram y cierra la noche con calidez.',
     },
     location: {
       en: 'Shimokitazawa Rainy Alley, Tokyo',
@@ -1963,7 +1963,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'You and Mei step out under the café awning as a light evening drizzle reflects warm lantern light along the alley.',
-          es: 'Tú y Mei salen bajo el toldo del café mientras una llovizna nocturna refleja la luz cálida de los faroles en el callejón.',
+          es: 'Mei y tú salen bajo el toldo del café mientras una llovizna nocturna refleja la luz cálida de los faroles en el callejón.',
         },
         npcLine: {
           ruby: 'あっ、雨[あめ]が 降[ふ]ってきましたね！きょうは たくさん 話[はな]せて 本当[ほんとう]に 楽[たの]しかったです。',
@@ -2040,7 +2040,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Small thoughtful touches—like checking if she has an umbrella—reflect Japanese 気配り (caring attentiveness).',
-              es: 'Pequeños gestos atentos, como preguntar si lleva paraguas, reflejan el 気配り (cuidado considerado) tan valorado en Japón.',
+              es: 'Pequeños gestos atentos, como preguntar si tiene paraguas, reflejan el 気配り (esa atención al bienestar del otro) tan valorado en Japón.',
             },
             nextNodeId: 'ec_n2_warm',
           },
@@ -2072,7 +2072,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'LINE feels fairly personal in Japan—asking for it with bare casual 教えて and no softener feels rushed.',
-              es: 'En Japón, LINE es bastante personal; pedirlo con un 教えて seco y sin suavizantes se siente apurado.',
+              es: 'En Japón, LINE es bastante personal; pedirlo con un 教えて seco y sin ninguna fórmula de cortesía se siente apurado.',
             },
             nextNodeId: 'ec_n2_rushed',
           },
@@ -2197,7 +2197,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ec_n2_rush_insta',
             intent: {
               en: 'Apologize warmly and suggest a lighter Instagram follow instead',
-              es: 'Disculparte con calidez y sugerir seguirse por Instagram en cambio',
+              es: 'Disculparte con calidez y sugerir seguirse por Instagram',
             },
             tone: 'polite',
             jp: {
@@ -2208,7 +2208,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Sorry, that was sudden! If you don’t mind, would just Instagram be okay?',
-              es: '¡Perdón, fue muy de golpe! Si te parece bien, ¿te va solo Instagram?',
+              es: '¡Perdón, fue muy de golpe! Si te parece bien, ¿nos seguimos solo en Instagram?',
             },
             tiles: [
               tile('ec2c_1', 'すみません、', 'すみません、', 'sumimasen,', 'expr', 'I’m sorry', 'perdón'),
@@ -2320,7 +2320,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ec_n3_line_stamp',
             intent: {
               en: 'Compliment her cute sticker and promise to send the café photos later',
-              es: 'Elogiar su sticker lindo y prometer mandarle las fotos del café después',
+              es: 'Elogiar su sticker y prometerle mandarle las fotos del café después',
             },
             tone: 'polite',
             jp: {
@@ -2371,14 +2371,14 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'She’s smiling and genuinely glad you connected. How do you respond?',
-          es: 'Sonríe y está genuinamente contenta de haberse conectado. ¿Cómo respondes?',
+          es: 'Sonríe y se nota contenta de haber conectado contigo. ¿Cómo respondes?',
         },
         choices: [
           {
             id: 'ec_n3_insta_art',
             intent: {
               en: 'Thank her and say you’re excited to see her design work too',
-              es: 'Agradecerle y decirle que te ilusiona ver sus trabajos de diseño',
+              es: 'Agradecerle y decirle que tienes muchas ganas de ver sus trabajos de diseño',
             },
             tone: 'warm',
             jp: {
@@ -2389,13 +2389,13 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Thank you! I’m excited to see your design work too, Mei.',
-              es: '¡Muchas gracias! Me hace mucha ilusión ver tus trabajos también, Mei.',
+              es: '¡Muchas gracias! Tengo muchas ganas de ver tus trabajos también, Mei.',
             },
             tiles: [
               tile('ec3c_1', 'ありがとうございます！', 'ありがとうございます！', 'arigatou gozaimasu!', 'expr', 'thank you!', '¡muchas gracias!'),
               tile('ec3c_2', 'めいさんの 作品[さくひん]も', 'めいさんの さくひんも', 'Mei-san no sakuhin mo', 'noun', 'Mei’s artwork too', 'los trabajos de Mei también', 'めいさんのさくひんも'),
               tile('ec3c_3', '見[み]るのが', 'みるのが', 'miru no ga', 'verb', 'seeing', 'ver', 'みるのが'),
-              tile('ec3c_4', '楽[たの]しみです。', 'たのしみです。', 'tanoshimi desu.', 'noun', 'I look forward to', 'me hace ilusión', 'たのしみです。'),
+              tile('ec3c_4', '楽[たの]しみです。', 'たのしみです。', 'tanoshimi desu.', 'noun', 'I look forward to', 'tengo muchas ganas', 'たのしみです。'),
               tile('ec3c_d1', '見[み]るを', 'みるを', 'miru o', 'particle', 'missing の nominalizer', 'falta el nominalizador の', 'みるを'),
             ],
             acceptedTileSequences: [['ec3c_1', 'ec3c_2', 'ec3c_3', 'ec3c_4']],
@@ -2456,7 +2456,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Ooh, I’m looking forward to it! Well then, my station is this way, so I’ll head off here.',
-          es: '¡Ay, qué ilusión! Bueno, mi estación es para este lado, así que me despido aquí.',
+          es: '¡Ay, qué ganas! Bueno, mi estación queda para este lado, así que me despido aquí.',
         },
         prompt: {
           en: 'Time for a warm rainy-night Japanese goodbye! What do you say?',
@@ -2467,7 +2467,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ec_n4_warm_gold',
             intent: {
               en: 'Thank her sincerely and wish her a safe trip home',
-              es: 'Agradecerle con el corazón y desearle que vuelva con cuidado',
+              es: 'Agradecerle con sinceridad y desearle un buen regreso a casa',
             },
             tone: 'warm',
             jp: {
@@ -2499,7 +2499,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'ec_n4_warm_silver',
             intent: {
               en: 'Give a polite, breezy goodnight and wave',
-              es: 'Dar unas buenas noches corteses y ligeras saludando con la mano',
+              es: 'Despedirte con unas buenas noches amables saludando con la mano',
             },
             tone: 'polite',
             jp: {
@@ -2522,7 +2522,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Clean, friendly, and polite—saying おやすみなさい when parting at night sounds gentle and natural in Japan.',
-              es: 'Limpia, amable y cortés: decir おやすみなさい al despedirse de noche suena suave y natural en Japón.',
+              es: 'Sencilla, amable y cortés: decir おやすみなさい al despedirte de noche suena cálido y natural en Japón.',
             },
             nextNodeId: 'ec_end_silver',
           },
@@ -2566,7 +2566,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'The rain softens to a light mist as the station neon glows at the end of the alley.',
-          es: 'La lluvia baja a una llovizna fina mientras los carteles de la estación brillan al final del callejón.',
+          es: 'La lluvia se suaviza en una llovizna fina mientras los carteles de la estación brillan al final del callejón.',
         },
         npcLine: {
           ruby: 'それじゃあ、そろそろ 電車[でんしゃ]の 時間[じかん]ですね。きょうは ありがとうございました！',
@@ -2580,7 +2580,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'You’ve swapped Instagram and the evening was lovely. How do you part ways?',
-          es: 'Ya intercambiaron Instagram y la tarde fue hermosa. ¿Cómo te despides?',
+          es: 'Ya intercambiaron Instagram y la salida estuvo genial. ¿Cómo te despides?',
         },
         choices: [
           {
@@ -2693,7 +2693,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         stampLabel: {
           en: 'Next-Week Plan',
-          es: 'Cita la próxima semana',
+          es: 'Plan para la próxima semana',
         },
         closingLine: {
           ruby: 'ありがとうございます！また 来週[らいしゅう]ね。おやすみなさい！',
@@ -2711,7 +2711,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Softeners like よかったら and caring closings like 気をつけて帰ってください turn an ordinary goodbye into lasting warmth.',
-          es: 'Suavizantes como よかったら y cierres afectuosos como 気をつけて帰ってください convierten una despedida común en un vínculo duradero.',
+          es: 'Expresiones de cortesía como よかったら y cierres afectuosos como 気をつけて帰ってください convierten una despedida común en un vínculo duradero.',
         },
         xpReward: 120,
       },
@@ -2743,7 +2743,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Swapping Instagram casually is often the smoothest first bridge in Japan—no pressure, easy updates, and natural follow-ups.',
-          es: 'Intercambiar Instagram de forma distendida suele ser el primer puente más natural en Japón: sin presión y con seguimiento fácil.',
+          es: 'Intercambiar Instagram de forma distendida suele ser la manera más natural de quedar en contacto en Japón: sin presión y fácil de retomar.',
         },
         xpReward: 85,
       },
@@ -2757,7 +2757,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         stampLabel: {
           en: 'Softener Lesson',
-          es: 'El valor de suavizar',
+          es: 'El valor de la cortesía',
         },
         closingLine: {
           ruby: 'あっ、すみません、もう 電車[でんしゃ]が 来[き]ますので… また 機会[きかい]が あったら！',
@@ -2771,11 +2771,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'Mei bows politely and hurries toward the ticket gate. Skipping softeners or rushing the goodbye made the last thirty seconds feel unexpectedly abrupt.',
-          es: 'Mei hace una breve reverencia cortés y camina rápido hacia la estación. Saltarse los suavizantes o apurar la despedida hizo que el cierre sonara brusco.',
+          es: 'Mei hace una breve reverencia cortés y camina rápido hacia la estación. Saltarte las fórmulas de cortesía o apurar la despedida hizo que el cierre sonara brusco.',
         },
         culturalTakeaway: {
           en: 'In Japan, how you wrap up matters as much as the hangout itself: framing requests with よかったら and closing with 気をつけて帰ってください makes people feel truly cared for.',
-          es: 'En Japón, cómo cierras una salida importa tanto como la salida misma: enmarcar pedidos con よかったら y despedirse con 気をつけて帰ってください transmite verdadero cuidado.',
+          es: 'En Japón, cómo te despides importa tanto como la salida misma: suavizar los pedidos con よかったら y cerrar con 気をつけて帰ってください transmite verdadero aprecio.',
         },
         xpReward: 50,
       },
@@ -2871,7 +2871,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
     },
     tagline: {
       en: 'Make real friends in a Tokyo guesthouse lounge—share your story from Argentina and keep the chat flowing with warm aizuchi.',
-      es: 'Haz amigos reales en la sala de un hostel en Tokio: cuenta tu historia desde Argentina y mantén viva la charla con buen aizuchi.',
+      es: 'Haz nuevos amigos en la sala de un hostel en Tokio: cuenta tu viaje desde Argentina y mantén viva la charla usando aizuchi.',
     },
     location: {
       en: 'Asakusa Guesthouse Lounge, Tokyo',
@@ -2919,7 +2919,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Break the ice at the guesthouse table! How do you introduce yourself?',
-          es: '¡Rompe el hielo en la mesa del hostel! ¿Cómo te presentas?',
+          es: '¡Anímate a sumarte a la mesa del hostel! ¿Cómo te presentas?',
         },
         choices: [
           {
@@ -2970,11 +2970,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Nice to meet you! I came on a solo trip. Are you from Tokyo, Daiki?',
-              es: '¡Mucho gusto! Vine en un viaje en solitario. ¿Eres de Tokio, Daiki?',
+              es: '¡Mucho gusto! Vine viajando por mi cuenta. ¿Eres de Tokio, Daiki?',
             },
             tiles: [
               tile('hm1b_1', 'はじめまして！', 'はじめまして！', 'hajimemashite!', 'expr', 'nice to meet you!', '¡mucho gusto!'),
-              tile('hm1b_2', '一人旅[ひとりたび]で 来[き]ました。', 'ひとりたびで きました。', 'hitoritabi de kimashita.', 'verb', 'came on a solo trip', 'vine viajando solo', 'ひとりたびできました。'),
+              tile('hm1b_2', '一人旅[ひとりたび]で 来[き]ました。', 'ひとりたびで きました。', 'hitoritabi de kimashita.', 'verb', 'came on a solo trip', 'vine viajando por mi cuenta', 'ひとりたびできました。'),
               tile('hm1b_3', 'だいきさんは', 'だいきさんは', 'Daiki-san wa', 'noun', 'as for Daiki', 'y tú, Daiki'),
               tile('hm1b_4', '東京[とうきょう]の 人[ひと]ですか。', 'とうきょうの ひとですか。', 'Toukyou no hito desu ka.', 'noun', 'are you from Tokyo?', '¿eres de Tokio?', 'とうきょうのひとですか。'),
               tile('hm1b_d1', '一人旅[ひとりたび]を', 'ひとりたびを', 'hitoritabi o', 'particle', 'wrong particle', 'partícula incorrecta', 'ひとりたびを'),
@@ -3015,7 +3015,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Ultra-short replies aren’t rude, just hard to build on—adding a greeting or country name gives the other person an easy hook.',
-              es: 'Las respuestas ultracortas no son groseras, pero cuesta seguirlas; sumar un saludo o tu país le da a la otra persona un pie fácil para charlar.',
+              es: 'Las respuestas demasiado cortas no son groseras, pero cortan el ritmo; sumar un saludo o nombrar tu país le da a la otra persona un pie para seguir charlando.',
             },
             nextNodeId: 'hm_n2_lounge',
           },
@@ -3038,7 +3038,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Whoa, Argentina! Amazing, all the way from so far away! What are you most excited for in Japan?',
-          es: '¡Guau, Argentina! ¡Qué increíble, desde tan lejos! ¿Qué es lo que más ilusión te hace en Japón?',
+          es: '¡Uy, Argentina! ¡Qué increíble, desde tan lejos! ¿Qué es lo que más ganas tienes de conocer en Japón?',
         },
         prompt: {
           en: 'Daiki is genuinely eager to hear about you! How do you keep the energy flowing?',
@@ -3104,7 +3104,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Short answers drop the conversational ball—Daiki has to work extra hard to keep the chat moving.',
-              es: 'Las respuestas secas dejan caer la pelota de la charla y obligan a Daiki a remar solo la conversación.',
+              es: 'Las respuestas demasiado breves frenan el ida y vuelta y obligan a Daiki a llevar solo la conversación.',
             },
             nextNodeId: 'hm_n3_slow',
           },
@@ -3131,7 +3131,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'He shared a lot about himself! Show warm listening (*aizuchi*) and reply.',
-          es: '¡Compartió bastante de sí mismo! Muestra escucha cálida (*aizuchi*) y responde.',
+          es: '¡Te contó bastante sobre él! Muestra interés activo (*aizuchi*) y responde.',
         },
         choices: [
           {
@@ -3170,7 +3170,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'hm_n2_lng_flat',
             intent: {
               en: 'Answer lukewarmly without returning a question: “So-so.”',
-              es: 'Responder tibio sin devolver pregunta: “Más o menos.”',
+              es: 'Responder sin entusiasmo y sin devolver la pregunta: “Más o menos.”',
             },
             tone: 'direct',
             jp: {
@@ -3221,14 +3221,14 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'Great chemistry! Which way do you steer the lounge chat?',
-          es: '¡Gran química! ¿Hacia dónde llevas la charla en la sala?',
+          es: '¡Hay muy buena onda! ¿Hacia dónde llevas la charla?',
         },
         choices: [
           {
             id: 'hm_n3_tw_music',
             intent: {
               en: 'React with warm aizuchi and ask what kind of music he listens to',
-              es: 'Reaccionar con aizuchi cálido y preguntar qué tipo de música escucha',
+              es: 'Reaccionar con interés (aizuchi) y preguntar qué tipo de música escucha',
             },
             tone: 'warm',
             jp: {
@@ -3252,7 +3252,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 2,
             culturalNote: {
               en: 'Asking a どんな〜 (“what kind of...?”) follow-up shows real curiosity and keeps friendships accelerating fast.',
-              es: 'Hacer una pregunta con どんな〜 (“¿qué tipo de…?”) muestra curiosidad genuina y acelera muchísimo la confianza.',
+              es: 'Hacer una pregunta con どんな〜 (“¿qué tipo de…?”) demuestra interés genuino y genera confianza enseguida.',
             },
             nextNodeId: 'hm_n4_ramen_invite',
           },
@@ -3307,7 +3307,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         npcTranslation: {
           en: 'Oh, I see! I actually love hopping around ramen shops here in Asakusa.',
-          es: '¡Ah, mirá! A mí me encanta recorrer locales de ramen acá en Asakusa.',
+          es: '¡Ah, qué bueno! A mí me encanta recorrer locales de ramen aquí en Asakusa.',
         },
         prompt: {
           en: 'Daiki gave you a fresh conversational hook! How do you respond?',
@@ -3318,7 +3318,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'hm_n3_slow_spark',
             intent: {
               en: 'Light up with warm aizuchi and ask for his favorite ramen spot',
-              es: 'Encender la charla con aizuchi cálido y preguntar por su local favorito',
+              es: 'Reanimar la charla con un aizuchi cálido y preguntar por su local favorito',
             },
             tone: 'warm',
             jp: {
@@ -3374,7 +3374,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: 1,
             culturalNote: {
               en: 'Saying いいですね！ warms up the table and signals you’re enjoying the relaxed pace over tea.',
-              es: 'Decir いいですね！ entibia el ambiente y muestra que disfrutas el ritmo tranquilo tomando té.',
+              es: 'Decir いいですね！ hace el ambiente más cálido y muestra que disfrutas la charla tranquila tomando té.',
             },
             nextNodeId: 'hm_n4_tea_chat',
           },
@@ -3382,7 +3382,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'hm_n3_slow_dead',
             intent: {
               en: 'Give a flat dead-end reply: “Huh, is that so.”',
-              es: 'Responder sin entusiasmo: “Ah, mira vos.”',
+              es: 'Responder sin entusiasmo: “Ah, ya veo.”',
             },
             tone: 'direct',
             jp: {
@@ -3392,7 +3392,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             translation: {
               en: 'Huh, is that so.',
-              es: 'Ah, mira tú.',
+              es: 'Ah, ya veo.',
             },
             tiles: [
               tile('hm3e_1', 'へえ、', 'へえ、', 'hee,', 'expr', 'huh', 'ah'),
@@ -3432,7 +3432,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'You’ve been invited to the late-night ramen crew! What do you decide?',
-          es: '¡Te invitaron al grupo de ramen nocturno! ¿Qué decides?',
+          es: '¡Te invitaron a salir a comer ramen de noche con el grupo! ¿Qué decides?',
         },
         choices: [
           {
@@ -3488,7 +3488,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               tile('hm4b_1', 'ありがとうございます！', 'ありがとうございます！', 'arigatou gozaimasu!', 'expr', 'thank you!', '¡muchas gracias!'),
               tile('hm4b_2', 'きょうは 少[すこ]し', 'きょうは すこし', 'kyou wa sukoshi', 'time', 'today a little', 'hoy un poco', 'きょうはすこし'),
               tile('hm4b_3', '疲[つか]れたので、', 'つかれたので、', 'tsukareta node,', 'verb', 'because I’m tired', 'como estoy cansado', 'つかれたので、'),
-              tile('hm4b_4', 'ここで ゆっくり しますね。', 'ここで ゆっくり しますね。', 'koko de yukkuri shimasu ne.', 'verb', 'I’ll relax here', 'me relajo acá'),
+              tile('hm4b_4', 'ここで ゆっくり しますね。', 'ここで ゆっくり しますね。', 'koko de yukkuri shimasu ne.', 'verb', 'I’ll relax here', 'descanso aquí'),
               tile('hm4b_d1', 'ここを', 'ここを', 'koko o', 'particle', 'wrong particle', 'partícula incorrecta'),
             ],
             acceptedTileSequences: [['hm4b_1', 'hm4b_2', 'hm4b_3', 'hm4b_4']],
@@ -3527,7 +3527,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             rapportDelta: -1,
             culturalNote: {
               en: 'Flat いいえ、行きません sounds harsher in Japanese than in English—always cushion a decline with ありがとうございます first.',
-              es: 'Un seco いいえ、行きません suena mucho más duro en japonés que en español: conviene amortiguarlo siempre con un ありがとうございます primero.',
+              es: 'Un seco いいえ、行きません suena mucho más duro en japonés que en español: conviene suavizarlo siempre con un ありがとうございます antes.',
             },
             nextNodeId: 'hm_end_detour',
           },
@@ -3540,7 +3540,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'warm',
         stageDirection: {
           en: 'Other guests begin gathering their jackets for late-night ramen while Daiki pours a fresh splash of roasted tea.',
-          es: 'Otros huéspedes empiezan a agarrar sus camperas para salir a comer ramen mientras Daiki sirve un poco más de té tostado.',
+          es: 'Otros huéspedes empiezan a buscar sus abrigos para salir a comer ramen mientras Daiki sirve un poco más de té tostado.',
         },
         npcLine: {
           ruby: 'そろそろ みんな 夜[よる]ごはんに 出[で]かけるみたいです。もう少し ここで ゆっくり 話[はな]しますか。',
@@ -3554,7 +3554,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         prompt: {
           en: 'One last turn to shape your night at the guesthouse! What do you say?',
-          es: '¡Última decisión para darle forma a tu noche en el hostel! ¿Qué dices?',
+          es: '¡Última decisión de la noche en el hostel! ¿Qué respondes?',
         },
         choices: [
           {
@@ -3625,7 +3625,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             id: 'hm_n4_tea_close',
             intent: {
               en: 'Wrap up briefly without engagement: “Hmm, I’m fine.”',
-              es: 'Cerrar breve sin engancharte: “Mmm, estoy bien así.”',
+              es: 'Responder seco y sin sumarte: “Mmm, estoy bien así.”',
             },
             tone: 'direct',
             jp: {
@@ -3663,11 +3663,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         npcMood: 'delighted',
         title: {
           en: 'Asakusa Late-Night Ramen Crew!',
-          es: '¡Banda de ramen nocturno en Asakusa!',
+          es: '¡Salida nocturna de ramen en Asakusa!',
         },
         stampLabel: {
           en: 'Instant Travel Crew',
-          es: 'Grupo viajero',
+          es: 'Grupo de viaje',
         },
         closingLine: {
           ruby: 'もちろん！みんな、新[あたら]しい 友[とも]だちも 一緒[いっしょ]に 行[い]くよ！さあ、行[い]こう！',
@@ -3677,7 +3677,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         closingTranslation: {
           en: 'Of course! Hey everyone, our new friend is coming with us too! Come on, let’s go!',
-          es: '¡Obvio! ¡Chicos, nuestro nuevo amigo también viene con nosotros! ¡Vamos!',
+          es: '¡Claro que sí! ¡Chicos, nuestro nuevo amigo también viene con nosotros! ¡Vamos!',
         },
         summary: {
           en: 'You kept the conversation lively with natural aizuchi and genuine curiosity. Moments later, you’re walking down lantern-lit Asakusa alleys with Daiki and an instant crew of new friends for steaming bowls of ramen.',
@@ -3713,11 +3713,11 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         summary: {
           en: 'You and Daiki enjoy a cozy 1-on-1 cultural exchange over hot roasted green tea, trading stories about Tokyo, Osaka, and music late into the evening.',
-          es: 'Tú y Daiki disfrutan un intercambio cultural mano a mano con té verde tostado, compartiendo historias de Tokio, Osaka y música hasta bien entrada la noche.',
+          es: 'Daiki y tú disfrutan una charla mano a mano con té verde tostado, compartiendo historias de Tokio, Osaka y música hasta bien entrada la noche.',
         },
         culturalTakeaway: {
           en: 'You never have to force big group outings to make real friends in Japan—warm, attentive 1-on-1 tea chats go deep fast.',
-          es: 'No hace falta forzarse a salir en grupo para hacer amigos reales en Japón: una charla tranquila mano a mano con un té conecta muchísimo.',
+          es: 'No hace falta sumarte siempre a salidas grandes para hacer amigos en Japón: una charla tranquila mano a mano con un té conecta muchísimo.',
         },
         xpReward: 85,
       },
@@ -3749,7 +3749,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         culturalTakeaway: {
           en: 'Japanese conversations thrive on 相槌 (aizuchi)—warm reactions like そうなんですか！ or いいですね！—plus tossing a question back so both sides share the mic.',
-          es: 'Las charlas en japonés florecen con el 相槌 (aizuchi) —reacciones cálidas como そうなんですか！ o いいですね！— y devolviendo preguntas para que ambos compartan la conversación.',
+          es: 'Las charlas en japonés fluyen mucho mejor con el 相槌 (aizuchi) —reacciones cálidas como そうなんですか！ o いいですね！— y devolviendo preguntas para que la conversación sea de ida y vuelta.',
         },
         xpReward: 50,
       },
@@ -3769,7 +3769,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Warm, confident traveler intro that almost always sparks excited follow-up questions.',
-          es: 'Presentación viajera cálida y segura que casi siempre dispara preguntas entusiastas.',
+          es: 'Presentación cálida y natural que casi siempre despierta curiosidad y buenas preguntas.',
         },
       },
       {
@@ -3820,7 +3820,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
         },
         note: {
           en: 'Instant conversation starter with any local foodie or traveler.',
-          es: 'Disparador instantáneo de charla con cualquier amante de la comida o viajero local.',
+          es: 'Excelente forma de iniciar una charla con cualquier amante de la comida o viajero local.',
         },
       },
     ],

@@ -382,7 +382,11 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             {dueSrsCount > 0 && (
               <span
                 className="hud-badge-count"
-                aria-label={`${dueSrsCount} ${t(UI_TEXT.srsDueNow, lang)}`}
+                aria-label={
+                  lang === 'es'
+                    ? `${dueSrsCount} ${dueSrsCount === 1 ? 'tarjeta pendiente' : 'tarjetas pendientes'}`
+                    : `${dueSrsCount} ${t(UI_TEXT.srsDueNow, lang)}`
+                }
               >
                 {dueSrsCount}
               </span>

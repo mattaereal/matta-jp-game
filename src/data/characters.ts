@@ -7,7 +7,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Haruka',
     role: {
       en: 'Coworker & Tokyo local',
-      es: 'Compañera de oficina en Tokio',
+      es: 'Compañera de trabajo en Tokio',
     },
     portraitUrl: '/art/char-haruka-v2.jpg',
     accentColor: '#4A7C59',
@@ -18,7 +18,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Kenji',
     role: {
       en: 'Café & ramen shop owner',
-      es: 'Dueño de café y local de ramen',
+      es: 'Dueño de cafetería y local de ramen',
     },
     portraitUrl: '/art/char-kenji-v2.jpg',
     accentColor: '#2E4A62',
@@ -29,7 +29,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Mika',
     role: {
       en: 'Photography enthusiast & classmate',
-      es: 'Amiga universitaria y fotógrafa',
+      es: 'Compañera de clase y aficionada a la fotografía',
     },
     portraitUrl: '/art/char-mika-v2.jpg',
     accentColor: '#C48A2C',
