@@ -1,4 +1,9 @@
 import type {
+  EncounterPlayMode,
+  EndingTier,
+  ScenarioSaveState,
+} from '../types/encounters';
+import type {
   AnswerMode,
   ChapterId,
   GrammarChallenge,
@@ -35,6 +40,7 @@ export const DEFAULT_PROGRESS: UserProgress = {
   completedStemIds: [],
   masteredVisualIds: [],
   bestVisualStreak: 0,
+  encounterProgress: {},
 };
 
 export const DEFAULT_SETTINGS: UserSettings = {
@@ -48,6 +54,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   activeChapter: 13,
   currentChapter: 13,
   uiStyle: 'woodblock',
+  encounterPlayMode: 'flow',
 };
 
 function isRecord(val: unknown): val is Record<string, unknown> {
@@ -155,13 +162,45 @@ function sanitizeSrsItem(raw: unknown): SrsItem | null {
   return item;
 }
 
+const VALID_ENDING_TIERS: readonly EndingTier[] = ['gold', 'silver', 'detour'];
+const VALID_ENCOUNTER_PLAY_MODES: readonly EncounterPlayMode[] = [
+  'flow',
+  'practice',
+];
+
+function sanitizeScenarioSaveState(raw: unknown): ScenarioSaveState | null {
+  if (!isRecord(raw)) return null;
+
+  const unlockedEndingIds = sanitizeStringArray(raw.unlockedEndingIds);
+  const completedInFlow =
+    typeof raw.completedInFlow === 'boolean' ? raw.completedInFlow : false;
+  const completedInPractice =
+    typeof raw.completedInPractice === 'boolean'
+      ? raw.completedInPractice
+      : false;
+  const plays = sanitizeNonNegNumber(raw.plays, 0);
+
+  const state: ScenarioSaveState = {
+    unlockedEndingIds,
+    completedInFlow,
+    completedInPractice,
+    plays,
+  };
+
+  if (VALID_ENDING_TIERS.includes(raw.bestTier as EndingTier)) {
+    state.bestTier = raw.bestTier as EndingTier;
+  }
+
+  return state;
+}
+
 /**
  * Safely sanitizes any parsed JSON value into a valid, schema-complete UserProgress object.
  * Automatically migrates legacy v1 saves (filling Leitner SRS fields and new progression keys).
  */
 export function sanitizeProgress(raw: unknown): UserProgress {
   if (!isRecord(raw)) {
-    return { ...DEFAULT_PROGRESS };
+    return { ...DEFAULT_PROGRESS, encounterProgress: {} };
   }
 
   const srsItems: Record<string, SrsItem> = {};
@@ -179,6 +218,17 @@ export function sanitizeProgress(raw: unknown): UserProgress {
     for (const [k, v] of Object.entries(raw.chosenDesires)) {
       if (typeof v === 'string') {
         chosenDesires[k] = v;
+      }
+    }
+  }
+
+  const encounterProgress: Record<string, ScenarioSaveState> = {};
+  if (isRecord(raw.encounterProgress)) {
+    for (const [scenarioId, val] of Object.entries(raw.encounterProgress)) {
+      if (!scenarioId) continue;
+      const clean = sanitizeScenarioSaveState(val);
+      if (clean) {
+        encounterProgress[scenarioId] = clean;
       }
     }
   }
@@ -201,6 +251,7 @@ export function sanitizeProgress(raw: unknown): UserProgress {
     completedStemIds: sanitizeStringArray(raw.completedStemIds),
     masteredVisualIds: sanitizeStringArray(raw.masteredVisualIds),
     bestVisualStreak: sanitizeNonNegNumber(raw.bestVisualStreak, 0),
+    encounterProgress,
   };
 }
 
@@ -230,7 +281,8 @@ export function importProgressData(
     Array.isArray(parsed.completedChallengeIds) ||
     Array.isArray(parsed.discoveredHotspotIds) ||
     Array.isArray(parsed.masteredVisualIds) ||
-    isRecord(parsed.srsItems);
+    isRecord(parsed.srsItems) ||
+    isRecord(parsed.encounterProgress);
 
   if (!hasValidSignature) {
     return { ok: false };
@@ -249,7 +301,7 @@ export function loadProgress(): UserProgress {
     const raw = hasPrimary
       ? primaryRaw
       : localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS };
+    if (!raw) return { ...DEFAULT_PROGRESS, encounterProgress: {} };
     const parsed: unknown = JSON.parse(raw);
     const progress = sanitizeProgress(parsed);
     if (!hasPrimary) {
@@ -257,7 +309,7 @@ export function loadProgress(): UserProgress {
     }
     return progress;
   } catch {
-    return { ...DEFAULT_PROGRESS };
+    return { ...DEFAULT_PROGRESS, encounterProgress: {} };
   }
 }
 
@@ -352,6 +404,11 @@ export function sanitizeSettings(raw: unknown): UserSettings {
     uiStyle: VALID_UI_STYLES.includes(raw.uiStyle as UiStyle)
       ? (raw.uiStyle as UiStyle)
       : DEFAULT_SETTINGS.uiStyle,
+    encounterPlayMode: VALID_ENCOUNTER_PLAY_MODES.includes(
+      raw.encounterPlayMode as EncounterPlayMode
+    )
+      ? (raw.encounterPlayMode as EncounterPlayMode)
+      : DEFAULT_SETTINGS.encounterPlayMode,
   };
 }
 

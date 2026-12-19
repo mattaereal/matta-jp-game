@@ -8,6 +8,11 @@ import {
 } from 'react';
 import { Toaster, toast } from 'sonner';
 import type {
+  EncounterEnding,
+  EncounterPlayMode,
+  EncounterScenario,
+} from './types/encounters';
+import type {
   AppMode,
   ChapterId,
   GrammarChallenge,
@@ -26,9 +31,11 @@ import {
   saveSettings,
   upsertSrsItem,
 } from './utils/storage';
+import { recordEncounterCompletion } from './utils/encounterHelpers';
 import { HeaderHud } from './components/HeaderHud';
 import { StoryMode } from './components/StoryMode';
 import { VisualCardsView } from './components/VisualCardsView';
+import { EncountersView } from './components/EncountersView';
 import { ReviewArcade } from './components/ReviewArcade';
 import { NotebookView } from './components/NotebookView';
 import { ChapterMapModal } from './components/ChapterMapModal';
@@ -82,6 +89,9 @@ export function App() {
   const [visualSpotlightCardId, setVisualSpotlightCardId] = useState<
     string | null
   >(null);
+  const [initialEncounterId, setInitialEncounterId] = useState<string | null>(
+    null
+  );
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
 
@@ -119,6 +129,10 @@ export function App() {
 
   const handleConsumeSpotlightCard = useCallback(() => {
     setVisualSpotlightCardId(null);
+  }, []);
+
+  const handleConsumeInitialEncounter = useCallback(() => {
+    setInitialEncounterId(null);
   }, []);
 
   const handleDiscoverHotspot = (hotspotId: string) => {
@@ -439,9 +453,62 @@ export function App() {
     });
   };
 
+  const handleCompleteEncounter = (
+    scenario: EncounterScenario,
+    ending: EncounterEnding,
+    playMode: EncounterPlayMode
+  ) => {
+    const existing = progress.encounterProgress[scenario.id];
+    const isNewEnding = !existing?.unlockedEndingIds.includes(ending.id);
+    const earnedXp = isNewEnding ? ending.xpReward : 10;
+
+    if (isNewEnding) {
+      toast.success(
+        t(UI_TEXT.travelToastEndingUnlocked, settings.lang).replace(
+          '{xp}',
+          String(earnedXp)
+        ),
+        {
+          id: `encounter-ending-${scenario.id}-${ending.id}`,
+        }
+      );
+    } else {
+      toast(
+        t(UI_TEXT.travelToastReplayComplete, settings.lang).replace(
+          '{xp}',
+          String(earnedXp)
+        ),
+        {
+          id: `encounter-replay-${scenario.id}-${ending.id}`,
+        }
+      );
+    }
+
+    setProgress((prev) => {
+      const prevExisting = prev.encounterProgress[scenario.id];
+      const prevNewEnding = !prevExisting?.unlockedEndingIds.includes(
+        ending.id
+      );
+      const xpGain = prevNewEnding ? ending.xpReward : 10;
+
+      return {
+        ...prev,
+        xp: prev.xp + xpGain,
+        encounterProgress: {
+          ...prev.encounterProgress,
+          [scenario.id]: recordEncounterCompletion(
+            prevExisting,
+            ending,
+            playMode
+          ),
+        },
+      };
+    });
+  };
+
   const handleResetProgress = () => {
     lastMistakeToastIdRef.current = null;
-    setProgress({ ...DEFAULT_PROGRESS });
+    setProgress({ ...DEFAULT_PROGRESS, encounterProgress: {} });
   };
 
   const dueSrsCount = Object.values(progress.srsItems).filter((item) =>
@@ -534,6 +601,33 @@ export function App() {
               onOpenChapterMap={() => setChapterMapOpen(true)}
               spotlightCardId={visualSpotlightCardId}
               onConsumeSpotlightCard={handleConsumeSpotlightCard}
+            />
+          )}
+
+          {mode === 'travel' && (
+            <EncountersView
+              lang={settings.lang}
+              scriptLevel={settings.scriptLevel}
+              audioEnabled={settings.audioEnabled}
+              slowAudio={settings.slowAudio}
+              answerMode={settings.answerMode}
+              onAnswerModeChange={(answerMode) =>
+                updateSettings({ answerMode })
+              }
+              showTileGlosses={settings.showTileGlosses}
+              onToggleTileGlosses={() =>
+                updateSettings({ showTileGlosses: !settings.showTileGlosses })
+              }
+              playMode={settings.encounterPlayMode}
+              onPlayModeChange={(encounterPlayMode) =>
+                updateSettings({ encounterPlayMode })
+              }
+              encounterProgress={progress.encounterProgress}
+              srsItems={progress.srsItems}
+              onCompleteEncounter={handleCompleteEncounter}
+              onSaveEncounterPhraseToSrs={handleToggleSaveSrs}
+              initialScenarioId={initialEncounterId}
+              onConsumeInitialScenario={handleConsumeInitialEncounter}
             />
           )}
 
@@ -633,6 +727,12 @@ export function App() {
           stopJapaneseSpeech();
           setVisualSpotlightCardId(cardId);
           setMode('visual');
+        }}
+        onJumpToEncounter={(scenarioId) => {
+          setChapterMapOpen(false);
+          stopJapaneseSpeech();
+          setInitialEncounterId(scenarioId);
+          setMode('travel');
         }}
         onNavigateMode={(nextMode) => {
           setChapterMapOpen(false);

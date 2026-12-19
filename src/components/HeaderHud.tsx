@@ -16,6 +16,7 @@ import {
   Gauge,
   Image as ImageIcon,
   Map as MapIcon,
+  Plane,
   Search,
   Settings,
   Sparkles,
@@ -110,6 +111,7 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   const navBtnRefs = useRef<Record<AppMode, HTMLButtonElement | null>>({
     story: null,
     visual: null,
+    travel: null,
     arcade: null,
     notebook: null,
   });
@@ -338,6 +340,19 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             <span className="hud-nav-label-compact" aria-hidden="true">
               Visual
             </span>
+          </button>
+          <button
+            ref={(el) => {
+              navBtnRefs.current.travel = el;
+            }}
+            id="nav-travel"
+            type="button"
+            className={`hud-nav-btn ${mode === 'travel' ? 'is-active' : ''}`}
+            aria-current={mode === 'travel' ? 'page' : undefined}
+            onClick={() => onModeChange('travel')}
+          >
+            <Plane size={14} aria-hidden="true" />
+            <span>{t(UI_TEXT.navTravel, lang)}</span>
           </button>
           <button
             ref={(el) => {

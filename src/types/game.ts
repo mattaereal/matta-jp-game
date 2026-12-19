@@ -1,3 +1,5 @@
+import type { EncounterPlayMode, ScenarioSaveState } from './encounters';
+
 export type Lang = 'en' | 'es';
 
 export type ChapterId =
@@ -29,7 +31,7 @@ export type ChapterId =
 
 export type ScriptLevel = 'romaji' | 'kana' | 'furigana' | 'kanji';
 
-export type AppMode = 'story' | 'visual' | 'arcade' | 'notebook';
+export type AppMode = 'story' | 'visual' | 'travel' | 'arcade' | 'notebook';
 
 export type ArcadeSubMode = 'flashback' | 'stem-forge' | 'particle-rush';
 
@@ -345,6 +347,8 @@ export interface UserProgress {
   masteredVisualIds: string[];
   /** Best streak achieved in Visual Match quiz */
   bestVisualStreak: number;
+  /** Standalone Travel Encounters CYOA progress keyed by scenario ID */
+  encounterProgress: Record<string, ScenarioSaveState>;
 }
 
 export type UiStyle = 'woodblock' | 'keycap';
@@ -361,4 +365,6 @@ export interface UserSettings {
   /** Represents "Where I currently am in class" to tailor default filters across modes */
   currentChapter: ChapterId;
   uiStyle: UiStyle;
+  /** Travel Encounters mode: free-flowing roleplay vs Practice Builder tiles */
+  encounterPlayMode: EncounterPlayMode;
 }

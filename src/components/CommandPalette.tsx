@@ -10,11 +10,13 @@ import {
   FileText,
   Images,
   NotebookPen,
+  Plane,
   Search,
   Sparkles,
   Volume2,
   X,
 } from 'lucide-react';
+import type { EncounterScenario } from '../types/encounters';
 import type {
   AppMode,
   ChapterId,
@@ -27,6 +29,7 @@ import type {
   VocabItem,
 } from '../types/game';
 import { ALL_CHAPTERS_LIST } from '../data/chapters';
+import { ENCOUNTER_SCENARIOS } from '../data/encounters';
 import { VISUAL_CARDS } from '../data/visualCards';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
@@ -47,6 +50,7 @@ export interface CommandPaletteProps {
   onSelectChapter: (chapter: ChapterId) => void;
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
+  onJumpToEncounter: (scenarioId: string) => void;
   onNavigateMode: (mode: AppMode) => void;
 }
 
@@ -64,6 +68,7 @@ const SR_ONLY_STYLE: CSSProperties = {
 
 const MAX_RESULTS_PER_GROUP = 12;
 const EMPTY_CHAPTER_LIMIT = 5;
+const EMPTY_ENCOUNTER_LIMIT = 3;
 const EMPTY_GRAMMAR_LIMIT = 4;
 const EMPTY_VOCAB_LIMIT = 6;
 const EMPTY_VISUAL_LIMIT = 4;
@@ -150,12 +155,19 @@ interface IndexedVisualCard {
   fields: SearchFields;
 }
 
+interface IndexedEncounter {
+  key: string;
+  scenario: EncounterScenario;
+  fields: SearchFields;
+}
+
 interface QuickActionDef {
   id: AppMode;
-  labelKey: 'navStory' | 'navVisual' | 'navArcade' | 'navNotebook';
+  labelKey: 'navStory' | 'navVisual' | 'navTravel' | 'navArcade' | 'navNotebook';
   subKey:
     | 'cmdkQuickStorySub'
     | 'cmdkQuickVisualSub'
+    | 'cmdkQuickTravelSub'
     | 'cmdkQuickArcadeSub'
     | 'cmdkQuickNotebookSub';
   keywords: string[];
@@ -173,6 +185,26 @@ const QUICK_ACTIONS: QuickActionDef[] = [
     labelKey: 'navVisual',
     subKey: 'cmdkQuickVisualSub',
     keywords: ['visual', 'match', 'cards', 'tarjetas', 'flashcards', 'flip'],
+  },
+  {
+    id: 'travel',
+    labelKey: 'navTravel',
+    subKey: 'cmdkQuickTravelSub',
+    keywords: [
+      'travel',
+      'viaje',
+      'encounters',
+      'encuentros',
+      'cyoa',
+      'roleplay',
+      'izakaya',
+      'konbini',
+      'airport',
+      'aeropuerto',
+      'airplane',
+      'avion',
+      'approach',
+    ],
   },
   {
     id: 'arcade',
@@ -361,6 +393,38 @@ const INDEXED_VISUAL: IndexedVisualCard[] = VISUAL_CARDS.map((card, idx) => ({
   },
 }));
 
+const INDEXED_ENCOUNTERS: IndexedEncounter[] = [...ENCOUNTER_SCENARIOS]
+  .sort((a, b) => a.order - b.order)
+  .map((scenario) => ({
+    key: `encounter-${scenario.id}`,
+    scenario,
+    fields: {
+      primary: [
+        normalizeSearchText(scenario.title.en),
+        normalizeSearchText(scenario.title.es),
+        normalizeSearchText(scenario.titleJp.kana),
+        normalizeSearchText(scenario.titleJp.romaji),
+        normalizeSearchText(toPlainKanji(scenario.titleJp.ruby)),
+        normalizeSearchText(scenario.location.en),
+        normalizeSearchText(scenario.location.es),
+        normalizeSearchText(scenario.npc.name),
+      ],
+      secondary: [
+        normalizeSearchText(scenario.id),
+        normalizeSearchText(scenario.tagline.en),
+        normalizeSearchText(scenario.tagline.es),
+        normalizeSearchText(scenario.npc.role.en),
+        normalizeSearchText(scenario.npc.role.es),
+        normalizeSearchText(scenario.npc.nameJp.kana),
+        normalizeSearchText(scenario.npc.nameJp.romaji),
+        scenario.category,
+        scenario.difficulty,
+        'travel',
+        'viaje',
+      ],
+    },
+  }));
+
 /**
  * Scores an indexed entry against normalized query tokens.
  * Returns 0 if any token fails to match; otherwise returns a weighted score
@@ -450,6 +514,8 @@ function renderQuickIcon(mode: AppMode) {
       return <BookOpen size={16} aria-hidden="true" />;
     case 'visual':
       return <Images size={16} aria-hidden="true" />;
+    case 'travel':
+      return <Plane size={16} aria-hidden="true" />;
     case 'arcade':
       return <Sparkles size={16} aria-hidden="true" />;
     case 'notebook':
@@ -469,6 +535,7 @@ interface CommandPaletteBodyProps {
   onSelectChapter: (chapter: ChapterId) => void;
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
+  onJumpToEncounter: (scenarioId: string) => void;
   onNavigateMode: (mode: AppMode) => void;
 }
 
@@ -484,6 +551,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
   onSelectChapter,
   onJumpToGrammar,
   onJumpToVisualCard,
+  onJumpToEncounter,
   onNavigateMode,
 }) => {
   const [query, setQuery] = useState('');
@@ -616,9 +684,28 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
       .map((r) => r.entry);
   }, [isEmptyQuery, tokens, compactQuery, currentChapter]);
 
+  const encounterResults = useMemo(() => {
+    if (isEmptyQuery) {
+      return INDEXED_ENCOUNTERS.slice(0, EMPTY_ENCOUNTER_LIMIT);
+    }
+
+    return INDEXED_ENCOUNTERS.map((entry) => ({
+      entry,
+      score: scoreEntry(entry.fields, tokens, compactQuery, currentChapter),
+    }))
+      .filter((r) => r.score > 0)
+      .sort(
+        (a, b) =>
+          b.score - a.score || a.entry.scenario.order - b.entry.scenario.order
+      )
+      .slice(0, MAX_RESULTS_PER_GROUP)
+      .map((r) => r.entry);
+  }, [isEmptyQuery, tokens, compactQuery, currentChapter]);
+
   const hasAnyResults =
     quickActionResults.length > 0 ||
     uiStyleActionResults.length > 0 ||
+    encounterResults.length > 0 ||
     chapterResults.length > 0 ||
     grammarResults.length > 0 ||
     vocabResults.length > 0 ||
@@ -754,6 +841,49 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                 </Command.Item>
               );
             })}
+          </Command.Group>
+        ) : null}
+
+        {encounterResults.length > 0 ? (
+          <Command.Group
+            heading={t(UI_TEXT.travelTitle, lang)}
+            className="cmdk-group"
+          >
+            {encounterResults.map(({ key, scenario }) => (
+              <Command.Item
+                key={key}
+                value={key}
+                className="cmdk-item"
+                onSelect={() => {
+                  onJumpToEncounter(scenario.id);
+                  onClose();
+                }}
+              >
+                <img
+                  src={resolveAssetUrl(scenario.backgroundUrl)}
+                  alt=""
+                  className="cmdk-item-thumb"
+                  loading="lazy"
+                />
+                <span className="cmdk-item-text">
+                  <span className="cmdk-item-main">
+                    {scenario.title[lang]} ·{' '}
+                    <JpText
+                      phrase={scenario.titleJp}
+                      scriptLevel={scriptLevel}
+                    />
+                  </span>
+                  <span className="cmdk-item-sub">
+                    {scenario.location[lang]} — {scenario.tagline[lang]}
+                  </span>
+                </span>
+                <span className="cmdk-item-badges">
+                  <span className="cmdk-item-badge">
+                    {t(UI_TEXT.navTravel, lang)}
+                  </span>
+                </span>
+              </Command.Item>
+            ))}
           </Command.Group>
         ) : null}
 
@@ -1007,6 +1137,7 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
   onSelectChapter,
   onJumpToGrammar,
   onJumpToVisualCard,
+  onJumpToEncounter,
   onNavigateMode,
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -1060,6 +1191,7 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
               onSelectChapter={onSelectChapter}
               onJumpToGrammar={onJumpToGrammar}
               onJumpToVisualCard={onJumpToVisualCard}
+              onJumpToEncounter={onJumpToEncounter}
               onNavigateMode={onNavigateMode}
             />
           </Dialog.Popup>

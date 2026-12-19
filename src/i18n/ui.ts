@@ -1105,6 +1105,264 @@ export const UI_TEXT = {
     es: 'Notificaciones',
   },
 
+  // Travel Encounters (Viaje / Travel)
+  navTravel: {
+    en: 'Travel',
+    es: 'Viaje',
+  },
+  cmdkQuickTravelSub: {
+    en: 'Branching Japan travel encounters & real-world roleplay',
+    es: 'Encuentros interactivos de viaje por Japón y roleplay real',
+  },
+  travelTitle: {
+    en: 'Travel Encounters',
+    es: 'Encuentros de Viaje',
+  },
+  travelSubtitle: {
+    en: 'Navigate real Japan moments with branching choices, natural reactions, and cultural nuance.',
+    es: 'Vive situaciones reales en Japón con decisiones ramificadas, reacciones naturales y matices culturales.',
+  },
+  travelCatAll: {
+    en: 'All Encounters',
+    es: 'Todos',
+  },
+  travelCatTransit: {
+    en: 'Arrival & Transit',
+    es: 'Llegada y Traslados',
+  },
+  travelCatFood: {
+    en: 'Food & Nightlife',
+    es: 'Comida y Salidas',
+  },
+  travelCatSocial: {
+    en: 'Social & Connections',
+    es: 'Vínculos y Gente',
+  },
+  travelCatDaily: {
+    en: 'Shopping & Curveballs',
+    es: 'Compras e Imprevistos',
+  },
+  travelDiffSurvival: {
+    en: 'Survival',
+    es: 'Supervivencia',
+  },
+  travelDiffEveryday: {
+    en: 'Everyday',
+    es: 'Cotidiano',
+  },
+  travelDiffNuanced: {
+    en: 'Social Nuance',
+    es: 'Matiz social',
+  },
+  travelModeLabel: {
+    en: 'Play Mode',
+    es: 'Modo de juego',
+  },
+  travelModeFlow: {
+    en: 'Roleplay Flow',
+    es: 'Flujo libre',
+  },
+  travelModePractice: {
+    en: 'Practice Builder',
+    es: 'Práctica con fichas',
+  },
+  travelModeFlowHint: {
+    en: 'Pick your reply directly and stay immersed in the conversation.',
+    es: 'Elige tu respuesta directamente y mantente inmerso en la conversación.',
+  },
+  travelModePracticeHint: {
+    en: 'Choose your intent, then assemble the Japanese reply with word tiles.',
+    es: 'Elige tu intención y arma la respuesta en japonés con fichas.',
+  },
+  travelTonePolite: {
+    en: 'Polite',
+    es: 'Cortés',
+  },
+  travelToneWarm: {
+    en: 'Warm',
+    es: 'Cercano',
+  },
+  travelToneDirect: {
+    en: 'Direct',
+    es: 'Directo',
+  },
+  travelToneCasual: {
+    en: 'Casual',
+    es: 'Informal',
+  },
+  travelTonePlayful: {
+    en: 'Playful',
+    es: 'Juguetón',
+  },
+  travelRapportLabel: {
+    en: 'Comfort',
+    es: 'Sintonía',
+  },
+  travelRapportWarm: {
+    en: 'Warm Connection',
+    es: 'Gran sintonía',
+  },
+  travelRapportSteady: {
+    en: 'Comfortable',
+    es: 'Buen clima',
+  },
+  travelRapportGuarded: {
+    en: 'Cautious',
+    es: 'Cauteloso',
+  },
+  travelMoodNeutral: {
+    en: 'Calm',
+    es: 'Tranquilo',
+  },
+  travelMoodWarm: {
+    en: 'Warm',
+    es: 'Amable',
+  },
+  travelMoodCurious: {
+    en: 'Curious',
+    es: 'Curioso',
+  },
+  travelMoodHesitant: {
+    en: 'Hesitant',
+    es: 'Dudoso',
+  },
+  travelMoodDelighted: {
+    en: 'Delighted',
+    es: 'Encantado',
+  },
+  travelCulturalTip: {
+    en: 'Reading the Air',
+    es: 'Matiz cultural',
+  },
+  travelCulturalTakeaway: {
+    en: 'Cultural Takeaway',
+    es: 'Clave cultural',
+  },
+  travelStepOf: {
+    en: 'Turn {current} of {total}',
+    es: 'Turno {current} de {total}',
+  },
+  travelStartEncounter: {
+    en: 'Start Encounter',
+    es: 'Empezar encuentro',
+  },
+  travelReplayEncounter: {
+    en: 'Replay Encounter',
+    es: 'Volver a jugar',
+  },
+  travelReplayAnotherPath: {
+    en: 'Try Another Path',
+    es: 'Probar otro camino',
+  },
+  travelBackToHub: {
+    en: 'All Encounters',
+    es: 'Todos los encuentros',
+  },
+  travelYourChoice: {
+    en: 'Your Response',
+    es: 'Tu respuesta',
+  },
+  travelBuildReply: {
+    en: 'Build Your Reply',
+    es: 'Arma tu respuesta',
+  },
+  travelChangeIntent: {
+    en: 'Pick Another Response',
+    es: 'Elegir otra respuesta',
+  },
+  travelSeeOutcome: {
+    en: 'See Outcome',
+    es: 'Ver desenlace',
+  },
+  travelEndingGold: {
+    en: 'Warm Connection',
+    es: 'Gran conexión',
+  },
+  travelEndingSilver: {
+    en: 'Friendly Moment',
+    es: 'Buen momento',
+  },
+  travelEndingDetour: {
+    en: 'Polite Detour',
+    es: 'Desvío cultural',
+  },
+  travelPathRecap: {
+    en: 'Path Recap',
+    es: 'Resumen del recorrido',
+  },
+  travelKeyPhrases: {
+    en: 'Key Travel Phrases',
+    es: 'Frases clave del viaje',
+  },
+  travelSaveToSrs: {
+    en: 'Save to Notebook SRS',
+    es: 'Guardar en Cuaderno SRS',
+  },
+  travelSavedToSrs: {
+    en: 'Saved in SRS',
+    es: 'Guardada en SRS',
+  },
+  travelEndingsUnlocked: {
+    en: 'Endings Unlocked',
+    es: 'Finales desbloqueados',
+  },
+  travelEndingsFound: {
+    en: '{found}/{total} endings',
+    es: '{found}/{total} finales',
+  },
+  travelPlayedFlow: {
+    en: 'Flow',
+    es: 'Flujo',
+  },
+  travelPlayedPractice: {
+    en: 'Practice',
+    es: 'Práctica',
+  },
+  travelEmptyCategory: {
+    en: 'No encounters in this category yet.',
+    es: 'Todavía no hay encuentros en esta categoría.',
+  },
+  ariaTravelCategories: {
+    en: 'Travel encounter categories',
+    es: 'Categorías de encuentros de viaje',
+  },
+  ariaTravelPlayMode: {
+    en: 'Travel encounter play mode',
+    es: 'Modo de juego en encuentros de viaje',
+  },
+  travelExploredCount: {
+    en: '{explored} / {total} explored',
+    es: '{explored} / {total} explorados',
+  },
+  travelEndingsTotalCount: {
+    en: '{unlocked} / {total} endings',
+    es: '{unlocked} / {total} finales',
+  },
+  travelNextScenario: {
+    en: 'Next Scenario',
+    es: 'Siguiente encuentro',
+  },
+  travelMysteryEnding: {
+    en: 'Undiscovered Path',
+    es: 'Final por descubrir',
+  },
+  travelPreviewAudio: {
+    en: 'Preview line audio',
+    es: 'Escuchar vista previa',
+  },
+  travelIntentStepHint: {
+    en: 'Choose what you want to say — you will build the Japanese reply next.',
+    es: 'Elige qué quieres decir; luego armarás la respuesta en japonés.',
+  },
+  travelToastEndingUnlocked: {
+    en: 'New ending unlocked! +{xp} XP',
+    es: '¡Nuevo final desbloqueado! +{xp} XP',
+  },
+  travelToastReplayComplete: {
+    en: 'Encounter replayed · +{xp} XP',
+    es: 'Encuentro completado · +{xp} XP',
+  },
+
   roleNames: {
     noun: { en: 'Noun', es: 'Sust.' },
     particle: { en: 'Particle', es: 'Partícula' },
