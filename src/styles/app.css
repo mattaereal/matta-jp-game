@@ -4092,47 +4092,127 @@
   margin: 0;
 }
 
-/* ---------- Header Chapter Map Button & 4-Tab Nav Labels ---------- */
-.hud-chapter-btn {
+/* ---------- Unified Header Chapter Selector Group (‹ Cap. X ▾ ›) ---------- */
+.hud-chapter-group {
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
+  align-items: stretch;
+  height: 32px;
   border-radius: var(--radius-btn);
   border: var(--btn-util-border);
   box-shadow: var(--btn-util-shadow);
   background: var(--indigo-soft);
-  color: var(--indigo);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
   flex-shrink: 0;
   transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
     box-shadow 0.15s ease,
+    border-color 0.15s ease,
     transform 0.13s var(--ease-out-quart);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hud-chapter-btn:hover {
-    background: var(--indigo);
-    border-color: var(--ink-primary);
-    color: #fffdf9;
-    box-shadow: var(--btn-util-hover-shadow);
-    transform: var(--btn-util-hover-transform);
-  }
+:root[data-ui-style='keycap'] .hud-chapter-group {
+  background: linear-gradient(180deg, #f2f7fb 0%, var(--indigo-soft) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 rgba(39, 33, 28, 0.11);
 }
 
-.hud-chapter-btn:active {
+.hud-chapter-group:has(> button:active:not(:disabled)) {
   transform: var(--btn-util-active-transform);
   box-shadow: var(--btn-util-active-shadow);
 }
 
+.hud-chapter-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--indigo);
+  flex-shrink: 0;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.hud-chapter-arrow:first-child {
+  border-radius: calc(var(--radius-btn) - 1px) 0 0 calc(var(--radius-btn) - 1px);
+}
+
+.hud-chapter-arrow:last-child {
+  border-radius: 0 calc(var(--radius-btn) - 1px) calc(var(--radius-btn) - 1px) 0;
+}
+
+.hud-chapter-arrow:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.hud-chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 8px;
+  border: none;
+  border-left: 1px solid var(--surface-border-subtle);
+  border-right: 1px solid var(--surface-border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--indigo);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+:root[data-ui-style='keycap'] .hud-chapter-btn {
+  border-left-color: rgba(44, 74, 99, 0.18);
+  border-right-color: rgba(44, 74, 99, 0.18);
+}
+
+.hud-chapter-arrow:focus-visible,
+.hud-chapter-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hud-chapter-arrow:hover:not(:disabled),
+  .hud-chapter-btn:hover {
+    background: var(--indigo);
+    color: #fffdf9;
+  }
+
+  .hud-chapter-btn:hover .hud-chapter-chevron {
+    opacity: 0.92;
+  }
+}
+
+.hud-chapter-arrow:active:not(:disabled),
+.hud-chapter-btn:active {
+  background: #223b50;
+  color: #fffdf9;
+}
+
+.hud-chapter-icon {
+  flex-shrink: 0;
+}
+
+.hud-chapter-chevron {
+  display: inline-flex;
+  opacity: 0.72;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease;
+}
+
 .hud-nav-label-compact,
-.hud-chapter-chevron,
 .hud-mobile-settings-icon,
 .hud-mobile-lang-tag,
 .hud-popover-mobile-only,
@@ -4141,92 +4221,7 @@
   display: none;
 }
 
-/* ---------- Story Mode 25-Chapter Navigation Strip ---------- */
-.chapter-nav-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  background: var(--seg-bg);
-  padding: 2px;
-  border-radius: var(--radius-seg);
-  border: var(--seg-border);
-  box-shadow: var(--seg-shadow);
-  max-width: 100%;
-  min-width: 0;
-}
-
-.chapter-nav-arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-seg-item);
-  background: transparent;
-  color: var(--ink-secondary);
-  flex-shrink: 0;
-  transition: background 0.14s ease, color 0.14s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chapter-nav-arrow:hover:not(:disabled) {
-    background: var(--surface-elevated);
-    color: var(--ink-primary);
-  }
-}
-
-.chapter-nav-arrow:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.chapter-nav-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-  border: none;
-  border-radius: var(--radius-seg-item);
-  background: var(--indigo);
-  color: #fffdf9;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  min-width: 0;
-  max-width: 215px;
-  transition: filter 0.15s ease, transform 0.13s var(--ease-out-quart);
-}
-
-:root:not([data-ui-style='keycap']) .chapter-nav-pill {
-  background: var(--ink-primary);
-  color: #fdfaf3;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chapter-nav-pill:hover {
-    filter: brightness(1.08);
-  }
-}
-
-.chapter-nav-num {
-  flex-shrink: 0;
-}
-
-.chapter-nav-sep {
-  opacity: 0.65;
-  flex-shrink: 0;
-}
-
-.chapter-nav-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-  opacity: 0.94;
-}
-
+/* ---------- Story Mode Single-Act Metadata & Class Pin ---------- */
 .story-single-act-meta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -4283,24 +4278,6 @@
   border-color: var(--ink-primary);
 }
 
-.chapter-class-chip.is-jump {
-  border-color: rgba(181, 123, 34, 0.42);
-  background: var(--ochre-soft);
-  color: #7c4f0d;
-  box-shadow: var(--btn-util-shadow);
-}
-
-:root:not([data-ui-style='keycap']) .chapter-class-chip.is-jump {
-  border-color: var(--ink-primary);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chapter-class-chip.is-jump:hover {
-    background: #f4e2bd;
-    border-color: var(--ochre);
-  }
-}
-
 .chapter-pin-inline {
   display: inline-flex;
   align-items: center;
@@ -4351,50 +4328,6 @@
   margin-bottom: 0;
 }
 
-.arcade-class-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: var(--radius-btn);
-  border: var(--btn-util-border);
-  box-shadow: var(--btn-util-shadow);
-  background: linear-gradient(135deg, var(--ochre-soft) 0%, #fffdf7 100%);
-  color: #784b0c;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition:
-    border-color 0.15s ease,
-    transform 0.13s var(--ease-out-quart),
-    box-shadow 0.15s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arcade-class-chip:hover {
-    border-color: var(--ochre);
-    transform: var(--btn-util-hover-transform);
-    box-shadow: var(--btn-util-hover-shadow);
-  }
-}
-
-.arcade-class-chip:active {
-  transform: var(--btn-util-active-transform);
-  box-shadow: var(--btn-util-active-shadow);
-}
-
-.arcade-class-chip-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--indigo);
-  font-size: 11px;
-  font-weight: 700;
-}
-
 .blitz-scope-row {
   display: flex;
   flex-wrap: wrap;
@@ -4428,50 +4361,18 @@
   min-width: 112px;
 }
 
-/* ---------- Notebook 25-Chapter Selector ---------- */
-.notebook-ref-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: -8px;
-}
-
-.notebook-chapter-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--surface-paper);
-  padding: 4px;
-  border-radius: var(--radius-seg);
-  border: var(--seg-border);
-  box-shadow: var(--seg-shadow);
-  max-width: 100%;
-}
-
-.notebook-chapter-select {
-  border: none;
-  background: transparent;
-  padding: 5px 10px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink-primary);
-  border-radius: var(--radius-seg-item);
-  cursor: pointer;
-  max-width: 340px;
-  min-width: 0;
-}
-
-.notebook-ref-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
+/* ---------- Notebook Active Chapter Reference Header ---------- */
 .notebook-section-intro {
   margin-bottom: 14px;
+}
+
+.notebook-chapter-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
 }
 
 .notebook-chapter-summary {
@@ -6029,13 +5930,106 @@
     padding: 6px 9px;
     font-size: 12.5px;
   }
-
-  .chapter-nav-pill {
-    max-width: 205px;
-  }
 }
 
 @media (max-width: 1120px) {
+  .hud-inner {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .brand-group {
+    gap: 6px;
+  }
+
+  .brand-hanko {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .brand-title {
+    font-size: 15.5px;
+  }
+
+  .hud-chapter-group {
+    height: 30px;
+  }
+
+  .hud-chapter-arrow {
+    width: 24px;
+  }
+
+  .hud-chapter-btn {
+    padding: 0 6px;
+    gap: 3px;
+    font-size: 11.5px;
+  }
+
+  .hud-nav {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .hud-nav-indicator {
+    top: 2px;
+    bottom: 2px;
+  }
+
+  .hud-nav-label-full {
+    display: none;
+  }
+
+  .hud-nav-label-compact {
+    display: inline;
+  }
+
+  .hud-nav-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .hud-controls,
+  .hud-controls-row {
+    gap: 5px;
+  }
+
+  .cmdk-trigger-btn {
+    height: 30px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .hud-script-trigger {
+    height: 30px;
+    padding: 0 7px 0 6px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .hud-lang-pill {
+    height: 30px;
+  }
+
+  .hud-lang-pill .segmented-btn {
+    padding: 3px 7px;
+    font-size: 11.5px;
+  }
+
+  .hud-audio-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .xp-pill {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 960px) {
   .hud-inner {
     flex-wrap: wrap;
     min-height: auto;
@@ -6091,7 +6085,6 @@
   /* Prevent iOS Safari auto-zoom on form fields & mobile selects */
   .type-input,
   .cmdk-input,
-  .notebook-chapter-select,
   .tailor-select,
   select {
     font-size: 16px;
@@ -6102,7 +6095,6 @@
   .act-strip-left,
   .act-strip-right,
   .submode-switch,
-  .chapter-nav-group,
   .vn-stage-grid,
   .vn-stage-column,
   .vn-action-column,
@@ -6249,9 +6241,20 @@
     border: 0;
   }
 
-  .hud-chapter-btn {
+  .hud-chapter-group {
     height: 36px;
+  }
+
+  .hud-chapter-arrow {
+    display: none;
+  }
+
+  .hud-chapter-btn {
+    height: 100%;
     padding: 0 10px 0 11px;
+    border-left: none;
+    border-right: none;
+    border-radius: calc(var(--radius-btn) - 1px);
     font-size: 13px;
     gap: 4px;
   }
@@ -6520,11 +6523,6 @@
     overflow: hidden;
   }
 
-  .chapter-nav-group,
-  .act-current-jump {
-    display: none;
-  }
-
   .act-pills,
   .story-single-act-meta {
     flex-wrap: nowrap;
@@ -6693,10 +6691,6 @@
     gap: 8px;
   }
 
-  .arcade-class-chip {
-    display: none;
-  }
-
   .arcade-mode-tabs {
     width: 100%;
     display: grid;
@@ -6762,7 +6756,7 @@
     font-size: 12px;
   }
 
-  /* Notebook: single-row swipeable save tools & full-width chapter select */
+  /* Notebook: single-row swipeable save tools */
   .save-tools-row {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -6781,30 +6775,6 @@
   .save-tools-row .btn {
     flex-shrink: 0;
     white-space: nowrap;
-  }
-
-  .notebook-ref-bar {
-    gap: 8px;
-    margin-bottom: 0;
-  }
-
-  .notebook-chapter-controls {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    justify-content: space-between;
-  }
-
-  .notebook-chapter-select {
-    flex: 1 1 0;
-    width: 0;
-    min-width: 0;
-    max-width: 100%;
-    font-size: 16px;
-  }
-
-  #notebook-open-map-btn {
-    display: none;
   }
 
   .cmdk-viewport {
@@ -6915,9 +6885,7 @@
   .blitz-choice-btn:active:not(:disabled),
   .bridge-card:hover,
   .chapter-card:hover,
-  .chapter-nav-pill:hover,
-  .hud-chapter-btn:hover,
-  .arcade-class-chip:hover,
+  .hud-chapter-group:has(> button:active:not(:disabled)),
   .onboarding-chapter-btn:hover:not(.is-selected),
   .onboarding-alt-card:hover {
     transform: none;

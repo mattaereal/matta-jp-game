@@ -9,12 +9,10 @@ import React, {
 import NumberFlow from '@number-flow/react';
 import {
   ArrowRight,
-  Bookmark,
   CheckCircle2,
   Flame,
   Hammer,
   Layers,
-  Map as MapIcon,
   Play,
   RotateCcw,
   Sparkles,
@@ -50,7 +48,6 @@ import { speakJapanese } from '../utils/speech';
 
 interface ReviewArcadeProps {
   currentChapter: ChapterId;
-  onOpenChapterMap: () => void;
   lang: Lang;
   scriptLevel: ScriptLevel;
   uiStyle: UiStyle;
@@ -107,10 +104,6 @@ const LOCAL_ARCADE_TEXT: Record<string, BilingualText> = {
   blitzItemsCount: {
     en: 'sentences in pool',
     es: 'oraciones disponibles',
-  },
-  changeClassBtn: {
-    en: 'Change',
-    es: 'Cambiar',
   },
 };
 
@@ -173,7 +166,6 @@ function prefersReducedMotion(): boolean {
 
 export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   currentChapter,
-  onOpenChapterMap,
   lang,
   scriptLevel,
   uiStyle,
@@ -702,22 +694,6 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
             </span>
           </button>
         </div>
-
-        <button
-          id="arcade-class-map-btn"
-          type="button"
-          className="arcade-class-chip"
-          onClick={onOpenChapterMap}
-        >
-          <Bookmark size={13} aria-hidden="true" />
-          <span>
-            {t(UI_TEXT.currentClassBadge, lang)} {currentChapter}
-          </span>
-          <span className="arcade-class-chip-action">
-            <MapIcon size={12} aria-hidden="true" />
-            {t(LOCAL_ARCADE_TEXT.changeClassBtn, lang)}
-          </span>
-        </button>
       </div>
 
       {/* Sub-Mode 1: Flashback Drills (Tailored Ch. 1–N & Full Book Ch. 1–25) */}

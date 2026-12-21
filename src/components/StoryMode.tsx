@@ -6,14 +6,11 @@ import {
   Camera,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   Ear,
   Eye,
   Lightbulb,
   Lock,
-  Map as MapIcon,
   MapPin,
   MessageCircle,
   Pencil,
@@ -53,7 +50,6 @@ export interface StoryModeProps {
   currentChapter: ChapterId;
   onChapterChange: (chapter: ChapterId) => void;
   onSetCurrentChapter: (chapter: ChapterId) => void;
-  onOpenChapterMap: () => void;
   lang: Lang;
   scriptLevel: ScriptLevel;
   audioEnabled: boolean;
@@ -85,7 +81,6 @@ export const StoryMode: React.FC<StoryModeProps> = ({
   currentChapter,
   onChapterChange,
   onSetCurrentChapter,
-  onOpenChapterMap,
   lang,
   scriptLevel,
   audioEnabled,
@@ -417,64 +412,14 @@ export const StoryMode: React.FC<StoryModeProps> = ({
     (opt) => opt.isCorrect
   );
 
-  const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
   const isCurrentClassChapter = activeChapter === currentChapter;
   const singleActDone = acts.length === 1 ? isActCompleted(0) : false;
 
   return (
     <section className="story-layout">
-      {/* Slim 1-line Story Bar: Chapter + Act switcher on left, Story/Explore + Stamp Book on right */}
+      {/* Slim 1-line Story Bar: Act tabs on left, Dialogue/Explore + Stamp Book on right */}
       <div className="act-strip">
         <div className="act-strip-left">
-          <div
-            className="chapter-nav-group"
-            role="group"
-            aria-label={t(UI_TEXT.ariaChapterSwitch, lang)}
-          >
-            <button
-              id="btn-prev-chapter"
-              type="button"
-              className="chapter-nav-arrow"
-              disabled={activeChapter <= 1}
-              aria-label={
-                lang === 'es' ? 'Capítulo anterior' : 'Previous chapter'
-              }
-              onClick={() =>
-                onChapterChange(Math.max(1, activeChapter - 1) as ChapterId)
-              }
-            >
-              <ChevronLeft size={14} aria-hidden="true" />
-            </button>
-            <button
-              id="btn-story-chapter-map"
-              type="button"
-              className="chapter-nav-pill"
-              title={`${chPrefix} ${activeChapter} · ${t(chapter.title, lang)}`}
-              onClick={onOpenChapterMap}
-            >
-              <MapIcon size={13} aria-hidden="true" />
-              <span className="chapter-nav-num">
-                {chPrefix} {activeChapter}
-              </span>
-              <span className="chapter-nav-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="chapter-nav-title">{t(chapter.title, lang)}</span>
-            </button>
-            <button
-              id="btn-next-chapter-arrow"
-              type="button"
-              className="chapter-nav-arrow"
-              disabled={activeChapter >= 25}
-              aria-label={lang === 'es' ? 'Siguiente capítulo' : 'Next chapter'}
-              onClick={() =>
-                onChapterChange(Math.min(25, activeChapter + 1) as ChapterId)
-              }
-            >
-              <ChevronRight size={14} aria-hidden="true" />
-            </button>
-          </div>
-
           {acts.length > 1 ? (
             <div
               className="act-pills"
@@ -526,45 +471,19 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                   <span>{t(UI_TEXT.statusCurrent, lang)}</span>
                 </span>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    className="chapter-pin-inline"
-                    title={t(UI_TEXT.setCurrentChapter, lang)}
-                    onClick={() => onSetCurrentChapter(activeChapter)}
-                  >
-                    <Pin size={11} aria-hidden="true" />
-                    <span>
-                      {lang === 'es' ? 'Marcar clase' : 'Set as Class'}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="chapter-class-chip is-jump"
-                    onClick={() => onChapterChange(currentChapter)}
-                  >
-                    <Bookmark size={11} aria-hidden="true" />
-                    <span>
-                      {t(UI_TEXT.currentClassBadge, lang)} {currentChapter}
-                    </span>
-                  </button>
-                </>
+                <button
+                  type="button"
+                  className="chapter-pin-inline"
+                  title={t(UI_TEXT.setCurrentChapter, lang)}
+                  onClick={() => onSetCurrentChapter(activeChapter)}
+                >
+                  <Pin size={11} aria-hidden="true" />
+                  <span>
+                    {lang === 'es' ? 'Marcar clase' : 'Set as Class'}
+                  </span>
+                </button>
               )}
             </div>
-          )}
-
-          {acts.length > 1 && !isCurrentClassChapter && (
-            <button
-              type="button"
-              className="chapter-class-chip is-jump act-current-jump"
-              title={`${t(UI_TEXT.currentClassBadge, lang)} ${currentChapter}`}
-              onClick={() => onChapterChange(currentChapter)}
-            >
-              <Bookmark size={11} aria-hidden="true" />
-              <span>
-                {chPrefix} {currentChapter}
-              </span>
-            </button>
           )}
         </div>
 

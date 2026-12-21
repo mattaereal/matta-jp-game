@@ -1,15 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
-  Bookmark,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Coffee,
   Download,
   Eye,
   EyeOff,
-  Map as MapIcon,
   Play,
   RotateCcw,
   Sparkles,
@@ -30,7 +26,6 @@ import type {
 import { CH14_BRIDGE_ITEMS } from '../data/chapter13';
 import {
   ALL_ARCADE_DRILLS,
-  ALL_CHAPTERS_LIST,
   ALL_STORY_CHALLENGES,
   getChapterModule,
 } from '../data/chapters';
@@ -48,7 +43,6 @@ import {
 interface NotebookViewProps {
   activeChapter: ChapterId;
   currentChapter: ChapterId;
-  onOpenChapterMap: () => void;
   lang: Lang;
   scriptLevel: ScriptLevel;
   audioEnabled: boolean;
@@ -92,7 +86,6 @@ function pickRandomItems<T>(items: readonly T[], count: number): T[] {
 export const NotebookView: React.FC<NotebookViewProps> = ({
   activeChapter,
   currentChapter,
-  onOpenChapterMap,
   lang,
   scriptLevel,
   audioEnabled,
@@ -111,21 +104,6 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   focusChapter,
   onConsumeFocusChapter,
 }) => {
-  const [refChapterState, setRefChapterState] = useState<{
-    base: ChapterId;
-    chapter: ChapterId;
-  }>(() => ({
-    base: activeChapter,
-    chapter: focusChapter ?? activeChapter,
-  }));
-  const refChapter =
-    refChapterState.base === activeChapter
-      ? refChapterState.chapter
-      : activeChapter;
-  const setRefChapter = (nextChapter: ChapterId) => {
-    setRefChapterState({ base: activeChapter, chapter: nextChapter });
-  };
-
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [nowTs, setNowTs] = useState<number>(() => Date.now());
@@ -155,7 +133,6 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   if ((focusChapter ?? null) !== prevFocusChapter) {
     setPrevFocusChapter(focusChapter ?? null);
     if (focusChapter) {
-      setRefChapterState({ base: activeChapter, chapter: focusChapter });
       setGrammarScrollTick((tick) => tick + 1);
     }
   }
@@ -685,103 +662,29 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
         )}
       </div>
 
-      {/* Full-Book Chapter Reference Selector (Ch. 1–25) */}
+      {/* Active Chapter Grammar & Vocabulary Guide (synced with Header selector) */}
       {(() => {
-        const selectedChapter = getChapterModule(refChapter);
+        const selectedChapter = getChapterModule(activeChapter);
         const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
-        const showCh14Bridge = refChapter === 13 || refChapter === 14;
+        const showCh14Bridge = activeChapter === 13 || activeChapter === 14;
         return (
           <>
-            <div className="notebook-ref-bar">
-              <div
-                className="notebook-chapter-controls"
-                role="group"
-                aria-label={t(UI_TEXT.ariaChapterSwitch, lang)}
-              >
-                <button
-                  id="notebook-prev-ch"
-                  type="button"
-                  className="chapter-nav-arrow"
-                  disabled={refChapter <= 1}
-                  aria-label={
-                    lang === 'es' ? 'Capítulo anterior' : 'Previous chapter'
-                  }
-                  onClick={() =>
-                    setRefChapter(Math.max(1, refChapter - 1) as ChapterId)
-                  }
-                >
-                  <ChevronLeft size={15} aria-hidden="true" />
-                </button>
-
-                <select
-                  id="notebook-chapter-select"
-                  className="notebook-chapter-select"
-                  aria-label={t(UI_TEXT.ariaChapterSwitch, lang)}
-                  value={refChapter}
-                  onChange={(e) =>
-                    setRefChapter(Number(e.target.value) as ChapterId)
-                  }
-                >
-                  {ALL_CHAPTERS_LIST.map((ch) => (
-                    <option key={ch.id} value={ch.id}>
-                      {chPrefix} {ch.id} · {t(ch.title, lang)}
-                    </option>
-                  ))}
-                </select>
-
-                <button
-                  id="notebook-next-ch"
-                  type="button"
-                  className="chapter-nav-arrow"
-                  disabled={refChapter >= 25}
-                  aria-label={
-                    lang === 'es' ? 'Siguiente capítulo' : 'Next chapter'
-                  }
-                  onClick={() =>
-                    setRefChapter(Math.min(25, refChapter + 1) as ChapterId)
-                  }
-                >
-                  <ChevronRight size={15} aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="notebook-ref-actions">
-                {refChapter !== currentChapter && (
-                  <button
-                    id="notebook-jump-current-btn"
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setRefChapter(currentChapter)}
-                  >
-                    <Bookmark size={13} aria-hidden="true" />
-                    {t(UI_TEXT.currentClassBadge, lang)} {currentChapter}
-                  </button>
-                )}
-                <button
-                  id="notebook-open-map-btn"
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={onOpenChapterMap}
-                >
-                  <MapIcon size={13} aria-hidden="true" />
-                  {t(UI_TEXT.openChapterMap, lang).replace(
-                    '{n}',
-                    String(refChapter)
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Core Grammar Reference (Selected Chapter) */}
+            {/* Core Grammar Reference (Active Chapter) */}
             <div
               ref={grammarSectionRef}
               className="section-card notebook-grammar-section"
             >
               <div className="notebook-section-intro">
-                <h3 className="section-heading" style={{ marginBottom: 4 }}>
+                <div className="notebook-chapter-eyebrow">
+                  {t(UI_TEXT.notebookGuideEyebrow, lang)}
+                </div>
+                <h3
+                  className="section-heading notebook-chapter-heading"
+                  style={{ marginBottom: 6 }}
+                >
                   <span>
                     {chPrefix} {selectedChapter.id} ·{' '}
-                    {lang === 'es' ? 'Gramática clave' : 'Core Grammar'}
+                    {t(selectedChapter.title, lang)}
                   </span>
                   <span className="grammar-tag">
                     {selectedChapter.keyPattern}

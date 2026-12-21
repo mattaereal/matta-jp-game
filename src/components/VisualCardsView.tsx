@@ -1447,17 +1447,6 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
             <h2 id="visual-studio-heading" className="page-title">
               {t(UI_TEXT.visualTitle, lang)}
             </h2>
-            <button
-              type="button"
-              className="visual-map-btn"
-              onClick={onOpenChapterMap}
-            >
-              <MapIcon size={14} aria-hidden="true" />
-              {t(UI_TEXT.openChapterMap, lang).replace(
-                '{n}',
-                String(currentChapter)
-              )}
-            </button>
 
             <div
               className="visual-mobile-stats-strip"

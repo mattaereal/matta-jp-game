@@ -12,6 +12,8 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Gauge,
   Image as ImageIcon,
@@ -39,6 +41,7 @@ export interface HeaderHudProps {
   onModeChange: (mode: AppMode) => void;
   activeChapter: ChapterId;
   currentChapter: ChapterId;
+  onSelectChapter: (chapter: ChapterId) => void;
   onOpenChapterMap: () => void;
   onOpenCommandPalette: () => void;
   lang: Lang;
@@ -90,6 +93,7 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   onModeChange,
   activeChapter,
   currentChapter,
+  onSelectChapter,
   onOpenChapterMap,
   onOpenCommandPalette,
   lang,
@@ -183,7 +187,7 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
     return () => {
       window.cancelAnimationFrame(frameId);
     };
-  }, [mode, lang, dueSrsCount, uiStyle, measureNavIndicator]);
+  }, [mode, activeChapter, lang, dueSrsCount, uiStyle, measureNavIndicator]);
 
   useEffect(() => {
     const navEl = navRef.current;
@@ -258,6 +262,14 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
 
   const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
   const chapterPillTitle = `${t(UI_TEXT.chapterMapTitle, lang)} · ${t(UI_TEXT.currentClassBadge, lang)} ${currentChapter}`;
+  const prevChapterLabel =
+    activeChapter > 1
+      ? `${t(UI_TEXT.prevChapter, lang)} (${chPrefix} ${activeChapter - 1})`
+      : t(UI_TEXT.prevChapter, lang);
+  const nextChapterLabel =
+    activeChapter < 25
+      ? `${t(UI_TEXT.nextChapter, lang)} (${chPrefix} ${activeChapter + 1})`
+      : t(UI_TEXT.nextChapter, lang);
 
   const indicatorStyle: React.CSSProperties = navIndicator.ready
     ? {
@@ -279,24 +291,62 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
             <span>まった</span>
             <span className="brand-romaji">Matta</span>
           </h1>
-          <button
-            id="btn-chapter-map"
-            type="button"
-            className="hud-chapter-btn"
-            aria-label={t(UI_TEXT.ariaChapterMap, lang)}
-            title={chapterPillTitle}
-            onClick={onOpenChapterMap}
-          >
-            <MapIcon size={13} aria-hidden="true" className="hud-chapter-icon" />
-            <span>
-              {chPrefix} {activeChapter}
-            </span>
-            <ChevronDown
-              size={13}
-              aria-hidden="true"
-              className="hud-chapter-chevron"
-            />
-          </button>
+          {mode !== 'travel' && (
+            <div
+              className="hud-chapter-group"
+              role="group"
+              aria-label={t(UI_TEXT.ariaChapterSwitch, lang)}
+            >
+              <button
+                id="btn-chapter-prev"
+                type="button"
+                className="hud-chapter-arrow"
+                disabled={activeChapter <= 1}
+                aria-label={prevChapterLabel}
+                title={prevChapterLabel}
+                onClick={() =>
+                  onSelectChapter(Math.max(1, activeChapter - 1) as ChapterId)
+                }
+              >
+                <ChevronLeft size={13} aria-hidden="true" />
+              </button>
+              <button
+                id="btn-chapter-map"
+                type="button"
+                className="hud-chapter-btn"
+                aria-label={t(UI_TEXT.ariaChapterMap, lang)}
+                title={chapterPillTitle}
+                onClick={onOpenChapterMap}
+              >
+                <MapIcon
+                  size={13}
+                  aria-hidden="true"
+                  className="hud-chapter-icon"
+                />
+                <span>
+                  {chPrefix} {activeChapter}
+                </span>
+                <ChevronDown
+                  size={12}
+                  aria-hidden="true"
+                  className="hud-chapter-chevron"
+                />
+              </button>
+              <button
+                id="btn-chapter-next"
+                type="button"
+                className="hud-chapter-arrow"
+                disabled={activeChapter >= 25}
+                aria-label={nextChapterLabel}
+                title={nextChapterLabel}
+                onClick={() =>
+                  onSelectChapter(Math.min(25, activeChapter + 1) as ChapterId)
+                }
+              >
+                <ChevronRight size={13} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
         <nav

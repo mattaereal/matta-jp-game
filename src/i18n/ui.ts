@@ -708,6 +708,18 @@ export const UI_TEXT = {
     en: 'Select Minna no Nihongo chapter',
     es: 'Seleccionar capítulo de Minna no Nihongo',
   },
+  prevChapter: {
+    en: 'Previous chapter',
+    es: 'Capítulo anterior',
+  },
+  nextChapter: {
+    en: 'Next chapter',
+    es: 'Siguiente capítulo',
+  },
+  notebookGuideEyebrow: {
+    en: 'Grammar & Vocabulary Guide',
+    es: 'Guía de gramática y vocabulario',
+  },
   // Chapter Map & Class Progress
   chapterMapTitle: {
     en: 'Minna no Nihongo I · Chapter Map (Ch. 1–25)',

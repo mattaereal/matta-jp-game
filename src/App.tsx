@@ -571,6 +571,7 @@ export function App() {
           }}
           activeChapter={settings.activeChapter}
           currentChapter={settings.currentChapter}
+          onSelectChapter={handleActiveChapterChange}
           onOpenChapterMap={() => setChapterMapOpen(true)}
           onOpenCommandPalette={() => setCmdkOpen(true)}
           lang={settings.lang}
@@ -603,7 +604,6 @@ export function App() {
               currentChapter={settings.currentChapter}
               onChapterChange={handleActiveChapterChange}
               onSetCurrentChapter={handleCurrentChapterChange}
-              onOpenChapterMap={() => setChapterMapOpen(true)}
               lang={settings.lang}
               scriptLevel={settings.scriptLevel}
               audioEnabled={settings.audioEnabled}
@@ -681,7 +681,6 @@ export function App() {
           {mode === 'arcade' && (
             <ReviewArcade
               currentChapter={settings.currentChapter}
-              onOpenChapterMap={() => setChapterMapOpen(true)}
               lang={settings.lang}
               scriptLevel={settings.scriptLevel}
               uiStyle={settings.uiStyle}
@@ -707,7 +706,6 @@ export function App() {
             <NotebookView
               activeChapter={settings.activeChapter}
               currentChapter={settings.currentChapter}
-              onOpenChapterMap={() => setChapterMapOpen(true)}
               lang={settings.lang}
               scriptLevel={settings.scriptLevel}
               audioEnabled={settings.audioEnabled}
@@ -754,7 +752,9 @@ export function App() {
         progress={progress}
         onSelectChapter={(chapter) => {
           handleActiveChapterChange(chapter);
-          setMode('story');
+          if (mode === 'travel') {
+            setMode('story');
+          }
         }}
         onSetCurrentChapter={handleCurrentChapterChange}
       />
@@ -776,7 +776,7 @@ export function App() {
         }}
         onJumpToGrammar={(chapter) => {
           setChapterMapOpen(false);
-          stopJapaneseSpeech();
+          handleActiveChapterChange(chapter);
           setNotebookFocusChapter(chapter);
           setMode('notebook');
         }}
