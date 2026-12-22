@@ -2630,7 +2630,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           ruby: 'きょうは デパートで けんじさんにも 会[あ]って、とても 楽[たの]しかったですね！',
           kana: 'きょうは デパートで けんじさんにも あって、とても たのしかったですね！',
           romaji: 'Kyou wa depaato de Kenji-san ni mo atte, totemo tanoshikatta desu ne!',
-          tts: 'きょうは デパートで けんじさんにも あって、とても たのしかったですね！',
+          tts: '今日は、デパートでけんじさんにもあって、とてもたのしかったですね！',
         },
         tr: {
           en: 'We ran into Kenji at the department store too—today was so much fun!',

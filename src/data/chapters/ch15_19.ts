@@ -2011,7 +2011,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           kana: 'そとは あめが ふっていますね。きょうは たいせつな レポートの しめきりを かくにんしましょう！むりを しないで くださいね。',
           romaji:
             'Soto wa ame ga futte imasu ne. Kyou wa taisetsu na repooto no shimekiri o kakunin shimashou! Muri o shinaide kudasai ne.',
-          tts: 'そとは あめが ふっていますね。きょうは たいせつな レポートの しめきりを かくにんしましょう！むりを しないで くださいね。',
+          tts: '外は雨が降っていますね。今日は、大切なレポートの締め切りを確認しましょう！無理をしないでくださいね。',
         },
         introTranslation: {
           en: 'It is raining outside, isn’t it? Today let us check the important report deadlines — and please do not overwork yourself!',

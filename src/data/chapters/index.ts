@@ -69,6 +69,7 @@ const ACT13_CLOSING_LINES: Record<string, { jp: JpPhrase; tr: BilingualText }> =
         kana: 'きょうは ほんとうに たのしかったです！また いっしょに あそびましょうね。',
         romaji:
           'Kyou wa hontou ni tanoshikatta desu! Mata issho ni asobimashou ne.',
+        tts: '今日は、本当にたのしかったです！またいっしょに遊びましょうね。',
       },
       tr: {
         en: 'Today was truly wonderful! Let us hang out again soon!',

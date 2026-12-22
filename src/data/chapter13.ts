@@ -2621,7 +2621,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: 'きょうは 本当[ほんとう]に 楽[たの]しかったですね！最後[さいご]に、いま 何[なに]が いちばん ほしいですか。',
           kana: 'きょうは ほんとうに たのしかったですね！さいごに、いま なにが いちばん ほしいですか。',
           romaji: 'Kyou wa hontou ni tanoshikatta desu ne! Saigo ni, ima nani ga ichiban hoshii desu ka.',
-          tts: 'きょうは ほんとうに たのしかったですね！さいごに、いま なにが いちばん ほしいですか。',
+          tts: '今日は、ほんとうにたのしかったですね！さいごに、いまなにがいちばんほしいですか。',
         },
         npcTranslation: {
           en: 'Today was truly fun! One last thing—what do you want most right now?',
