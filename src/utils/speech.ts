@@ -14,6 +14,7 @@ export interface SpeakOptions {
   slow?: boolean;
   enabled?: boolean;
   voiceGender?: VoiceGender;
+  delayMs?: number;
 }
 
 export interface SpeechState {
@@ -28,6 +29,13 @@ export interface SpeechState {
 type AudioContextCtor = typeof AudioContext;
 
 const MAX_CACHE_ENTRIES = 80;
+const KEEP_ALIVE_DITHER_AMP = 0.00025; // ~-72 dB inaudible non-zero PCM to defeat DAC/Bluetooth noise gates
+const KEEP_ALIVE_WARMUP_SEC = 0.22; // 220 ms cold-channel DAC wake-up before first syllable
+const START_LEAD_SEC = 0.015; // 15 ms scheduling lead
+const FADE_IN_SEC = 0.012; // 12 ms smooth onset
+const FADE_OUT_SEC = 0.015; // 15 ms smooth interruption fade
+const FADE_OUT_STOP_SEC = 0.018; // Stop slightly after fade-out ramp completes
+const KEEP_ALIVE_IDLE_MS = 8000; // Stop keep-alive after 8s of inactivity
 
 const rawAudioCache = new Map<string, ArrayBuffer>();
 const decodedAudioCache = new Map<string, AudioBuffer>();
@@ -36,9 +44,18 @@ const inFlightFetches = new Map<string, Promise<ArrayBuffer>>();
 let cachedJaVoice: SpeechSynthesisVoice | null = null;
 let audioCtx: AudioContext | null = null;
 let activeSource: AudioBufferSourceNode | null = null;
+let activeGain: GainNode | null = null;
+let activeStartAt = 0;
+let keepAliveBuffer: AudioBuffer | null = null;
+let keepAliveBufferSampleRate = 0;
+let keepAliveSource: AudioBufferSourceNode | null = null;
+let keepAliveStartedAt = 0;
+let keepAliveIdleTimer: number | null = null;
 let sharedAudio: HTMLAudioElement | null = null;
 let activeBlobUrl: string | null = null;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let pendingPlayTimer: number | null = null;
+let pendingPlayCancel: (() => void) | null = null;
 let pendingWebSpeechTimer: number | null = null;
 let playRequestId = 0;
 
@@ -201,6 +218,15 @@ if (typeof window !== 'undefined') {
   });
 }
 
+// Immediately release the inaudible keep-alive stream when the tab is hidden to save battery
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      stopKeepAlive();
+    }
+  });
+}
+
 function getOrCreateAudioContext(): AudioContext | null {
   if (audioCtx && audioCtx.state !== 'closed') {
     return audioCtx;
@@ -212,6 +238,9 @@ function getOrCreateAudioContext(): AudioContext | null {
     const ctx = new Ctor();
     ctx.onstatechange = () => {
       if (audioCtx === ctx) {
+        if (ctx.state !== 'running') {
+          stopKeepAlive();
+        }
         setSpeechState({ audioContextState: ctx.state });
       }
     };
@@ -365,6 +394,49 @@ function revokeActiveBlobUrl(): void {
   }
 }
 
+function clearPendingPlayTimer(): void {
+  if (pendingPlayTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(pendingPlayTimer);
+    pendingPlayTimer = null;
+  }
+  if (pendingPlayCancel) {
+    const cancel = pendingPlayCancel;
+    pendingPlayCancel = null;
+    cancel();
+  }
+}
+
+function waitForEarliestPlay(
+  earliestPlayAt: number,
+  reqId: number
+): Promise<boolean> {
+  if (reqId !== playRequestId) {
+    return Promise.resolve(false);
+  }
+  if (earliestPlayAt <= 0 || typeof window === 'undefined') {
+    return Promise.resolve(true);
+  }
+  const remaining = Math.ceil(earliestPlayAt - performance.now());
+  if (remaining <= 0) {
+    return Promise.resolve(true);
+  }
+  clearPendingPlayTimer();
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+    pendingPlayCancel = () => finish(false);
+    pendingPlayTimer = window.setTimeout(() => {
+      pendingPlayTimer = null;
+      pendingPlayCancel = null;
+      finish(reqId === playRequestId);
+    }, remaining);
+  });
+}
+
 function clearPendingWebSpeechTimer(): void {
   if (pendingWebSpeechTimer !== null && typeof window !== 'undefined') {
     window.clearTimeout(pendingWebSpeechTimer);
@@ -372,10 +444,35 @@ function clearPendingWebSpeechTimer(): void {
   }
 }
 
-function stopWebAudio(): void {
-  if (!activeSource) return;
-  const src = activeSource;
-  activeSource = null;
+function clearKeepAliveIdleTimer(): void {
+  if (keepAliveIdleTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(keepAliveIdleTimer);
+    keepAliveIdleTimer = null;
+  }
+}
+
+function getOrCreateKeepAliveBuffer(ctx: AudioContext): AudioBuffer {
+  const sampleRate = ctx.sampleRate || 44100;
+  if (keepAliveBuffer && keepAliveBufferSampleRate === sampleRate) {
+    return keepAliveBuffer;
+  }
+  const frameCount = Math.max(1, Math.round(sampleRate));
+  const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+  const channel = buffer.getChannelData(0);
+  for (let i = 0; i < frameCount; i++) {
+    channel[i] = (Math.random() * 2 - 1) * KEEP_ALIVE_DITHER_AMP;
+  }
+  keepAliveBuffer = buffer;
+  keepAliveBufferSampleRate = sampleRate;
+  return buffer;
+}
+
+function stopKeepAlive(): void {
+  clearKeepAliveIdleTimer();
+  if (!keepAliveSource) return;
+  const src = keepAliveSource;
+  keepAliveSource = null;
+  keepAliveStartedAt = 0;
   src.onended = null;
   try {
     src.stop();
@@ -386,6 +483,120 @@ function stopWebAudio(): void {
     src.disconnect();
   } catch {
     // Ignore disconnect errors
+  }
+}
+
+function scheduleKeepAliveIdleStop(): void {
+  clearKeepAliveIdleTimer();
+  if (!keepAliveSource || typeof window === 'undefined') return;
+  keepAliveIdleTimer = window.setTimeout(() => {
+    keepAliveIdleTimer = null;
+    if (!activeSource) {
+      stopKeepAlive();
+    }
+  }, KEEP_ALIVE_IDLE_MS);
+}
+
+function ensureKeepAliveRunning(ctx: AudioContext): boolean {
+  if (ctx.state !== 'running') return false;
+  clearKeepAliveIdleTimer();
+  if (keepAliveSource) {
+    if (keepAliveSource.context === ctx) {
+      return true;
+    }
+    stopKeepAlive();
+  }
+  try {
+    const buffer = getOrCreateKeepAliveBuffer(ctx);
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    src.connect(ctx.destination);
+    src.onended = () => {
+      if (keepAliveSource === src) {
+        keepAliveSource = null;
+        keepAliveStartedAt = 0;
+      }
+      try {
+        src.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+    };
+    const startedAt = ctx.currentTime;
+    src.start(startedAt);
+    keepAliveSource = src;
+    keepAliveStartedAt = startedAt;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function stopWebAudio(): void {
+  const src = activeSource;
+  const gain = activeGain;
+  const startAt = activeStartAt;
+  activeSource = null;
+  activeGain = null;
+  activeStartAt = 0;
+
+  if (!src) {
+    if (gain) {
+      try {
+        gain.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+    }
+    return;
+  }
+
+  src.onended = null;
+  const ctx = src.context;
+
+  if (gain && ctx.state === 'running' && ctx.currentTime >= startAt) {
+    try {
+      const now = ctx.currentTime;
+      const currentGain = Math.max(0.0001, Math.min(1, gain.gain.value));
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(currentGain, now);
+      gain.gain.linearRampToValueAtTime(0.0001, now + FADE_OUT_SEC);
+      src.onended = () => {
+        try {
+          src.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+        try {
+          gain.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+      };
+      src.stop(now + FADE_OUT_STOP_SEC);
+      return;
+    } catch {
+      // Fallback to immediate stop below
+    }
+  }
+
+  try {
+    src.stop();
+  } catch {
+    // Source may already be stopped
+  }
+  try {
+    src.disconnect();
+  } catch {
+    // Ignore disconnect errors
+  }
+  if (gain) {
+    try {
+      gain.disconnect();
+    } catch {
+      // Ignore disconnect errors
+    }
   }
 }
 
@@ -456,20 +667,46 @@ function playDecodedBuffer(
 ): boolean {
   try {
     stopWebAudio();
+    const keepAliveReady = ensureKeepAliveRunning(ctx);
     const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
     source.buffer = buffer;
     source.playbackRate.value = targetRate;
-    source.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    const startAt = keepAliveReady
+      ? Math.max(now + START_LEAD_SEC, keepAliveStartedAt + KEEP_ALIVE_WARMUP_SEC)
+      : now + START_LEAD_SEC;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(1, startAt + FADE_IN_SEC);
+
+    source.connect(gain);
+    gain.connect(ctx.destination);
 
     activeSource = source;
+    activeGain = gain;
+    activeStartAt = startAt;
+
     source.onended = () => {
       if (activeSource === source) {
         activeSource = null;
+        activeGain = null;
+        activeStartAt = 0;
       }
       try {
         source.disconnect();
       } catch {
         // Ignore disconnect errors
+      }
+      try {
+        gain.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+      if (!activeSource) {
+        scheduleKeepAliveIdleStop();
       }
       if (reqId === playRequestId) {
         setSpeechState({
@@ -479,7 +716,7 @@ function playDecodedBuffer(
       }
     };
 
-    source.start(0);
+    source.start(startAt);
     setSpeechState({
       isSpeaking: true,
       audioEngine: AUDIO_ENGINE_ID,
@@ -490,6 +727,7 @@ function playDecodedBuffer(
     return true;
   } catch (err) {
     stopWebAudio();
+    scheduleKeepAliveIdleStop();
     setSpeechState({
       isSpeaking: false,
       lastError: formatError('Web Audio playback failed', err),
@@ -503,7 +741,8 @@ function speakWithWebSpeech(
   text: string,
   options: SpeakOptions | undefined,
   reqId: number,
-  fallbackReason?: string
+  fallbackReason?: string,
+  earliestPlayAt = 0
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (reqId === playRequestId) {
@@ -525,8 +764,12 @@ function speakWithWebSpeech(
     }
     synth.resume();
 
+    const remainingDelay =
+      earliestPlayAt > 0
+        ? Math.max(0, Math.ceil(earliestPlayAt - performance.now()))
+        : 0;
     // Delay slightly after cancel() to avoid the Chromium race where speak() is silently dropped
-    const delayMs = needsCancel ? 45 : 0;
+    const delayMs = Math.max(needsCancel ? 45 : 0, remainingDelay);
     pendingWebSpeechTimer = window.setTimeout(() => {
       pendingWebSpeechTimer = null;
       if (reqId !== playRequestId) return;
@@ -718,8 +961,15 @@ async function playBundledClipAsync(
   targetRate: number,
   reqId: number,
   ctx: AudioContext | null,
-  resumePromise: Promise<void> | null
+  resumePromise: Promise<void> | null,
+  earliestPlayAt: number
 ): Promise<void> {
+  // If AudioContext is already running and we have an intentional delay, start keep-alive now
+  // so the hardware DAC warms up in parallel with prefetch/decode and the breathing delay.
+  if (ctx && ctx.state === 'running' && earliestPlayAt > performance.now()) {
+    ensureKeepAliveRunning(ctx);
+  }
+
   let decodedBuffer = ctx ? getLru(decodedAudioCache, url) : undefined;
   let rawBytes = getLru(rawAudioCache, url);
 
@@ -727,19 +977,26 @@ async function playBundledClipAsync(
     try {
       rawBytes = await fetchAudioBytes(url);
     } catch (err) {
-      if (reqId !== playRequestId) return;
+      if (reqId !== playRequestId) {
+        if (!activeSource) scheduleKeepAliveIdleStop();
+        return;
+      }
+      if (!activeSource) scheduleKeepAliveIdleStop();
       const msg = formatError('Audio fetch failed', err);
       setSpeechState({
         isSpeaking: false,
         lastError: msg,
         audioContextState: ctx?.state,
       });
-      speakWithWebSpeech(text, options, reqId, msg);
+      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt);
       return;
     }
   }
 
-  if (reqId !== playRequestId) return;
+  if (reqId !== playRequestId) {
+    if (!activeSource) scheduleKeepAliveIdleStop();
+    return;
+  }
 
   // Tier 1: Web Audio API (AudioContext + decodeAudioData + AudioBufferSourceNode)
   let webAudioReason: string | undefined;
@@ -753,7 +1010,10 @@ async function playBundledClipAsync(
       }
     }
 
-    if (reqId !== playRequestId) return;
+    if (reqId !== playRequestId) {
+      if (!activeSource) scheduleKeepAliveIdleStop();
+      return;
+    }
 
     if (decodedBuffer) {
       if (resumePromise && ctx.state === 'suspended') {
@@ -766,20 +1026,38 @@ async function playBundledClipAsync(
         );
       }
 
-      if (reqId !== playRequestId) return;
+      if (reqId !== playRequestId) {
+        if (!activeSource) scheduleKeepAliveIdleStop();
+        return;
+      }
       setSpeechState({ audioContextState: ctx.state });
 
       if (ctx.state === 'running') {
-        if (playDecodedBuffer(ctx, decodedBuffer, targetRate, reqId)) {
+        // Warm up DAC during any remaining delayMs so playback begins right on schedule
+        ensureKeepAliveRunning(ctx);
+        const stillCurrent = await waitForEarliestPlay(earliestPlayAt, reqId);
+        if (!stillCurrent || reqId !== playRequestId) {
+          if (!activeSource) scheduleKeepAliveIdleStop();
           return;
         }
-        webAudioReason = currentState.lastError ?? 'Web Audio playback failed';
+        if (ctx.state === 'running') {
+          if (playDecodedBuffer(ctx, decodedBuffer, targetRate, reqId)) {
+            return;
+          }
+          webAudioReason = currentState.lastError ?? 'Web Audio playback failed';
+        } else {
+          webAudioReason = `AudioContext ${ctx.state}`;
+        }
       } else {
         webAudioReason = `AudioContext ${ctx.state}`;
       }
     }
   } else {
     webAudioReason = 'AudioContext unavailable';
+  }
+
+  if (!activeSource) {
+    scheduleKeepAliveIdleStop();
   }
 
   // Tier 2: Blob URL <audio> fallback (no Range requests, preserves pitch)
@@ -794,12 +1072,15 @@ async function playBundledClipAsync(
         lastError: msg,
         audioContextState: ctx?.state,
       });
-      speakWithWebSpeech(text, options, reqId, msg);
+      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt);
       return;
     }
   }
 
   if (reqId !== playRequestId) return;
+
+  const stillCurrentForBlob = await waitForEarliestPlay(earliestPlayAt, reqId);
+  if (!stillCurrentForBlob || reqId !== playRequestId) return;
 
   const startedBlob = playWithBlobAudio(
     rawBytes,
@@ -819,7 +1100,7 @@ async function playBundledClipAsync(
     lastError: webAudioReason ?? 'Audio playback unavailable',
     audioContextState: ctx?.state,
   });
-  speakWithWebSpeech(text, options, reqId, webAudioReason);
+  speakWithWebSpeech(text, options, reqId, webAudioReason, earliestPlayAt);
 }
 
 export function speakJapanese(
@@ -832,10 +1113,24 @@ export function speakJapanese(
   const text = resolveSpeechText(phraseOrText);
   if (!text) return;
 
+  const delayMs =
+    typeof options?.delayMs === 'number' && Number.isFinite(options.delayMs)
+      ? Math.max(0, options.delayMs)
+      : 0;
+  const earliestPlayAt = delayMs > 0 ? performance.now() + delayMs : 0;
+
   const reqId = ++playRequestId;
+  clearPendingPlayTimer();
   stopWebAudio();
   stopHtmlAudio();
   cancelWebSpeech();
+
+  if (delayMs > 0 && currentState.isSpeaking) {
+    setSpeechState({
+      isSpeaking: false,
+      audioContextState: audioCtx?.state,
+    });
+  }
 
   const audioPath = lookupAudioPath(text, options?.voiceGender);
   if (
@@ -852,9 +1147,9 @@ export function speakJapanese(
       resumePromise = ctx.resume().catch(() => undefined);
     }
 
-    // Fast path: already decoded & AudioContext running -> zero-latency synchronous playback
+    // Fast path: already decoded & AudioContext running & no delay -> zero-latency synchronous playback
     const cachedDecoded = ctx ? getLru(decodedAudioCache, url) : undefined;
-    if (ctx && cachedDecoded && ctx.state === 'running') {
+    if (delayMs === 0 && ctx && cachedDecoded && ctx.state === 'running') {
       if (playDecodedBuffer(ctx, cachedDecoded, targetRate, reqId)) {
         return;
       }
@@ -867,19 +1162,22 @@ export function speakJapanese(
       targetRate,
       reqId,
       ctx,
-      resumePromise
+      resumePromise,
+      earliestPlayAt
     );
     return;
   }
 
-  speakWithWebSpeech(text, options, reqId);
+  speakWithWebSpeech(text, options, reqId, undefined, earliestPlayAt);
 }
 
 export function stopJapaneseSpeech(): void {
   playRequestId++;
+  clearPendingPlayTimer();
   stopWebAudio();
   stopHtmlAudio();
   cancelWebSpeech();
+  scheduleKeepAliveIdleStop();
   setSpeechState({
     isSpeaking: false,
     audioContextState: audioCtx?.state,

@@ -278,6 +278,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
       slow: slowAudio,
       enabled: true,
       voiceGender: speakerVoiceGender,
+      delayMs: 380,
     });
   }, [
     activeDialogueLine.jp,

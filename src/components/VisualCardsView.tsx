@@ -491,6 +491,7 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
     speakJapanese(currentQuestion.target.jp, {
       slow: slowAudio,
       enabled: true,
+      delayMs: 360,
     });
   }, [mode, audioEnabled, currentQuestion, questionSpeakKey, slowAudio]);
 

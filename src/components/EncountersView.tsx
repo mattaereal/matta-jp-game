@@ -409,6 +409,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
       slow: slowAudio,
       enabled: true,
       voiceGender: activeScenario.npc.voice,
+      delayMs: 380,
     });
   }, [
     activeScenario,
