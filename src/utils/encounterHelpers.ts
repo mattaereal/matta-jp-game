@@ -28,7 +28,7 @@ export function choiceToGrammarChallenge(
   return {
     id: `travel:${scenario.id}:${node.id}:${choice.id}`,
     chapter: 0,
-    grammarTag: scenario.title.en,
+    grammarTag: scenario.title,
     npcLine: node.npcLine,
     npcTranslation: node.npcTranslation,
     prompt: choice.intent,
@@ -53,7 +53,7 @@ export function keyPhraseToGrammarChallenge(
   return {
     id: `travel-phrase:${scenario.id}:${phrase.id}`,
     chapter: 0,
-    grammarTag: scenario.title.en,
+    grammarTag: scenario.title,
     prompt: phrase.meaning,
     tiles: [],
     acceptedTileSequences: [],

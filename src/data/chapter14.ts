@@ -85,7 +85,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-ac',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'ac',
             npcLine: {
               ruby: 'きょうは ちょっと 暑[あつ]いですね……',
@@ -195,7 +198,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-copy',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'copy',
             npcLine: {
               ruby: '会議[かいぎ]の 前[まえ]に、これを コピーします。',
@@ -305,7 +311,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-window',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'window',
             npcLine: {
               ruby: 'わあ、雨[あめ]が 窓[まど]から 入[はい]ります！',
@@ -568,7 +577,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-1',
         chapter: 14,
-        grammarTag: 'V-ましょうか · Offer',
+        grammarTag: {
+          en: 'V-ましょうか · Offer',
+          es: 'V-ましょうか · Ofrecer ayuda',
+        },
         npcLine: {
           ruby: 'きょうは ちょっと 暑[あつ]いですね……',
           kana: 'きょうは ちょっと あついですね……',
@@ -663,7 +675,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-2',
         chapter: 14,
-        grammarTag: 'V-て ください · Group I (き→いて)',
+        grammarTag: {
+          en: 'V-て ください · Group I (き→いて)',
+          es: 'V-て ください · Grupo I (き→いて)',
+        },
         npcLine: {
           ruby: 'すみません、この 紙[かみ]に 何[なに]を 書[か]きますか。',
           kana: 'すみません、この かみに なにを かきますか。',
@@ -757,7 +772,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-3',
         chapter: 14,
-        grammarTag: 'V-て ください · Group I (ち→って)',
+        grammarTag: {
+          en: 'V-て ください · Group I (ち→って)',
+          es: 'V-て ください · Grupo I (ち→って)',
+        },
         npcLine: {
           ruby: 'あ、会議[かいぎ]の 時間[じかん]ですよ！今[いま] 行[い]きましょうか。',
           kana: 'あ、かいぎの じかんですよ！いま いきましょうか。',
@@ -837,7 +855,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-4',
         chapter: 14,
-        grammarTag: '雨[あめ]が 降[ふ]っています · Weather',
+        grammarTag: {
+          en: '雨[あめ]が 降[ふ]っています · Weather',
+          es: '雨[あめ]が 降[ふ]っています · Clima',
+        },
         npcLine: {
           ruby: '外[そと]の 天気[てんき]は どう ですか。',
           kana: 'そとの てんきは どう ですか。',
@@ -934,7 +955,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-5',
         chapter: 14,
-        grammarTag: 'V-て ください · Group II',
+        grammarTag: {
+          en: 'V-て ください · Group II',
+          es: 'V-て ください · Grupo II',
+        },
         npcLine: {
           ruby: '雨[あめ]ですから、部屋[へや]の 中[なか]が ちょっと 暗[くら]いですね。',
           kana: 'あめですから、へやの なかが ちょっと くらいですね。',
@@ -1103,7 +1127,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-bag',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'bag',
             npcLine: {
               ruby: 'この 荷物[にもつ]は ちょっと 重[おも]いですね……',
@@ -1213,7 +1240,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-taxi',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'taxi',
             npcLine: {
               ruby: '雨[あめ]が 降[ふ]っていますから、駅[えき]まで 遠[とお]いですね。',
@@ -1323,7 +1353,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           challenge: {
             id: 'c14-branch-umbrella',
             chapter: 14,
-            grammarTag: 'V-ましょうか · Offer',
+            grammarTag: {
+              en: 'V-ましょうか · Offer',
+              es: 'V-ましょうか · Ofrecer ayuda',
+            },
             desireBranchKey: 'umbrella',
             npcLine: {
               ruby: 'あれ、わたしの 傘[かさ]が ありません！',
@@ -1585,7 +1618,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-6',
         chapter: 14,
-        grammarTag: 'V-て、V-て ください · Exception 行[い]って',
+        grammarTag: {
+          en: 'V-て、V-て ください · Exception 行[い]って',
+          es: 'V-て、V-て ください · Excepción 行[い]って',
+        },
         npcLine: {
           ruby: '運転手[うんてんしゅ]さん：どちらまで 行[い]きますか。この 道[みち]で いいですか。',
           kana: 'うんてんしゅさん：どちらまで いきますか。この みちで いいですか。',
@@ -1697,7 +1733,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-7',
         chapter: 14,
-        grammarTag: 'Place で + V-て ください',
+        grammarTag: {
+          en: 'Place で + V-て ください',
+          es: 'Lugar で + V-て ください',
+        },
         npcLine: {
           ruby: 'もうすぐ 駅[えき]ですよ。どこで 止[と]めますか。',
           kana: 'もうすぐ えきですよ。どこで とめますか。',
@@ -1796,7 +1835,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-8',
         chapter: 14,
-        grammarTag: 'V-ましょうか · Offering Help',
+        grammarTag: {
+          en: 'V-ましょうか · Offering Help',
+          es: 'V-ましょうか · Ofrecer ayuda',
+        },
         npcLine: {
           ruby: 'うわあ、パン屋[や]の 袋[ふくろ]が たくさん ありますね！',
           kana: 'うわあ、パンやの ふくろが たくさん ありますね！',
@@ -1901,7 +1943,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-9',
         chapter: 14,
-        grammarTag: 'V-て います · Ongoing Action',
+        grammarTag: {
+          en: 'V-て います · Ongoing Action',
+          es: 'V-て います · Acción en curso',
+        },
         npcLine: {
           ruby: 'あ、ここで 何[なに]を していますか。',
           kana: 'あ、ここで なにを していますか。',
@@ -2201,7 +2246,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-10',
         chapter: 14,
-        grammarTag: 'V-て ください · Group I (り→って)',
+        grammarTag: {
+          en: 'V-て ください · Group I (り→って)',
+          es: 'V-て ください · Grupo I (り→って)',
+        },
         npcLine: {
           ruby: 'あ、サンドイッチが 来[き]ましたよ！テーブルの 上[うえ]に さとうと 塩[しお]が ありますよ。',
           kana: 'あ、サンドイッチが きましたよ！テーブルの うえに さとうと しおが ありますよ。',
@@ -2301,7 +2349,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-11',
         chapter: 14,
-        grammarTag: 'V-て ください · Group II',
+        grammarTag: {
+          en: 'V-て ください · Group II',
+          es: 'V-て ください · Grupo II',
+        },
         npcLine: {
           ruby: '今度[こんど] はがきを 送[おく]りたいです！',
           kana: 'こんど はがきを おくりたいです！',
@@ -2399,7 +2450,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-12',
         chapter: 14,
-        grammarTag: 'V-て います · Group I (み→んで)',
+        grammarTag: {
+          en: 'V-て います · Group I (み→んで)',
+          es: 'V-て います · Grupo I (み→んで)',
+        },
         npcLine: {
           ruby: 'あ、はるかさんから メッセージです！「今[いま] 何[なに]を していますか」',
           kana: 'あ、はるかさんから メッセージです！「いま なにを していますか」',
@@ -2501,7 +2555,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-13',
         chapter: 14,
-        grammarTag: 'V-て います · Group I (し→して)',
+        grammarTag: {
+          en: 'V-て います · Group I (し→して)',
+          es: 'V-て います · Grupo I (し→して)',
+        },
         npcLine: {
           ruby: 'あ、さっき けんじさんは どこに いましたか。',
           kana: 'あ、さっき けんじさんは どこに いましたか。',
@@ -2608,7 +2665,10 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-14',
         chapter: 14,
-        grammarTag: 'V-て ください · Finale',
+        grammarTag: {
+          en: 'V-て ください · Finale',
+          es: 'V-て ください · Cierre',
+        },
         npcLine: {
           ruby: 'きょう 雨[あめ]の 東京[とうきょう]の 写真[しゃしん]を 撮[と]りましたよ！とても きれいです。',
           kana: 'きょう あめの とうきょうの しゃしんを とりましたよ！とても きれいです。',

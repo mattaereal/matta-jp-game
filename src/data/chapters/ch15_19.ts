@@ -245,7 +245,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-1',
             chapter: 15,
-            grammarTag: 'V-ても いいですか · Permission',
+            grammarTag: {
+              en: 'V-ても いいですか · Permission',
+              es: 'V-ても いいですか · Permiso',
+            },
             npcLine: {
               ruby: 'この 庭[にわ]、とても すてきですね！カメラを 持[も]っていますか。',
               kana: 'この にわ、とても すてきですね！カメラを もっていますか。',
@@ -347,7 +350,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-2',
             chapter: 15,
-            grammarTag: 'V-ては いけません · Prohibition',
+            grammarTag: {
+              en: 'V-ては いけません · Prohibition',
+              es: 'V-ては いけません · Prohibición',
+            },
             npcLine: {
               ruby: 'あ、そこに ルールの マークが ありますね。何[なに]が だめですか。',
               kana: 'あ、そこに ルールの マークが ありますね。なにが だめですか。',
@@ -450,7 +456,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-3',
             chapter: 15,
-            grammarTag: 'V-ています · State (住[す]んでいます)',
+            grammarTag: {
+              en: 'V-ています · State (住[す]んでいます)',
+              es: 'V-ています · Estado (住[す]んでいます)',
+            },
             npcLine: {
               ruby: 'わたしの 姉[あね]は 京都[きょうと]に 住[す]んでいますよ。あなたは どこに 住[す]んでいますか。',
               kana: 'わたしの あねは きょうとに すんでいますよ。あなたは どこに すんでいますか。',
@@ -556,7 +565,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-4',
             chapter: 15,
-            grammarTag: '知[し]っています vs 知[し]りません',
+            grammarTag: {
+              en: '知[し]っています vs 知[し]りません',
+              es: '知[し]っています vs. 知[し]りません',
+            },
             npcLine: {
               ruby: 'すみません、この お寺[てら]の 電話番号[でんわばんごう]を 知[し]っていますか。',
               kana: 'すみません、この おてらの でんわばんごうを しっていますか。',
@@ -675,7 +687,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-5',
             chapter: 15,
-            grammarTag: 'V-ています · State (結婚[けっこん]しています)',
+            grammarTag: {
+              en: 'V-ています · State (結婚[けっこん]しています)',
+              es: 'V-ています · Estado (結婚[けっこん]しています)',
+            },
             npcLine: {
               ruby: 'ご家族[かぞく]は みんな お元気[げんき]ですか。お兄[にい]さんは もう 結婚[けっこん]していますか。',
               kana: 'ごかぞくは みんな おげんきですか。おにいさんは もう けっこんしていますか。',
@@ -1009,7 +1024,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       en: 'Chain actions with V-て and V-てから, connect adjectives and nouns with くて / で, describe traits with N1 は N2 が Adj, and ask routes with どうやって.',
       es: 'Encadena acciones seguidas con V-て y V-てから, une adjetivos y sustantivos con くて / で, describe rasgos con N1 は N2 が Adj y pregunta cómo llegar con どうやって.',
     },
-    keyPattern: 'V1-て、V2 ・ V1-てから、V2 ・ Adj-くて / で',
+    keyPattern: {
+      en: 'V1-て、V2 ・ V1-てから、V2 ・ Adj-くて / で',
+      es: 'V1-て、V2 ・ V1-てから、V2 ・ Adj.-くて / で',
+    },
     sceneTint: 'sakura',
     acts: [
       {
@@ -1223,7 +1241,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c16-1',
             chapter: 16,
-            grammarTag: 'V1-て、V2 · Chaining Actions',
+            grammarTag: {
+              en: 'V1-て、V2 · Chaining Actions',
+              es: 'V1-て、V2 · Encadenar acciones',
+            },
             npcLine: {
               ruby: 'きょうの 電車[でんしゃ]の ルートを 確認[かくにん]しましょう！どう 行[い]きますか。',
               kana: 'きょうの でんしゃの ルートを かくにんしましょう！どう いきますか。',
@@ -1343,7 +1364,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c16-2',
             chapter: 16,
-            grammarTag: 'V1-てから、V2 · After Doing',
+            grammarTag: {
+              en: 'V1-てから、V2 · After Doing',
+              es: 'V1-てから、V2 · Después de hacer',
+            },
             npcLine: {
               ruby: 'きょう うちへ 帰[かえ]って、何[なに]を しますか。',
               kana: 'きょう うちへ かえって、なにを しますか。',
@@ -1453,7 +1477,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c16-3',
             chapter: 16,
-            grammarTag: 'い-Adj くて · Joining Adjectives',
+            grammarTag: {
+              en: 'い-Adj くて · Joining Adjectives',
+              es: 'い-Adj. くて · Unir adjetivos',
+            },
             npcLine: {
               ruby: 'この さくらまち駅[えき]は どうですか。',
               kana: 'この さくらまちえきは どうですか。',
@@ -1558,7 +1585,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c16-4',
             chapter: 16,
-            grammarTag: 'N1 は N2 が Adj · Attributes',
+            grammarTag: {
+              en: 'N1 は N2 が Adj · Attributes',
+              es: 'N1 は N2 が Adj. · Atributos',
+            },
             npcLine: {
               ruby: '東京[とうきょう]は どんな 町[まち]ですか。',
               kana: 'とうきょうは どんな まちですか。',
@@ -1661,7 +1691,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c16-5',
             chapter: 16,
-            grammarTag: 'どうやって · Asking "How?"',
+            grammarTag: {
+              en: 'どうやって · Asking "How?"',
+              es: 'どうやって · Preguntar "¿cómo?"',
+            },
             npcLine: {
               ruby: 'あ、午後[ごご]は 大学[だいがく]へ 行[い]きますね。何[なに]か 質問[しつもん]が ありますか。',
               kana: 'あ、ごごは だいがくへ いきますね。なにか しつもんが ありますか。',
@@ -2198,7 +2231,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c17-1',
             chapter: 17,
-            grammarTag: 'V-ないで ください · Group II',
+            grammarTag: {
+              en: 'V-ないで ください · Group II',
+              es: 'V-ないで ください · Grupo II',
+            },
             npcLine: {
               ruby: 'もう 帰[かえ]りますね。外[そと]は まだ 雨[あめ]が 降[ふ]っていますよ！',
               kana: 'もう かえりますね。そとは まだ あめが ふっていますよ！',
@@ -2306,7 +2342,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c17-2',
             chapter: 17,
-            grammarTag: 'Time までに · V-なければ なりません',
+            grammarTag: {
+              en: 'Time までに · V-なければ なりません',
+              es: 'Plazo までに · V-なければ なりません',
+            },
             npcLine: {
               ruby: 'すみません、この レポートは いつまでに 出[だ]しますか。',
               kana: 'すみません、この レポートは いつまでに だしますか。',
@@ -2424,7 +2463,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c17-3',
             chapter: 17,
-            grammarTag: 'V-なければ なりません · Group I (い→わ)',
+            grammarTag: {
+              en: 'V-なければ なりません · Group I (い→わ)',
+              es: 'V-なければ なりません · Grupo I (い→わ)',
+            },
             npcLine: {
               ruby: 'あ、この 電気[でんき]の お金[かね]は もう 払[はら]いましたか。',
               kana: 'あ、この でんきの おかねは もう はらいましたか。',
@@ -2542,7 +2584,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c17-4',
             chapter: 17,
-            grammarTag: 'V-なくても いいです · Group III Irregular',
+            grammarTag: {
+              en: 'V-なくても いいです · Group III Irregular',
+              es: 'V-なくても いいです · Grupo III irregular',
+            },
             npcLine: {
               ruby: 'あしたは 休日[きゅうじつ]ですね。あしたも 会社[かいしゃ]へ 来[き]ますか。',
               kana: 'あしたは きゅうじつですね。あしたも かいしゃへ きますか。',
@@ -2656,7 +2701,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c17-5',
             chapter: 17,
-            grammarTag: 'N を → は · Topic Contrast',
+            grammarTag: {
+              en: 'N を → は · Topic Contrast',
+              es: 'N を → は · Contraste de tema',
+            },
             npcLine: {
               ruby: 'あ、この 荷物[にもつ]は ここに 置[お]きましょうか。',
               kana: 'あ、この にもつは ここに おきましょうか。',
@@ -3227,7 +3275,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-1',
             chapter: 18,
-            grammarTag: 'V-辞書形[じしょけい] ことが できます · Ability',
+            grammarTag: {
+              en: 'V-辞書形[じしょけい] ことが できます · Ability',
+              es: 'V-辞書形[じしょけい] ことが できます · Habilidad',
+            },
             npcLine: {
               ruby: '日本語[にほんご]の 本[ほん]が たくさん ありますね！漢字[かんじ]も 読[よ]みますか。',
               kana: 'にほんごの ほんが たくさん ありますね！かんじも よみますか。',
@@ -3327,7 +3378,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-2',
             chapter: 18,
-            grammarTag: 'N が できます · Ability with Noun',
+            grammarTag: {
+              en: 'N が できます · Ability with Noun',
+              es: 'N が できます · Habilidad con sustantivo',
+            },
             npcLine: {
               ruby: '今度[こんど] 車[くるま]で 海[うみ]へ 行[い]きましょうか。車[くるま]が ありますか。',
               kana: 'こんど くるまで うみへ いきましょうか。くるまが ありますか。',
@@ -3420,7 +3474,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-3',
             chapter: 18,
-            grammarTag: '趣味[しゅみ]は V-辞書形[じしょけい] ことです · Hobbies',
+            grammarTag: {
+              en: '趣味[しゅみ]は V-辞書形[じしょけい] ことです · Hobbies',
+              es: '趣味[しゅみ]は V-辞書形[じしょけい] ことです · Pasatiempos',
+            },
             npcLine: {
               ruby: '棚[たな]に すてきな 写真[しゃしん]が たくさん ありますね！趣味[しゅみ]は 何[なん]ですか。',
               kana: 'たなに すてきな しゃしんが たくさん ありますね！しゅみは なんですか。',
@@ -3528,7 +3585,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-4',
             chapter: 18,
-            grammarTag: 'V-辞書形[じしょけい] まえに · Before Doing',
+            grammarTag: {
+              en: 'V-辞書形[じしょけい] まえに · Before Doing',
+              es: 'V-辞書形[じしょけい] まえに · Antes de hacer',
+            },
             npcLine: {
               ruby: 'テーブルの 上[うえ]に ノートが ありますね。毎日[まいにち]、いつ 日記[にっき]を 書[か]きますか。',
               kana: 'テーブルの うえに ノートが ありますね。まいにち、いつ にっきを かきますか。',
@@ -3637,7 +3697,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-5',
             chapter: 18,
-            grammarTag: 'なかなか + Negative · Not Easily',
+            grammarTag: {
+              en: 'なかなか + Negative · Not Easily',
+              es: 'なかなか + Negación · No fácilmente',
+            },
             npcLine: {
               ruby: '日本語[にほんご]の 勉強[べんきょう]は どうですか。漢字[かんじ]は 大丈夫[だいじょうぶ]ですか。',
               kana: 'にほんごの べんきょうは どうですか。かんじは だいじょうぶですか。',
@@ -4198,7 +4261,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c19-1',
             chapter: 19,
-            grammarTag: 'V-た ことが あります · Experience',
+            grammarTag: {
+              en: 'V-た ことが あります · Experience',
+              es: 'V-た ことが あります · Experiencia',
+            },
             npcLine: {
               ruby: 'きょうの 空[そら]は とても きれいですね！日本[にほん]の 山[やま]が 好[す]きですか。',
               kana: 'きょうの そらは とても きれいですね！にほんの やまが すきですか。',
@@ -4311,7 +4377,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c19-2',
             chapter: 19,
-            grammarTag: 'V-た ことが ありません · Never Experienced',
+            grammarTag: {
+              en: 'V-た ことが ありません · Never Experienced',
+              es: 'V-た ことが ありません · Nunca haber hecho',
+            },
             npcLine: {
               ruby: '日本[にほん]で すもうを 見[み]た ことが ありますか。',
               kana: 'にほんで すもうを みた ことが ありますか。',
@@ -4417,7 +4486,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c19-3',
             chapter: 19,
-            grammarTag: 'V-たり、V-たり します · Example Activities',
+            grammarTag: {
+              en: 'V-たり、V-たり します · Example Activities',
+              es: 'V-たり、V-たり します · Ejemplos de actividades',
+            },
             npcLine: {
               ruby: '日曜日[にちようび]は いつも 何[なに]を しますか。',
               kana: 'にちようびは いつも なにを しますか。',
@@ -4536,7 +4608,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c19-4',
             chapter: 19,
-            grammarTag: 'い-Adj く なります · Gradual Change',
+            grammarTag: {
+              en: 'い-Adj く なります · Gradual Change',
+              es: 'い-Adj. く なります · Cambio gradual',
+            },
             npcLine: {
               ruby: 'もう 10月[じゅうがつ]ですね。最近[さいきん]、天気[てんき]は どうですか。',
               kana: 'もう じゅうがつですね。さいきん、てんきは どうですか。',
@@ -4637,7 +4712,10 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c19-5',
             chapter: 19,
-            grammarTag: 'な-Adj に なります · Becoming',
+            grammarTag: {
+              en: 'な-Adj に なります · Becoming',
+              es: 'な-Adj. に なります · Convertirse en',
+            },
             npcLine: {
               ruby: '先週[せんしゅう]は 病気[びょうき]でしたね。体[からだ]の 調子[ちょうし]は もう 大丈夫[だいじょうぶ]ですか。',
               kana: 'せんしゅうは びょうきでしたね。からだの ちょうしは もう だいじょうぶですか。',

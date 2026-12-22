@@ -1,4 +1,9 @@
-import type { GrammarChallenge, JpPhrase } from '../types/game';
+import type {
+  BilingualText,
+  GrammarChallenge,
+  JpPhrase,
+  Lang,
+} from '../types/game';
 
 export interface RubySegment {
   text: string;
@@ -525,4 +530,134 @@ export function matchesTypedAnswer(
   }
 
   return false;
+}
+
+/**
+ * Fallback translations for legacy plain-string `grammarTag` values previously saved
+ * in `localStorage` SRS cards before bilingual grammar tags were introduced.
+ * Ordered from most specific multi-word phrases to single tokens.
+ */
+const LEGACY_ES_GRAMMAR_TAG_REPLACEMENTS: ReadonlyArray<
+  readonly [RegExp, string]
+> = [
+  [/\bPast Desire\b/g, 'Deseo pasado'],
+  [/\bOffering Help\b/g, 'Ofrecer ayuda'],
+  [/\bOngoing Action\b/g, 'Acción en curso'],
+  [/\bPast Affirmative\b/g, 'Pasado afirmativo'],
+  [/\bPast Negative\b/g, 'Pasado negativo'],
+  [/\bDirect Object\b/g, 'Objeto directo'],
+  [/\bAction Location\b/g, 'Lugar de la acción'],
+  [/\bMeeting Someone\b/g, 'Encontrarse con alguien'],
+  [/\bPolite Invitation\b/g, 'Invitación cortés'],
+  [/\bAccepting & Suggesting\b/g, 'Aceptar y proponer'],
+  [/\bTool \/ Utensil\b/g, 'Herramienta / utensilio'],
+  [/\bLanguage Means\b/g, 'Medio lingüístico'],
+  [/\bNoun Modifier\b/g, 'Modificador de sustantivo'],
+  [/\bAsking Impressions\b/g, 'Pedir impresiones'],
+  [/\bContrasting Qualities\b/g, 'Contraste de cualidades'],
+  [/\bDegree Adverbs\b/g, 'Adverbios de grado'],
+  [/\bGiving Reasons\b/g, 'Dar motivos'],
+  [/\bAnimate Existence\b/g, 'Existencia (seres vivos)'],
+  [/\bWhere Is Someone\?/g, '¿Dónde está alguien?'],
+  [/\bWhere Is It\?/g, '¿Dónde está?'],
+  [/\bBetween A and B\b/g, 'Entre A y B'],
+  [/\bPeople Counter\b/g, 'Contador de personas'],
+  [/\bFlat Counter\b/g, 'Contador de objetos planos'],
+  [/\bChoice of Two\b/g, 'Elegir entre dos'],
+  [/\bChaining Actions\b/g, 'Encadenar acciones'],
+  [/\bAfter Doing\b/g, 'Después de hacer'],
+  [/\bJoining Adjectives\b/g, 'Unir adjetivos'],
+  [/\bAsking "How\?"/g, 'Preguntar "¿cómo?"'],
+  [/\bAsking "When\?"/g, 'Preguntar "¿cuándo?"'],
+  [/\bAsking Location\b/g, 'Preguntar ubicación'],
+  [/\bAsking Price\b/g, 'Preguntar precio'],
+  [/\bAsking Age\b/g, 'Preguntar edad'],
+  [/\bPolite Direction\b/g, 'Dirección cortés'],
+  [/\bStore Floors\b/g, 'Pisos de la tienda'],
+  [/\bTelling Time\b/g, 'Decir la hora'],
+  [/\bOperating Hours\b/g, 'Horarios'],
+  [/\bDaily Habit\b/g, 'Rutina diaria'],
+  [/\bChoice Question\b/g, 'Pregunta de opción'],
+  [/\bCorrecting Politely\b/g, 'Corregir con cortesía'],
+  [/\bOn Foot \(No で!\)/g, 'A pie (¡sin で!)'],
+  [/\bGroup III Irregular\b/g, 'Grupo III irregular'],
+  [/\bTopic Contrast\b/g, 'Contraste de tema'],
+  [/\bAbility with Noun\b/g, 'Habilidad con sustantivo'],
+  [/\bBefore Doing\b/g, 'Antes de hacer'],
+  [/\bNot Easily\b/g, 'No fácilmente'],
+  [/\bNever Experienced\b/g, 'Nunca haber hecho'],
+  [/\bExample Activities\b/g, 'Ejemplos de actividades'],
+  [/\bGradual Change\b/g, 'Cambio gradual'],
+  [/\bPast Adj\b/g, 'Adj. en pasado'],
+  [/\bV-stem\b/g, 'raíz -masu'],
+  [/\bAffiliation\b/g, 'Pertenencia'],
+  [/\bCh\.\s*/g, 'Cap. '],
+  [/\bGroup\b/g, 'Grupo'],
+  [/\bException\b/g, 'Excepción'],
+  [/\bOffer\b/g, 'Ofrecer ayuda'],
+  [/\bWeather\b/g, 'Clima'],
+  [/\bFinale\b/g, 'Cierre'],
+  [/\bStatement\b/g, 'Afirmación'],
+  [/\bNegative\b/g, 'Negación'],
+  [/\bAlso\b/g, 'También'],
+  [/\bOwnership\b/g, 'Posesión'],
+  [/\bOrigin\b/g, 'Origen'],
+  [/\bCountry\b/g, 'País'],
+  [/\bTransport\b/g, 'Transporte'],
+  [/\bPlace\b/g, 'Lugar'],
+  [/\bPerson\b/g, 'Persona'],
+  [/\bCompanion\b/g, 'Compañía'],
+  [/\bNowhere\b/g, 'Ningún lugar'],
+  [/\bGiving\b/g, 'Dar'],
+  [/\bReceiving\b/g, 'Recibir'],
+  [/\bAlready\?/g, '¿Ya?'],
+  [/\bLikes\b/g, 'Gustos'],
+  [/\bSkill\b/g, 'Habilidad'],
+  [/\bPossession\b/g, 'Posesión'],
+  [/\bExamples\b/g, 'Ejemplos'],
+  [/\bFrequency\b/g, 'Frecuencia'],
+  [/\bDuration\b/g, 'Duración'],
+  [/\bOnly\b/g, 'Solo'],
+  [/\bComparison\b/g, 'Comparación'],
+  [/\bSuperlative\b/g, 'Superlativo'],
+  [/\bPermission\b/g, 'Permiso'],
+  [/\bProhibition\b/g, 'Prohibición'],
+  [/\bState\b/g, 'Estado'],
+  [/\bAttributes\b/g, 'Atributos'],
+  [/\bAbility\b/g, 'Habilidad'],
+  [/\bHobbies\b/g, 'Pasatiempos'],
+  [/\bExperience\b/g, 'Experiencia'],
+  [/\bBecoming\b/g, 'Convertirse en'],
+  [/\bCounters\b/g, 'Contadores'],
+  [/\bMeans\b/g, 'Medio'],
+  [/\bObject\b/g, 'Objeto'],
+  [/\bTool\b/g, 'Herramienta'],
+  [/\bReason\b/g, 'Motivo'],
+  [/\bTime\b/g, 'Hora'],
+  [/\bVerb\b/g, 'Verbo'],
+  [/\bNoun\b/g, 'Sustantivo'],
+  [/\bAdj\b(?!\.)/g, 'Adj.'],
+  [/\bvs\b(?!\.)/g, 'vs.'],
+];
+
+/**
+ * Formats a `grammarTag`, `formula`, or `keyPattern` for the active UI language.
+ * Preserves inline `漢字[かんじ]` furigana and gracefully translates legacy plain-string
+ * tags from older `localStorage` SRS saves when displayed in Spanish (`es`).
+ */
+export function formatGrammarTag(
+  tag: string | BilingualText,
+  lang: Lang
+): string {
+  if (typeof tag !== 'string') {
+    return tag[lang];
+  }
+  if (lang === 'en') {
+    return tag;
+  }
+  let out = tag;
+  for (const [pattern, replacement] of LEGACY_ES_GRAMMAR_TAG_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
 }

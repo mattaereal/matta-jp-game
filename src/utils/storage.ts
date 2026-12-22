@@ -137,7 +137,9 @@ function sanitizeSrsItem(raw: unknown): SrsItem | null {
   const item: SrsItem = {
     id: raw.id,
     chapter: sanitizeNonNegNumber(raw.chapter, 13),
-    grammarTag: typeof raw.grammarTag === 'string' ? raw.grammarTag : '',
+    grammarTag:
+      sanitizeBilingualText(raw.grammarTag) ??
+      (typeof raw.grammarTag === 'string' ? raw.grammarTag : ''),
     prompt,
     solution,
     grammarNote,

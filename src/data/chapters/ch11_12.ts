@@ -265,7 +265,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-1',
             chapter: 11,
-            grammarTag: '〜人[にん] · People Counter',
+            grammarTag: {
+              en: '〜人[にん] · People Counter',
+              es: '〜人[にん] · Contador de personas',
+            },
             npcLine: {
               ruby: 'うちは 4人[よにん] 家族[かぞく]です。兄弟[きょうだい]は 何人[なんにん] いますか。',
               kana: 'うちは よにん かぞくです。きょうだいは なんにん いますか。',
@@ -384,7 +387,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-2',
             chapter: 11,
-            grammarTag: '〜枚[まい] · Flat Counter',
+            grammarTag: {
+              en: '〜枚[まい] · Flat Counter',
+              es: '〜枚[まい] · Contador de objetos planos',
+            },
             npcLine: {
               ruby: 'うちには 自転車[じてんしゃ]が 2台[にだい] ありますよ。さっき 郵便局[ゆうびんきょく]で 何[なに]を 買[か]いましたか。',
               kana: 'うちには じてんしゃが にだい ありますよ。さっき ゆうびんきょくで なにを かいましたか。',
@@ -507,7 +513,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-3',
             chapter: 11,
-            grammarTag: '期間[きかん] に 〜回[かい] · Frequency',
+            grammarTag: {
+              en: '期間[きかん] に 〜回[かい] · Frequency',
+              es: '期間[きかん] に 〜回[かい] · Frecuencia',
+            },
             npcLine: {
               ruby: '1か月[いっかげつ]に 何回[なんかい] 映画[えいが]を 見[み]ますか。',
               kana: 'いっかげつに なんかい えいがを みますか。',
@@ -619,7 +628,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-4',
             chapter: 11,
-            grammarTag: 'どのくらい かかりますか · Duration',
+            grammarTag: {
+              en: 'どのくらい かかりますか · Duration',
+              es: 'どのくらい かかりますか · Duración',
+            },
             npcLine: {
               ruby: 'わたしは 毎日[まいにち] ここから 電車[でんしゃ]で 会社[かいしゃ]へ 行[い]きます。',
               kana: 'わたしは まいにち ここから でんしゃで かいしゃへ いきます。',
@@ -729,7 +741,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-5',
             chapter: 11,
-            grammarTag: '〜だけ · Only',
+            grammarTag: {
+              en: '〜だけ · Only',
+              es: '〜だけ · Solo',
+            },
             npcLine: {
               ruby: '来週[らいしゅう]は 忙[いそが]しいですか。休[やす]みは 何曜日[なんようび]ですか。',
               kana: 'らいしゅうは いそがしいですか。やすみは なんようびですか。',
@@ -1341,7 +1356,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-1',
             chapter: 12,
-            grammarTag: 'な-Adj じゃありませんでした · Past Negative',
+            grammarTag: {
+              en: 'な-Adj じゃありませんでした · Past Negative',
+              es: 'な-Adj. じゃありませんでした · Pasado negativo',
+            },
             npcLine: {
               ruby: 'きのうの 夜[よる]、この 神社[じんじゃ]は 静[しず]かでしたか。',
               kana: 'きのうの よる、この じんじゃは しずかでしたか。',
@@ -1456,7 +1474,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-2',
             chapter: 12,
-            grammarTag: 'い-Adj 〜くなかったです · Past Negative',
+            grammarTag: {
+              en: 'い-Adj 〜くなかったです · Past Negative',
+              es: 'い-Adj. 〜くなかったです · Pasado negativo',
+            },
             npcLine: {
               ruby: '先週[せんしゅう] 北海道[ほっかいどう]へ 行[い]きましたね。北海道[ほっかいどう]は 暑[あつ]かったですか。',
               kana: 'せんしゅう ほっかいどうへ いきましたね。ほっかいどうは あつかったですか。',
@@ -1570,7 +1591,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-3',
             chapter: 12,
-            grammarTag: 'A は B より Adj · Comparison',
+            grammarTag: {
+              en: 'A は B より Adj · Comparison',
+              es: 'A は B より Adj. · Comparación',
+            },
             npcLine: {
               ruby: 'きょうは 人[ひと]が とても 多[おお]いですね！',
               kana: 'きょうは ひとが とても おおいですね！',
@@ -1688,7 +1712,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-4',
             chapter: 12,
-            grammarTag: 'A と B と どちらが Adj · Choice of Two',
+            grammarTag: {
+              en: 'A と B と どちらが Adj · Choice of Two',
+              es: 'A と B と どちらが Adj. · Elegir entre dos',
+            },
             npcLine: {
               ruby: 'お祭[まつ]りは やっぱり 夏[なつ]が いいですよね！',
               kana: 'おまつりは やっぱり なつが いいですよね！',
@@ -1794,7 +1821,10 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-5',
             chapter: 12,
-            grammarTag: '〜の中[なか]で いちばん · Superlative',
+            grammarTag: {
+              en: '〜の中[なか]で いちばん · Superlative',
+              es: '〜の中[なか]で いちばん · Superlativo',
+            },
             npcLine: {
               ruby: '日本[にほん] 料理[りょうり]の 中[なか]で 何[なに]が いちばん 好[す]きですか。',
               kana: 'にほん りょうりの なかで なにが いちばん すきですか。',

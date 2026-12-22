@@ -247,7 +247,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-1',
             chapter: 1,
-            grammarTag: 'A は B です · Statement',
+            grammarTag: {
+              en: 'A は B です · Statement',
+              es: 'A は B です · Afirmación',
+            },
             npcLine: {
               ruby: 'はじめまして！わたしは はるかです。日本人[にほんじん]です。',
               kana: 'はじめまして！わたしは はるかです。にほんじんです。',
@@ -346,7 +349,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-2',
             chapter: 1,
-            grammarTag: 'A は B じゃありません · Negative',
+            grammarTag: {
+              en: 'A は B じゃありません · Negative',
+              es: 'A は B じゃありません · Negación',
+            },
             npcLine: {
               ruby: 'すみません、先生[せんせい]ですか。',
               kana: 'すみません、せんせいですか。',
@@ -465,7 +471,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-3',
             chapter: 1,
-            grammarTag: 'N1 の N2 · Affiliation + ですか',
+            grammarTag: {
+              en: 'N1 の N2 · Affiliation + ですか',
+              es: 'N1 の N2 · Pertenencia + ですか',
+            },
             npcLine: {
               ruby: 'あの 人[ひと]は みかさんです。学生[がくせい]です。',
               kana: 'あの ひとは みかさんです。がくせいです。',
@@ -594,7 +603,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-4',
             chapter: 1,
-            grammarTag: 'A も B です · Also',
+            grammarTag: {
+              en: 'A も B です · Also',
+              es: 'A も B です · También',
+            },
             npcLine: {
               ruby: 'わたしは 会社員[かいしゃいん]です。けんじさんも 会社員[かいしゃいん]ですか。',
               kana: 'わたしは かいしゃいんです。けんじさんも かいしゃいんですか。',
@@ -715,7 +727,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-5',
             chapter: 1,
-            grammarTag: '何歳[なんさい]ですか · Asking Age',
+            grammarTag: {
+              en: '何歳[なんさい]ですか · Asking Age',
+              es: '何歳[なんさい]ですか · Preguntar la edad',
+            },
             npcLine: {
               ruby: 'わたしは 25歳[にじゅうごさい]です。みかさんは 22歳[にじゅうにさい]です。',
               kana: 'わたしは にじゅうごさいです。みかさんは にじゅうにさいです。',
@@ -1411,7 +1426,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c2-2',
             chapter: 2,
-            grammarTag: '〜ですか、〜ですか · Choice Question',
+            grammarTag: {
+              en: '〜ですか、〜ですか · Choice Question',
+              es: '〜ですか、〜ですか · Pregunta de opción',
+            },
             npcLine: {
               ruby: 'これは わたしのですよ。',
               kana: 'これは わたしのですよ。',
@@ -1624,7 +1642,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c2-4',
             chapter: 2,
-            grammarTag: 'この N は わたしのです · Ownership',
+            grammarTag: {
+              en: 'この N は わたしのです · Ownership',
+              es: 'この N は わたしのです · Posesión',
+            },
             npcLine: {
               ruby: 'その ボールペンは だれのですか。',
               kana: 'その ボールペンは だれのですか。',
@@ -1733,7 +1754,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c2-5',
             chapter: 2,
-            grammarTag: 'そうじゃありません · Correcting Politely',
+            grammarTag: {
+              en: 'そうじゃありません · Correcting Politely',
+              es: 'そうじゃありません · Corregir con cortesía',
+            },
             npcLine: {
               ruby: 'すみません、それは けんじさんの 傘[かさ]ですか。',
               kana: 'すみません、それは けんじさんの かさですか。',
@@ -2294,7 +2318,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-1',
             chapter: 3,
-            grammarTag: 'N は どこですか · Asking Location',
+            grammarTag: {
+              en: 'N は どこですか · Asking Location',
+              es: 'N は どこですか · Preguntar ubicación',
+            },
             npcLine: {
               ruby: 'ここは デパートの 1階[いっかい]です。',
               kana: 'ここは デパートの いっかいです。',
@@ -2408,7 +2435,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-2',
             chapter: 3,
-            grammarTag: 'こちら・そちら・あちら · Polite Direction',
+            grammarTag: {
+              en: 'こちら・そちら・あちら · Polite Direction',
+              es: 'こちら・そちら・あちら · Dirección cortés',
+            },
             npcLine: {
               ruby: 'すみません、トイレは どこですか。',
               kana: 'すみません、トイレは どこですか。',
@@ -2514,7 +2544,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-3',
             chapter: 3,
-            grammarTag: '(Country) の N · Origin',
+            grammarTag: {
+              en: '(Country) の N · Origin',
+              es: '(País) の N · Origen',
+            },
             npcLine: {
               ruby: 'この ワインは どこの ワインですか。',
               kana: 'この ワインは どこの ワインですか。',
@@ -2616,7 +2649,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-4',
             chapter: 3,
-            grammarTag: 'いくらですか · Asking Price',
+            grammarTag: {
+              en: 'いくらですか · Asking Price',
+              es: 'いくらですか · Preguntar precio',
+            },
             npcLine: {
               ruby: 'この かばんは イタリアの かばんですよ。',
               kana: 'この かばんは イタリアの かばんですよ。',
@@ -2718,7 +2754,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-5',
             chapter: 3,
-            grammarTag: 'N は 〜階[かい]です · Store Floors',
+            grammarTag: {
+              en: 'N は 〜階[かい]です · Store Floors',
+              es: 'N は 〜階[かい]です · Pisos de la tienda',
+            },
             npcLine: {
               ruby: 'すみません、靴売[くつう]り場[ば]は 何階[なんがい]ですか。',
               kana: 'すみません、くつうりばは なんがいですか。',
@@ -3298,7 +3337,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-1',
             chapter: 4,
-            grammarTag: '今[いま] 〜時[じ] 〜分[ふん]です · Telling Time',
+            grammarTag: {
+              en: '今[いま] 〜時[じ] 〜分[ふん]です · Telling Time',
+              es: '今[いま] 〜時[じ] 〜分[ふん]です · Decir la hora',
+            },
             npcLine: {
               ruby: 'すみません、今[いま] 何時[なんじ]ですか。',
               kana: 'すみません、いま なんじですか。',
@@ -3416,7 +3458,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-2',
             chapter: 4,
-            grammarTag: '〜から 〜まで · Operating Hours',
+            grammarTag: {
+              en: '〜から 〜まで · Operating Hours',
+              es: '〜から 〜まで · Horarios',
+            },
             npcLine: {
               ruby: '銀行[ぎんこう]は 何時[なんじ]から 何時[なんじ]までですか。',
               kana: 'ぎんこうは なんじから なんじまでですか。',
@@ -3548,7 +3593,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-3',
             chapter: 4,
-            grammarTag: '(Time) に V-ます · Daily Habit',
+            grammarTag: {
+              en: '(Time) に V-ます · Daily Habit',
+              es: '(Hora) に V-ます · Rutina diaria',
+            },
             npcLine: {
               ruby: '毎朝[まいあさ] 何時[なんじ]に 起[お]きますか。',
               kana: 'まいあさ なんじに おきますか。',
@@ -3661,7 +3709,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-4',
             chapter: 4,
-            grammarTag: 'V-ました · Past Affirmative',
+            grammarTag: {
+              en: 'V-ました · Past Affirmative',
+              es: 'V-ました · Pasado afirmativo',
+            },
             npcLine: {
               ruby: 'きのう 何時[なんじ]まで 働[はたら]きましたか。',
               kana: 'きのう なんじまで はたらきましたか。',
@@ -3783,7 +3834,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-5',
             chapter: 4,
-            grammarTag: 'V-ませんでした · Past Negative',
+            grammarTag: {
+              en: 'V-ませんでした · Past Negative',
+              es: 'V-ませんでした · Pasado negativo',
+            },
             npcLine: {
               ruby: 'きのうの 晩[ばん] 勉強[べんきょう]しましたか。',
               kana: 'きのうの ばん べんきょうしましたか。',
@@ -4368,7 +4422,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-1',
             chapter: 5,
-            grammarTag: '(Transport) で (Place) へ 行[い]きます',
+            grammarTag: {
+              en: '(Transport) で (Place) へ 行[い]きます',
+              es: '(Transporte) で (Lugar) へ 行[い]きます',
+            },
             npcLine: {
               ruby: 'あした 何[なん]で 京都[きょうと]へ 行[い]きますか。',
               kana: 'あした なんで きょうとへ いきますか。',
@@ -4474,7 +4531,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-2',
             chapter: 5,
-            grammarTag: '(Person) と + 来[き]ました · Companion',
+            grammarTag: {
+              en: '(Person) と + 来[き]ました · Companion',
+              es: '(Persona) と + 来[き]ました · Compañía',
+            },
             npcLine: {
               ruby: 'だれと 東京[とうきょう]へ 来[き]ましたか。',
               kana: 'だれと とうきょうへ きましたか。',
@@ -4585,7 +4645,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-3',
             chapter: 5,
-            grammarTag: 'いつ + 帰[かえ]りますか · Asking "When?"',
+            grammarTag: {
+              en: 'いつ + 帰[かえ]りますか · Asking "When?"',
+              es: 'いつ + 帰[かえ]りますか · Preguntar "¿cuándo?"',
+            },
             npcLine: {
               ruby: 'わたしは 来月[らいげつ] 大阪[おおさか]へ 帰[かえ]ります。',
               kana: 'わたしは らいげつ おおさかへ かえります。',
@@ -4699,7 +4762,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-4',
             chapter: 5,
-            grammarTag: 'どこも 行[い]きませんでした · Nowhere',
+            grammarTag: {
+              en: 'どこも 行[い]きませんでした · Nowhere',
+              es: 'どこも 行[い]きませんでした · A ningún lado',
+            },
             npcLine: {
               ruby: 'きのう どこへ 行[い]きましたか。',
               kana: 'きのう どこへ いきましたか。',
@@ -4822,7 +4888,10 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-5',
             chapter: 5,
-            grammarTag: '歩[ある]いて 帰[かえ]ります · On Foot (No で!)',
+            grammarTag: {
+              en: '歩[ある]いて 帰[かえ]ります · On Foot (No で!)',
+              es: '歩[ある]いて 帰[かえ]ります · A pie (¡sin で!)',
+            },
             npcLine: {
               ruby: 'きょう 何[なん]で うちへ 帰[かえ]りますか。',
               kana: 'きょう なんで うちへ かえりますか。',

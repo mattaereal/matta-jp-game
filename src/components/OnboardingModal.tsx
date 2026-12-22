@@ -12,6 +12,7 @@ import { ALL_CHAPTERS_LIST, getChapterModule } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { RichTextJp } from './RichTextJp';
+import { formatGrammarTag } from '../utils/jpText';
 
 export interface OnboardingModalProps {
   open: boolean;
@@ -151,7 +152,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           </div>
           <div className="onboarding-preview-pattern">
             <RichTextJp
-              text={selectedModule.keyPattern}
+              text={formatGrammarTag(selectedModule.keyPattern, lang)}
               scriptLevel={scriptLevel}
             />
           </div>

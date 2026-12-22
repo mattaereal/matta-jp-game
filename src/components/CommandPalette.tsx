@@ -21,6 +21,7 @@ import type { EncounterScenario } from '../types/encounters';
 import type {
   AppMode,
   ArcadeSubMode,
+  BilingualText,
   ChapterId,
   ChapterModule,
   GrammarPattern,
@@ -37,6 +38,7 @@ import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import {
+  formatGrammarTag,
   inlineRubyToKana,
   stripInlineRuby,
   toPlainKanji,
@@ -112,8 +114,15 @@ function toCompactSearchText(normalized: string): string {
   return normalized.replace(/[\s\-・·〜~「」()（）/]/g, '');
 }
 
-function buildGrammarAliases(formula: string): string {
-  const plain = stripInlineRuby(formula);
+function toBilingualVariants(val: string | BilingualText): string[] {
+  if (typeof val === 'string') return [val];
+  return val.en === val.es ? [val.en] : [val.en, val.es];
+}
+
+function buildGrammarAliases(formula: string | BilingualText): string {
+  const plain = toBilingualVariants(formula)
+    .map((v) => stripInlineRuby(v))
+    .join(' ');
   const aliases: string[] = [];
   if (plain.includes('て')) aliases.push('te', 'te-form', 'forma te');
   if (plain.includes('たい')) aliases.push('tai', 'want to');
@@ -367,8 +376,10 @@ const INDEXED_CHAPTERS: IndexedChapter[] = ALL_CHAPTERS_LIST.map((ch) => ({
       `capitulo ${ch.id}`,
       normalizeSearchText(ch.title.en),
       normalizeSearchText(ch.title.es),
-      normalizeSearchText(stripInlineRuby(ch.keyPattern)),
-      normalizeSearchText(inlineRubyToKana(ch.keyPattern)),
+      ...toBilingualVariants(ch.keyPattern).flatMap((v) => [
+        normalizeSearchText(stripInlineRuby(v)),
+        normalizeSearchText(inlineRubyToKana(v)),
+      ]),
     ],
     secondary: [
       normalizeSearchText(ch.grammarSummary.en),
@@ -386,8 +397,10 @@ const INDEXED_GRAMMAR: IndexedGrammar[] = ALL_CHAPTERS_LIST.flatMap((ch) =>
     fields: {
       chapterNumber: ch.id,
       primary: [
-        normalizeSearchText(stripInlineRuby(gp.formula)),
-        normalizeSearchText(inlineRubyToKana(gp.formula)),
+        ...toBilingualVariants(gp.formula).flatMap((v) => [
+          normalizeSearchText(stripInlineRuby(v)),
+          normalizeSearchText(inlineRubyToKana(v)),
+        ]),
         normalizeSearchText(gp.title.en),
         normalizeSearchText(gp.title.es),
         normalizeSearchText(buildGrammarAliases(gp.formula)),
@@ -1015,7 +1028,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                     </span>
                     <span className="cmdk-item-sub">
                       <RichTextJp
-                        text={chapter.keyPattern}
+                        text={formatGrammarTag(chapter.keyPattern, lang)}
                         scriptLevel={scriptLevel}
                         interactiveKanji={false}
                       />
@@ -1063,7 +1076,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                   <span className="cmdk-item-text">
                     <span className="cmdk-item-main">
                       <RichTextJp
-                        text={item.formula}
+                        text={formatGrammarTag(item.formula, lang)}
                         scriptLevel={scriptLevel}
                         interactiveKanji={false}
                       />{' '}

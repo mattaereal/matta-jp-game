@@ -27,6 +27,7 @@ import {
 import { UI_TEXT, t } from '../i18n/ui';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { RichTextJp } from './RichTextJp';
+import { formatGrammarTag } from '../utils/jpText';
 
 export interface ChapterMapModalProps {
   open: boolean;
@@ -368,7 +369,7 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
 
                           <div className="chapter-pattern-pill">
                             <RichTextJp
-                              text={ch.keyPattern}
+                              text={formatGrammarTag(ch.keyPattern, lang)}
                               scriptLevel={scriptLevel}
                               interactiveKanji={false}
                             />

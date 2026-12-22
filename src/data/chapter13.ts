@@ -1521,7 +1521,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-5',
         chapter: 13,
-        grammarTag: '場所[ばしょ]へ V-stem に 来[き]ました',
+        grammarTag: {
+          en: '場所[ばしょ]へ V-stem に 来[き]ました',
+          es: '場所[ばしょ]へ raíz -masu に 来[き]ました',
+        },
         npcLine: {
           ruby: '新[あたら]しい カメラが ほしいですか。',
           kana: 'あたらしい カメラが ほしいですか。',
@@ -1733,7 +1736,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-7',
         chapter: 13,
-        grammarTag: '場所[ばしょ]へ (Noun) に 行[い]きます',
+        grammarTag: {
+          en: '場所[ばしょ]へ (Noun) に 行[い]きます',
+          es: '場所[ばしょ]へ (Sustantivo) に 行[い]きます',
+        },
         npcLine: {
           ruby: 'ラーメンは おいしかったですね！午後[ごご]は どこへ 行[い]きますか。',
           kana: 'ラーメンは おいしかったですね！ごごは どこへ いきますか。',
@@ -2520,7 +2526,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-15',
         chapter: 13,
-        grammarTag: 'V-たかったです · Past Desire',
+        grammarTag: {
+          en: 'V-たかったです · Past Desire',
+          es: 'V-たかったです · Deseo pasado',
+        },
         npcLine: {
           ruby: 'わたしは ずっと いい カメラが ほしかったです。日本[にほん]の 桜[さくら]を 見[み]たかったですか。',
           kana: 'わたしは ずっと いい カメラが ほしかったです。にほんの さくらを みたかったですか。',
@@ -2616,7 +2625,10 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-12',
         chapter: 13,
-        grammarTag: 'ほしいです · Finale',
+        grammarTag: {
+          en: 'ほしいです · Finale',
+          es: 'ほしいです · Cierre',
+        },
         npcLine: {
           ruby: 'きょうは 本当[ほんとう]に 楽[たの]しかったですね！最後[さいご]に、いま 何[なに]が いちばん ほしいですか。',
           kana: 'きょうは ほんとうに たのしかったですね！さいごに、いま なにが いちばん ほしいですか。',

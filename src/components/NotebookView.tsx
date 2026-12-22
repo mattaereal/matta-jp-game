@@ -34,6 +34,7 @@ import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { TileBuilder } from './TileBuilder';
+import { formatGrammarTag } from '../utils/jpText';
 import { speakJapanese } from '../utils/speech';
 import {
   exportProgressJson,
@@ -547,7 +548,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                   <div className="challenge-top" style={{ marginBottom: 2 }}>
                     <span className="grammar-tag">
                       <RichTextJp
-                        text={item.grammarTag}
+                        text={formatGrammarTag(item.grammarTag, lang)}
                         scriptLevel={scriptLevel}
                       />
                     </span>
@@ -694,7 +695,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                   </span>
                   <span className="grammar-tag">
                     <RichTextJp
-                      text={selectedChapter.keyPattern}
+                      text={formatGrammarTag(selectedChapter.keyPattern, lang)}
                       scriptLevel={scriptLevel}
                     />
                   </span>
@@ -707,7 +708,10 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                 {selectedChapter.grammarPatterns.map((gp) => (
                   <div key={gp.id} className="grammar-ref-card">
                     <span className="grammar-formula">
-                      <RichTextJp text={gp.formula} scriptLevel={scriptLevel} />
+                      <RichTextJp
+                        text={formatGrammarTag(gp.formula, lang)}
+                        scriptLevel={scriptLevel}
+                      />
                     </span>
                     <div style={{ fontWeight: 700, fontSize: 15.5 }}>
                       {t(gp.title, lang)}

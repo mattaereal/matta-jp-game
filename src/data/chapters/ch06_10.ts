@@ -240,7 +240,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-1',
             chapter: 6,
-            grammarTag: 'N を V-ます · Direct Object',
+            grammarTag: {
+              en: 'N を V-ます · Direct Object',
+              es: 'N を V-ます · Objeto directo',
+            },
             npcLine: {
               ruby: 'いつも 朝[あさ] 何[なに]を 食[た]べますか。',
               kana: 'いつも あさ なにを たべますか。',
@@ -347,7 +350,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-2',
             chapter: 6,
-            grammarTag: '場所[ばしょ] で N を V-ました · Action Location',
+            grammarTag: {
+              en: '場所[ばしょ] で N を V-ました · Action Location',
+              es: '場所[ばしょ] で N を V-ました · Lugar de la acción',
+            },
             npcLine: {
               ruby: '昨日[きのう] どこで りんごを 買[か]いましたか。',
               kana: 'きのう どこで りんごを かいましたか。',
@@ -450,7 +456,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-3',
             chapter: 6,
-            grammarTag: '場所[ばしょ] で 人[ひと] に 会[あ]います · Meeting Someone',
+            grammarTag: {
+              en: '場所[ばしょ] で 人[ひと] に 会[あ]います · Meeting Someone',
+              es: '場所[ばしょ] で 人[ひと] に 会[あ]います · Encontrarse con alguien',
+            },
             npcLine: {
               ruby: 'きょう 午後[ごご] 何[なに]を しますか。',
               kana: 'きょう ごご なにを しますか。',
@@ -561,7 +570,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-4',
             chapter: 6,
-            grammarTag: 'V-ませんか · Polite Invitation',
+            grammarTag: {
+              en: 'V-ませんか · Polite Invitation',
+              es: 'V-ませんか · Invitación cortés',
+            },
             npcLine: {
               ruby: '今[いま] 12時半[じゅうにじはん]ですね！',
               kana: 'いま じゅうにじはんですね！',
@@ -683,7 +695,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-5',
             chapter: 6,
-            grammarTag: 'V-ましょう · Accepting & Suggesting',
+            grammarTag: {
+              en: 'V-ましょう · Accepting & Suggesting',
+              es: 'V-ましょう · Aceptar y proponer',
+            },
             npcLine: {
               ruby: 'それから、あの 店[みせ]で コーヒーを 飲[の]みませんか。',
               kana: 'それから、あの みせで コーヒーを のみませんか。',
@@ -1239,7 +1254,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-1',
             chapter: 7,
-            grammarTag: '道具[どうぐ] で V · Tool / Utensil',
+            grammarTag: {
+              en: '道具[どうぐ] で V · Tool / Utensil',
+              es: '道具[どうぐ] で V · Herramienta / utensilio',
+            },
             npcLine: {
               ruby: 'いつも 何[なに]で ごはんを 食[た]べますか。',
               kana: 'いつも なにで ごはんを たべますか。',
@@ -1339,7 +1357,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-2',
             chapter: 7,
-            grammarTag: '言語[げんご] で 何[なん]ですか · Language Means',
+            grammarTag: {
+              en: '言語[げんご] で 何[なん]ですか · Language Means',
+              es: '言語[げんご] で 何[なん]ですか · Medio lingüístico',
+            },
             npcLine: {
               ruby: 'わたしは 毎日[まいにち] 英語[えいご]を 勉強[べんきょう]します！',
               kana: 'わたしは まいにち えいごを べんきょうします！',
@@ -1450,7 +1471,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-3',
             chapter: 7,
-            grammarTag: '人[ひと] に N を あげます · Giving',
+            grammarTag: {
+              en: '人[ひと] に N を あげます · Giving',
+              es: '人[ひと] に N を あげます · Dar',
+            },
             npcLine: {
               ruby: 'きょうは けんじさんの 誕生日[たんじょうび]ですね！',
               kana: 'きょうは けんじさんの たんじょうびですね！',
@@ -1560,7 +1584,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-4',
             chapter: 7,
-            grammarTag: '人[ひと] から・に N を もらいます · Receiving',
+            grammarTag: {
+              en: '人[ひと] から・に N を もらいます · Receiving',
+              es: '人[ひと] から・に N を もらいます · Recibir',
+            },
             npcLine: {
               ruby: 'わあ、その カメラは いつ 買[か]いましたか。',
               kana: 'わあ、その カメラは いつ かいましたか。',
@@ -1683,7 +1710,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-5',
             chapter: 7,
-            grammarTag: 'もう V-ましたか · Already?',
+            grammarTag: {
+              en: 'もう V-ましたか · Already?',
+              es: 'もう V-ましたか · ¿Ya?',
+            },
             npcLine: {
               ruby: 'あ、もう 1時[いちじ]ですね！',
               kana: 'あ、もう いちじですね！',
@@ -2246,7 +2276,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-1',
             chapter: 8,
-            grammarTag: 'な形容詞[けいようし] + な + N · Noun Modifier',
+            grammarTag: {
+              en: 'な形容詞[けいようし] + な + N · Noun Modifier',
+              es: 'な形容詞[けいようし] + な + N · Modificador de sustantivo',
+            },
             npcLine: {
               ruby: '京都[きょうと]は どんな 町[まち]ですか。',
               kana: 'きょうとは どんな まちですか。',
@@ -2354,7 +2387,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-2',
             chapter: 8,
-            grammarTag: 'い形容詞[けいようし]（〜くないです）· Negative',
+            grammarTag: {
+              en: 'い形容詞[けいようし]（〜くないです）· Negative',
+              es: 'い形容詞[けいようし]（〜くないです）· Negación',
+            },
             npcLine: {
               ruby: 'きょうは 暑[あつ]いですか。',
               kana: 'きょうは あついですか。',
@@ -2470,7 +2506,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-3',
             chapter: 8,
-            grammarTag: 'な形容詞[けいようし]（〜じゃありません）· Negative',
+            grammarTag: {
+              en: 'な形容詞[けいようし]（〜じゃありません）· Negative',
+              es: 'な形容詞[けいようし]（〜じゃありません）· Negación',
+            },
             npcLine: {
               ruby: 'この お寺[てら]は にぎやかですか。',
               kana: 'この おてらは にぎやかですか。',
@@ -2575,7 +2614,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-4',
             chapter: 8,
-            grammarTag: 'N は どうですか · Asking Impressions',
+            grammarTag: {
+              en: 'N は どうですか · Asking Impressions',
+              es: 'N は どうですか · Pedir impresiones',
+            },
             npcLine: {
               ruby: '京都[きょうと]で ラーメンと すしを 食[た]べましたよ！',
               kana: 'きょうとで ラーメンと すしを たべましたよ！',
@@ -2700,7 +2742,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-5',
             chapter: 8,
-            grammarTag: '〜が、〜 · Contrasting Qualities',
+            grammarTag: {
+              en: '〜が、〜 · Contrasting Qualities',
+              es: '〜が、〜 · Contraste de cualidades',
+            },
             npcLine: {
               ruby: 'この お寺[てら]は とても 古[ふる]いですね！どうですか。',
               kana: 'この おてらは とても ふるいですね！どうですか。',
@@ -3264,7 +3309,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-1',
             chapter: 9,
-            grammarTag: 'N が 好[す]きです · Likes',
+            grammarTag: {
+              en: 'N が 好[す]きです · Likes',
+              es: 'N が 好[す]きです · Gustos',
+            },
             npcLine: {
               ruby: 'どんな 音楽[おんがく]が 好[す]きですか。',
               kana: 'どんな おんがくが すきですか。',
@@ -3364,7 +3412,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-2',
             chapter: 9,
-            grammarTag: 'N が 上手[じょうず]です · Skill',
+            grammarTag: {
+              en: 'N が 上手[じょうず]です · Skill',
+              es: 'N が 上手[じょうず]です · Habilidad',
+            },
             npcLine: {
               ruby: 'はるかさんの 料理[りょうり]は とても おいしいですね！',
               kana: 'はるかさんの りょうりは とても おいしいですね！',
@@ -3478,7 +3529,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-3',
             chapter: 9,
-            grammarTag: 'N が わかります · Degree Adverbs',
+            grammarTag: {
+              en: 'N が わかります · Degree Adverbs',
+              es: 'N が わかります · Adverbios de grado',
+            },
             npcLine: {
               ruby: '日本語[にほんご]が わかりますか。',
               kana: 'にほんごが わかりますか。',
@@ -3586,7 +3640,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-4',
             chapter: 9,
-            grammarTag: 'N が ぜんぜん ありません · Possession',
+            grammarTag: {
+              en: 'N が ぜんぜん ありません · Possession',
+              es: 'N が ぜんぜん ありません · Posesión',
+            },
             npcLine: {
               ruby: 'あした いっしょに コンサートへ 行[い]きませんか。',
               kana: 'あした いっしょに コンサートへ いきませんか。',
@@ -3695,7 +3752,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-5',
             chapter: 9,
-            grammarTag: 'S1 から、S2 · Giving Reasons',
+            grammarTag: {
+              en: 'S1 から、S2 · Giving Reasons',
+              es: 'S1 から、S2 · Dar motivos',
+            },
             npcLine: {
               ruby: 'あ、もう 帰[かえ]りますか。どうしてですか。',
               kana: 'あ、もう かえりますか。どうしてですか。',
@@ -4282,7 +4342,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-1',
             chapter: 10,
-            grammarTag: '場所[ばしょ] に N が います · Animate Existence',
+            grammarTag: {
+              en: '場所[ばしょ] に N が います · Animate Existence',
+              es: '場所[ばしょ] に N が います · Existencia (seres vivos)',
+            },
             npcLine: {
               ruby: 'あっ、窓[まど]の 外[そと]に 大[おお]きい 木[き]が ありますね！',
               kana: 'あっ、まどの そとに おおきい きが ありますね！',
@@ -4394,7 +4457,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-2',
             chapter: 10,
-            grammarTag: 'N は 場所[ばしょ] に あります · Where Is It?',
+            grammarTag: {
+              en: 'N は 場所[ばしょ] に あります · Where Is It?',
+              es: 'N は 場所[ばしょ] に あります · ¿Dónde está?',
+            },
             npcLine: {
               ruby: 'すみません、かばんは どこに ありますか。',
               kana: 'すみません、かばんは どこに ありますか。',
@@ -4501,7 +4567,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-3',
             chapter: 10,
-            grammarTag: '場所[ばしょ] に N1 や N2 など が あります · Examples',
+            grammarTag: {
+              en: '場所[ばしょ] に N1 や N2 など が あります · Examples',
+              es: '場所[ばしょ] に N1 や N2 など が あります · Ejemplos',
+            },
             npcLine: {
               ruby: '机[つくえ]の 上[うえ]に 何[なに]が ありますか。',
               kana: 'つくえの うえに なにが ありますか。',
@@ -4629,7 +4698,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-4',
             chapter: 10,
-            grammarTag: 'A と B の 間[あいだ] · Between A and B',
+            grammarTag: {
+              en: 'A と B の 間[あいだ] · Between A and B',
+              es: 'A と B の 間[あいだ] · Entre A y B',
+            },
             npcLine: {
               ruby: 'アパートの 近[ちか]くに 本屋[ほんや]が ありますか。どこに ありますか。',
               kana: 'アパートの ちかくに ほんやが ありますか。どこに ありますか。',
@@ -4759,7 +4831,10 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-5',
             chapter: 10,
-            grammarTag: 'N は 場所[ばしょ] に います · Where Is Someone?',
+            grammarTag: {
+              en: 'N は 場所[ばしょ] に います · Where Is Someone?',
+              es: 'N は 場所[ばしょ] に います · ¿Dónde está alguien?',
+            },
             npcLine: {
               ruby: 'あれ？けんじさんは 部屋[へや]の 中[なか]に いますか。',
               kana: 'あれ？けんじさんは へやの なかに いますか。',

@@ -37,7 +37,7 @@ import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import { VoicePracticeButton } from './VoicePracticeButton';
-import { matchesTypedAnswer } from '../utils/jpText';
+import { formatGrammarTag, matchesTypedAnswer } from '../utils/jpText';
 import {
   diagnoseTileMistake,
   diagnoseTypedMistake,
@@ -1080,7 +1080,10 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       <div className="challenge-top">
         <div className="action-group" style={{ gap: 7 }}>
           <span className="grammar-tag">
-            <RichTextJp text={challenge.grammarTag} scriptLevel={scriptLevel} />
+            <RichTextJp
+              text={formatGrammarTag(challenge.grammarTag, lang)}
+              scriptLevel={scriptLevel}
+            />
           </span>
           {contextBadge && (
             <span className="context-badge">{t(contextBadge, lang)}</span>

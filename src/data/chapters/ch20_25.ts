@@ -20,7 +20,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       en: 'Speak naturally with close friends using plain forms (普通形), rising-tone questions without か/だ, うん/ううん, and casual けど.',
       es: 'Habla con naturalidad con tus amigos usando la forma llana (普通形), preguntas sin か ni だ, うん/ううん y el conector informal けど.',
     },
-    keyPattern: '普通形[ふつうけい]（V・いAdj・なAdj・N）',
+    keyPattern: {
+      en: '普通形[ふつうけい]（V・いAdj・なAdj・N）',
+      es: '普通形[ふつうけい]（V・い-Adj.・な-Adj.・N）',
+    },
     sceneTint: 'warm',
     acts: [
       {
@@ -771,7 +774,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp20-1',
-        formula: 'V・いAdj・なAdj・N → 普通形[ふつうけい]',
+        formula: {
+          en: 'V・いAdj・なAdj・N → 普通形[ふつうけい]',
+          es: 'V・い-Adj.・な-Adj.・N → 普通形[ふつうけい]',
+        },
         title: {
           en: 'Polite Style vs. Plain Style (普通形)',
           es: 'Estilo cortés vs. estilo informal (普通形)',
@@ -3594,7 +3600,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp23-1',
-        formula: 'V(辞書[じしょ]・ない・た) ／ いAdj ／ なAdj な ／ N の + とき',
+        formula: {
+          en: 'V(辞書[じしょ]・ない・た) ／ いAdj ／ なAdj な ／ N の + とき',
+          es: 'V(辞書[じしょ]・ない・た) ／ い-Adj. ／ な-Adj. な ／ N の + とき',
+        },
         title: {
           en: '"When ..." Clauses with とき',
           es: 'Cláusulas de "cuando..." con とき',
@@ -5466,7 +5475,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp25-1',
-        formula: 'V-た・なかった ／ いAdj-かった ／ なAdj・N-だった + ら',
+        formula: {
+          en: 'V-た・なかった ／ いAdj-かった ／ なAdj・N-だった + ら',
+          es: 'V-た・なかった ／ い-Adj.-かった ／ な-Adj.・N-だった + ら',
+        },
         title: {
           en: 'Conditional "If ..." with 〜たら',
           es: 'Condicional "si..." con 〜たら',
@@ -5509,7 +5521,10 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp25-3',
-        formula: 'V-ても・なくても ／ いAdj-くても ／ なAdj・N-でも',
+        formula: {
+          en: 'V-ても・なくても ／ いAdj-くても ／ なAdj・N-でも',
+          es: 'V-ても・なくても ／ い-Adj.-くても ／ な-Adj.・N-でも',
+        },
         title: {
           en: 'Concession "Even if / Even though" (〜ても・〜でも)',
           es: 'Concesión "aunque / incluso si" (〜ても・〜でも)',

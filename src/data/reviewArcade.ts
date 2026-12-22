@@ -11,7 +11,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch1',
     chapter: 1,
     category: 'ch1-3',
-    grammarTag: 'Ch. 1 · A は B じゃありません',
+    grammarTag: {
+      en: 'Ch. 1 · A は B じゃありません',
+      es: 'Cap. 1 · A は B じゃありません',
+    },
     contextBadge: { en: 'Ch. 1 · Introductions', es: 'Cap. 1 · Presentaciones' },
     prompt: {
       en: 'Say politely: "I am not a student."',
@@ -91,7 +94,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch2',
     chapter: 2,
     category: 'ch1-3',
-    grammarTag: 'Ch. 2 · この N は だれの〜',
+    grammarTag: {
+      en: 'Ch. 2 · この N は だれの〜',
+      es: 'Cap. 2 · この N は だれの〜',
+    },
     contextBadge: { en: 'Ch. 2 · Lost & Found', es: 'Cap. 2 · Objetos perdidos' },
     prompt: {
       en: 'Ask: "Whose umbrella is this?"',
@@ -159,7 +165,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch3',
     chapter: 3,
     category: 'ch1-3',
-    grammarTag: 'Ch. 3 · いくらですか',
+    grammarTag: {
+      en: 'Ch. 3 · いくらですか',
+      es: 'Cap. 3 · いくらですか',
+    },
     contextBadge: { en: 'Ch. 3 · Department Store', es: 'Cap. 3 · Tienda departamental' },
     prompt: {
       en: 'Ask the clerk: "How much is that bag over there?"',
@@ -227,7 +236,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch3-2',
     chapter: 3,
     category: 'ch1-3',
-    grammarTag: 'Ch. 3 · どこですか',
+    grammarTag: {
+      en: 'Ch. 3 · どこですか',
+      es: 'Cap. 3 · どこですか',
+    },
     contextBadge: { en: 'Ch. 3 · Directions', es: 'Cap. 3 · Direcciones' },
     prompt: {
       en: 'Ask politely: "Excuse me, where is the restroom?"',
@@ -297,7 +309,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch4',
     chapter: 4,
     category: 'ch4-6',
-    grammarTag: 'Ch. 4 · Time に + Verb',
+    grammarTag: {
+      en: 'Ch. 4 · Time に + Verb',
+      es: 'Cap. 4 · Hora に + Verbo',
+    },
     contextBadge: { en: 'Ch. 4 · Daily Routine', es: 'Cap. 4 · Rutina diaria' },
     prompt: {
       en: 'Say: "Every morning I wake up at 7 o\'clock."',
@@ -373,7 +388,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch5',
     chapter: 5,
     category: 'ch4-6',
-    grammarTag: 'Ch. 5 · Means で + Place へ',
+    grammarTag: {
+      en: 'Ch. 5 · Means で + Place へ',
+      es: 'Cap. 5 · Medio で + Lugar へ',
+    },
     contextBadge: { en: 'Ch. 5 · Commuting', es: 'Cap. 5 · Transporte' },
     prompt: {
       en: 'Say: "I go to school by bicycle."',
@@ -441,7 +459,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch6-1',
     chapter: 6,
     category: 'ch4-6',
-    grammarTag: 'Ch. 6 · Place で + Object を',
+    grammarTag: {
+      en: 'Ch. 6 · Place で + Object を',
+      es: 'Cap. 6 · Lugar で + Objeto を',
+    },
     contextBadge: { en: 'Ch. 6 · Action Place', es: 'Cap. 6 · Lugar de la acción' },
     prompt: {
       en: 'Say: "I bought bread at the supermarket."',
@@ -509,7 +530,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch6-2',
     chapter: 6,
     category: 'ch4-6',
-    grammarTag: 'Ch. 6 · V-ませんか',
+    grammarTag: {
+      en: 'Ch. 6 · V-ませんか',
+      es: 'Cap. 6 · V-ませんか',
+    },
     contextBadge: { en: 'Ch. 6 · Invitations', es: 'Cap. 6 · Invitaciones' },
     prompt: {
       en: 'Invite a friend: "Won\'t you watch a movie together?"',
@@ -573,7 +597,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch7',
     chapter: 7,
     category: 'ch7-9',
-    grammarTag: 'Ch. 7 · Tool で + Verb',
+    grammarTag: {
+      en: 'Ch. 7 · Tool で + Verb',
+      es: 'Cap. 7 · Herramienta で + Verbo',
+    },
     contextBadge: { en: 'Ch. 7 · Tools & Means', es: 'Cap. 7 · Herramientas' },
     prompt: {
       en: 'Say: "I eat sushi with chopsticks."',
@@ -641,7 +668,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch7-2',
     chapter: 7,
     category: 'ch7-9',
-    grammarTag: 'Ch. 7 · あげます・もらいます',
+    grammarTag: {
+      en: 'Ch. 7 · あげます・もらいます',
+      es: 'Cap. 7 · あげます・もらいます',
+    },
     contextBadge: { en: 'Ch. 7 · Giving & Receiving', es: 'Cap. 7 · Dar y recibir' },
     prompt: {
       en: 'Say: "I gave flowers to my friend."',
@@ -709,7 +739,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch8-1',
     chapter: 8,
     category: 'ch7-9',
-    grammarTag: 'Ch. 8 · い-Adj Negative',
+    grammarTag: {
+      en: 'Ch. 8 · い-Adj Negative',
+      es: 'Cap. 8 · い-Adj. negativo',
+    },
     contextBadge: { en: 'Ch. 8 · い-Adjectives', es: 'Cap. 8 · Adjetivos い' },
     prompt: {
       en: 'Say: "This coffee is not hot."',
@@ -771,7 +804,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch8-2',
     chapter: 8,
     category: 'ch7-9',
-    grammarTag: 'Ch. 8 · な-Adj + Noun',
+    grammarTag: {
+      en: 'Ch. 8 · な-Adj + Noun',
+      es: 'Cap. 8 · な-Adj. + Sustantivo',
+    },
     contextBadge: { en: 'Ch. 8 · な-Adjectives', es: 'Cap. 8 · Adjetivos な' },
     prompt: {
       en: 'Say: "Nara is a quiet town."',
@@ -839,7 +875,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch9-1',
     chapter: 9,
     category: 'ch7-9',
-    grammarTag: 'Ch. 9 · N が 好[す]きです',
+    grammarTag: {
+      en: 'Ch. 9 · N が 好[す]きです',
+      es: 'Cap. 9 · N が 好[す]きです',
+    },
     contextBadge: { en: 'Ch. 9 · Preferences', es: 'Cap. 9 · Gustos' },
     prompt: {
       en: 'Say: "I like Japanese music."',
@@ -908,7 +947,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch9-2',
     chapter: 9,
     category: 'ch7-9',
-    grammarTag: 'Ch. 9 · Reason から',
+    grammarTag: {
+      en: 'Ch. 9 · Reason から',
+      es: 'Cap. 9 · Motivo から',
+    },
     contextBadge: { en: 'Ch. 9 · Giving Reasons', es: 'Cap. 9 · Dar motivos' },
     prompt: {
       en: 'Say: "Because I have no time, I won\'t read the newspaper."',
@@ -976,7 +1018,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch10',
     chapter: 10,
     category: 'ch10-12',
-    grammarTag: 'Ch. 10 · います vs あります',
+    grammarTag: {
+      en: 'Ch. 10 · います vs あります',
+      es: 'Cap. 10 · います vs. あります',
+    },
     contextBadge: { en: 'Ch. 10 · Positions', es: 'Cap. 10 · Ubicaciones' },
     prompt: {
       en: 'Say: "There is a cat under the table."',
@@ -1050,7 +1095,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch11',
     chapter: 11,
     category: 'ch10-12',
-    grammarTag: 'Ch. 11 · Counters (つ)',
+    grammarTag: {
+      en: 'Ch. 11 · Counters (つ)',
+      es: 'Cap. 11 · Contadores (つ)',
+    },
     contextBadge: { en: 'Ch. 11 · Counting', es: 'Cap. 11 · Contadores' },
     prompt: {
       en: 'Order at a fruit stand: "Please give me three apples."',
@@ -1112,7 +1160,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch11-2',
     chapter: 11,
     category: 'ch10-12',
-    grammarTag: 'Ch. 11 · 〜時間[じかん] かかります',
+    grammarTag: {
+      en: 'Ch. 11 · 〜時間[じかん] かかります',
+      es: 'Cap. 11 · 〜時間[じかん] かかります',
+    },
     contextBadge: { en: 'Ch. 11 · Duration', es: 'Cap. 11 · Duración' },
     prompt: {
       en: 'Say: "It takes 2 hours from Tokyo to Kyoto."',
@@ -1175,7 +1226,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch12-3',
     chapter: 12,
     category: 'ch10-12',
-    grammarTag: 'Ch. 12 · Past Adj (〜かったです)',
+    grammarTag: {
+      en: 'Ch. 12 · Past Adj (〜かったです)',
+      es: 'Cap. 12 · Adj. en pasado (〜かったです)',
+    },
     contextBadge: { en: 'Ch. 12 · Past Adjectives', es: 'Cap. 12 · Adjetivos en pasado' },
     prompt: {
       en: 'Say: "Yesterday\'s party was very fun."',
@@ -1243,7 +1297,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch12-1',
     chapter: 12,
     category: 'ch10-12',
-    grammarTag: 'Ch. 12 · A は B より Adj',
+    grammarTag: {
+      en: 'Ch. 12 · A は B より Adj',
+      es: 'Cap. 12 · A は B より Adj.',
+    },
     contextBadge: { en: 'Ch. 12 · Comparisons', es: 'Cap. 12 · Comparaciones' },
     prompt: {
       en: 'Compare: "Tokyo is larger than Kyoto."',
@@ -1311,7 +1368,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch12-2',
     chapter: 12,
     category: 'ch10-12',
-    grammarTag: 'Ch. 12 · Time で いちばん',
+    grammarTag: {
+      en: 'Ch. 12 · Time で いちばん',
+      es: 'Cap. 12 · Tiempo で いちばん',
+    },
     contextBadge: { en: 'Ch. 12 · Superlatives (Time)', es: 'Cap. 12 · Superlativos (tiempo)' },
     prompt: {
       en: 'Say: "In the whole year, spring is my favorite."',
@@ -1380,7 +1440,10 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch12-4',
     chapter: 12,
     category: 'ch10-12',
-    grammarTag: 'Ch. 12 · 〜の中[なか]で いちばん',
+    grammarTag: {
+      en: 'Ch. 12 · 〜の中[なか]で いちばん',
+      es: 'Cap. 12 · 〜の中[なか]で いちばん',
+    },
     contextBadge: { en: 'Ch. 12 · Superlatives (Group)', es: 'Cap. 12 · Superlativos (grupo)' },
     prompt: {
       en: 'Say: "Among the seasons, I like autumn the best."',

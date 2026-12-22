@@ -89,7 +89,7 @@ export interface MistakeFeedback {
 export interface GrammarChallenge {
   id: string;
   chapter: number;
-  grammarTag: string;
+  grammarTag: string | BilingualText;
   /** Optional NPC line preceding the user's reply */
   npcLine?: JpPhrase;
   npcTranslation?: BilingualText;
@@ -201,7 +201,7 @@ export interface CharacterProfile {
 
 export interface GrammarPattern {
   id: string;
-  formula: string;
+  formula: string | BilingualText;
   title: BilingualText;
   explanation: BilingualText;
   example: JpPhrase;
@@ -256,7 +256,7 @@ export interface ChapterModule {
   unit: ChapterUnitId;
   title: BilingualText;
   grammarSummary: BilingualText;
-  keyPattern: string;
+  keyPattern: string | BilingualText;
   sceneTint: 'sakura' | 'golden' | 'warm' | 'rain';
   acts: StoryAct[];
   closingLines: Record<string, { jp: JpPhrase; tr: BilingualText }>;
@@ -309,7 +309,7 @@ export interface Ch14BridgeItem {
 export interface SrsItem {
   id: string;
   chapter: number;
-  grammarTag: string;
+  grammarTag: string | BilingualText;
   prompt: BilingualText;
   solution: JpPhrase;
   grammarNote: BilingualText;
