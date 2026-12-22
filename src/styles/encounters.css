@@ -1326,6 +1326,29 @@
   margin-bottom: 4px;
 }
 
+.travel-cultural-note-body:has(.rich-jp-ruby),
+.travel-takeaway-text:has(.rich-jp-ruby),
+.travel-recap-note:has(.rich-jp-ruby),
+.travel-phrase-note:has(.rich-jp-ruby) {
+  line-height: 1.95;
+}
+
+.rich-jp-ruby {
+  font-family: var(--font-jp);
+  line-height: 1.95;
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.rich-jp-ruby rt {
+  font-size: 0.62em;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  user-select: none;
+}
+
 .travel-cultural-footer {
   display: flex;
   flex-wrap: wrap;

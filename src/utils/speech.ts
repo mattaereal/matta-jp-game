@@ -491,7 +491,7 @@ function scheduleKeepAliveIdleStop(): void {
   if (!keepAliveSource || typeof window === 'undefined') return;
   keepAliveIdleTimer = window.setTimeout(() => {
     keepAliveIdleTimer = null;
-    if (!activeSource) {
+    if (!activeSource && (!sharedAudio || sharedAudio.paused)) {
       stopKeepAlive();
     }
   }, KEEP_ALIVE_IDLE_MS);
@@ -833,6 +833,24 @@ function speakWithWebSpeech(
   }
 }
 
+type PitchPreservingAudio = HTMLAudioElement & {
+  preservesPitch?: boolean;
+  mozPreservesPitch?: boolean;
+  webkitPreservesPitch?: boolean;
+};
+
+function applyAudioPlaybackRate(
+  audio: HTMLAudioElement,
+  targetRate: number
+): void {
+  const pitchAudio = audio as PitchPreservingAudio;
+  pitchAudio.preservesPitch = true;
+  pitchAudio.mozPreservesPitch = true;
+  pitchAudio.webkitPreservesPitch = true;
+  audio.defaultPlaybackRate = targetRate;
+  audio.playbackRate = targetRate;
+}
+
 function playWithBlobAudio(
   bytes: ArrayBuffer,
   targetRate: number,
@@ -865,6 +883,9 @@ function playWithBlobAudio(
     if (handledFailure || reqId !== playRequestId) return;
     handledFailure = true;
     detachBlobFromAudio(blobUrl);
+    if (!activeSource) {
+      scheduleKeepAliveIdleStop();
+    }
     const combined = priorReason ? `${priorReason}; ${reason}` : reason;
     setSpeechState({
       isSpeaking: false,
@@ -876,12 +897,12 @@ function playWithBlobAudio(
 
   audio.onloadedmetadata = () => {
     if (reqId !== playRequestId) return;
-    audio.playbackRate = targetRate;
+    applyAudioPlaybackRate(audio, targetRate);
   };
 
   audio.onplay = () => {
     if (reqId !== playRequestId) return;
-    audio.playbackRate = targetRate;
+    applyAudioPlaybackRate(audio, targetRate);
     setSpeechState({
       isSpeaking: true,
       audioEngine: AUDIO_ENGINE_ID,
@@ -893,6 +914,9 @@ function playWithBlobAudio(
 
   audio.onended = () => {
     detachBlobFromAudio(blobUrl);
+    if (!activeSource) {
+      scheduleKeepAliveIdleStop();
+    }
     if (reqId !== playRequestId) return;
     setSpeechState({
       isSpeaking: false,
@@ -905,18 +929,16 @@ function playWithBlobAudio(
   };
 
   try {
+    applyAudioPlaybackRate(audio, targetRate);
     audio.src = blobUrl;
-    audio.playbackRate = targetRate;
-    if ('preservesPitch' in audio) {
-      audio.preservesPitch = true;
-    }
+    applyAudioPlaybackRate(audio, targetRate);
 
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
           if (reqId !== playRequestId) return;
-          audio.playbackRate = targetRate;
+          applyAudioPlaybackRate(audio, targetRate);
           setSpeechState({
             isSpeaking: true,
             audioEngine: AUDIO_ENGINE_ID,
@@ -935,6 +957,9 @@ function playWithBlobAudio(
           }
           if (errName === 'NotAllowedError') {
             detachBlobFromAudio(blobUrl);
+            if (!activeSource) {
+              scheduleKeepAliveIdleStop();
+            }
             // Autoplay before the first user gesture: fail quietly without wedging future clicks
             setSpeechState({
               isSpeaking: false,
@@ -964,13 +989,16 @@ async function playBundledClipAsync(
   resumePromise: Promise<void> | null,
   earliestPlayAt: number
 ): Promise<void> {
+  const needsPitchPreserve = Math.abs(targetRate - 1.0) > 0.001;
+
   // If AudioContext is already running and we have an intentional delay, start keep-alive now
   // so the hardware DAC warms up in parallel with prefetch/decode and the breathing delay.
   if (ctx && ctx.state === 'running' && earliestPlayAt > performance.now()) {
     ensureKeepAliveRunning(ctx);
   }
 
-  let decodedBuffer = ctx ? getLru(decodedAudioCache, url) : undefined;
+  let decodedBuffer =
+    !needsPitchPreserve && ctx ? getLru(decodedAudioCache, url) : undefined;
   let rawBytes = getLru(rawAudioCache, url);
 
   if (!decodedBuffer && !rawBytes) {
@@ -999,73 +1027,84 @@ async function playBundledClipAsync(
   }
 
   // Tier 1: Web Audio API (AudioContext + decodeAudioData + AudioBufferSourceNode)
+  // Used for 1.0x speed; non-1.0x slow playback bypasses this because Web Audio playbackRate shifts pitch.
   let webAudioReason: string | undefined;
-  if (ctx) {
-    if (!decodedBuffer && rawBytes) {
-      try {
-        decodedBuffer = await decodeAudioBuffer(ctx, rawBytes);
-        setLru(decodedAudioCache, url, decodedBuffer, MAX_CACHE_ENTRIES);
-      } catch (err) {
-        webAudioReason = formatError('Web Audio decode failed', err);
-      }
-    }
-
-    if (reqId !== playRequestId) {
-      if (!activeSource) scheduleKeepAliveIdleStop();
-      return;
-    }
-
-    if (decodedBuffer) {
-      if (resumePromise && ctx.state === 'suspended') {
-        await raceTimeout(resumePromise, 200);
-      }
-      if (ctx.state === 'suspended') {
-        await raceTimeout(
-          ctx.resume().catch(() => undefined),
-          150
-        );
+  if (!needsPitchPreserve) {
+    if (ctx) {
+      if (!decodedBuffer && rawBytes) {
+        try {
+          decodedBuffer = await decodeAudioBuffer(ctx, rawBytes);
+          setLru(decodedAudioCache, url, decodedBuffer, MAX_CACHE_ENTRIES);
+        } catch (err) {
+          webAudioReason = formatError('Web Audio decode failed', err);
+        }
       }
 
       if (reqId !== playRequestId) {
         if (!activeSource) scheduleKeepAliveIdleStop();
         return;
       }
-      setSpeechState({ audioContextState: ctx.state });
 
-      if (ctx.state === 'running') {
-        // Warm up DAC during any remaining delayMs so playback begins right on schedule
-        ensureKeepAliveRunning(ctx);
-        const stillCurrent = await waitForEarliestPlay(earliestPlayAt, reqId);
-        if (!stillCurrent || reqId !== playRequestId) {
+      if (decodedBuffer) {
+        if (resumePromise && ctx.state === 'suspended') {
+          await raceTimeout(resumePromise, 200);
+        }
+        if (ctx.state === 'suspended') {
+          await raceTimeout(
+            ctx.resume().catch(() => undefined),
+            150
+          );
+        }
+
+        if (reqId !== playRequestId) {
           if (!activeSource) scheduleKeepAliveIdleStop();
           return;
         }
+        setSpeechState({ audioContextState: ctx.state });
+
         if (ctx.state === 'running') {
-          if (playDecodedBuffer(ctx, decodedBuffer, targetRate, reqId)) {
+          // Warm up DAC during any remaining delayMs so playback begins right on schedule
+          ensureKeepAliveRunning(ctx);
+          const stillCurrent = await waitForEarliestPlay(earliestPlayAt, reqId);
+          if (!stillCurrent || reqId !== playRequestId) {
+            if (!activeSource) scheduleKeepAliveIdleStop();
             return;
           }
-          webAudioReason = currentState.lastError ?? 'Web Audio playback failed';
+          if (ctx.state === 'running') {
+            if (playDecodedBuffer(ctx, decodedBuffer, targetRate, reqId)) {
+              return;
+            }
+            webAudioReason =
+              currentState.lastError ?? 'Web Audio playback failed';
+          } else {
+            webAudioReason = `AudioContext ${ctx.state}`;
+          }
         } else {
           webAudioReason = `AudioContext ${ctx.state}`;
         }
-      } else {
-        webAudioReason = `AudioContext ${ctx.state}`;
       }
+    } else {
+      webAudioReason = 'AudioContext unavailable';
     }
-  } else {
-    webAudioReason = 'AudioContext unavailable';
+
+    if (!activeSource) {
+      scheduleKeepAliveIdleStop();
+    }
+  } else if (ctx && ctx.state === 'running') {
+    // Keep Bluetooth / hardware DAC awake in parallel while waiting for earliestPlayAt
+    ensureKeepAliveRunning(ctx);
   }
 
-  if (!activeSource) {
-    scheduleKeepAliveIdleStop();
-  }
-
-  // Tier 2: Blob URL <audio> fallback (no Range requests, preserves pitch)
+  // Tier 2: Blob URL <audio> (primary pitch-preserving path for slow speed; fallback for 1.0x)
   if (!rawBytes) {
     try {
       rawBytes = await fetchAudioBytes(url);
     } catch (err) {
-      if (reqId !== playRequestId) return;
+      if (reqId !== playRequestId) {
+        if (!activeSource) scheduleKeepAliveIdleStop();
+        return;
+      }
+      if (!activeSource) scheduleKeepAliveIdleStop();
       const msg = formatError('Audio fetch failed', err);
       setSpeechState({
         isSpeaking: false,
@@ -1077,10 +1116,20 @@ async function playBundledClipAsync(
     }
   }
 
-  if (reqId !== playRequestId) return;
+  if (reqId !== playRequestId) {
+    if (!activeSource) scheduleKeepAliveIdleStop();
+    return;
+  }
 
   const stillCurrentForBlob = await waitForEarliestPlay(earliestPlayAt, reqId);
-  if (!stillCurrentForBlob || reqId !== playRequestId) return;
+  if (!stillCurrentForBlob || reqId !== playRequestId) {
+    if (!activeSource) scheduleKeepAliveIdleStop();
+    return;
+  }
+
+  if (ctx && ctx.state === 'running') {
+    ensureKeepAliveRunning(ctx);
+  }
 
   const startedBlob = playWithBlobAudio(
     rawBytes,
@@ -1092,6 +1141,10 @@ async function playBundledClipAsync(
   );
   if (startedBlob) {
     return;
+  }
+
+  if (!activeSource) {
+    scheduleKeepAliveIdleStop();
   }
 
   // Tier 3: Web Speech API fallback
@@ -1139,6 +1192,7 @@ export function speakJapanese(
   ) {
     const url = resolveAudioUrl(audioPath);
     const targetRate = options?.slow ? 0.78 : 1.0;
+    const needsPitchPreserve = Math.abs(targetRate - 1.0) > 0.001;
 
     // Create/resume AudioContext synchronously inside the user's click gesture before any await
     const ctx = getOrCreateAudioContext();
@@ -1147,11 +1201,13 @@ export function speakJapanese(
       resumePromise = ctx.resume().catch(() => undefined);
     }
 
-    // Fast path: already decoded & AudioContext running & no delay -> zero-latency synchronous playback
-    const cachedDecoded = ctx ? getLru(decodedAudioCache, url) : undefined;
-    if (delayMs === 0 && ctx && cachedDecoded && ctx.state === 'running') {
-      if (playDecodedBuffer(ctx, cachedDecoded, targetRate, reqId)) {
-        return;
+    // Fast path: already decoded & AudioContext running & no delay & 1.0x -> zero-latency synchronous playback
+    if (!needsPitchPreserve) {
+      const cachedDecoded = ctx ? getLru(decodedAudioCache, url) : undefined;
+      if (delayMs === 0 && ctx && cachedDecoded && ctx.state === 'running') {
+        if (playDecodedBuffer(ctx, cachedDecoded, targetRate, reqId)) {
+          return;
+        }
       }
     }
 

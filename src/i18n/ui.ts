@@ -1208,7 +1208,7 @@ export const UI_TEXT = {
   },
   travelRapportLabel: {
     en: 'Comfort',
-    es: 'Sintonía',
+    es: 'Ambiente',
   },
   travelRapportWarm: {
     en: 'Warm Connection',
@@ -1216,11 +1216,11 @@ export const UI_TEXT = {
   },
   travelRapportSteady: {
     en: 'Comfortable',
-    es: 'Buen clima',
+    es: 'Ambiente',
   },
   travelRapportGuarded: {
     en: 'Cautious',
-    es: 'Cauteloso',
+    es: 'Con cautela',
   },
   travelMoodNeutral: {
     en: 'Calm',

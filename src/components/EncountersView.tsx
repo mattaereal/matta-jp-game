@@ -53,6 +53,7 @@ import {
 } from '../utils/encounterHelpers';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import { JpText } from './JpText';
+import { RichTextJp } from './RichTextJp';
 import { TileBuilder } from './TileBuilder';
 import '../styles/encounters.css';
 
@@ -990,7 +991,10 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                   <span>{t(UI_TEXT.travelCulturalTakeaway, lang)}</span>
                 </span>
                 <p className="travel-takeaway-text">
-                  {t(activeEnding.culturalTakeaway, lang)}
+                  <RichTextJp
+                    text={t(activeEnding.culturalTakeaway, lang)}
+                    scriptLevel={scriptLevel}
+                  />
                 </p>
               </div>
 
@@ -1136,7 +1140,10 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                           />
                         </div>
                         <p className="travel-recap-note">
-                          {t(step.choice.culturalNote, lang)}
+                          <RichTextJp
+                            text={t(step.choice.culturalNote, lang)}
+                            scriptLevel={scriptLevel}
+                          />
                         </p>
 
                         <div className="travel-recap-actions">
@@ -1215,7 +1222,12 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                       <div className="travel-phrase-meaning">
                         {t(kp.meaning, lang)}
                       </div>
-                      <p className="travel-phrase-note">{t(kp.note, lang)}</p>
+                      <p className="travel-phrase-note">
+                        <RichTextJp
+                          text={t(kp.note, lang)}
+                          scriptLevel={scriptLevel}
+                        />
+                      </p>
                       <div className="travel-phrase-actions">
                         <button
                           type="button"
@@ -1471,7 +1483,12 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                     <Compass size={12} aria-hidden="true" />
                     <span>{t(UI_TEXT.travelCulturalTip, lang)}</span>
                   </div>
-                  <div>{t(resolvedChoice.culturalNote, lang)}</div>
+                  <div className="travel-cultural-note-body">
+                    <RichTextJp
+                      text={t(resolvedChoice.culturalNote, lang)}
+                      scriptLevel={scriptLevel}
+                    />
+                  </div>
                 </div>
 
                 <div className="travel-cultural-footer">

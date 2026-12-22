@@ -413,8 +413,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['kankou', 'to', 'tabemono', 'notameni', 'kimashita']],
             rapportDelta: 1,
             culturalNote: {
-              en: 'Japanese locals love hearing that you’re excited about 食べ物 (food)—it almost always unlocks great local tips!',
-              es: 'A los japoneses les encanta escuchar que te entusiasma la comida (食べ物); casi siempre te abre la puerta a recomendaciones buenísimas.',
+              en: 'Japanese locals love hearing that you’re excited about 食[た]べ物[もの] (food)—it almost always unlocks great local tips!',
+              es: 'A los japoneses les encanta escuchar que te entusiasma la comida (食[た]べ物[もの]); casi siempre te abre la puerta a recomendaciones buenísimas.',
             },
             nextNodeId: 's1-n3-recs',
           },
@@ -476,8 +476,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['nihongo', 'o', 'benkyoushite', 'imasu']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Mentioning 日本語を勉強しています signals that you welcome real Japanese conversation at a friendly pace.',
-              es: 'Decir 日本語を勉強しています avisa con naturalidad que te encantaría practicar japonés real a un ritmo amable.',
+              en: 'Mentioning 日本語[にほんご]を勉強[べんきょう]しています signals that you welcome real Japanese conversation at a friendly pace.',
+              es: 'Decir 日本語[にほんご]を勉強[べんきょう]しています avisa con naturalidad que te encantaría practicar japonés real a un ritmo amable.',
             },
             nextNodeId: 's1-n3-recs',
           },
@@ -622,8 +622,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['toukyou', 'de', 'osusume', 'basho', 'wadoko']],
             rapportDelta: -1,
             culturalNote: {
-              en: 'Firing casual questions without です while someone is half-asleep signals that you haven’t noticed their tiredness (空気を読む).',
-              es: 'Hacer preguntas informales sin です mientras alguien está medio dormido da la sensación de no captar el clima del momento (空気を読む).',
+              en: 'Firing casual questions without です while someone is half-asleep signals that you haven’t noticed their tiredness (空気[くうき]を読[よ]む).',
+              es: 'Hacer preguntas informales sin です mientras alguien está medio dormido da la sensación de no captar el clima del momento (空気[くうき]を読[よ]む).',
             },
             nextNodeId: 's1-n3-tired',
           },
@@ -711,8 +711,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['oishii', 'raamenya', 'o', 'shitteimasuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'In Japanese, "Do you know…?" is always 知っていますか (state of knowing), never 知りますか. Adding さん to ラーメン屋 sounds warm and local.',
-              es: 'En japonés, "¿Conoces...?" siempre usa 知っていますか, nunca 知りますか. Agregar さん a ラーメン屋 suena súper cercano y local.',
+              en: 'In Japanese, "Do you know…?" is always 知[し]っていますか (state of knowing), never 知[し]りますか. Adding さん to ラーメン屋[や] sounds warm and local.',
+              es: 'En japonés, "¿Conoces...?" siempre usa 知[し]っていますか, nunca 知[し]りますか. Agregar さん a ラーメン屋[や] suena súper cercano y local.',
             },
             nextNodeId: 's1-n4-descent',
           },
@@ -780,8 +780,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['shizukana', 'jinja', 'to', 'kafe', 'ni', 'ikitaidesu']],
             rapportDelta: 1,
             culturalNote: {
-              en: '静か is a な-adjective, so it links to 神社 with な (静かな神社). Locals appreciate travelers curious about quieter Tokyo neighborhoods.',
-              es: '静か es un adjetivo-な, por eso se une a 神社 con な (静かな神社). A la gente de Tokio le encanta cuando un viajero busca barrios tranquilos.',
+              en: '静[しず]か is a な-adjective, so it links to 神社[じんじゃ] with な (静[しず]かな神社[じんじゃ]). Locals appreciate travelers curious about quieter Tokyo neighborhoods.',
+              es: '静[しず]か es un adjetivo-な, por eso se une a 神社[じんじゃ] con な (静[しず]かな神社[じんじゃ]). A la gente de Tokio le encanta cuando un viajero busca barrios tranquilos.',
             },
             nextNodeId: 's1-n4-descent',
           },
@@ -863,8 +863,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['sumimasen', 'yukkuri', 'yasunde', 'kudasai']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'ゆっくり休んでください is a wonderfully gracious phrase—picking up on a gentle cue like ちょっと眠くて earns genuine respect.',
-              es: 'ゆっくり休んでください es una frase sumamente considerada; captar una indirecta amable como ちょっと眠くて genera muchísimo respeto.',
+              en: 'ゆっくり休[やす]んでください is a wonderfully gracious phrase—picking up on a gentle cue like ちょっと眠[ねむ]くて earns genuine respect.',
+              es: 'ゆっくり休[やす]んでください es una frase sumamente considerada; captar una indirecta amable como ちょっと眠[ねむ]くて genera muchísimo respeto.',
             },
             nextNodeId: 's1-n4-descent',
           },
@@ -926,8 +926,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['jaa', 'oishii', 'raamenno', 'misemo', 'oshiete']],
             rapportDelta: -1,
             culturalNote: {
-              en: 'When someone softens a boundary with ちょっと〜くて…, continuing with a plain request like 教えて! feels pushy.',
-              es: 'Cuando alguien marca un límite suave con ちょっと〜くて…, insistir con un pedido directo como 教えて! resulta invasivo.',
+              en: 'When someone softens a boundary with ちょっと〜くて…, continuing with a plain request like 教[おし]えて! feels pushy.',
+              es: 'Cuando alguien marca un límite suave con ちょっと〜くて…, insistir con un pedido directo como 教[おし]えて! resulta invasivo.',
             },
             nextNodeId: 's1-n4-rest',
           },
@@ -1009,8 +1009,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['arigatou', 'zehi', 'itte', 'mimasu']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'ぜひ 行ってみます ("I’ll definitely try going!") is the gold-standard warm response whenever a Japanese local recommends a spot.',
-              es: 'ぜひ 行ってみます ("¡Sin falta voy a ir a probarlo!") es la mejor respuesta cuando alguien en Japón te recomienda un lugar.',
+              en: 'ぜひ 行[い]ってみます ("I’ll definitely try going!") is the gold-standard warm response whenever a Japanese local recommends a spot.',
+              es: 'ぜひ 行[い]ってみます ("¡Sin falta voy a ir a probarlo!") es la mejor respuesta cuando alguien en Japón te recomienda un lugar.',
             },
             nextNodeId: 's1-end-gold',
           },
@@ -1143,8 +1143,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['a-sumimasen', 'douzo', 'yasunde', 'kudasai']],
             rapportDelta: 1,
             culturalNote: {
-              en: 'Stepping back gracefully with どうぞ休んでください saves face for both of you and keeps the landing atmosphere pleasant.',
-              es: 'Dar un paso atrás con どうぞ休んでください cuida la comodidad de ambos y deja un ambiente amable para el aterrizaje.',
+              en: 'Stepping back gracefully with どうぞ休[やす]んでください saves face for both of you and keeps the landing atmosphere pleasant.',
+              es: 'Dar un paso atrás con どうぞ休[やす]んでください cuida la comodidad de ambos y deja un ambiente amable para el aterrizaje.',
             },
             nextNodeId: 's1-end-silver',
           },
@@ -1236,8 +1236,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Iniciaste la charla con verdadera calidez y aterrizaste en Tokio con el nombre de un local de ramen en Shimokitazawa anotado a mano junto a tu pasaporte.',
         },
         culturalTakeaway: {
-          en: 'Softening openers with すみません and showing curiosity with ね and ぜひ 行ってみます turns brief travel moments into memorable connections.',
-          es: 'Suavizar el inicio con すみません y mostrar interés con ね y ぜひ 行ってみます convierte encuentros breves de viaje en recuerdos inolvidables.',
+          en: 'Softening openers with すみません and showing curiosity with ね and ぜひ 行[い]ってみます turns brief travel moments into memorable connections.',
+          es: 'Suavizar el inicio con すみません y mostrar interés con ね y ぜひ 行[い]ってみます convierte encuentros breves de viaje en recuerdos inolvidables.',
         },
         xpReward: 120,
       },
@@ -1337,8 +1337,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Vine desde Argentina.',
         },
         note: {
-          en: 'Swap in any country or city before から 来ました to introduce your hometown.',
-          es: 'Cambia el país o ciudad antes de から 来ました para decir de dónde vienes.',
+          en: 'Swap in any country or city before から 来[き]ました to introduce your hometown.',
+          es: 'Cambia el país o ciudad antes de から 来[き]ました para decir de dónde vienes.',
         },
       },
       {
@@ -1354,8 +1354,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: '¿Conoces algún buen local de ramen?',
         },
         note: {
-          en: 'Use 知っていますか (not 知りますか) to ask locals for insider recommendations.',
-          es: 'Usa 知っていますか (no 知りますか) para pedir recomendaciones locales.',
+          en: 'Use 知[し]っていますか (not 知[し]りますか) to ask locals for insider recommendations.',
+          es: 'Usa 知[し]っていますか (no 知[し]りますか) para pedir recomendaciones locales.',
         },
       },
       {
@@ -1728,8 +1728,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['shiteiseki', 'to', 'iccard', 'o', 'onegaishimasu']],
             rapportDelta: 2,
             culturalNote: {
-              en: '指定席 (reserved seat) guarantees luggage space and comfort on airport expresses like the Narita Express—no scrambling after a long flight.',
-              es: '指定席 (asiento reservado) te asegura lugar para tu valija y comodidad en expresos como el Narita Express, ideal después de un vuelo largo.',
+              en: '指定席[していせき] (reserved seat) guarantees luggage space and comfort on airport expresses like the Narita Express—no scrambling after a long flight.',
+              es: '指定席[していせき] (asiento reservado) te asegura lugar para tu valija y comodidad en expresos como el Narita Express, ideal después de un vuelo largo.',
             },
             nextNodeId: 's2-n3-platform',
           },
@@ -1868,8 +1868,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['sumimasen', 'shinjukueki', 'made', 'ikitaidesu']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Adding 駅 (station) after a neighborhood name makes it crystal clear you’re talking about the rail stop.',
-              es: 'Agregar 駅 (estación) después del nombre del barrio deja clarísimo que hablas de la parada de tren.',
+              en: 'Adding 駅[えき] (station) after a neighborhood name makes it crystal clear you’re talking about the rail stop.',
+              es: 'Agregar 駅[えき] (estación) después del nombre del barrio deja clarísimo que hablas de la parada de tren.',
             },
             nextNodeId: 's2-n3-platform',
           },
@@ -2008,8 +2008,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['sumimasen', 'nanbansen', 'desuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: '何番線ですか ("Which track/platform?") is one of the highest-value phrases in Japan—short, natural, and instantly understood.',
-              es: '何番線ですか ("¿Qué andén es?") es una de las frases más útiles de todo Japón: corta, natural y entendida al instante.',
+              en: '何番線[なんばんせん]ですか ("Which track/platform?") is one of the highest-value phrases in Japan—short, natural, and instantly understood.',
+              es: '何番線[なんばんせん]ですか ("¿Qué andén es?") es una de las frases más útiles de todo Japón: corta, natural y entendida al instante.',
             },
             nextNodeId: 's2-n4-boarding',
           },
@@ -2071,8 +2071,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['tsugino', 'densha', 'wa', 'nanji', 'desuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Japanese trains leave down to the minute—confirming 次の電車は何時ですか keeps you relaxed while finding the escalator.',
-              es: 'Los trenes japoneses salen con puntualidad de minuto exacto; confirmar 次の電車は何時ですか te da tranquilidad al buscar la escalera.',
+              en: 'Japanese trains leave down to the minute—confirming 次[つぎ]の電車[でんしゃ]は何時[なんじ]ですか keeps you relaxed while finding the escalator.',
+              es: 'Los trenes japoneses salen con puntualidad de minuto exacto; confirmar 次[つぎ]の電車[でんしゃ]は何時[なんじ]ですか te da tranquilidad al buscar la escalera.',
             },
             nextNodeId: 's2-n4-boarding',
           },
@@ -2154,8 +2154,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['hai', 'shibuyadesu', 'nanbansen', 'desuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Even if you start out unsure, confirming a concrete station name + 何番線ですか lets the agent guide you cleanly.',
-              es: 'Incluso si empezaste con dudas, confirmar una estación concreta + 何番線ですか le permite al agente orientarte de inmediato.',
+              en: 'Even if you start out unsure, confirming a concrete station name + 何番線[なんばんせん]ですか lets the agent guide you cleanly.',
+              es: 'Incluso si empezaste con dudas, confirmar una estación concreta + 何番線[なんばんせん]ですか le permite al agente orientarte de inmediato.',
             },
             nextNodeId: 's2-n4-local',
           },
@@ -2294,8 +2294,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['ichibansen', 'desune', 'totemo', 'tasukarimashita']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Echoing back key numbers (一番線ですね) + とても助かりました ("That really saved me!") delights Japanese staff and prevents mix-ups.',
-              es: 'Repetir el dato clave (一番線ですね) + とても助かりました ("¡Me ayudó muchísimo!") alegra al personal y evita confusiones.',
+              en: 'Echoing back key numbers (一番線[いちばんせん]ですね) + とても助[たす]かりました ("That really saved me!") delights Japanese staff and prevents mix-ups.',
+              es: 'Repetir el dato clave (一番線[いちばんせん]ですね) + とても助[たす]かりました ("¡Me ayudó muchísimo!") alegra al personal y evita confusiones.',
             },
             nextNodeId: 's2-end-gold',
           },
@@ -2527,8 +2527,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Con tu tarjeta IC nueva lista y tu asiento reservado confirmado en el andén 1, sales rumbo a Shinjuku con total tranquilidad.',
         },
         culturalTakeaway: {
-          en: 'Leading with [Destination] + まで and confirming 何番線ですか ("Which platform?") makes navigating Japan’s busiest hubs effortless.',
-          es: 'Empezar con [Destino] + まで y confirmar 何番線ですか ("¿Qué andén es?") vuelve facilísimo moverse por las estaciones más grandes de Japón.',
+          en: 'Leading with [Destination] + まで and confirming 何番線[なんばんせん]ですか ("Which platform?") makes navigating Japan’s busiest hubs effortless.',
+          es: 'Empezar con [Destino] + まで y confirmar 何番線[なんばんせん]ですか ("¿Qué andén es?") vuelve facilísimo moverse por las estaciones más grandes de Japón.',
         },
         xpReward: 120,
       },
@@ -2559,8 +2559,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Resolviste con claridad la opción económica del tren común, sacaste tu tarjeta IC y subiste en el andén 3 como un viajero habitual.',
         },
         culturalTakeaway: {
-          en: '普通電車 (regular train) + ICカード is a reliable fallback whenever you want to save money or skip reserved-seat surcharges.',
-          es: '普通電車 (tren común) + ICカード es una alternativa confiable siempre que quieras ahorrar o evitar recargos de asiento reservado.',
+          en: '普通電車[ふつうでんしゃ] (regular train) + ICカード is a reliable fallback whenever you want to save money or skip reserved-seat surcharges.',
+          es: '普通電車[ふつうでんしゃ] (tren común) + ICカード es una alternativa confiable siempre que quieras ahorrar o evitar recargos de asiento reservado.',
         },
         xpReward: 90,
       },
@@ -2591,8 +2591,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Satō hace una reverencia amable y te orienta primero al mostrador de informes; pasas diez minutos confirmando la estación de tu hotel antes de volver por el boleto.',
         },
         culturalTakeaway: {
-          en: 'In Japan, naming your exact station (新宿まで / 渋谷まで) turns a 10-minute clarification loop into a 30-second transaction.',
-          es: 'En Japón, nombrar tu estación exacta (新宿まで / 渋谷まで) convierte una vuelta de diez minutos en un trámite de treinta segundos.',
+          en: 'In Japan, naming your exact station (新宿[しんじゅく]まで / 渋谷[しぶや]まで) turns a 10-minute clarification loop into a 30-second transaction.',
+          es: 'En Japón, nombrar tu estación exacta (新宿[しんじゅく]まで / 渋谷[しぶや]まで) convierte una vuelta de diez minutos en un trámite de treinta segundos.',
         },
         xpReward: 60,
       },
@@ -2611,8 +2611,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Un boleto de tren expreso hasta Shinjuku, por favor.',
         },
         note: {
-          en: '[Station] + まで + 切符をお願いします works at every JR and Shinkansen counter.',
-          es: '[Estación] + まで + 切符をお願いします sirve en cualquier boletería JR o de Shinkansen.',
+          en: '[Station] + まで + 切符[きっぷ]をお願[ねが]いします works at every JR and Shinkansen counter.',
+          es: '[Estación] + まで + 切符[きっぷ]をお願[ねが]いします sirve en cualquier boletería JR o de Shinkansen.',
         },
       },
       {
@@ -2628,8 +2628,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Disculpe, ¿qué andén es?',
         },
         note: {
-          en: '番線 (bansen) is the dedicated counter for train tracks and platforms.',
-          es: '番線 (bansen) es el contador específico para andenes y vías de tren.',
+          en: '番線[ばんせん] (bansen) is the dedicated counter for train tracks and platforms.',
+          es: '番線[ばんせん] (bansen) es el contador específico para andenes y vías de tren.',
         },
       },
       {
@@ -2645,8 +2645,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: '¿A qué hora es el próximo tren?',
         },
         note: {
-          en: 'Swap 電車 for バス (bus) or 新幹線 (Shinkansen) anywhere on your trip.',
-          es: 'Cambia 電車 por バス (bus) o 新幹線 (Shinkansen) en cualquier tramo de tu viaje.',
+          en: 'Swap 電車[でんしゃ] for バス (bus) or 新幹線[しんかんせん] (Shinkansen) anywhere on your trip.',
+          es: 'Cambia 電車[でんしゃ] por バス (bus) o 新幹線[しんかんせん] (Shinkansen) en cualquier tramo de tu viaje.',
         },
       },
       {
@@ -2855,8 +2855,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['sumimasen', 'michi', 'o', 'oshiete', 'kudasai']],
             rapportDelta: 1,
             culturalNote: {
-              en: 'Leading with すみません + 教えてください is clear, respectful, and immediately lets the passerby know you just need quick directions.',
-              es: 'Empezar con すみません + 教えてください es claro, respetuoso y le avisa enseguida a la persona que solo necesitas una indicación.',
+              en: 'Leading with すみません + 教[おし]えてください is clear, respectful, and immediately lets the passerby know you just need quick directions.',
+              es: 'Empezar con すみません + 教[おし]えてください es claro, respetuoso y le avisa enseguida a la persona que solo necesitas una indicación.',
             },
             nextNodeId: 's3-n2-open',
           },
@@ -3001,8 +3001,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['kono', 'atari', 'ni', 'jinjawa', 'arimasuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'この辺りに〜はありますか ("Around here, is there…?") is a super natural Japanese way to ask about landmarks, cafés, or stations.',
-              es: 'この辺りに〜はありますか ("¿Por esta zona hay…?") es una forma súper natural de preguntar por santuarios, cafés o estaciones.',
+              en: 'この辺[あた]りに〜はありますか ("Around here, is there…?") is a super natural Japanese way to ask about landmarks, cafés, or stations.',
+              es: 'この辺[あた]りに〜はありますか ("¿Por esta zona hay…?") es una forma súper natural de preguntar por santuarios, cafés o estaciones.',
             },
             nextNodeId: 's3-n3-route',
           },
@@ -3115,8 +3115,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['chikakuni', 'shizukana', 'kafewa', 'arimasuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: '近くに〜はありますか works for cafés, convenience stores, and pharmacies—keep it in your back pocket!',
-              es: '近くに〜はありますか sirve para cafés, tiendas de conveniencia y farmacias; ¡tenla siempre a mano!',
+              en: '近[ちか]くに〜はありますか works for cafés, convenience stores, and pharmacies—keep it in your back pocket!',
+              es: '近[ちか]くに〜はありますか sirve para cafés, tiendas de conveniencia y farmacias; ¡tenla siempre a mano!',
             },
             nextNodeId: 's3-n3-route',
           },
@@ -3344,8 +3344,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['aruite', 'donokurai', 'desuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: '歩いてどのくらいですか is pure travel gold—short, natural, and essential when deciding between strolling Tokyo backstreets or hopping on a train.',
-              es: '歩いてどのくらいですか vale oro al viajar: corta, natural e ideal para decidir entre caminar por las callecitas de Tokio o tomar el tren.',
+              en: '歩[ある]いてどのくらいですか is pure travel gold—short, natural, and essential when deciding between strolling Tokyo backstreets or hopping on a train.',
+              es: '歩[ある]いてどのくらいですか vale oro al viajar: corta, natural e ideal para decidir entre caminar por las callecitas de Tokio o tomar el tren.',
             },
             nextNodeId: 's3-n4-walk',
           },
@@ -3490,8 +3490,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['sumimasen', 'ojikano', 'totte', 'sumimasendeshita']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'お時間を取ってすみませんでした shows real Japanese awareness—acknowledging someone’s busy schedule instantly warms their tone.',
-              es: 'お時間を取ってすみませんでした demuestra gran sensibilidad cultural; reconocer que alguien está apurado suaviza todo al instante.',
+              en: 'お時間[じかん]を取[と]ってすみませんでした shows real Japanese awareness—acknowledging someone’s busy schedule instantly warms their tone.',
+              es: 'お時間[じかん]を取[と]ってすみませんでした demuestra gran sensibilidad cultural; reconocer que alguien está apurado suaviza todo al instante.',
             },
             nextNodeId: 's3-n4-hurry',
           },
@@ -3541,8 +3541,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['aruite', 'nanpun', 'tooi']],
             rapportDelta: -1,
             culturalNote: {
-              en: 'Keeping up plain-form questions when someone already said ちょっと急いでいて… pushes them to wrap up and hurry away.',
-              es: 'Seguir con preguntas informales cuando alguien ya te avisó ちょっと急いでいて… hace que quiera cerrar rápido e irse.',
+              en: 'Keeping up plain-form questions when someone already said ちょっと急[いそ]いでいて… pushes them to wrap up and hurry away.',
+              es: 'Seguir con preguntas informales cuando alguien ya te avisó ちょっと急[いそ]いでいて… hace que quiera cerrar rápido e irse.',
             },
             nextNodeId: 's3-n4-hurry',
           },
@@ -3618,8 +3618,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['hontoudesuka', 'yoroshiku', 'onegaishimasu']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Many Tokyo locals genuinely love guiding polite travelers to the next corner—accepting warmly with 本当ですか！よろしくお願いします！ makes their day too.',
-              es: 'A mucha gente en Tokio le encanta acompañar a un viajero amable hasta la esquina; aceptar con 本当ですか！よろしくお願いします！ también le alegra el día.',
+              en: 'Many Tokyo locals genuinely love guiding polite travelers to the next corner—accepting warmly with 本当[ほんとう]ですか！よろしくお願[ねが]いします！ makes their day too.',
+              es: 'A mucha gente en Tokio le encanta acompañar a un viajero amable hasta la esquina; aceptar con 本当[ほんとう]ですか！よろしくお願[ねが]いします！ también le alegra el día.',
             },
             nextNodeId: 's3-end-gold',
           },
@@ -3669,8 +3669,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['goshinsetsu', 'arigatou', 'daijoubu']],
             rapportDelta: 1,
             culturalNote: {
-              en: 'ご親切にありがとうございます ("Thank you for your kindness") is a lovely, graceful way to decline extra trouble while keeping things warm.',
-              es: 'ご親切にありがとうございます ("Gracias por tu amabilidad") es una forma encantadora de agradecer sin dar más molestias y manteniendo toda la calidez.',
+              en: 'ご親切[しんせつ]にありがとうございます ("Thank you for your kindness") is a lovely, graceful way to decline extra trouble while keeping things warm.',
+              es: 'ご親切[しんせつ]にありがとうございます ("Gracias por tu amabilidad") es una forma encantadora de agradecer sin dar más molestias y manteniendo toda la calidez.',
             },
             nextNodeId: 's3-end-silver',
           },
@@ -3746,8 +3746,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['arigatou', 'gozaimashita', 'okiotsukete']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Even a rushed encounter ends on a bright note with ありがとうございました！お気をつけて！',
-              es: 'Incluso un cruce apurado termina de la mejor manera cuando cierras con ありがとうございました！お気をつけて！',
+              en: 'Even a rushed encounter ends on a bright note with ありがとうございました！お気[き]をつけて！',
+              es: 'Incluso un cruce apurado termina de la mejor manera cuando cierras con ありがとうございました！お気[き]をつけて！',
             },
             nextNodeId: 's3-end-silver',
           },
@@ -3865,8 +3865,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Con las indicaciones claras y el tiempo a pie confirmado, caminas pasando la panadería del barrio y encuentras tu destino sin dar una sola vuelta.',
         },
         culturalTakeaway: {
-          en: 'Pairing clear landmark words (まっすぐ, 二番目の角を右) with 歩いてどのくらいですか makes exploring Tokyo on foot effortless.',
-          es: 'Combinar referencias claras (まっすぐ, 二番目の角を右) con 歩いてどのくらいですか vuelve facilísimo recorrer Tokio a pie.',
+          en: 'Pairing clear landmark words (まっすぐ, 二番目[にばんめ]の角[かど]を右[みぎ]) with 歩[ある]いてどのくらいですか makes exploring Tokyo on foot effortless.',
+          es: 'Combinar referencias claras (まっすぐ, 二番目[にばんめ]の角[かど]を右[みぎ]) con 歩[ある]いてどのくらいですか vuelve facilísimo recorrer Tokio a pie.',
         },
         xpReward: 90,
       },
@@ -3934,8 +3934,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: '¿Cuánto se tarda más o menos caminando?',
         },
         note: {
-          en: 'Use 歩いて (walking) or 電車で (by train) before どのくらいですか.',
-          es: 'Usa 歩いて (caminando) o 電車で (en tren) antes de どのくらいですか.',
+          en: 'Use 歩[ある]いて (walking) or 電車[でんしゃ]で (by train) before どのくらいですか.',
+          es: 'Usa 歩[ある]いて (caminando) o 電車[でんしゃ]で (en tren) antes de どのくらいですか.',
         },
       },
       {
@@ -3951,8 +3951,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: '¿Hay un santuario por esta zona?',
         },
         note: {
-          en: 'Swap 神社 for コンビニ (convenience store), 駅 (station), or カフェ (café).',
-          es: 'Cambia 神社 por コンビニ (konbini), 駅 (estación) o カフェ (café).',
+          en: 'Swap 神社[じんじゃ] for コンビニ (convenience store), 駅[えき] (station), or カフェ (café).',
+          es: 'Cambia 神社[じんじゃ] por コンビニ (konbini), 駅[えき] (estación) o カフェ (café).',
         },
       },
       {
@@ -4104,8 +4104,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['hai', 'yoyakushite', 'chotto', 'hayaku', 'tsukimashita']],
             rapportDelta: 2,
             culturalNote: {
-              en: 'Acknowledging ちょっと早く着きました ("I arrived a bit early") shows thoughtful consideration for ryokan housekeeping schedules.',
-              es: 'Aclarar ちょっと早く着きました ("Llegué un poquito temprano") muestra mucha consideración por los tiempos de preparación del ryokan.',
+              en: 'Acknowledging ちょっと早[はや]く着[つ]きました ("I arrived a bit early") shows thoughtful consideration for ryokan housekeeping schedules.',
+              es: 'Aclarar ちょっと早[はや]く着[つ]きました ("Llegué un poquito temprano") muestra mucha consideración por los tiempos de preparación del ryokan.',
             },
             nextNodeId: 's4-n2-luggage',
           },
@@ -4161,8 +4161,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['konnichiwa', 'nihaku', 'de', 'yoyakushiteimasu']],
             rapportDelta: 2,
             culturalNote: {
-              en: '泊 (haku) is the counter for hotel nights (一泊 = 1 night, 二泊 = 2 nights)—hearing it brings an immediate impressed smile at any front desk.',
-              es: '泊 (haku) es el contador de noches de hotel (一泊 = 1 noche, 二泊 = 2 noches); usarlo siempre saca una sonrisa de admiración en recepción.',
+              en: '泊[はく] (haku) is the counter for hotel nights (一泊[いっぱく] = 1 night, 二泊[にはく] = 2 nights)—hearing it brings an immediate impressed smile at any front desk.',
+              es: '泊[はく] (haku) es el contador de noches de hotel (一泊[いっぱく] = 1 noche, 二泊[にはく] = 2 noches); usarlo siempre saca una sonrisa de admiración en recepción.',
             },
             nextNodeId: 's4-n2-luggage',
           },
@@ -4313,8 +4313,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['nimotsu', 'o', 'azuketemo', 'iidesuka']],
             rapportDelta: 2,
             culturalNote: {
-              en: '荷物を預けてもいいですか is a Japan travel essential—almost every hotel and ryokan gladly stores bags before check-in and after checkout.',
-              es: '荷物を預けてもいいですか es clave para viajar por Japón; casi todos los hoteles y ryokan guardan valijas con gusto antes del check-in y después del checkout.',
+              en: '荷物[にもつ]を預[あず]けてもいいですか is a Japan travel essential—almost every hotel and ryokan gladly stores bags before check-in and after checkout.',
+              es: '荷物[にもつ]を預[あず]けてもいいですか es clave para viajar por Japón; casi todos los hoteles y ryokan guardan valijas con gusto antes del check-in y después del checkout.',
             },
             nextNodeId: 's4-n3-amenities',
           },
@@ -4516,8 +4516,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['jaa', 'nimotsu', 'o', 'kokoni', 'okimasu']],
             rapportDelta: -1,
             culturalNote: {
-              en: 'Announcing ここに置きます ("I’m putting it here") instead of asking 預けてもいいですか skips permission and puts front-desk staff into formal boundary mode.',
-              es: 'Declarar ここに置きます ("Lo dejo aquí") en vez de pedir permiso con 預けてもいいですか omite la cortesía y hace que recepción adopte un trato más distante y formal.',
+              en: 'Announcing ここに置[お]きます ("I’m putting it here") instead of asking 預[あず]けてもいいですか skips permission and puts front-desk staff into formal boundary mode.',
+              es: 'Declarar ここに置[お]きます ("Lo dejo aquí") en vez de pedir permiso con 預[あず]けてもいいですか omite la cortesía y hace que recepción adopte un trato más distante y formal.',
             },
             nextNodeId: 's4-n3-formal',
           },
@@ -5088,8 +5088,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             acceptedTileSequences: [['hayaku', 'junbishite', 'denwashite', 'kudasai']],
             rapportDelta: -1,
             culturalNote: {
-              en: 'Using 早く〜してください pushes too hard in Japanese hospitality—staff stay ultra-polite on the surface while firmly sticking to standard check-in rules.',
-              es: 'Decir 早く〜してください presiona demasiado en la hospitalidad japonesa; el personal seguirá siendo impecablemente cortés pero mantendrá las reglas al pie de la letra.',
+              en: 'Using 早[はや]く〜してください pushes too hard in Japanese hospitality—staff stay ultra-polite on the surface while firmly sticking to standard check-in rules.',
+              es: 'Decir 早[はや]く〜してください presiona demasiado en la hospitalidad japonesa; el personal seguirá siendo impecablemente cortés pero mantendrá las reglas al pie de la letra.',
             },
             nextNodeId: 's4-end-detour',
           },
@@ -5156,8 +5156,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Con tu valija a resguardo en recepción, recorres libre de peso las callecitas de Yanaka y vuelves sin apuro para el check-in.',
         },
         culturalTakeaway: {
-          en: 'Storing bags politely with 荷物を預けてもいいですか + giving your return time lets you maximize your first afternoon in Tokyo.',
-          es: 'Guardar el equipaje con 荷物を預けてもいいですか y avisar a qué hora vuelves te permite aprovechar al máximo tu primera tarde en Tokio.',
+          en: 'Storing bags politely with 荷物[にもつ]を預[あず]けてもいいですか + giving your return time lets you maximize your first afternoon in Tokyo.',
+          es: 'Guardar el equipaje con 荷物[にもつ]を預[あず]けてもいいですか y avisar a qué hora vuelves te permite aprovechar al máximo tu primera tarde en Tokio.',
         },
         xpReward: 90,
       },
@@ -5188,8 +5188,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'El tono de Keiko sigue siendo impecable, pero su respuesta es firme. Esperas en un café cercano hasta las tres, notando cuánto cambia todo cuando preguntas con 〜てもいいですか.',
         },
         culturalTakeaway: {
-          en: 'In Japan, 恐れ入りますが… ("I’m terribly sorry, but…") is the ultra-polite hotel way of saying no—asking permission with 〜てもいいですか keeps doors open.',
-          es: 'En Japón, 恐れ入りますが… ("Lamento las molestias, pero…") es la forma ultraeducada de decir que no en un hotel; pedir permiso con 〜てもいいですか abre muchas más puertas.',
+          en: 'In Japan, 恐[おそ]れ入[い]りますが… ("I’m terribly sorry, but…") is the ultra-polite hotel way of saying no—asking permission with 〜てもいいですか keeps doors open.',
+          es: 'En Japón, 恐[おそ]れ入[い]りますが… ("Lamento las molestias, pero…") es la forma ultraeducada de decir que no en un hotel; pedir permiso con 〜てもいいですか abre muchas más puertas.',
         },
         xpReward: 60,
       },
@@ -5225,8 +5225,8 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           es: 'Tengo una reserva por dos noches.',
         },
         note: {
-          en: '泊 (haku) counts nights stayed: 一泊 (1), 二泊 (2), 三泊 (3).',
-          es: '泊 (haku) cuenta noches de hospedaje: 一泊 (1), 二泊 (2), 三泊 (3).',
+          en: '泊[はく] (haku) counts nights stayed: 一泊[いっぱく] (1), 二泊[にはく] (2), 三泊[さんぱく] (3).',
+          es: '泊[はく] (haku) cuenta noches de hospedaje: 一泊[いっぱく] (1), 二泊[にはく] (2), 三泊[さんぱく] (3).',
         },
       },
       {
