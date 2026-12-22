@@ -20,7 +20,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       en: 'Speak naturally with close friends using plain forms (普通形), rising-tone questions without か/だ, うん/ううん, and casual けど.',
       es: 'Habla con naturalidad con tus amigos usando la forma llana (普通形), preguntas sin か ni だ, うん/ううん y el conector informal けど.',
     },
-    keyPattern: '普通形（V・いAdj・なAdj・N）',
+    keyPattern: '普通形[ふつうけい]（V・いAdj・なAdj・N）',
     sceneTint: 'warm',
     acts: [
       {
@@ -250,7 +250,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c20-1',
             chapter: 20,
-            grammarTag: '普通形 · ううん／まだ 〜ていない',
+            grammarTag: '普通形[ふつうけい] · ううん／まだ 〜ていない',
             npcLine: {
               ruby: 'あ、もう 7時[しちじ]だね。晩[ばん]ごはん、もう 食[た]べた？',
               kana: 'あ、もう しちじだね。ばんごはん、もう たべた？',
@@ -366,7 +366,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c20-2',
             chapter: 20,
-            grammarTag: '普通形 · 動詞の質問',
+            grammarTag: '普通形[ふつうけい] · 動詞[どうし]の質問[しつもん]',
             npcLine: {
               ruby: '来週[らいしゅう]の 日曜日[にちようび]、横浜[よこはま]へ 行[い]くよ。',
               kana: 'らいしゅうの にちようび、よこはまへ いくよ。',
@@ -469,7 +469,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c20-3',
             chapter: 20,
-            grammarTag: '普通形 · な形容詞の質問 (だ省略)',
+            grammarTag: '普通形[ふつうけい] · な形容詞[けいようし]の質問[しつもん] (だ省略[しょうりゃく])',
             npcLine: {
               ruby: '今週[こんしゅう]は 仕事[しごと]が ちょっと 忙[いそが]しかったよ。',
               kana: 'こんしゅうは しごとが ちょっと いそがしかったよ。',
@@ -564,7 +564,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c20-4',
             chapter: 20,
-            grammarTag: '普通形 · い形容詞 + けど',
+            grammarTag: '普通形[ふつうけい] · い形容詞[けいようし] + けど',
             npcLine: {
               ruby: '東京[とうきょう]の 生活[せいかつ]は どう？もう 慣[な]れた？',
               kana: 'とうきょうの せいかつは どう？もう なれた？',
@@ -659,7 +659,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c20-5',
             chapter: 20,
-            grammarTag: '普通形 · な形容詞の過去 (だった)',
+            grammarTag: '普通形[ふつうけい] · な形容詞[けいようし]の過去[かこ] (だった)',
             npcLine: {
               ruby: '先月[せんげつ]、京都[きょうと]へ 行[い]った？お寺[てら]は どうだった？',
               kana: 'せんげつ、きょうとへ いった？おてらは どうだった？',
@@ -771,7 +771,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp20-1',
-        formula: 'V・いAdj・なAdj・N → 普通形',
+        formula: 'V・いAdj・なAdj・N → 普通形[ふつうけい]',
         title: {
           en: 'Polite Style vs. Plain Style (普通形)',
           es: 'Estilo cortés vs. estilo informal (普通形)',
@@ -793,7 +793,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp20-2',
-        formula: '普通形？（「か」「だ」の省略）',
+        formula: '普通形[ふつうけい]？（「か」「だ」の省略[しょうりゃく]）',
         title: {
           en: 'Casual Questions (Drop か and だ)',
           es: 'Preguntas informales (sin か ni だ)',
@@ -815,7 +815,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp20-3',
-        formula: 'うん ／ ううん ・ は／を の省略',
+        formula: 'うん ／ ううん ・ は／を の省略[しょうりゃく]',
         title: {
           en: 'Casual Yes/No & Dropping Particles',
           es: 'Sí/no informal y omisión de partículas',
@@ -837,7 +837,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp20-4',
-        formula: '普通形 + けど、〜',
+        formula: '普通形[ふつうけい] + けど、〜',
         title: {
           en: 'Casual Contrast with けど ("but")',
           es: 'Contraste informal con けど ("pero")',
@@ -970,7 +970,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       en: 'Express opinions and guesses with 普通形 と 思います, quote speech with 〜と 言います, confirm with でしょう？, and introduce topics with 〜について.',
       es: 'Expresa opiniones y suposiciones con 普通形 と 思います, cita lo que dijo alguien con 〜と 言います, pide confirmación con でしょう？ e introduce temas con 〜について.',
     },
-    keyPattern: '普通形 と 思います・と言います・でしょう？',
+    keyPattern: '普通形[ふつうけい] と 思[おも]います・と言[い]います・でしょう？',
     sceneTint: 'rain',
     acts: [
       {
@@ -1199,7 +1199,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c21-1',
             chapter: 21,
-            grammarTag: '普通形 と 思います · 推量',
+            grammarTag: '普通形[ふつうけい] と 思[おも]います · 推量[すいりょう]',
             npcLine: {
               ruby: 'きょうは ずっと 雨[あめ]ですね。あしたの 天気[てんき]は どうですか。',
               kana: 'きょうは ずっと あめですね。あしたの てんきは どうですか。',
@@ -1301,7 +1301,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c21-2',
             chapter: 21,
-            grammarTag: 'な形容詞 だ + と 思います',
+            grammarTag: 'な形容詞[けいようし] だ + と 思[おも]います',
             npcLine: {
               ruby: '東京[とうきょう]の 生活[せいかつ]について どう 思[おも]いますか。',
               kana: 'とうきょうの せいかつについて どう おもいますか。',
@@ -1402,7 +1402,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c21-3',
             chapter: 21,
-            grammarTag: '〜ない と 思います · 否定の推量',
+            grammarTag: '〜ない と 思[おも]います · 否定[ひてい]の推量[すいりょう]',
             npcLine: {
               ruby: 'けんじさんは きょう オフィスへ 来[き]ますか。',
               kana: 'けんじさんは きょう オフィスへ きますか。',
@@ -1497,7 +1497,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c21-4',
             chapter: 21,
-            grammarTag: '普通形 と 言いました · 間接引用',
+            grammarTag: '普通形[ふつうけい] と 言[い]いました · 間接引用[かんせついんよう]',
             npcLine: {
               ruby: 'さっき みかさんから 電話[でんわ]が ありましたね。何[なん]と 言[い]いましたか。',
               kana: 'さっき みかさんから でんわが ありましたね。なんと いいましたか。',
@@ -1597,7 +1597,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c21-5',
             chapter: 21,
-            grammarTag: '普通形 でしょう？ · 確認',
+            grammarTag: '普通形[ふつうけい] でしょう？ · 確認[かくにん]',
             npcLine: {
               ruby: 'やっと 金曜日[きんようび]が 終[お]わりますね！',
               kana: 'やっと きんようびが おわりますね！',
@@ -1707,7 +1707,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp21-1',
-        formula: '普通形 + と 思います',
+        formula: '普通形[ふつうけい] + と 思[おも]います',
         title: {
           en: 'Opinions & Conjecture ("I think that...")',
           es: 'Opiniones y suposiciones ("Creo que...")',
@@ -1729,7 +1729,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp21-2',
-        formula: '「〜」／ 普通形 + と 言います',
+        formula: '「〜」／ 普通形[ふつうけい] + と 言[い]います',
         title: {
           en: 'Direct & Indirect Quotations ("...said that...")',
           es: 'Citas directas e indirectas con と ("...dijo que...")',
@@ -1750,7 +1750,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp21-3',
-        formula: '普通形（だ省略）+ でしょう？',
+        formula: '普通形[ふつうけい]（だ省略[しょうりゃく]）+ でしょう？',
         title: {
           en: 'Seeking Confirmation ("...right?")',
           es: 'Pedir confirmación ("...¿verdad?")',
@@ -1771,7 +1771,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp21-4',
-        formula: 'N について ／ 場所 で イベント が あります',
+        formula: 'N について ／ 場所[ばしょ] で イベント が あります',
         title: {
           en: 'Topics with について & Events with で',
           es: 'Temas con について y eventos con で',
@@ -1907,7 +1907,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       en: 'Modify nouns with full plain-form clauses ([普通形] + N), use が for subjects inside clauses, express plans with V-辞書形 時間・約束・用事 が あります, and master wearing verbs.',
       es: 'Describe sustantivos con oraciones modificadoras en forma llana ([普通形] + N), usa が para el sujeto interno, expresa planes con V-辞書形 時間・約束・用事 が あります y domina los verbos para vestirse.',
     },
-    keyPattern: '[普通形] + N ／ V-辞書形 約束・時間',
+    keyPattern: '(普通形[ふつうけい]) + N ／ V-辞書形[じしょけい] 約束[やくそく]・時間[じかん]',
     sceneTint: 'warm',
     acts: [
       {
@@ -2127,7 +2127,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c22-1',
             chapter: 22,
-            grammarTag: '[普通形] + N · 節の主語は が',
+            grammarTag: '(普通形[ふつうけい]) + N · 節[せつ]の主語[しゅご]は が',
             npcLine: {
               ruby: 'わあ、この きれいな 写真[しゃしん]を 見[み]て ください！',
               kana: 'わあ、この きれいな しゃしんを みて ください！',
@@ -2226,7 +2226,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c22-2',
             chapter: 22,
-            grammarTag: '[V-ている] + 人 · 服装動詞',
+            grammarTag: '(V-ている) + 人[ひと] · 服装動詞[ふくそうどうし]',
             npcLine: {
               ruby: 'あ、けんじさんは どこに いますか。',
               kana: 'あ、けんじさんは どこに いますか。',
@@ -2321,7 +2321,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c22-3',
             chapter: 22,
-            grammarTag: '[普通形] + N が ほしいです',
+            grammarTag: '(普通形[ふつうけい]) + N が ほしいです',
             npcLine: {
               ruby: '将来[しょうらい]、どんな うちが ほしいですか。',
               kana: 'しょうらい、どんな うちが ほしいですか。',
@@ -2427,7 +2427,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c22-4',
             chapter: 22,
-            grammarTag: '[V-た] + N · 過去の修飾',
+            grammarTag: '(V-た) + N · 過去[かこ]の修飾[しゅうしょく]',
             npcLine: {
               ruby: 'あ、その コート、とても すてきですね！',
               kana: 'あ、その コート、とても すてきですね！',
@@ -2525,7 +2525,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c22-5',
             chapter: 22,
-            grammarTag: 'V-辞書形 + 約束・時間 が あります',
+            grammarTag: 'V-辞書形[じしょけい] + 約束[やくそく]・時間[じかん] が あります',
             npcLine: {
               ruby: 'この あと、一緒[いっしょ]に ケーキを 食[た]べませんか。',
               kana: 'この あと、いっしょに ケーキを たべませんか。',
@@ -2641,7 +2641,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp22-1',
-        formula: '[普通形] + N',
+        formula: '(普通形[ふつうけい]) + N',
         title: {
           en: 'Noun Modification (Relative Clauses)',
           es: 'Oraciones modificadoras (cláusulas relativas)',
@@ -2662,7 +2662,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp22-2',
-        formula: '[N が + 普通形] + N',
+        formula: '(N が + 普通形[ふつうけい]) + N',
         title: {
           en: 'Subject Particle が Inside Clauses',
           es: 'El sujeto interno lleva が (nunca は)',
@@ -2683,7 +2683,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp22-3',
-        formula: 'V-辞書形 + 時間・約束・用事 が あります',
+        formula: 'V-辞書形[じしょけい] + 時間[じかん]・約束[やくそく]・用事[ようじ] が あります',
         title: {
           en: 'Having Time, Plans, or Errands',
           es: 'Tener tiempo, compromisos o asuntos pendientes',
@@ -2704,7 +2704,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp22-4',
-        formula: '着ます・はきます・かぶります・かけます',
+        formula: '着[き]ます・はきます・かぶります・かけます',
         title: {
           en: 'Japanese Verbs for Wearing Clothes',
           es: 'Verbos japoneses para vestirse',
@@ -2840,7 +2840,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       en: 'Connect time situations with 〜とき (V / い-adj / な-adj な / N の) and describe automatic results, machines, and street directions with V-辞書形 と、〜.',
       es: 'Conecta momentos con 〜とき (V / adj. -i / adj. -na + な / sust. + の) y explica resultados automáticos, máquinas y direcciones con V-辞書形 と、〜.',
     },
-    keyPattern: '〜とき ／ V-辞書形 と、〜',
+    keyPattern: '〜とき ／ V-辞書形[じしょけい] と、〜',
     sceneTint: 'rain',
     acts: [
       {
@@ -3061,7 +3061,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c23-1',
             chapter: 23,
-            grammarTag: 'N の とき · 時を表す節',
+            grammarTag: 'N の とき · 時[とき]を表[あらわ]す節[せつ]',
             npcLine: {
               ruby: 'きょうは 雨[あめ]ですね。いつも どうやって 会社[かいしゃ]へ 行[い]きますか。',
               kana: 'きょうは あめですね。いつも どうやって かいしゃへ いきますか。',
@@ -3163,7 +3163,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c23-2',
             chapter: 23,
-            grammarTag: 'な形容詞 な + とき',
+            grammarTag: 'な形容詞[けいようし] な + とき',
             npcLine: {
               ruby: '週末[しゅうまつ]は いつも 何[なに]を していますか。',
               kana: 'しゅうまつは いつも なにを していますか。',
@@ -3264,7 +3264,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c23-3',
             chapter: 23,
-            grammarTag: 'V-辞書形 とき · 動作の前',
+            grammarTag: 'V-辞書形[じしょけい] とき · 動作[どうさ]の前[まえ]',
             npcLine: {
               ruby: '図書館[としょかん]で 本[ほん]を 借[か]りたいですが、何[なに]が 要[い]りますか。',
               kana: 'としょかんで ほんを かりたいですが、なにが いりますか。',
@@ -3364,7 +3364,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c23-4',
             chapter: 23,
-            grammarTag: 'V-辞書形 と · 機械の操作',
+            grammarTag: 'V-辞書形[じしょけい] と · 機械[きかい]の操作[そうさ]',
             npcLine: {
               ruby: 'あれ、おつりが 出[で]ませんよ。どう しますか。',
               kana: 'あれ、おつりが でませんよ。どう しますか。',
@@ -3471,7 +3471,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c23-5',
             chapter: 23,
-            grammarTag: 'V-辞書形 と · 道案内',
+            grammarTag: 'V-辞書形[じしょけい] と · 道案内[みちあんない]',
             npcLine: {
               ruby: 'すみません、ここから 駅[えき]へ どうやって 行[い]きますか。',
               kana: 'すみません、ここから えきへ どうやって いきますか。',
@@ -3594,7 +3594,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp23-1',
-        formula: 'V(辞書・ない・た) ／ いAdj ／ なAdj な ／ N の + とき',
+        formula: 'V(辞書[じしょ]・ない・た) ／ いAdj ／ なAdj な ／ N の + とき',
         title: {
           en: '"When ..." Clauses with とき',
           es: 'Cláusulas de "cuando..." con とき',
@@ -3616,7 +3616,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp23-2',
-        formula: 'V-辞書形 とき vs. V-た とき',
+        formula: 'V-辞書形[じしょけい] とき vs. V-た とき',
         title: {
           en: 'Before vs. After with とき',
           es: 'Antes vs. después con とき',
@@ -3637,7 +3637,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp23-3',
-        formula: 'V-辞書形 + と、〜（機械・道案内・自然現象）',
+        formula: 'V-辞書形[じしょけい] + と、〜（機械[きかい]・道案内[みちあんない]・自然現象[しぜんげんしょう]）',
         title: {
           en: 'Automatic Results & Directions with 〜と',
           es: 'Resultados automáticos y direcciones con 〜と',
@@ -3659,7 +3659,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp23-4',
-        formula: '[道・橋・交差点] を 渡ります・歩きます・曲がります',
+        formula: '道[みち]・橋[はし]・交差点[こうさてん] を 渡[わた]ります・歩[ある]きます・曲[ま]がります',
         title: {
           en: 'Motion Paths Marked with を',
           es: 'Recorridos y cruces marcados con を',
@@ -4025,7 +4025,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c24-1',
             chapter: 24,
-            grammarTag: 'くれます · わたしへの贈り物',
+            grammarTag: 'くれます · わたしへの贈[おく]り物[もの]',
             npcLine: {
               ruby: 'わあ、すてきな カップですね！どこで 買[か]いましたか。',
               kana: 'わあ、すてきな カップですね！どこで かいましたか。',
@@ -4121,7 +4121,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c24-2',
             chapter: 24,
-            grammarTag: 'V-て くれます · 親切な行為',
+            grammarTag: 'V-て くれます · 親切[しんせつ]な行為[こうい]',
             npcLine: {
               ruby: '東京[とうきょう]の 引[ひ]っ越[こ]しは 大変[たいへん]でしたか。',
               kana: 'とうきょうの ひっこしは たいへんでしたか。',
@@ -4217,7 +4217,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c24-3',
             chapter: 24,
-            grammarTag: 'V-て もらいます · 恩恵を受ける',
+            grammarTag: 'V-て もらいます · 恩恵[おんけい]を受[う]ける',
             npcLine: {
               ruby: '漢字[かんじ]が とても 上手[じょうず]に なりましたね！',
               kana: 'かんじが とても じょうずに なりましたね！',
@@ -4317,7 +4317,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c24-4',
             chapter: 24,
-            grammarTag: 'V-て あげます · 相手への親切',
+            grammarTag: 'V-て あげます · 相手[あいて]への親切[しんせつ]',
             npcLine: {
               ruby: '先週[せんしゅう]の 日曜日[にちようび]は 友達[ともだち]と 何[なに]を しましたか。',
               kana: 'せんしゅうの にちようびは ともだちと なにを しましたか。',
@@ -4523,7 +4523,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp24-1',
-        formula: '[人] が（わたしに）[物] を くれます',
+        formula: '人[ひと] が（わたしに）物[もの] を くれます',
         title: {
           en: 'Someone Gives to Me (くれます)',
           es: 'Alguien me da algo (くれます)',
@@ -4544,7 +4544,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp24-2',
-        formula: '[相手] に V-て あげます',
+        formula: '相手[あいて] に V-て あげます',
         title: {
           en: 'Doing a Favor for Someone (V-て あげます)',
           es: 'Hacer un favor por alguien (V-て あげます)',
@@ -4565,7 +4565,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp24-3',
-        formula: 'わたしは [人] に V-て もらいます',
+        formula: 'わたしは 人[ひと] に V-て もらいます',
         title: {
           en: 'Receiving a Favor (V-て もらいます)',
           es: 'Recibir un favor (V-て もらいます)',
@@ -4586,7 +4586,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp24-4',
-        formula: '[人] が（わたしに）V-て くれます',
+        formula: '人[ひと] が（わたしに）V-て くれます',
         title: {
           en: 'Someone Kindly Does for Me (V-て くれます)',
           es: 'Alguien hace un favor por mí (V-て くれます)',
@@ -4954,7 +4954,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c25-1',
             chapter: 25,
-            grammarTag: 'V-たら · 条件 (もし〜)',
+            grammarTag: 'V-たら · 条件[じょうけん] (もし〜)',
             npcLine: {
               ruby: '今夜[こんや]は とても 楽[たの]しみですね！でも、天気[てんき]は 大丈夫[だいじょうぶ]ですか。',
               kana: 'こんやは とても たのしみですね！でも、てんきは だいじょうぶですか。',
@@ -5049,7 +5049,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c25-2',
             chapter: 25,
-            grammarTag: 'V-たら · 完了後の依頼',
+            grammarTag: 'V-たら · 完了後[かんりょうご]の依頼[いらい]',
             npcLine: {
               ruby: 'わたしは 先[さき]に 駅[えき]へ 行[い]きますね！',
               kana: 'わたしは さきに えきへ いきますね！',
@@ -5148,7 +5148,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c25-3',
             chapter: 25,
-            grammarTag: 'もし い形容詞 かったら',
+            grammarTag: 'もし い形容詞[けいようし] かったら',
             npcLine: {
               ruby: 'わあ、この 浴衣[ゆかた]、とても すてきですね！買[か]いますか。',
               kana: 'わあ、この ゆかた、とても すてきですね！かいますか。',
@@ -5243,7 +5243,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c25-4',
             chapter: 25,
-            grammarTag: 'N・な形容詞 でも · 逆接',
+            grammarTag: 'N・な形容詞[けいようし] でも · 逆接[ぎゃくせつ]',
             npcLine: {
               ruby: '毎日[まいにち] 日本語[にほんご]を 勉強[べんきょう]していますか。日曜日[にちようび]も？',
               kana: 'まいにち にほんごを べんきょうしていますか。にちようびも？',
@@ -5339,7 +5339,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           {
             id: 'c25-5',
             chapter: 25,
-            grammarTag: 'いくら 〜くても · 卒業フィナーレ',
+            grammarTag: 'いくら 〜くても · 卒業[そつぎょう]フィナーレ',
             npcLine: {
               ruby: 'おめでとうございます！これで 25課[にじゅうごか]まで 全部[ぜんぶ] 終[お]わりましたね！これからも 勉強[べんきょう]しますか。',
               kana: 'おめでとうございます！これで にじゅうごかまで ぜんぶ おわりましたね！これからも べんきょうしますか。',
@@ -5488,7 +5488,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'gp25-2',
-        formula: 'V-たら、〜てください・〜ましょう（完了後）',
+        formula: 'V-たら、〜てください・〜ましょう（完了後[かんりょうご]）',
         title: {
           en: '"When / Once ..." Future Completion with V-たら',
           es: '"Cuando / una vez que..." en el futuro con V-たら',

@@ -837,7 +837,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-4',
         chapter: 14,
-        grammarTag: '雨が 降っています · Weather',
+        grammarTag: '雨[あめ]が 降[ふ]っています · Weather',
         npcLine: {
           ruby: '外[そと]の 天気[てんき]は どう ですか。',
           kana: 'そとの てんきは どう ですか。',
@@ -1585,7 +1585,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
       {
         id: 'c14-6',
         chapter: 14,
-        grammarTag: 'V-て、V-て ください · Exception 行って',
+        grammarTag: 'V-て、V-て ください · Exception 行[い]って',
         npcLine: {
           ruby: '運転手[うんてんしゅ]さん：どちらまで 行[い]きますか。この 道[みち]で いいですか。',
           kana: 'うんてんしゅさん：どちらまで いきますか。この みちで いいですか。',
@@ -2755,7 +2755,7 @@ export const ACT14_CLOSING_LINES: Record<
 export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   {
     id: 'gp14-te-rules',
-    formula: 'V(ます形) → V(て形)（I・II・III）',
+    formula: 'V(ます形[けい]) → V(て形[けい])（I・II・III）',
     title: {
       en: 'て-Form Conjugation (Groups I, II & III)',
       es: 'Conjugación de la forma -te (Grupos I, II y III)',
@@ -2777,7 +2777,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp14-kudasai',
-    formula: 'V(て形) + ください',
+    formula: 'V(て形[けい]) + ください',
     title: {
       en: 'Polite Requests ("Please do...")',
       es: 'Pedidos amables ("Por favor...")',
@@ -2798,7 +2798,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp14-teimasu',
-    formula: 'V(て形) + います',
+    formula: 'V(て形[けい]) + います',
     title: {
       en: 'Actions Happening Right Now',
       es: 'Acciones en curso (ahora mismo)',
@@ -2819,7 +2819,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp14-mashouka',
-    formula: 'V(ます形) + ましょうか',
+    formula: 'V(ます形[けい]) + ましょうか',
     title: {
       en: 'Offering Help Politely ("Shall I...?")',
       es: 'Ofrecer ayuda amablemente ("¿Quieres que...?")',
@@ -2841,7 +2841,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp14-weather',
-    formula: '雨・雪 が 降っています',
+    formula: '雨[あめ]・雪[ゆき] が 降[ふ]っています',
     title: {
       en: 'Natural Phenomena with が',
       es: 'Fenómenos naturales con が',
@@ -2862,7 +2862,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp14-directions',
-    formula: '[目印] を 右・左 へ 曲がって ください',
+    formula: '目印[めじるし] を 右[みぎ]・左[ひだり] へ 曲[ま]がって ください',
     title: {
       en: 'Taxi & Street Directions',
       es: 'Indicaciones para taxis y calles',

@@ -15,7 +15,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       en: 'Mark direct objects with を, action places with で, and invite friends warmly with V-ませんか and V-ましょう.',
       es: 'Marca objetos directos con を, el lugar de la acción con で e invita a tus amigos con calidez usando V-ませんか y V-ましょう.',
     },
-    keyPattern: 'N を V-ます ／ 場所 で V-ます ／ V-ませんか・ましょう',
+    keyPattern: 'N を V-ます ／ 場所[ばしょ] で V-ます ／ V-ませんか・ましょう',
     sceneTint: 'warm',
     acts: [
       {
@@ -347,7 +347,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-2',
             chapter: 6,
-            grammarTag: '場所 で N を V-ました · Action Location',
+            grammarTag: '場所[ばしょ] で N を V-ました · Action Location',
             npcLine: {
               ruby: '昨日[きのう] どこで りんごを 買[か]いましたか。',
               kana: 'きのう どこで りんごを かいましたか。',
@@ -450,7 +450,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c6-3',
             chapter: 6,
-            grammarTag: '場所 で 人 に 会います · Meeting Someone',
+            grammarTag: '場所[ばしょ] で 人[ひと] に 会[あ]います · Meeting Someone',
             npcLine: {
               ruby: 'きょう 午後[ごご] 何[なに]を しますか。',
               kana: 'きょう ごご なにを しますか。',
@@ -831,7 +831,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp6-2',
-        formula: '場所 で V(ます)',
+        formula: '場所[ばしょ] で V(ます)',
         title: {
           en: 'Action Location Particle で',
           es: 'Lugar de la acción con で',
@@ -852,7 +852,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp6-3',
-        formula: 'V(ます形) + ませんか',
+        formula: 'V(ます形[けい]) + ませんか',
         title: {
           en: 'Polite Invitations ("Won’t you...?")',
           es: 'Invitaciones corteses ("¿Te gustaría...?")',
@@ -873,7 +873,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp6-4',
-        formula: 'V(ます形) + ましょう',
+        formula: 'V(ます形[けい]) + ましょう',
         title: {
           en: 'Suggesting & Accepting ("Let’s...!")',
           es: 'Proponer y aceptar ("¡Hagamos...!")',
@@ -1012,7 +1012,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       en: 'State tools and languages with で, give with 人に あげます, receive with 人に・から もらいます, and ask "already?" with もう V-ましたか.',
       es: 'Indica herramientas e idiomas con で, expresa dar con 人に あげます y recibir con 人に・から もらいます, y pregunta si ya hiciste algo con もう V-ましたか.',
     },
-    keyPattern: '道具・言語 で V ／ 人 に あげます ／ 人 に・から もらいます',
+    keyPattern: '道具[どうぐ]・言語[げんご] で V ／ 人[ひと] に あげます ／ 人[ひと] に・から もらいます',
     sceneTint: 'warm',
     acts: [
       {
@@ -1239,7 +1239,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-1',
             chapter: 7,
-            grammarTag: '道具 で V · Tool / Utensil',
+            grammarTag: '道具[どうぐ] で V · Tool / Utensil',
             npcLine: {
               ruby: 'いつも 何[なに]で ごはんを 食[た]べますか。',
               kana: 'いつも なにで ごはんを たべますか。',
@@ -1339,7 +1339,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-2',
             chapter: 7,
-            grammarTag: '言語 で 何ですか · Language Means',
+            grammarTag: '言語[げんご] で 何[なん]ですか · Language Means',
             npcLine: {
               ruby: 'わたしは 毎日[まいにち] 英語[えいご]を 勉強[べんきょう]します！',
               kana: 'わたしは まいにち えいごを べんきょうします！',
@@ -1450,7 +1450,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-3',
             chapter: 7,
-            grammarTag: '人 に N を あげます · Giving',
+            grammarTag: '人[ひと] に N を あげます · Giving',
             npcLine: {
               ruby: 'きょうは けんじさんの 誕生日[たんじょうび]ですね！',
               kana: 'きょうは けんじさんの たんじょうびですね！',
@@ -1560,7 +1560,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c7-4',
             chapter: 7,
-            grammarTag: '人 から・に N を もらいます · Receiving',
+            grammarTag: '人[ひと] から・に N を もらいます · Receiving',
             npcLine: {
               ruby: 'わあ、その カメラは いつ 買[か]いましたか。',
               kana: 'わあ、その カメラは いつ かいましたか。',
@@ -1819,7 +1819,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp7-1',
-        formula: '道具・言語 で V(ます)',
+        formula: '道具[どうぐ]・言語[げんご] で V(ます)',
         title: {
           en: 'Tools, Means & Languages with で',
           es: 'Herramientas, medios e idiomas con で',
@@ -1840,7 +1840,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp7-2',
-        formula: '人 に N を あげます・貸します・教えます',
+        formula: '人[ひと] に N を あげます・貸[か]します・教[おし]えます',
         title: {
           en: 'Giving to Someone with に',
           es: 'Dar, prestar o enseñar con に',
@@ -1862,7 +1862,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp7-3',
-        formula: '人 に・から N を もらいます・借ります・習います',
+        formula: '人[ひと] に・から N を もらいます・借[か]ります・習[なら]います',
         title: {
           en: 'Receiving from Someone with に / から',
           es: 'Recibir, pedir prestado o aprender con に / から',
@@ -2246,7 +2246,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-1',
             chapter: 8,
-            grammarTag: 'な形容詞 + な + N · Noun Modifier',
+            grammarTag: 'な形容詞[けいようし] + な + N · Noun Modifier',
             npcLine: {
               ruby: '京都[きょうと]は どんな 町[まち]ですか。',
               kana: 'きょうとは どんな まちですか。',
@@ -2354,7 +2354,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-2',
             chapter: 8,
-            grammarTag: 'い形容詞（〜くないです）· Negative',
+            grammarTag: 'い形容詞[けいようし]（〜くないです）· Negative',
             npcLine: {
               ruby: 'きょうは 暑[あつ]いですか。',
               kana: 'きょうは あついですか。',
@@ -2470,7 +2470,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c8-3',
             chapter: 8,
-            grammarTag: 'な形容詞（〜じゃありません）· Negative',
+            grammarTag: 'な形容詞[けいようし]（〜じゃありません）· Negative',
             npcLine: {
               ruby: 'この お寺[てら]は にぎやかですか。',
               kana: 'この おてらは にぎやかですか。',
@@ -2836,7 +2836,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp8-1',
-        formula: 'い形容詞（〜いです ／ 〜くないです）',
+        formula: 'い形容詞[けいようし]（〜いです ／ 〜くないです）',
         title: {
           en: 'い-Adjectives (Affirmative & Negative)',
           es: 'Adjetivos -い (afirmativo y negativo)',
@@ -2857,7 +2857,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp8-2',
-        formula: 'な形容詞（〜です ／ 〜じゃありません）',
+        formula: 'な形容詞[けいようし]（〜です ／ 〜じゃありません）',
         title: {
           en: 'な-Adjectives (Affirmative & Negative)',
           es: 'Adjetivos -な (afirmativo y negativo)',
@@ -2878,7 +2878,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp8-3',
-        formula: 'い形容詞 + N ／ な形容詞 + な + N',
+        formula: 'い形容詞[けいようし] + N ／ な形容詞[けいようし] + な + N',
         title: {
           en: 'Modifying Nouns with Adjectives',
           es: 'Modificar sustantivos con adjetivos',
@@ -3036,7 +3036,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       en: 'Express tastes, skills, understanding, and possession with が, nuance degree with よく・だいたい・あまり・ぜんぜん, and give reasons with 〜から.',
       es: 'Expresa gustos, habilidades, comprensión y posesión con la partícula が, matiza el grado con よく・だいたい・あまり・ぜんぜん y explica motivos con 〜から.',
     },
-    keyPattern: 'N が 好き・上手・わかります・あります ／ 〜から',
+    keyPattern: 'N が 好[す]き・上手[じょうず]・わかります・あります ／ 〜から',
     sceneTint: 'warm',
     acts: [
       {
@@ -3264,7 +3264,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-1',
             chapter: 9,
-            grammarTag: 'N が 好きです · Likes',
+            grammarTag: 'N が 好[す]きです · Likes',
             npcLine: {
               ruby: 'どんな 音楽[おんがく]が 好[す]きですか。',
               kana: 'どんな おんがくが すきですか。',
@@ -3364,7 +3364,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c9-2',
             chapter: 9,
-            grammarTag: 'N が 上手です · Skill',
+            grammarTag: 'N が 上手[じょうず]です · Skill',
             npcLine: {
               ruby: 'はるかさんの 料理[りょうり]は とても おいしいですね！',
               kana: 'はるかさんの りょうりは とても おいしいですね！',
@@ -3845,7 +3845,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp9-1',
-        formula: 'N が 好き・嫌い・上手・下手 です',
+        formula: 'N が 好[す]き・嫌[きら]い・上手[じょうず]・下手[へた] です',
         title: {
           en: 'Likes & Skills with Particle が',
           es: 'Gustos y habilidades con la partícula が',
@@ -4050,7 +4050,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       en: 'Distinguish living います vs non-living あります, locate things with に and position nouns (上・下・前・後ろ・右・左・中・外・隣・近く・間), and list examples with 〜や〜など.',
       es: 'Distingue います (seres vivos) y あります (objetos y lugares), ubica todo con に y los sustantivos de posición (上・下・前・後ろ・右・左・中・外・隣・近く・間) y da ejemplos con 〜や〜など.',
     },
-    keyPattern: '場所 に N が います・あります ／ N の 上・下・隣・間 ／ 〜や〜など',
+    keyPattern: '場所[ばしょ] に N が います・あります ／ N の 上[うえ]・下[した]・隣[となり]・間[あいだ] ／ 〜や〜など',
     sceneTint: 'warm',
     acts: [
       {
@@ -4282,7 +4282,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-1',
             chapter: 10,
-            grammarTag: '場所 に N が います · Animate Existence',
+            grammarTag: '場所[ばしょ] に N が います · Animate Existence',
             npcLine: {
               ruby: 'あっ、窓[まど]の 外[そと]に 大[おお]きい 木[き]が ありますね！',
               kana: 'あっ、まどの そとに おおきい きが ありますね！',
@@ -4394,7 +4394,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-2',
             chapter: 10,
-            grammarTag: 'N は 場所 に あります · Where Is It?',
+            grammarTag: 'N は 場所[ばしょ] に あります · Where Is It?',
             npcLine: {
               ruby: 'すみません、かばんは どこに ありますか。',
               kana: 'すみません、かばんは どこに ありますか。',
@@ -4501,7 +4501,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-3',
             chapter: 10,
-            grammarTag: '場所 に N1 や N2 など が あります · Examples',
+            grammarTag: '場所[ばしょ] に N1 や N2 など が あります · Examples',
             npcLine: {
               ruby: '机[つくえ]の 上[うえ]に 何[なに]が ありますか。',
               kana: 'つくえの うえに なにが ありますか。',
@@ -4629,7 +4629,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-4',
             chapter: 10,
-            grammarTag: 'A と B の 間 · Between A and B',
+            grammarTag: 'A と B の 間[あいだ] · Between A and B',
             npcLine: {
               ruby: 'アパートの 近[ちか]くに 本屋[ほんや]が ありますか。どこに ありますか。',
               kana: 'アパートの ちかくに ほんやが ありますか。どこに ありますか。',
@@ -4759,7 +4759,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           {
             id: 'c10-5',
             chapter: 10,
-            grammarTag: 'N は 場所 に います · Where Is Someone?',
+            grammarTag: 'N は 場所[ばしょ] に います · Where Is Someone?',
             npcLine: {
               ruby: 'あれ？けんじさんは 部屋[へや]の 中[なか]に いますか。',
               kana: 'あれ？けんじさんは へやの なかに いますか。',
@@ -4905,7 +4905,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp10-1',
-        formula: 'N が います（人・動物） ／ N が あります（物・場所）',
+        formula: 'N が います（人[ひと]・動物[どうぶつ]） ／ N が あります（物[もの]・場所[ばしょ]）',
         title: {
           en: 'Living います vs Non-Living あります',
           es: 'Seres vivos (います) vs. objetos y lugares (あります)',
@@ -4927,7 +4927,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp10-2',
-        formula: '場所 に N が います・あります ／ N は 場所 に います・あります',
+        formula: '場所[ばしょ] に N が います・あります ／ N は 場所[ばしょ] に います・あります',
         title: {
           en: '“There is N at Place” vs “N is at Place”',
           es: '“Hay N en un lugar” vs. “N está en un lugar”',
@@ -4948,7 +4948,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
       },
       {
         id: 'gp10-3',
-        formula: 'N の 上・下・前・後ろ・右・左・中・外・隣・近く・間',
+        formula: 'N の 上[うえ]・下[した]・前[まえ]・後[うし]ろ・右[みぎ]・左[ひだり]・中[なか]・外[そと]・隣[となり]・近[ちか]く・間[あいだ]',
         title: {
           en: '11 Essential Position Nouns',
           es: '11 sustantivos esenciales de posición',

@@ -31,6 +31,7 @@ import {
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { RichTextJp } from './RichTextJp';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { TileBuilder } from './TileBuilder';
 import { speakJapanese } from '../utils/speech';
@@ -544,7 +545,12 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                   className={`srs-item-card ${item.mastered ? 'is-mastered' : ''}`}
                 >
                   <div className="challenge-top" style={{ marginBottom: 2 }}>
-                    <span className="grammar-tag">{item.grammarTag}</span>
+                    <span className="grammar-tag">
+                      <RichTextJp
+                        text={item.grammarTag}
+                        scriptLevel={scriptLevel}
+                      />
+                    </span>
                     <div className="action-group" style={{ gap: 6 }}>
                       {renderLeitnerPill(item)}
                       {item.misses > 0 && (
@@ -687,7 +693,10 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                     {t(selectedChapter.title, lang)}
                   </span>
                   <span className="grammar-tag">
-                    {selectedChapter.keyPattern}
+                    <RichTextJp
+                      text={selectedChapter.keyPattern}
+                      scriptLevel={scriptLevel}
+                    />
                   </span>
                 </h3>
                 <p className="notebook-chapter-summary">
@@ -697,7 +706,9 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
               <div className="grammar-cards-grid">
                 {selectedChapter.grammarPatterns.map((gp) => (
                   <div key={gp.id} className="grammar-ref-card">
-                    <span className="grammar-formula">{gp.formula}</span>
+                    <span className="grammar-formula">
+                      <RichTextJp text={gp.formula} scriptLevel={scriptLevel} />
+                    </span>
                     <div style={{ fontWeight: 700, fontSize: 15.5 }}>
                       {t(gp.title, lang)}
                     </div>
@@ -815,7 +826,11 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                       />
                     </div>
                     <span className="vocab-jp">
-                      <JpText phrase={item.jp} scriptLevel={scriptLevel} />
+                      <JpText
+                        phrase={item.jp}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />
                     </span>
                     <span className="vocab-meaning">
                       {t(item.meaning, lang)}
@@ -898,6 +913,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                           <JpText
                             phrase={item.masuForm}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </button>
                         <span className="bridge-arrow" aria-hidden="true">
@@ -918,6 +934,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                           <JpText
                             phrase={item.ch13Stem}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </button>
                         <span className="bridge-arrow" aria-hidden="true">
@@ -938,6 +955,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                           <JpText
                             phrase={item.ch14TeForm}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </button>
                       </div>

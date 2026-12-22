@@ -35,6 +35,7 @@ import type {
 } from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { RichTextJp } from './RichTextJp';
 import { VoicePracticeButton } from './VoicePracticeButton';
 import { matchesTypedAnswer } from '../utils/jpText';
 import {
@@ -1078,7 +1079,9 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     >
       <div className="challenge-top">
         <div className="action-group" style={{ gap: 7 }}>
-          <span className="grammar-tag">{challenge.grammarTag}</span>
+          <span className="grammar-tag">
+            <RichTextJp text={challenge.grammarTag} scriptLevel={scriptLevel} />
+          </span>
           {contextBadge && (
             <span className="context-badge">{t(contextBadge, lang)}</span>
           )}
@@ -1339,7 +1342,11 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                           : undefined
                       }
                     >
-                      <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
+                      <JpText
+                        phrase={tile.jp}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />
                       {statusGlyph && tileStatus ? (
                         <span
                           className={`tile-status-badge is-${tileStatus}`}
@@ -1422,7 +1429,11 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                   }
                   onClick={() => handleTilePick(tile.id)}
                 >
-                  <JpText phrase={tile.jp} scriptLevel={scriptLevel} />
+                  <JpText
+                    phrase={tile.jp}
+                    scriptLevel={scriptLevel}
+                    interactiveKanji={false}
+                  />
                   {showGlossesOnTiles && tile.gloss && (
                     <span className="word-tile-gloss">
                       {t(tile.gloss, lang)}
@@ -1452,7 +1463,11 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                 }}
                 aria-hidden="true"
               >
-                <JpText phrase={draggedTile.jp} scriptLevel={scriptLevel} />
+                <JpText
+                  phrase={draggedTile.jp}
+                  scriptLevel={scriptLevel}
+                  interactiveKanji={false}
+                />
                 {activeDrag.source === 'bank' &&
                   showGlossesOnTiles &&
                   draggedTile.gloss && (

@@ -953,6 +953,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                       <JpText
                         phrase={scenario.titleJp}
                         scriptLevel={scriptLevel}
+                        interactiveKanji={false}
                       />
                     </div>
                     <h3 className="travel-card-title">
@@ -1994,6 +1995,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                           <JpText
                             phrase={choice.jp}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </div>
 

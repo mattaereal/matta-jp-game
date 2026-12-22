@@ -715,7 +715,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c1-5',
             chapter: 1,
-            grammarTag: '何歳ですか · Asking Age',
+            grammarTag: '何歳[なんさい]ですか · Asking Age',
             npcLine: {
               ruby: 'わたしは 25歳[にじゅうごさい]です。みかさんは 22歳[にじゅうにさい]です。',
               kana: 'わたしは にじゅうごさいです。みかさんは にじゅうにさいです。',
@@ -892,7 +892,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp1-3',
-        formula: 'S + か ／ 何歳ですか',
+        formula: 'S + か ／ 何歳[なんさい]ですか',
         title: {
           en: 'Questions with か & Asking Age',
           es: 'Preguntas con か y cómo preguntar la edad',
@@ -2514,7 +2514,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-3',
             chapter: 3,
-            grammarTag: '[Country] の N · Origin',
+            grammarTag: '(Country) の N · Origin',
             npcLine: {
               ruby: 'この ワインは どこの ワインですか。',
               kana: 'この ワインは どこの ワインですか。',
@@ -2718,7 +2718,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c3-5',
             chapter: 3,
-            grammarTag: 'N は 〜階です · Store Floors',
+            grammarTag: 'N は 〜階[かい]です · Store Floors',
             npcLine: {
               ruby: 'すみません、靴売[くつう]り場[ば]は 何階[なんがい]ですか。',
               kana: 'すみません、くつうりばは なんがいですか。',
@@ -2892,7 +2892,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp3-3',
-        formula: 'どこの N ／ [国・会社] の N',
+        formula: 'どこの N ／ 国[くに]・会社[かいしゃ] の N',
         title: {
           en: 'Asking Origin & Brand',
           es: 'Preguntar origen y marca',
@@ -2914,7 +2914,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp3-4',
-        formula: 'N は いくらですか ／ 〜円・〜階',
+        formula: 'N は いくらですか ／ 〜円[えん]・〜階[かい]',
         title: {
           en: 'Asking Prices & Store Floors',
           es: 'Preguntar precios y pisos',
@@ -3061,7 +3061,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       en: 'Tell clock time with 今 〜時 〜分です, give schedules with 〜から 〜まで, and conjugate your first verbs in polite present, negative, and past (ます / ません / ました / ませんでした).',
       es: 'Di la hora con 今 〜時 〜分です, indica horarios con 〜から 〜まで y conjuga tus primeros verbos en la forma -masu: presente, negativa y pasada (ます / ません / ました / ませんでした).',
     },
-    keyPattern: '今 〜時 〜分 ／ 〜から 〜まで ／ [時刻] に V-ます・ました',
+    keyPattern: '今[いま] 〜時[じ] 〜分[ふん] ／ 〜から 〜まで ／ 時刻[じこく] に V-ます・ました',
     sceneTint: 'sakura',
     acts: [
       {
@@ -3298,7 +3298,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-1',
             chapter: 4,
-            grammarTag: '今 〜時 〜分です · Telling Time',
+            grammarTag: '今[いま] 〜時[じ] 〜分[ふん]です · Telling Time',
             npcLine: {
               ruby: 'すみません、今[いま] 何時[なんじ]ですか。',
               kana: 'すみません、いま なんじですか。',
@@ -3548,7 +3548,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c4-3',
             chapter: 4,
-            grammarTag: '[Time] に V-ます · Daily Habit',
+            grammarTag: '(Time) に V-ます · Daily Habit',
             npcLine: {
               ruby: '毎朝[まいあさ] 何時[なんじ]に 起[お]きますか。',
               kana: 'まいあさ なんじに おきますか。',
@@ -3933,7 +3933,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp4-1',
-        formula: '今 〜時 〜分 です',
+        formula: '今[いま] 〜時[じ] 〜分[ふん] です',
         title: {
           en: 'Telling Clock Time (Watch 4時・7時・9時!)',
           es: 'Decir la hora (¡ojo con 4時・7時・9時!)',
@@ -3998,7 +3998,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp4-4',
-        formula: '[時刻] に V-ます',
+        formula: '時刻[じこく] に V-ます',
         title: {
           en: 'Specific Time Particle に (vs. Relative Time)',
           es: 'La partícula に para horas exactas (frente al tiempo relativo)',
@@ -4143,7 +4143,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       en: 'Express going, coming, and returning with 場所 へ 行きます・来ます・帰ります, specify transport with で (and 歩いて), companions with と, ask when (いつ), and say "nowhere" with どこも 行きません.',
       es: 'Expresa ir, venir y volver con 場所 へ 行きます・来ます・帰ります, indica el transporte con で (y caminando con 歩いて), la compañía con と, pregunta cuándo (いつ) y di "a ningún lado" con どこも 行きません.',
     },
-    keyPattern: '場所 へ 行きます・来ます・帰ります ／ 交通手段 で ／ 人 と ／ いつ',
+    keyPattern: '場所[ばしょ] へ 行[い]きます・来[き]ます・帰[かえ]ります ／ 交通手段[こうつうしゅだん] で ／ 人[ひと] と ／ いつ',
     sceneTint: 'sakura',
     acts: [
       {
@@ -4368,7 +4368,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-1',
             chapter: 5,
-            grammarTag: '[Transport] で [Place] へ 行きます',
+            grammarTag: '(Transport) で (Place) へ 行[い]きます',
             npcLine: {
               ruby: 'あした 何[なん]で 京都[きょうと]へ 行[い]きますか。',
               kana: 'あした なんで きょうとへ いきますか。',
@@ -4474,7 +4474,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-2',
             chapter: 5,
-            grammarTag: '[Person] と + 来ました · Companion',
+            grammarTag: '(Person) と + 来[き]ました · Companion',
             npcLine: {
               ruby: 'だれと 東京[とうきょう]へ 来[き]ましたか。',
               kana: 'だれと とうきょうへ きましたか。',
@@ -4585,7 +4585,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-3',
             chapter: 5,
-            grammarTag: 'いつ + 帰りますか · Asking "When?"',
+            grammarTag: 'いつ + 帰[かえ]りますか · Asking "When?"',
             npcLine: {
               ruby: 'わたしは 来月[らいげつ] 大阪[おおさか]へ 帰[かえ]ります。',
               kana: 'わたしは らいげつ おおさかへ かえります。',
@@ -4699,7 +4699,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-4',
             chapter: 5,
-            grammarTag: 'どこも 行きませんでした · Nowhere',
+            grammarTag: 'どこも 行[い]きませんでした · Nowhere',
             npcLine: {
               ruby: 'きのう どこへ 行[い]きましたか。',
               kana: 'きのう どこへ いきましたか。',
@@ -4822,7 +4822,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           {
             id: 'c5-5',
             chapter: 5,
-            grammarTag: '歩いて 帰ります · On Foot (No で!)',
+            grammarTag: '歩[ある]いて 帰[かえ]ります · On Foot (No で!)',
             npcLine: {
               ruby: 'きょう 何[なん]で うちへ 帰[かえ]りますか。',
               kana: 'きょう なんで うちへ かえりますか。',
@@ -4943,7 +4943,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp5-1',
-        formula: '[場所] へ 行きます・来ます・帰ります',
+        formula: '場所[ばしょ] へ 行[い]きます・来[き]ます・帰[かえ]ります',
         title: {
           en: 'Movement Verbs & Destination Particle へ',
           es: 'Verbos de movimiento y partícula へ',
@@ -4964,7 +4964,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp5-2',
-        formula: '[交通手段] で V-ます ／ 歩いて V-ます',
+        formula: '交通手段[こうつうしゅだん] で V-ます ／ 歩[ある]いて V-ます',
         title: {
           en: 'Means of Transport (で vs. 歩いて)',
           es: 'Medios de transporte (で frente a 歩いて)',
@@ -4985,7 +4985,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp5-3',
-        formula: '[人] と V-ます ／ ひとりで V-ます',
+        formula: '人[ひと] と V-ます ／ ひとりで V-ます',
         title: {
           en: 'Companions (と) vs. Alone (ひとりで)',
           es: 'Compañía (と) frente a "solo" (ひとりで)',
@@ -5006,7 +5006,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
       },
       {
         id: 'gp5-4',
-        formula: 'いつ V-ますか ／ どこ[へ]も 行きません',
+        formula: 'いつ V-ますか ／ どこ(へ)も 行[い]きません',
         title: {
           en: 'Asking "When?" (いつ) & "Nowhere" (どこも + Negative)',
           es: 'Preguntar "¿cuándo?" (いつ) y decir "a ningún lado" (どこも)',

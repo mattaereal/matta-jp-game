@@ -1048,6 +1048,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                                   <JpText
                                     phrase={opt.jp}
                                     scriptLevel={scriptLevel}
+                                    interactiveKanji={false}
                                   />
                                 </span>
                               )}
@@ -1219,6 +1220,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                           <JpText
                             phrase={opt.itemJp}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </span>
                         <span className="desire-option-label">

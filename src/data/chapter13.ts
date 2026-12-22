@@ -711,7 +711,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-3',
         chapter: 13,
-        grammarTag: 'どこか + 暖かい所へ 行きたいです',
+        grammarTag: 'どこか + 暖[あたた]かい所[ところ]へ 行[い]きたいです',
         npcLine: {
           ruby: '次[つぎ]の 休[やす]みに 何[なに]を したいですか。',
           kana: 'つぎの やすみに なにを したいですか。',
@@ -1521,7 +1521,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-5',
         chapter: 13,
-        grammarTag: '場所へ V-stem に 来ました',
+        grammarTag: '場所[ばしょ]へ V-stem に 来[き]ました',
         npcLine: {
           ruby: '新[あたら]しい カメラが ほしいですか。',
           kana: 'あたらしい カメラが ほしいですか。',
@@ -1733,7 +1733,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-7',
         chapter: 13,
-        grammarTag: '場所へ [Noun] に 行きます',
+        grammarTag: '場所[ばしょ]へ (Noun) に 行[い]きます',
         npcLine: {
           ruby: 'ラーメンは おいしかったですね！午後[ごご]は どこへ 行[い]きますか。',
           kana: 'ラーメンは おいしかったですね！ごごは どこへ いきますか。',
@@ -1819,7 +1819,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-8',
         chapter: 13,
-        grammarTag: '日本へ 何の 勉強に〜',
+        grammarTag: '日本[にほん]へ 何[なん]の 勉強[べんきょう]に〜',
         npcLine: {
           ruby: 'そういえば、日本[にほん]へ 何[なん]の 勉強[べんきょう]に 来[き]ましたか。',
           kana: 'そういえば、にほんへ なんの べんきょうに きましたか。',
@@ -1922,7 +1922,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-14',
         chapter: 13,
-        grammarTag: '空港へ 友達を 迎えに 行きます',
+        grammarTag: '空港[くうこう]へ 友達[ともだち]を 迎[むか]えに 行[い]きます',
         npcLine: {
           ruby: 'あしたの 朝[あさ]、どこへ 行[い]きますか。',
           kana: 'あしたの あさ、どこへ いきますか。',
@@ -2245,7 +2245,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-9',
         chapter: 13,
-        grammarTag: '公園へ 散歩に 来ました',
+        grammarTag: '公園[こうえん]へ 散歩[さんぽ]に 来[き]ました',
         npcLine: {
           ruby: 'きょうは たくさん 歩[ある]きましたか。',
           kana: 'きょうは たくさん あるきましたか。',
@@ -2337,7 +2337,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-10',
         chapter: 13,
-        grammarTag: '友達と 場所へ 〜に 行きたい',
+        grammarTag: '友達[ともだち]と 場所[ばしょ]へ 〜に 行[い]きたい',
         npcLine: {
           ruby: '来週[らいしゅう]の 週末[しゅうまつ]、どこか 行[い]きたいですか。',
           kana: 'らいしゅうの しゅうまつ、どこか いきたいですか。',
@@ -2433,7 +2433,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
       {
         id: 'c13-11',
         chapter: 13,
-        grammarTag: 'つかれましたから + 休みましょう',
+        grammarTag: 'つかれましたから + 休[やす]みましょう',
         npcLine: {
           ruby: 'あ、もう 夕方[ゆうがた]ですね。疲[つか]れませんでしたか。',
           kana: 'あ、もう ゆうがたですね。つかれませんでしたか。',
@@ -2732,7 +2732,7 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp-tai',
-    formula: 'V(ます形) + たいです',
+    formula: 'V(ます形[けい]) + たいです',
     title: { en: 'Wanting to Do Something', es: 'Querer hacer algo' },
     explanation: {
       en: 'Replace ます with たいです. Conjugates like an い-adjective (たくないです / たかったです / たくなかったです). The object particle を can optionally become が!',
@@ -2751,7 +2751,7 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
   },
   {
     id: 'gp-purpose',
-    formula: '[場所] へ [V(ます形) / N] に 行きます・来ます・帰ります',
+    formula: '場所[ばしょ] へ V(ます形[けい]) / N に 行[い]きます・来[き]ます・帰[かえ]ります',
     title: { en: 'Going / Coming for a Purpose', es: 'Ir o venir con un propósito' },
     explanation: {
       en: 'Put the purpose before に using either a verb ます-stem (食べに, 迎えに) or an action noun (買い物に, 勉強に, 散歩に). Pairs ONLY with directional motion verbs: 行きます, 来ます, 帰ります.',

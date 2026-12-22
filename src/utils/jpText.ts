@@ -49,6 +49,27 @@ export function parseRubySegments(rubyStr: string): RubySegment[] {
   return segments;
 }
 
+/**
+ * Targeted inline ruby matcher for mixed prose, grammar tags, formulas, and notes.
+ * Matches kanji compounds (optionally preceded or interleaved with digits and 々/ヶ/ヵ)
+ * followed immediately by `[reading]`, while leaving Latin text, quotes, punctuation,
+ * and normal prose brackets untouched.
+ */
+export const INLINE_RUBY_RE =
+  /([0-9０-９]*[\u4e00-\u9faf々ヶヵ][0-9０-９\u4e00-\u9faf々ヶヵ]*)\[([^\]]+)\]/g;
+
+/** Strip inline `漢字[かんじ]` brackets to plain Kanji+Kana text (leaving non-ruby brackets intact). */
+export function stripInlineRuby(text: string): string {
+  if (!text.includes('[')) return text;
+  return text.replace(INLINE_RUBY_RE, '$1');
+}
+
+/** Convert inline `漢字[かんじ]` annotations into their kana readings for kana-mode or search indexing. */
+export function inlineRubyToKana(text: string): string {
+  if (!text.includes('[')) return text;
+  return text.replace(INLINE_RUBY_RE, '$2');
+}
+
 /** Strip furigana brackets to get Kanji+Kana text (preserving pedagogical word spaces) */
 export function toPlainKanji(rubyStr: string): string {
   return rubyStr.replace(/\[[^\]]+\]/g, '');
@@ -66,6 +87,81 @@ export function toNaturalKanji(rubyStr: string): string {
       '$1'
     )
     .replace(/([0-9])[\s　]+(?=[\u3000-\u9faf\uff00-\uffef])/g, '$1');
+}
+
+const JP_CHAR_RE = /[\u3000-\u9faf\uff00-\uffef]/;
+const JP_OR_DIGIT_RE = /[\u3000-\u9faf\uff00-\uffef0-9]/;
+
+/**
+ * Collapses pedagogical word spaces between Japanese characters across parsed ruby
+ * segments so Kanji mode can display authentic natural spacing while keeping every
+ * kanji segment interactive for Kanji Peek inspection.
+ */
+export function compactKanjiSegments(segments: RubySegment[]): RubySegment[] {
+  const cleaned = segments.map((seg) => {
+    if (seg.reading) return seg;
+    return {
+      text: seg.text
+        .replace(
+          /([\u3000-\u9faf\uff00-\uffef])[\s　]+(?=[\u3000-\u9faf\uff00-\uffef0-9])/g,
+          '$1'
+        )
+        .replace(/([0-9])[\s　]+(?=[\u3000-\u9faf\uff00-\uffef])/g, '$1'),
+    };
+  });
+
+  const out: RubySegment[] = [];
+  for (let i = 0; i < cleaned.length; i += 1) {
+    const seg = cleaned[i];
+    if (seg.reading) {
+      out.push(seg);
+      continue;
+    }
+
+    let text = seg.text;
+    const prevText = out.length > 0 ? out[out.length - 1].text : '';
+    const nextText = i + 1 < cleaned.length ? cleaned[i + 1].text : '';
+    const prevLast = prevText ? prevText[prevText.length - 1] : '';
+    const nextFirst = nextText ? nextText[0] : '';
+
+    if (/^[\s　]+$/.test(text)) {
+      if (
+        (JP_CHAR_RE.test(prevLast) && JP_OR_DIGIT_RE.test(nextFirst)) ||
+        (/[0-9]/.test(prevLast) && JP_CHAR_RE.test(nextFirst))
+      ) {
+        continue;
+      }
+      out.push(seg);
+      continue;
+    }
+
+    if (/^[\s　]+/.test(text) && prevLast) {
+      const firstAfter = text.replace(/^[\s　]+/, '')[0] ?? '';
+      if (
+        (JP_CHAR_RE.test(prevLast) && JP_OR_DIGIT_RE.test(firstAfter)) ||
+        (/[0-9]/.test(prevLast) && JP_CHAR_RE.test(firstAfter))
+      ) {
+        text = text.replace(/^[\s　]+/, '');
+      }
+    }
+
+    if (/[\s　]+$/.test(text) && nextFirst) {
+      const trimmedEnd = text.replace(/[\s　]+$/, '');
+      const textLast = trimmedEnd ? trimmedEnd[trimmedEnd.length - 1] : '';
+      if (
+        textLast &&
+        ((JP_CHAR_RE.test(textLast) && JP_OR_DIGIT_RE.test(nextFirst)) ||
+          (/[0-9]/.test(textLast) && JP_CHAR_RE.test(nextFirst)))
+      ) {
+        text = trimmedEnd;
+      }
+    }
+
+    if (text) {
+      out.push({ text });
+    }
+  }
+  return out;
 }
 
 /** Strip both ASCII `[...]` and full-width `［...］` annotations plus whitespace for TTS */

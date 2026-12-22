@@ -378,8 +378,8 @@ export const UI_TEXT = {
     es: 'Repaso y práctica (Cap. 1–25)',
   },
   arcadeSubtitle: {
-    en: 'Keep every Minna no Nihongo chapter razor-sharp alongside your classes. Switch between Flashback, Verb Stem Forge, and Particle Rush!',
-    es: 'Mantén al día tus capítulos de Minna no Nihongo a la par de tus clases. Alterna entre Repaso mixto, Práctica de verbos y Partículas 60s.',
+    en: 'Keep every Minna no Nihongo chapter razor-sharp alongside your classes. Switch between Flashback, Verb Stem Forge, Particle Rush, and Kana & Kanji!',
+    es: 'Mantén al día tus capítulos de Minna no Nihongo a la par de tus clases. Alterna entre Repaso mixto, Práctica de verbos, Partículas 60s y Escritura.',
   },
   arcadeTabFlashback: {
     en: 'Flashback',
@@ -392,6 +392,10 @@ export const UI_TEXT = {
   arcadeTabParticleRush: {
     en: 'Particle Rush 60s',
     es: 'Partículas 60s',
+  },
+  arcadeTabScript: {
+    en: 'Kana & Kanji',
+    es: 'Escritura',
   },
   filterAll: {
     en: 'All Chapters (1–25)',
@@ -942,8 +946,16 @@ export const UI_TEXT = {
     es: 'Tarjetas ilustradas y práctica de vocabulario',
   },
   cmdkQuickArcadeSub: {
-    en: 'Flashback, Verb Stem Forge & Particle Rush',
-    es: 'Repaso mixto, práctica de verbos y partículas 60s',
+    en: 'Flashback, Verb Stem Forge, Particle Rush & Script',
+    es: 'Repaso mixto, verbos, partículas 60s y escritura',
+  },
+  cmdkQuickScriptLabel: {
+    en: 'Kana & Kanji Practice',
+    es: 'Práctica de Hiragana, Katakana y Kanji',
+  },
+  cmdkQuickScriptSub: {
+    en: 'Interactive Hiragana, Katakana & N5 Kanji charts and quiz',
+    es: 'Tablas interactivas de hiragana, katakana, kanji N5 y práctica rápida',
   },
   cmdkQuickNotebookSub: {
     en: 'Grammar reference, vocabulary & Leitner SRS',
@@ -1068,12 +1080,16 @@ export const UI_TEXT = {
     es: 'Repaso',
   },
   arcadeTabStemForgeCompact: {
-    en: 'Verb Forge',
+    en: 'Verbs',
     es: 'Verbos',
   },
   arcadeTabParticleRushCompact: {
-    en: 'Rush 60s',
+    en: 'Rush',
     es: 'Partículas',
+  },
+  arcadeTabScriptCompact: {
+    en: 'Script',
+    es: 'Escritura',
   },
   langLabel: {
     en: 'Language',
@@ -1555,6 +1571,196 @@ export const UI_TEXT = {
   voiceErrUnknown: {
     en: 'Could not recognize your voice. Please try again.',
     es: 'No se pudo reconocer tu voz. Intenta de nuevo.',
+  },
+
+  // Hiragana, Katakana & Kanji N5 Practice Studio
+  scriptSysHiragana: {
+    en: 'Hiragana',
+    es: 'Hiragana',
+  },
+  scriptSysKatakana: {
+    en: 'Katakana',
+    es: 'Katakana',
+  },
+  scriptSysKanji: {
+    en: 'Kanji N5',
+    es: 'Kanji N5',
+  },
+  scriptModeChart: {
+    en: 'Chart & Study',
+    es: 'Tabla y estudio',
+  },
+  scriptModeQuiz: {
+    en: 'Quick Quiz',
+    es: 'Práctica rápida',
+  },
+  scriptKanaBasic: {
+    en: 'Basic (46)',
+    es: 'Básicos (46)',
+  },
+  scriptKanaDakuten: {
+    en: 'Dakuten (25)',
+    es: 'Con dakuten (25)',
+  },
+  scriptKanaYoon: {
+    en: 'Combinations (33)',
+    es: 'Combinaciones (33)',
+  },
+  scriptKanaAll: {
+    en: 'All',
+    es: 'Todos',
+  },
+  scriptKanjiUpTo: {
+    en: 'Up to Ch. {n}',
+    es: 'Hasta Cap. {n}',
+  },
+  scriptKanjiCh1_5: {
+    en: 'Ch. 1–5',
+    es: 'Cap. 1–5',
+  },
+  scriptKanjiCh6_10: {
+    en: 'Ch. 6–10',
+    es: 'Cap. 6–10',
+  },
+  scriptKanjiCh11_15: {
+    en: 'Ch. 11–15',
+    es: 'Cap. 11–15',
+  },
+  scriptKanjiCh16_25: {
+    en: 'Ch. 16–25',
+    es: 'Cap. 16–25',
+  },
+  scriptKanjiAll: {
+    en: 'All (100)',
+    es: 'Todos (100)',
+  },
+  scriptQuizKanaToRomaji: {
+    en: 'Kana → Romaji',
+    es: 'Kana → Romaji',
+  },
+  scriptQuizRomajiToKana: {
+    en: 'Romaji / Audio → Kana',
+    es: 'Audio / Romaji → Kana',
+  },
+  scriptQuizKanjiToMeaning: {
+    en: 'Kanji → Meaning',
+    es: 'Kanji → Significado',
+  },
+  scriptQuizKanjiToReading: {
+    en: 'Kanji → Reading',
+    es: 'Kanji → Lectura',
+  },
+  scriptStrokesLabel: {
+    en: 'Strokes',
+    es: 'Trazos',
+  },
+  scriptStrokeSingular: {
+    en: '{n} stroke',
+    es: '{n} trazo',
+  },
+  scriptStrokePlural: {
+    en: '{n} strokes',
+    es: '{n} trazos',
+  },
+  scriptOnyomi: {
+    en: "On'yomi",
+    es: "On'yomi",
+  },
+  scriptKunyomi: {
+    en: "Kun'yomi",
+    es: "Kun'yomi",
+  },
+  scriptMemoryTip: {
+    en: 'Memory Tip',
+    es: 'Truco para recordarlo',
+  },
+  scriptExampleWord: {
+    en: 'Example Word',
+    es: 'Palabra de ejemplo',
+  },
+  scriptExampleWords: {
+    en: 'Example Words',
+    es: 'Palabras de ejemplo',
+  },
+  scriptNextQuestion: {
+    en: 'Next Question',
+    es: 'Siguiente',
+  },
+  scriptChartTapHint: {
+    en: 'Tap any character to hear it and view its memory tip.',
+    es: 'Toca cualquier carácter para escucharlo y ver su truco.',
+  },
+  scriptKanjiTapHint: {
+    en: 'Tap any kanji to inspect readings, strokes, and examples.',
+    es: 'Toca cualquier kanji para ver sus lecturas, trazos y ejemplos.',
+  },
+  scriptPromptKanaToRomaji: {
+    en: 'Choose the matching reading:',
+    es: 'Elige la lectura correcta:',
+  },
+  scriptPromptRomajiToKana: {
+    en: 'Listen and choose the matching character:',
+    es: 'Escucha y elige el carácter correcto:',
+  },
+  scriptPromptKanjiToMeaning: {
+    en: 'What does this kanji mean?',
+    es: '¿Qué significa este kanji?',
+  },
+  scriptPromptKanjiToReading: {
+    en: 'Choose the main reading for this kanji:',
+    es: 'Elige la lectura principal de este kanji:',
+  },
+  scriptQuizCorrect: {
+    en: 'Spot on!',
+    es: '¡Exacto!',
+  },
+  scriptQuizWrong: {
+    en: 'Not quite — check the answer below',
+    es: '¡Casi! Revisa la respuesta abajo',
+  },
+  scriptQuizStreak: {
+    en: 'Streak',
+    es: 'Racha',
+  },
+  scriptQuizCorrectCount: {
+    en: 'Correct',
+    es: 'Aciertos',
+  },
+  scriptShortcutsHint: {
+    en: '1–4 Answer · R Listen · Enter Next',
+    es: '1–4 Elegir · R Escuchar · Enter Siguiente',
+  },
+  scriptPrevKanji: {
+    en: 'Previous',
+    es: 'Anterior',
+  },
+  scriptNextKanji: {
+    en: 'Next',
+    es: 'Siguiente',
+  },
+  ariaScriptSystem: {
+    en: 'Japanese writing system',
+    es: 'Sistema de escritura japonesa',
+  },
+  ariaScriptViewMode: {
+    en: 'Chart or quiz mode',
+    es: 'Modo tabla o práctica rápida',
+  },
+  ariaScriptFilter: {
+    en: 'Character filter',
+    es: 'Filtro de caracteres',
+  },
+  ariaScriptQuizDir: {
+    en: 'Quiz direction',
+    es: 'Dirección de la práctica',
+  },
+  ariaScriptKanaChart: {
+    en: 'Interactive kana chart',
+    es: 'Tabla interactiva de kana',
+  },
+  ariaScriptKanjiGrid: {
+    en: 'JLPT N5 kanji grid',
+    es: 'Cuadrícula de kanji N5',
   },
 
   roleNames: {

@@ -839,7 +839,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch9-1',
     chapter: 9,
     category: 'ch7-9',
-    grammarTag: 'Ch. 9 · N が 好きです',
+    grammarTag: 'Ch. 9 · N が 好[す]きです',
     contextBadge: { en: 'Ch. 9 · Preferences', es: 'Cap. 9 · Gustos' },
     prompt: {
       en: 'Say: "I like Japanese music."',
@@ -1112,7 +1112,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch11-2',
     chapter: 11,
     category: 'ch10-12',
-    grammarTag: 'Ch. 11 · 〜時間 かかります',
+    grammarTag: 'Ch. 11 · 〜時間[じかん] かかります',
     contextBadge: { en: 'Ch. 11 · Duration', es: 'Cap. 11 · Duración' },
     prompt: {
       en: 'Say: "It takes 2 hours from Tokyo to Kyoto."',
@@ -1380,7 +1380,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch12-4',
     chapter: 12,
     category: 'ch10-12',
-    grammarTag: 'Ch. 12 · 〜の中で いちばん',
+    grammarTag: 'Ch. 12 · 〜の中[なか]で いちばん',
     contextBadge: { en: 'Ch. 12 · Superlatives (Group)', es: 'Cap. 12 · Superlativos (grupo)' },
     prompt: {
       en: 'Say: "Among the seasons, I like autumn the best."',

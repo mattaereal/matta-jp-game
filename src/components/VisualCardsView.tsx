@@ -730,7 +730,11 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
                   </span>
                   <span className="visual-choice-content">
                     <span className="visual-choice-jp">
-                      <JpText phrase={choice.jp} scriptLevel={scriptLevel} />
+                      <JpText
+                        phrase={choice.jp}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />
                     </span>
                     {isQuizAnswered && (
                       <span className="visual-choice-sub">
@@ -761,7 +765,11 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
         <>
           <div className="visual-jp-prompt-stage">
             <div className="visual-jp-prompt-word">
-              <JpText phrase={target.jp} scriptLevel={scriptLevel} />
+              <JpText
+                phrase={target.jp}
+                scriptLevel={scriptLevel}
+                interactiveKanji={isQuizAnswered}
+              />
             </div>
             <button
               type="button"
@@ -838,6 +846,7 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
                           <JpText
                             phrase={choice.jp}
                             scriptLevel={scriptLevel}
+                            interactiveKanji={false}
                           />
                         </span>
                         <span className="visual-img-reveal-meaning">
@@ -1819,6 +1828,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                                 <JpText
                                   phrase={card.jp}
                                   scriptLevel={scriptLevel}
+                                  interactiveKanji={false}
                                 />
                               </div>
                               <span className="visual-flip-cue">
@@ -1916,6 +1926,7 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                               <JpText
                                 phrase={card.example}
                                 scriptLevel={scriptLevel}
+                                interactiveKanji={isFlipped}
                               />
                             </p>
                             <p className="visual-flip-example-tr">
@@ -1996,7 +2007,11 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
 
                       <div className="visual-card-body">
                         <div className="visual-card-jp">
-                          <JpText phrase={card.jp} scriptLevel={scriptLevel} />
+                          <JpText
+                            phrase={card.jp}
+                            scriptLevel={scriptLevel}
+                            interactiveKanji={false}
+                          />
                         </div>
                         {hideMeanings ? (
                           <span className="visual-card-meaning-hidden">

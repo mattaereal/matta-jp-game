@@ -33,7 +33,11 @@ export type ScriptLevel = 'romaji' | 'kana' | 'furigana' | 'kanji';
 
 export type AppMode = 'story' | 'visual' | 'travel' | 'arcade' | 'notebook';
 
-export type ArcadeSubMode = 'flashback' | 'stem-forge' | 'particle-rush';
+export type ArcadeSubMode =
+  | 'flashback'
+  | 'stem-forge'
+  | 'particle-rush'
+  | 'script-practice';
 
 export type AnswerMode = 'tiles' | 'clean-tiles' | 'type';
 

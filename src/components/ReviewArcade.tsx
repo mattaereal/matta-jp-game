@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Flame,
   Hammer,
+  Languages,
   Layers,
   Play,
   RotateCcw,
@@ -42,6 +43,7 @@ import {
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { ScriptPracticeView } from './ScriptPracticeView';
 import { TileBuilder } from './TileBuilder';
 import { triggerCelebrationBurst } from '../utils/celebration';
 import { speakJapanese } from '../utils/speech';
@@ -66,6 +68,9 @@ interface ReviewArcadeProps {
   ) => void;
   onCompleteStem: (stemId: string) => void;
   onFinishBlitz: (score: number) => void;
+  onAwardScriptXp: (amount: number) => void;
+  initialSubMode?: ArcadeSubMode | null;
+  onConsumeInitialSubMode?: () => void;
 }
 
 type ForgeDeckKey = 'ch13' | 'ch14' | 'advanced';
@@ -152,6 +157,7 @@ const ARCADE_SUBMODES: readonly ArcadeSubMode[] = [
   'flashback',
   'stem-forge',
   'particle-rush',
+  'script-practice',
 ];
 
 function prefersReducedMotion(): boolean {
@@ -180,8 +186,27 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   onChallengeResult,
   onCompleteStem,
   onFinishBlitz,
+  onAwardScriptXp,
+  initialSubMode,
+  onConsumeInitialSubMode,
 }) => {
-  const [subMode, setSubMode] = useState<ArcadeSubMode>('flashback');
+  const [subMode, setSubMode] = useState<ArcadeSubMode>(
+    () => initialSubMode ?? 'flashback'
+  );
+  const [prevInitialSubMode, setPrevInitialSubMode] =
+    useState<ArcadeSubMode | null>(initialSubMode ?? null);
+
+  if ((initialSubMode ?? null) !== prevInitialSubMode) {
+    setPrevInitialSubMode(initialSubMode ?? null);
+    if (initialSubMode) {
+      setSubMode(initialSubMode);
+    }
+  }
+
+  useEffect(() => {
+    if (!initialSubMode) return;
+    onConsumeInitialSubMode?.();
+  }, [initialSubMode, onConsumeInitialSubMode]);
   const modeTabListRef = useRef<HTMLDivElement | null>(null);
   const modeTabRefs = useRef<
     Partial<Record<ArcadeSubMode, HTMLButtonElement | null>>
@@ -693,6 +718,26 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
               {t(UI_TEXT.arcadeTabParticleRushCompact, lang)}
             </span>
           </button>
+          <button
+            ref={(el) => {
+              modeTabRefs.current['script-practice'] = el;
+            }}
+            id="arcade-tab-script"
+            type="button"
+            role="tab"
+            aria-selected={subMode === 'script-practice'}
+            className={`arcade-mode-tab ${subMode === 'script-practice' ? 'is-active' : ''}`}
+            onKeyDown={(e) => handleModeTabKeyDown(e, 'script-practice')}
+            onClick={() => handleSwitchSubMode('script-practice')}
+          >
+            <Languages size={15} aria-hidden="true" />
+            <span className="arcade-tab-label-full">
+              {t(UI_TEXT.arcadeTabScript, lang)}
+            </span>
+            <span className="arcade-tab-label-compact" aria-hidden="true">
+              {t(UI_TEXT.arcadeTabScriptCompact, lang)}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -980,7 +1025,11 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
                           }`}
                           onClick={() => handleSelectStemOption(opt.id)}
                         >
-                          <JpText phrase={opt.jp} scriptLevel={scriptLevel} />
+                          <JpText
+                            phrase={opt.jp}
+                            scriptLevel={scriptLevel}
+                            interactiveKanji={false}
+                          />
                           {(stemSolved || isWrongChoice) && (
                             <span
                               style={{
@@ -1341,6 +1390,18 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
             </div>
           )}
         </div>
+      )}
+
+      {/* Sub-Mode 4: Hiragana, Katakana & Kanji N5 Practice Studio */}
+      {subMode === 'script-practice' && (
+        <ScriptPracticeView
+          lang={lang}
+          scriptLevel={scriptLevel}
+          currentChapter={currentChapter}
+          audioEnabled={audioEnabled}
+          slowAudio={slowAudio}
+          onAwardXp={onAwardScriptXp}
+        />
       )}
     </section>
   );

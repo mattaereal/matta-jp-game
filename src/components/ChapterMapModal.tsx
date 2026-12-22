@@ -16,6 +16,7 @@ import type {
   ChapterModule,
   ChapterUnitId,
   Lang,
+  ScriptLevel,
   UserProgress,
 } from '../types/game';
 import {
@@ -25,11 +26,13 @@ import {
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
+import { RichTextJp } from './RichTextJp';
 
 export interface ChapterMapModalProps {
   open: boolean;
   onClose: () => void;
   lang: Lang;
+  scriptLevel: ScriptLevel;
   activeChapter: ChapterId;
   currentChapter: ChapterId;
   progress: UserProgress;
@@ -124,6 +127,7 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
   open,
   onClose,
   lang,
+  scriptLevel,
   activeChapter,
   currentChapter,
   progress,
@@ -363,7 +367,11 @@ export const ChapterMapModal: React.FC<ChapterMapModalProps> = ({
                           </div>
 
                           <div className="chapter-pattern-pill">
-                            {ch.keyPattern}
+                            <RichTextJp
+                              text={ch.keyPattern}
+                              scriptLevel={scriptLevel}
+                              interactiveKanji={false}
+                            />
                           </div>
 
                           <div className="chapter-progress-row">

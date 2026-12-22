@@ -89,7 +89,7 @@ const CHAPTER_13_MODULE: ChapterModule = {
     en: 'Express what you want (N が ほしい) or want to do (V-たい), go somewhere with a purpose (〜へ〜に行きます), and use everyday polite phrases.',
     es: 'Expresa lo que quieres tener (N が ほしい) o hacer (V-たい), ir o venir con un propósito (〜へ〜に行きます) y expresiones cotidianas.',
   },
-  keyPattern: 'N が ほしい ・ V-たい ・ 場所 へ 〜に 行きます',
+  keyPattern: 'N が ほしい ・ V-たい ・ 場所[ばしょ] へ 〜に 行[い]きます',
   sceneTint: 'sakura',
   acts: CHAPTER_13_ACTS,
   closingLines: ACT13_CLOSING_LINES,

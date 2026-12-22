@@ -9,6 +9,7 @@ import {
   Compass,
   FileText,
   Images,
+  Languages,
   NotebookPen,
   Plane,
   Search,
@@ -19,6 +20,7 @@ import {
 import type { EncounterScenario } from '../types/encounters';
 import type {
   AppMode,
+  ArcadeSubMode,
   ChapterId,
   ChapterModule,
   GrammarPattern,
@@ -33,7 +35,12 @@ import { ENCOUNTER_SCENARIOS } from '../data/encounters';
 import { VISUAL_CARDS } from '../data/visualCards';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
-import { toPlainKanji } from '../utils/jpText';
+import { RichTextJp } from './RichTextJp';
+import {
+  inlineRubyToKana,
+  stripInlineRuby,
+  toPlainKanji,
+} from '../utils/jpText';
 import { speakJapanese } from '../utils/speech';
 import { resolveAssetUrl } from '../utils/assets';
 
@@ -51,7 +58,7 @@ export interface CommandPaletteProps {
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
   onJumpToEncounter: (scenarioId: string) => void;
-  onNavigateMode: (mode: AppMode) => void;
+  onNavigateMode: (mode: AppMode, arcadeSubMode?: ArcadeSubMode) => void;
 }
 
 const SR_ONLY_STYLE: CSSProperties = {
@@ -106,20 +113,21 @@ function toCompactSearchText(normalized: string): string {
 }
 
 function buildGrammarAliases(formula: string): string {
+  const plain = stripInlineRuby(formula);
   const aliases: string[] = [];
-  if (formula.includes('て')) aliases.push('te', 'te-form', 'forma te');
-  if (formula.includes('たい')) aliases.push('tai', 'want to');
-  if (formula.includes('ほしい')) aliases.push('hoshii', 'want');
-  if (formula.includes('ない')) aliases.push('nai', 'nai-form', 'forma nai');
-  if (formula.includes('ます')) aliases.push('masu', 'masu-form');
-  if (formula.includes('た形') || formula.includes('た ことが')) {
+  if (plain.includes('て')) aliases.push('te', 'te-form', 'forma te');
+  if (plain.includes('たい')) aliases.push('tai', 'want to');
+  if (plain.includes('ほしい')) aliases.push('hoshii', 'want');
+  if (plain.includes('ない')) aliases.push('nai', 'nai-form', 'forma nai');
+  if (plain.includes('ます')) aliases.push('masu', 'masu-form');
+  if (plain.includes('た形') || plain.includes('た ことが')) {
     aliases.push('ta', 'ta-form', 'forma ta');
   }
-  if (formula.includes('辞書') || formula.includes('じしょ')) {
+  if (plain.includes('辞書') || plain.includes('じしょ')) {
     aliases.push('jisho', 'dictionary');
   }
-  if (formula.includes('たら')) aliases.push('tara', 'conditional');
-  if (formula.includes('とき')) aliases.push('toki', 'when');
+  if (plain.includes('たら')) aliases.push('tara', 'conditional');
+  if (plain.includes('とき')) aliases.push('toki', 'when');
   return aliases.join(' ');
 }
 
@@ -162,25 +170,36 @@ interface IndexedEncounter {
 }
 
 interface QuickActionDef {
+  key: string;
   id: AppMode;
-  labelKey: 'navStory' | 'navVisual' | 'navTravel' | 'navArcade' | 'navNotebook';
+  arcadeSubMode?: ArcadeSubMode;
+  labelKey:
+    | 'navStory'
+    | 'navVisual'
+    | 'navTravel'
+    | 'navArcade'
+    | 'cmdkQuickScriptLabel'
+    | 'navNotebook';
   subKey:
     | 'cmdkQuickStorySub'
     | 'cmdkQuickVisualSub'
     | 'cmdkQuickTravelSub'
     | 'cmdkQuickArcadeSub'
+    | 'cmdkQuickScriptSub'
     | 'cmdkQuickNotebookSub';
   keywords: string[];
 }
 
 const QUICK_ACTIONS: QuickActionDef[] = [
   {
+    key: 'story',
     id: 'story',
     labelKey: 'navStory',
     subKey: 'cmdkQuickStorySub',
     keywords: ['story', 'historia', 'tokyo', 'dialogue', 'dialogo', 'episode'],
   },
   {
+    key: 'visual',
     id: 'visual',
     labelKey: 'navVisual',
     subKey: 'cmdkQuickVisualSub',
@@ -197,6 +216,7 @@ const QUICK_ACTIONS: QuickActionDef[] = [
     ],
   },
   {
+    key: 'travel',
     id: 'travel',
     labelKey: 'navTravel',
     subKey: 'cmdkQuickTravelSub',
@@ -219,6 +239,7 @@ const QUICK_ACTIONS: QuickActionDef[] = [
     ],
   },
   {
+    key: 'arcade',
     id: 'arcade',
     labelKey: 'navArcade',
     subKey: 'cmdkQuickArcadeSub',
@@ -238,6 +259,31 @@ const QUICK_ACTIONS: QuickActionDef[] = [
     ],
   },
   {
+    key: 'script-practice',
+    id: 'arcade',
+    arcadeSubMode: 'script-practice',
+    labelKey: 'cmdkQuickScriptLabel',
+    subKey: 'cmdkQuickScriptSub',
+    keywords: [
+      'hiragana',
+      'katakana',
+      'kanji',
+      'kana',
+      'script',
+      'escritura',
+      'chart',
+      'tabla',
+      'n5',
+      'gojuon',
+      'dakuten',
+      'yoon',
+      'romaji',
+      'trazos',
+      'strokes',
+    ],
+  },
+  {
+    key: 'notebook',
     id: 'notebook',
     labelKey: 'navNotebook',
     subKey: 'cmdkQuickNotebookSub',
@@ -321,7 +367,8 @@ const INDEXED_CHAPTERS: IndexedChapter[] = ALL_CHAPTERS_LIST.map((ch) => ({
       `capitulo ${ch.id}`,
       normalizeSearchText(ch.title.en),
       normalizeSearchText(ch.title.es),
-      normalizeSearchText(ch.keyPattern),
+      normalizeSearchText(stripInlineRuby(ch.keyPattern)),
+      normalizeSearchText(inlineRubyToKana(ch.keyPattern)),
     ],
     secondary: [
       normalizeSearchText(ch.grammarSummary.en),
@@ -339,7 +386,8 @@ const INDEXED_GRAMMAR: IndexedGrammar[] = ALL_CHAPTERS_LIST.flatMap((ch) =>
     fields: {
       chapterNumber: ch.id,
       primary: [
-        normalizeSearchText(gp.formula),
+        normalizeSearchText(stripInlineRuby(gp.formula)),
+        normalizeSearchText(inlineRubyToKana(gp.formula)),
         normalizeSearchText(gp.title.en),
         normalizeSearchText(gp.title.es),
         normalizeSearchText(buildGrammarAliases(gp.formula)),
@@ -524,8 +572,11 @@ function formatChapterBadge(chapter: ChapterId, lang: Lang): string {
   return lang === 'es' ? `Cap. ${chapter}` : `Ch. ${chapter}`;
 }
 
-function renderQuickIcon(mode: AppMode) {
-  switch (mode) {
+function renderQuickIcon(action: QuickActionDef) {
+  if (action.arcadeSubMode === 'script-practice') {
+    return <Languages size={16} aria-hidden="true" />;
+  }
+  switch (action.id) {
     case 'story':
       return <BookOpen size={16} aria-hidden="true" />;
     case 'visual':
@@ -552,7 +603,7 @@ interface CommandPaletteBodyProps {
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
   onJumpToEncounter: (scenarioId: string) => void;
-  onNavigateMode: (mode: AppMode) => void;
+  onNavigateMode: (mode: AppMode, arcadeSubMode?: ArcadeSubMode) => void;
 }
 
 const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
@@ -587,16 +638,48 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
 
   const quickActionResults = useMemo(() => {
     if (isEmptyQuery) return QUICK_ACTIONS;
-    return QUICK_ACTIONS.filter((action) => {
-      const searchable = [
+    return QUICK_ACTIONS.map((action, index) => {
+      const labels = [
         normalizeSearchText(UI_TEXT[action.labelKey].en),
         normalizeSearchText(UI_TEXT[action.labelKey].es),
+      ];
+      const subs = [
         normalizeSearchText(UI_TEXT[action.subKey].en),
         normalizeSearchText(UI_TEXT[action.subKey].es),
-        ...action.keywords,
       ];
-      return tokens.every((tok) => searchable.some((s) => s.includes(tok)));
-    });
+      const keywords = action.keywords;
+      const allSearchable = [...labels, ...subs, ...keywords];
+      if (!tokens.every((tok) => allSearchable.some((s) => s.includes(tok)))) {
+        return null;
+      }
+
+      let score = 0;
+      for (const tok of tokens) {
+        if (
+          labels.some((s) => s === tok) ||
+          keywords.some((s) => s === tok)
+        ) {
+          score += 120;
+        } else if (
+          labels.some((s) => s.startsWith(tok)) ||
+          keywords.some((s) => s.startsWith(tok))
+        ) {
+          score += 80;
+        } else if (
+          labels.some((s) => s.includes(tok)) ||
+          keywords.some((s) => s.includes(tok))
+        ) {
+          score += 45;
+        } else if (subs.some((s) => s.includes(tok))) {
+          score += 15;
+        }
+      }
+
+      return { action, score, index };
+    })
+      .filter((r): r is NonNullable<typeof r> => r !== null)
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map((r) => r.action);
   }, [isEmptyQuery, tokens]);
 
   const uiStyleActionResults = useMemo(() => {
@@ -795,16 +878,16 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
           >
             {quickActionResults.map((action) => (
               <Command.Item
-                key={`quick-${action.id}`}
-                value={`quick-${action.id}`}
+                key={`quick-${action.key}`}
+                value={`quick-${action.key}`}
                 className="cmdk-item"
                 onSelect={() => {
-                  onNavigateMode(action.id);
+                  onNavigateMode(action.id, action.arcadeSubMode);
                   onClose();
                 }}
               >
                 <span className="cmdk-item-icon">
-                  {renderQuickIcon(action.id)}
+                  {renderQuickIcon(action)}
                 </span>
                 <span className="cmdk-item-text">
                   <span className="cmdk-item-main">
@@ -887,6 +970,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                     <JpText
                       phrase={scenario.titleJp}
                       scriptLevel={scriptLevel}
+                      interactiveKanji={false}
                     />
                   </span>
                   <span className="cmdk-item-sub">
@@ -929,7 +1013,13 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                       {formatChapterBadge(chapter.id, lang)} ·{' '}
                       {chapter.title[lang]}
                     </span>
-                    <span className="cmdk-item-sub">{chapter.keyPattern}</span>
+                    <span className="cmdk-item-sub">
+                      <RichTextJp
+                        text={chapter.keyPattern}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />
+                    </span>
                   </span>
                   <span className="cmdk-item-badges">
                     {isCurrent ? (
@@ -972,7 +1062,12 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                   </span>
                   <span className="cmdk-item-text">
                     <span className="cmdk-item-main">
-                      {item.formula} · {item.title[lang]}
+                      <RichTextJp
+                        text={item.formula}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />{' '}
+                      · {item.title[lang]}
                     </span>
                     <span className="cmdk-item-sub">
                       {item.exampleTranslation[lang]}
@@ -1012,8 +1107,12 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                   </span>
                   <span className="cmdk-item-text">
                     <span className="cmdk-item-main">
-                      <JpText phrase={item.jp} scriptLevel={scriptLevel} /> —{' '}
-                      {item.meaning[lang]}
+                      <JpText
+                        phrase={item.jp}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />{' '}
+                      — {item.meaning[lang]}
                     </span>
                     <span className="cmdk-item-sub">
                       {item.jp.kana} · {item.jp.romaji} · {item.tag[lang]}
@@ -1060,8 +1159,12 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                   />
                   <span className="cmdk-item-text">
                     <span className="cmdk-item-main">
-                      <JpText phrase={card.jp} scriptLevel={scriptLevel} /> —{' '}
-                      {card.meaning[lang]}
+                      <JpText
+                        phrase={card.jp}
+                        scriptLevel={scriptLevel}
+                        interactiveKanji={false}
+                      />{' '}
+                      — {card.meaning[lang]}
                     </span>
                     <span className="cmdk-item-sub">
                       {card.jp.kana} · {card.jp.romaji}

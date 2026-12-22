@@ -15,7 +15,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       en: 'Count items, people, machines, and flat objects (ひとつ〜とお, 〜人・〜台・〜枚), express frequency ([Period] に 〜回), ask travel durations (どのくらい かかりますか), and limit with だけ.',
       es: 'Cuenta objetos, personas, máquinas y cosas planas (ひとつ〜とお, 〜人・〜台・〜枚), expresa frecuencias ([Período] に 〜回), pregunta duraciones (どのくらい かかりますか) y limita con だけ.',
     },
-    keyPattern: 'ひとつ・〜人・〜枚 ／ 週に 〜回 ／ どのくらい かかりますか',
+    keyPattern: 'ひとつ・〜人[にん]・〜枚[まい] ／ 週[しゅう]に 〜回[かい] ／ どのくらい かかりますか',
     sceneTint: 'warm',
     acts: [
       {
@@ -265,7 +265,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-1',
             chapter: 11,
-            grammarTag: '〜人 · People Counter',
+            grammarTag: '〜人[にん] · People Counter',
             npcLine: {
               ruby: 'うちは 4人[よにん] 家族[かぞく]です。兄弟[きょうだい]は 何人[なんにん] いますか。',
               kana: 'うちは よにん かぞくです。きょうだいは なんにん いますか。',
@@ -384,7 +384,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-2',
             chapter: 11,
-            grammarTag: '〜枚 · Flat Counter',
+            grammarTag: '〜枚[まい] · Flat Counter',
             npcLine: {
               ruby: 'うちには 自転車[じてんしゃ]が 2台[にだい] ありますよ。さっき 郵便局[ゆうびんきょく]で 何[なに]を 買[か]いましたか。',
               kana: 'うちには じてんしゃが にだい ありますよ。さっき ゆうびんきょくで なにを かいましたか。',
@@ -507,7 +507,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c11-3',
             chapter: 11,
-            grammarTag: '[期間] に 〜回 · Frequency',
+            grammarTag: '期間[きかん] に 〜回[かい] · Frequency',
             npcLine: {
               ruby: '1か月[いっかげつ]に 何回[なんかい] 映画[えいが]を 見[み]ますか。',
               kana: 'いっかげつに なんかい えいがを みますか。',
@@ -855,7 +855,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp11-counters',
-        formula: 'N を・が ＋ ひとつ〜とお ／ 〜人・〜台・〜枚',
+        formula: 'N を・が ＋ ひとつ〜とお ／ 〜人[にん]・〜台[だい]・〜枚[まい]',
         title: {
           en: 'Counters & Placement in the Sentence',
           es: 'Contadores y su posición en la oración',
@@ -877,7 +877,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp11-frequency',
-        formula: '[期間] に 〜回 Vます',
+        formula: '期間[きかん] に 〜回[かい] Vます',
         title: {
           en: 'Frequency ("[X] Times per [Period]")',
           es: 'Frecuencia ("X veces por período")',
@@ -899,7 +899,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp11-duration',
-        formula: 'どのくらい かかりますか ／ [期間]（ぐらい）かかります',
+        formula: 'どのくらい かかりますか ／ 期間[きかん]（ぐらい）かかります',
         title: {
           en: 'Durations & Time Needed (No に!)',
           es: 'Duraciones y tiempo necesario (¡sin に!)',
@@ -921,7 +921,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp11-dake',
-        formula: '[数量・名詞] ＋ だけ',
+        formula: '数量[すうりょう]・名詞[めいし] ＋ だけ',
         title: {
           en: 'Limiting with だけ ("Only")',
           es: 'Limitar con だけ ("solo / solamente")',
@@ -1089,7 +1089,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       en: 'Describe past weather and experiences (〜でした・〜かったです), compare two options (より / どちらが / のほうが), and name favorites (〜の中で いちばん).',
       es: 'Describe recuerdos y clima en pasado (〜でした・〜かったです), compara dos opciones (より / どちらが / のほうが) y elige favoritos (〜の中で いちばん).',
     },
-    keyPattern: '〜かったです ／ A は B より 形容詞 ／ どちらが ／ いちばん',
+    keyPattern: '〜かったです ／ A は B より 形容詞[けいようし] ／ どちらが ／ いちばん',
     sceneTint: 'golden',
     acts: [
       {
@@ -1794,7 +1794,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           {
             id: 'c12-5',
             chapter: 12,
-            grammarTag: '〜の中で いちばん · Superlative',
+            grammarTag: '〜の中[なか]で いちばん · Superlative',
             npcLine: {
               ruby: '日本[にほん] 料理[りょうり]の 中[なか]で 何[なに]が いちばん 好[す]きですか。',
               kana: 'にほん りょうりの なかで なにが いちばん すきですか。',
@@ -1941,7 +1941,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp12-past-noun-na',
-        formula: 'N・な形容詞 ＋ でした ／ じゃありませんでした',
+        formula: 'N・な形容詞[けいようし] ＋ でした ／ じゃありませんでした',
         title: {
           en: 'Past Tense: Nouns & な-Adjectives',
           es: 'Pasado: sustantivos y adjetivos -な',
@@ -1963,7 +1963,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp12-past-i-adj',
-        formula: 'い形容詞 → 〜かったです ／ 〜くなかったです',
+        formula: 'い形容詞[けいようし] → 〜かったです ／ 〜くなかったです',
         title: {
           en: 'Past Tense: い-Adjectives (+ Irregular よかった)',
           es: 'Pasado: adjetivos -い (y la excepción よかった)',
@@ -1984,7 +1984,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp12-compare-two',
-        formula: 'A は B より 形容詞 ／ A と B と どちらが 形容詞',
+        formula: 'A は B より 形容詞[けいようし] ／ A と B と どちらが 形容詞[けいようし]',
         title: {
           en: 'Comparing Two Things (より · どちらが · のほうが)',
           es: 'Comparar dos cosas (より · どちらが · のほうが)',
@@ -2006,7 +2006,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
       },
       {
         id: 'gp12-superlative',
-        formula: '[グループ] の 中で ／ [場所・時間] で 〜が いちばん 形容詞',
+        formula: 'グループ の 中[なか]で ／ 場所[ばしょ]・時間[じかん] で 〜が いちばん 形容詞[けいようし]',
         title: {
           en: 'Superlatives ("The Most / #1")',
           es: 'Superlativos ("el más / favorito")',

@@ -14,6 +14,7 @@ import type {
 } from './types/encounters';
 import type {
   AppMode,
+  ArcadeSubMode,
   ChapterId,
   GrammarChallenge,
   UiStyle,
@@ -41,6 +42,7 @@ import { NotebookView } from './components/NotebookView';
 import { ChapterMapModal } from './components/ChapterMapModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { CommandPalette } from './components/CommandPalette';
+import { KanjiPeekProvider } from './components/KanjiPeek';
 import { stopJapaneseSpeech } from './utils/speech';
 import { triggerCelebrationBurst } from './utils/celebration';
 import { UI_TEXT, t } from './i18n/ui';
@@ -95,6 +97,8 @@ export function App() {
   const [initialEncounterId, setInitialEncounterId] = useState<string | null>(
     null
   );
+  const [arcadeInitialSubMode, setArcadeInitialSubMode] =
+    useState<ArcadeSubMode | null>(null);
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
 
@@ -140,6 +144,10 @@ export function App() {
 
   const handleConsumeInitialEncounter = useCallback(() => {
     setInitialEncounterId(null);
+  }, []);
+
+  const handleConsumeArcadeSubMode = useCallback(() => {
+    setArcadeInitialSubMode(null);
   }, []);
 
   const handleOnboardingStartChapter = (chapter: ChapterId) => {
@@ -451,6 +459,15 @@ export function App() {
     });
   };
 
+  const handleAwardScriptXp = useCallback((amount: number) => {
+    const safeAmount = Math.max(0, Math.floor(amount));
+    if (safeAmount <= 0) return;
+    setProgress((prev) => ({
+      ...prev,
+      xp: prev.xp + safeAmount,
+    }));
+  }, []);
+
   const handleActiveChapterChange = (activeChapter: ChapterId) => {
     stopJapaneseSpeech();
     updateSettings({ activeChapter });
@@ -561,7 +578,7 @@ export function App() {
   ).length;
 
   return (
-    <>
+    <KanjiPeekProvider lang={settings.lang} slowAudio={settings.slowAudio}>
       <div className="app-shell">
         <HeaderHud
           mode={mode}
@@ -699,6 +716,9 @@ export function App() {
               onChallengeResult={handleChallengeResult}
               onCompleteStem={handleCompleteStem}
               onFinishBlitz={handleFinishBlitz}
+              onAwardScriptXp={handleAwardScriptXp}
+              initialSubMode={arcadeInitialSubMode}
+              onConsumeInitialSubMode={handleConsumeArcadeSubMode}
             />
           )}
 
@@ -735,6 +755,7 @@ export function App() {
       <OnboardingModal
         open={!settings.hasCompletedOnboarding}
         lang={settings.lang}
+        scriptLevel={settings.scriptLevel}
         onLangChange={(lang) => updateSettings({ lang })}
         onStartChapter={handleOnboardingStartChapter}
         onGoTravel={handleOnboardingGoTravel}
@@ -747,6 +768,7 @@ export function App() {
         open={chapterMapOpen}
         onClose={() => setChapterMapOpen(false)}
         lang={settings.lang}
+        scriptLevel={settings.scriptLevel}
         activeChapter={settings.activeChapter}
         currentChapter={settings.currentChapter}
         progress={progress}
@@ -792,9 +814,12 @@ export function App() {
           setInitialEncounterId(scenarioId);
           setMode('travel');
         }}
-        onNavigateMode={(nextMode) => {
+        onNavigateMode={(nextMode, arcadeSubMode) => {
           setChapterMapOpen(false);
           stopJapaneseSpeech();
+          if (nextMode === 'arcade' && arcadeSubMode) {
+            setArcadeInitialSubMode(arcadeSubMode);
+          }
           setMode(nextMode);
         }}
       />
@@ -817,7 +842,7 @@ export function App() {
         toastOptions={{ className: 'matta-toast' }}
         visibleToasts={3}
       />
-    </>
+    </KanjiPeekProvider>
   );
 }
 

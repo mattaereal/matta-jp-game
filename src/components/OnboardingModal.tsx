@@ -7,14 +7,16 @@ import {
   Plane,
   X,
 } from 'lucide-react';
-import type { ChapterId, Lang } from '../types/game';
+import type { ChapterId, Lang, ScriptLevel } from '../types/game';
 import { ALL_CHAPTERS_LIST, getChapterModule } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
+import { RichTextJp } from './RichTextJp';
 
 export interface OnboardingModalProps {
   open: boolean;
   lang: Lang;
+  scriptLevel: ScriptLevel;
   onLangChange: (lang: Lang) => void;
   onStartChapter: (chapter: ChapterId) => void;
   onGoTravel: () => void;
@@ -26,6 +28,7 @@ export interface OnboardingModalProps {
 export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   open,
   lang,
+  scriptLevel,
   onLangChange,
   onStartChapter,
   onGoTravel,
@@ -147,7 +150,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             </span>
           </div>
           <div className="onboarding-preview-pattern">
-            {selectedModule.keyPattern}
+            <RichTextJp
+              text={selectedModule.keyPattern}
+              scriptLevel={scriptLevel}
+            />
           </div>
           <p className="onboarding-preview-summary">
             {t(selectedModule.grammarSummary, lang)}

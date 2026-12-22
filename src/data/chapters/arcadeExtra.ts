@@ -321,7 +321,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch18',
     chapter: 18,
     category: 'ch16-20',
-    grammarTag: 'Ch. 18 · V-辞書形 ことが できます',
+    grammarTag: 'Ch. 18 · V-辞書形[じしょけい] ことが できます',
     contextBadge: { en: 'Ch. 18 · Ability', es: 'Cap. 18 · Habilidad' },
     prompt: {
       en: 'Say: "I can read kanji."',
@@ -478,7 +478,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch20',
     chapter: 20,
     category: 'ch16-20',
-    grammarTag: 'Ch. 20 · 普通形の質問',
+    grammarTag: 'Ch. 20 · 普通形[ふつうけい]の質問[しつもん]',
     contextBadge: { en: 'Ch. 20 · Casual Style', es: 'Cap. 20 · Estilo informal' },
     prompt: {
       en: 'Ask a close friend casually: "Did you watch that movie yesterday?"',
@@ -554,7 +554,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch21',
     chapter: 21,
     category: 'ch21-25',
-    grammarTag: 'Ch. 21 · 普通形 と 思います',
+    grammarTag: 'Ch. 21 · 普通形[ふつうけい] と 思[おも]います',
     contextBadge: { en: 'Ch. 21 · Opinions', es: 'Cap. 21 · Opiniones' },
     prompt: {
       en: 'Say: "I think Japanese is interesting."',
@@ -624,7 +624,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch22',
     chapter: 22,
     category: 'ch21-25',
-    grammarTag: 'Ch. 22 · [普通形] + N',
+    grammarTag: 'Ch. 22 · (普通形[ふつうけい]) + N',
     contextBadge: { en: 'Ch. 22 · Relative Clauses', es: 'Cap. 22 · Oraciones relativas' },
     prompt: {
       en: 'Say: "This is the cake that my mother made."',
@@ -705,7 +705,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch23',
     chapter: 23,
     category: 'ch21-25',
-    grammarTag: 'Ch. 23 · V-辞書形 と (道案内)',
+    grammarTag: 'Ch. 23 · V-辞書形[じしょけい] と (道案内[みちあんない])',
     contextBadge: { en: 'Ch. 23 · Directions', es: 'Cap. 23 · Direcciones' },
     prompt: {
       en: 'Say: "If you turn right at that corner, there is a post office."',
@@ -855,7 +855,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
     id: 'arc-ch25',
     chapter: 25,
     category: 'ch21-25',
-    grammarTag: 'Ch. 25 · V-たら (条件)',
+    grammarTag: 'Ch. 25 · V-たら (条件[じょうけん])',
     contextBadge: { en: 'Ch. 25 · Conditionals', es: 'Cap. 25 · Condicionales' },
     prompt: {
       en: 'Say: "If I have time, I want to go to Okinawa."',

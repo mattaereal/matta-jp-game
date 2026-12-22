@@ -450,7 +450,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-3',
             chapter: 15,
-            grammarTag: 'V-ています · State (住んでいます)',
+            grammarTag: 'V-ています · State (住[す]んでいます)',
             npcLine: {
               ruby: 'わたしの 姉[あね]は 京都[きょうと]に 住[す]んでいますよ。あなたは どこに 住[す]んでいますか。',
               kana: 'わたしの あねは きょうとに すんでいますよ。あなたは どこに すんでいますか。',
@@ -556,7 +556,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-4',
             chapter: 15,
-            grammarTag: '知っています vs 知りません',
+            grammarTag: '知[し]っています vs 知[し]りません',
             npcLine: {
               ruby: 'すみません、この お寺[てら]の 電話番号[でんわばんごう]を 知[し]っていますか。',
               kana: 'すみません、この おてらの でんわばんごうを しっていますか。',
@@ -675,7 +675,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c15-5',
             chapter: 15,
-            grammarTag: 'V-ています · State (結婚しています)',
+            grammarTag: 'V-ています · State (結婚[けっこん]しています)',
             npcLine: {
               ruby: 'ご家族[かぞく]は みんな お元気[げんき]ですか。お兄[にい]さんは もう 結婚[けっこん]していますか。',
               kana: 'ごかぞくは みんな おげんきですか。おにいさんは もう けっこんしていますか。',
@@ -801,7 +801,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp15-1',
-        formula: 'V(て形) + も いいですか',
+        formula: 'V(て形[けい]) + も いいですか',
         title: {
           en: 'Asking & Granting Permission ("May I...?")',
           es: 'Pedir y dar permiso ("¿puedo...?")',
@@ -823,7 +823,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp15-2',
-        formula: 'V(て形) + は いけません',
+        formula: 'V(て形[けい]) + は いけません',
         title: {
           en: 'Prohibition ("Must Not...")',
           es: 'Prohibición ("no se debe...")',
@@ -844,7 +844,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp15-3',
-        formula: 'V(て形) + います（状態）',
+        formula: 'V(て形[けい]) + います（状態[じょうたい]）',
         title: {
           en: 'Resultant & Ongoing Life States',
           es: 'Estados resultantes y situaciones actuales',
@@ -865,7 +865,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp15-4',
-        formula: '知っています ／ 知りません',
+        formula: '知[し]っています ／ 知[し]りません',
         title: {
           en: 'Knowing vs. Not Knowing (Special Negative)',
           es: 'Saber y no saber (negativo especial)',
@@ -1780,7 +1780,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp16-1',
-        formula: 'V1(て形)、V2(て形)、V3',
+        formula: 'V1(て形[けい])、V2(て形[けい])、V3',
         title: {
           en: 'Listing Actions in Sequence',
           es: 'Encadenar acciones en secuencia',
@@ -1801,7 +1801,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp16-2',
-        formula: 'V1(て形) + から、V2',
+        formula: 'V1(て形[けい]) + から、V2',
         title: {
           en: '"After Doing V1, Do V2"',
           es: '"Después de hacer V1, hacer V2"',
@@ -1822,7 +1822,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp16-3',
-        formula: 'い形容詞(くて) ／ な形容詞・N + で',
+        formula: 'い形容詞[けいようし](くて) ／ な形容詞[けいようし]・N + で',
         title: {
           en: 'Connecting Adjectives & Nouns',
           es: 'Unir adjetivos y sustantivos',
@@ -1843,7 +1843,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp16-4',
-        formula: 'N1 は N2 が 形容詞 ／ どうやって',
+        formula: 'N1 は N2 が 形容詞[けいようし] ／ どうやって',
         title: {
           en: 'Describing Features & Asking "How?"',
           es: 'Describir rasgos y preguntar "¿cómo?"',
@@ -2781,7 +2781,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp17-1',
-        formula: 'V(ます形) → V(ない形)',
+        formula: 'V(ます形[けい]) → V(ない形[けい])',
         title: {
           en: 'Building the ない-Form (Groups I, II & III)',
           es: 'Cómo construir la forma -nai (grupos I, II y III)',
@@ -2803,7 +2803,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp17-2',
-        formula: 'V(ない形) + で ください',
+        formula: 'V(ない形[けい]) + で ください',
         title: {
           en: 'Polite Negative Requests ("Please Don’t...")',
           es: 'Pedidos negativos amables ("por favor no...")',
@@ -2824,7 +2824,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp17-3',
-        formula: 'V(ない形) + なければ なりません ／ なくても いいです',
+        formula: 'V(ない形[けい]) + なければ なりません ／ なくても いいです',
         title: {
           en: 'Obligation ("Must") vs. No Obligation ("Don’t Have To")',
           es: 'Obligación ("tener que") vs. falta de obligación ("no hace falta")',
@@ -2846,7 +2846,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp17-4',
-        formula: 'N は 〜 ／ [時間] までに',
+        formula: 'N は 〜 ／ 時間[じかん] までに',
         title: {
           en: 'Topic Fronting (を → は) & Deadlines (までに)',
           es: 'Destacar el tema (を → は) y plazos (までに)',
@@ -3000,7 +3000,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       en: 'Use the dictionary form to express abilities (V ことが できます / N が できます), share hobbies (趣味は V ことです), sequence time with まえに, and add nuance with なかなか and ぜひ.',
       es: 'Usa la forma diccionario para expresar habilidades (V ことが できます / N が できます), contar pasatiempos (趣味は V ことです), ubicar acciones con まえに y matizar con なかなか y ぜひ.',
     },
-    keyPattern: 'V-辞書形 ことが できます ・ 趣味は〜ことです ・ 〜まえに',
+    keyPattern: 'V-辞書形[じしょけい] ことが できます ・ 趣味[しゅみ]は〜ことです ・ 〜まえに',
     sceneTint: 'warm',
     acts: [
       {
@@ -3227,7 +3227,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-1',
             chapter: 18,
-            grammarTag: 'V-辞書形 ことが できます · Ability',
+            grammarTag: 'V-辞書形[じしょけい] ことが できます · Ability',
             npcLine: {
               ruby: '日本語[にほんご]の 本[ほん]が たくさん ありますね！漢字[かんじ]も 読[よ]みますか。',
               kana: 'にほんごの ほんが たくさん ありますね！かんじも よみますか。',
@@ -3420,7 +3420,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-3',
             chapter: 18,
-            grammarTag: '趣味は V-辞書形 ことです · Hobbies',
+            grammarTag: '趣味[しゅみ]は V-辞書形[じしょけい] ことです · Hobbies',
             npcLine: {
               ruby: '棚[たな]に すてきな 写真[しゃしん]が たくさん ありますね！趣味[しゅみ]は 何[なん]ですか。',
               kana: 'たなに すてきな しゃしんが たくさん ありますね！しゅみは なんですか。',
@@ -3528,7 +3528,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           {
             id: 'c18-4',
             chapter: 18,
-            grammarTag: 'V-辞書形 まえに · Before Doing',
+            grammarTag: 'V-辞書形[じしょけい] まえに · Before Doing',
             npcLine: {
               ruby: 'テーブルの 上[うえ]に ノートが ありますね。毎日[まいにち]、いつ 日記[にっき]を 書[か]きますか。',
               kana: 'テーブルの うえに ノートが ありますね。まいにち、いつ にっきを かきますか。',
@@ -3759,7 +3759,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp18-1',
-        formula: 'V(ます形) → V(辞書形)',
+        formula: 'V(ます形[けい]) → V(辞書形[じしょけい])',
         title: {
           en: 'Building the Dictionary Form (Groups I, II & III)',
           es: 'Cómo construir la forma diccionario (grupos I, II y III)',
@@ -3781,7 +3781,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp18-2',
-        formula: 'V(辞書形) ことが できます ／ N が できます',
+        formula: 'V(辞書形[じしょけい]) ことが できます ／ N が できます',
         title: {
           en: 'Expressing Ability & Possibility ("Can Do")',
           es: 'Expresar habilidad y posibilidad ("poder / saber hacer")',
@@ -3803,7 +3803,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp18-3',
-        formula: '趣味は V(辞書形) ことです',
+        formula: '趣味[しゅみ]は V(辞書形[じしょけい]) ことです',
         title: {
           en: 'Talking About Your Hobbies',
           es: 'Hablar de tus pasatiempos',
@@ -3824,7 +3824,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp18-4',
-        formula: 'V(辞書形) ／ N の ／ 期間 + まえに ・ なかなか ・ ぜひ',
+        formula: 'V(辞書形[じしょけい]) ／ N の ／ 期間[きかん] + まえに ・ なかなか ・ ぜひ',
         title: {
           en: '"Before / Ago" (まえに) & Nuance Adverbs',
           es: '"Antes / hace" (まえに) y adverbios clave',
@@ -4750,7 +4750,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
     grammarPatterns: [
       {
         id: 'gp19-1',
-        formula: 'V(ます形) → V(た形)',
+        formula: 'V(ます形[けい]) → V(た形[けい])',
         title: {
           en: 'Building the た-Form (Mirrors the て-Form!)',
           es: 'Cómo construir la forma -ta (¡igual que la forma -te!)',
@@ -4772,7 +4772,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp19-2',
-        formula: 'V(た形) + ことが あります',
+        formula: 'V(た形[けい]) + ことが あります',
         title: {
           en: 'Sharing Life Experiences ("Have Done")',
           es: 'Contar experiencias pasadas ("haber hecho")',
@@ -4815,7 +4815,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
       },
       {
         id: 'gp19-4',
-        formula: 'い形容詞(く) ／ な形容詞・N + に なります',
+        formula: 'い形容詞[けいようし](く) ／ な形容詞[けいようし]・N + に なります',
         title: {
           en: 'Describing Changes ("Become...")',
           es: 'Describir cambios ("volverse / ponerse...")',
