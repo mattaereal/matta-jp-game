@@ -44,6 +44,7 @@ import { VISUAL_CARDS } from '../data/visualCards';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
+import { VoicePracticeButton } from './VoicePracticeButton';
 import { resolveAssetUrl } from '../utils/assets';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import '../styles/visual.css';
@@ -464,6 +465,9 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
 }) => {
   const [quizState, setQuizState] = useState<QuizSessionState>(() =>
     createQuizSession(filteredCards, effectiveScope, currentChapter, masteredSet)
+  );
+  const [quizVoiceSlot, setQuizVoiceSlot] = useState<HTMLDivElement | null>(
+    null
   );
   const stageRef = useRef<HTMLDivElement | null>(null);
   const lastAutoSpokenRef = useRef<string>('');
@@ -901,19 +905,29 @@ const VisualQuizStage: React.FC<VisualQuizStageProps> = ({
             <span className="visual-feedback-meaning">
               {t(target.meaning, lang)}
             </span>
-            <button
-              type="button"
-              className="audio-btn"
-              style={{ marginLeft: 'auto' }}
-              aria-label={t(LOCAL_TEXT.listenWord, lang)}
-              onClick={() =>
-                speakJapanese(target.jp, { slow: slowAudio, enabled: true })
-              }
-            >
-              <Volume2 size={14} aria-hidden="true" />
-              {t(UI_TEXT.listen, lang)}
-            </button>
+            <div className="visual-feedback-audio-actions">
+              <button
+                type="button"
+                className="audio-btn"
+                aria-label={t(LOCAL_TEXT.listenWord, lang)}
+                onClick={() =>
+                  speakJapanese(target.jp, { slow: slowAudio, enabled: true })
+                }
+              >
+                <Volume2 size={14} aria-hidden="true" />
+                {t(UI_TEXT.listen, lang)}
+              </button>
+              <VoicePracticeButton
+                target={target.jp}
+                lang={lang}
+                scriptLevel={scriptLevel}
+                slowAudio={slowAudio}
+                compact={true}
+                resultContainer={quizVoiceSlot}
+              />
+            </div>
           </div>
+          <div ref={setQuizVoiceSlot} className="visual-voice-slot" />
 
           <div className="visual-feedback-example">
             <div className="visual-example-header">
@@ -1024,6 +1038,10 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [sessionStreak, setSessionStreak] = useState(0);
+  const [spotlightWordVoiceSlot, setSpotlightWordVoiceSlot] =
+    useState<HTMLDivElement | null>(null);
+  const [spotlightExampleVoiceSlot, setSpotlightExampleVoiceSlot] =
+    useState<HTMLDivElement | null>(null);
 
   const masteredSet = useMemo(
     () => new Set(masteredVisualIds),
@@ -2131,21 +2149,34 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                         scriptLevel={scriptLevel}
                       />
                     </h3>
-                    <button
-                      type="button"
-                      className="audio-btn"
-                      aria-label={t(LOCAL_TEXT.listenWord, lang)}
-                      onClick={() =>
-                        speakJapanese(spotlightCard.jp, {
-                          slow: slowAudio,
-                          enabled: true,
-                        })
-                      }
-                    >
-                      <Volume2 size={15} aria-hidden="true" />
-                      {t(UI_TEXT.listen, lang)}
-                    </button>
+                    <div className="visual-spotlight-word-actions">
+                      <button
+                        type="button"
+                        className="audio-btn"
+                        aria-label={t(LOCAL_TEXT.listenWord, lang)}
+                        onClick={() =>
+                          speakJapanese(spotlightCard.jp, {
+                            slow: slowAudio,
+                            enabled: true,
+                          })
+                        }
+                      >
+                        <Volume2 size={15} aria-hidden="true" />
+                        {t(UI_TEXT.listen, lang)}
+                      </button>
+                      <VoicePracticeButton
+                        target={spotlightCard.jp}
+                        lang={lang}
+                        scriptLevel={scriptLevel}
+                        slowAudio={slowAudio}
+                        resultContainer={spotlightWordVoiceSlot}
+                      />
+                    </div>
                   </div>
+                  <div
+                    ref={setSpotlightWordVoiceSlot}
+                    className="visual-voice-slot"
+                  />
 
                   <div className="visual-spotlight-reading">
                     <span>{t(LOCAL_TEXT.readingLabel, lang)}:</span>
@@ -2170,20 +2201,30 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                       <span className="visual-example-label">
                         {t(LOCAL_TEXT.exampleLabel, lang)}
                       </span>
-                      <button
-                        type="button"
-                        className="audio-btn"
-                        aria-label={t(LOCAL_TEXT.listenExample, lang)}
-                        onClick={() =>
-                          speakJapanese(spotlightCard.example, {
-                            slow: slowAudio,
-                            enabled: true,
-                          })
-                        }
-                      >
-                        <Volume2 size={14} aria-hidden="true" />
-                        {t(UI_TEXT.listen, lang)}
-                      </button>
+                      <div className="visual-example-actions">
+                        <button
+                          type="button"
+                          className="audio-btn"
+                          aria-label={t(LOCAL_TEXT.listenExample, lang)}
+                          onClick={() =>
+                            speakJapanese(spotlightCard.example, {
+                              slow: slowAudio,
+                              enabled: true,
+                            })
+                          }
+                        >
+                          <Volume2 size={14} aria-hidden="true" />
+                          {t(UI_TEXT.listen, lang)}
+                        </button>
+                        <VoicePracticeButton
+                          target={spotlightCard.example}
+                          lang={lang}
+                          scriptLevel={scriptLevel}
+                          slowAudio={slowAudio}
+                          compact={true}
+                          resultContainer={spotlightExampleVoiceSlot}
+                        />
+                      </div>
                     </div>
                     <p className="visual-example-jp">
                       <JpText
@@ -2194,6 +2235,10 @@ export const VisualCardsView: React.FC<VisualCardsViewProps> = ({
                     <p className="visual-example-tr">
                       {t(spotlightCard.exampleTranslation, lang)}
                     </p>
+                    <div
+                      ref={setSpotlightExampleVoiceSlot}
+                      className="visual-voice-slot"
+                    />
                   </div>
 
                   {spotlightCard.note && (

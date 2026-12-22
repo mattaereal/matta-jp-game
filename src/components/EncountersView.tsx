@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Award,
@@ -15,9 +16,13 @@ import {
   Lock,
   MapPin,
   MessageCircle,
+  Mic,
+  MicOff,
   RotateCcw,
   Sparkles,
+  Square,
   Volume2,
+  X,
 } from 'lucide-react';
 import type {
   ChoiceTone,
@@ -25,6 +30,7 @@ import type {
   EncounterChoice,
   EncounterDifficulty,
   EncounterEnding,
+  EncounterKeyPhrase,
   EncounterNode,
   EncounterPlayMode,
   EncounterScenario,
@@ -52,9 +58,18 @@ import {
   keyPhraseToGrammarChallenge,
 } from '../utils/encounterHelpers';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
+import {
+  getVoiceErrorMessage,
+  isSpeechRecognitionSupported,
+  matchSpokenChoice,
+  startJapaneseRecognition,
+  type JapaneseRecognitionHandle,
+  type VoiceRecognitionErrorCode,
+} from '../utils/speechRecognition';
 import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import { TileBuilder } from './TileBuilder';
+import { VoicePracticeButton } from './VoicePracticeButton';
 import '../styles/encounters.css';
 
 export interface EncountersViewProps {
@@ -199,6 +214,97 @@ function getRapportStatus(rapport: number): {
   return { level, tone: 'steady', labelKey: 'travelRapportSteady' };
 }
 
+type VoiceChoiceFeedback =
+  | { kind: 'matched'; transcript: string }
+  | { kind: 'nomatch'; transcript: string }
+  | { kind: 'error'; code: VoiceRecognitionErrorCode };
+
+interface VoiceChoiceState {
+  contextKey: string;
+  isListening: boolean;
+  interimText: string;
+  feedback: VoiceChoiceFeedback | null;
+}
+
+interface TravelKeyPhraseCardProps {
+  kp: EncounterKeyPhrase;
+  lang: Lang;
+  scriptLevel: ScriptLevel;
+  slowAudio: boolean;
+  isSaved: boolean;
+  onSave: () => void;
+}
+
+const TravelKeyPhraseCard: React.FC<TravelKeyPhraseCardProps> = ({
+  kp,
+  lang,
+  scriptLevel,
+  slowAudio,
+  isSaved,
+  onSave,
+}) => {
+  const [voiceSlot, setVoiceSlot] = useState<HTMLDivElement | null>(null);
+
+  return (
+    <div className="travel-phrase-card">
+      <div className="travel-phrase-jp">
+        <JpText phrase={kp.jp} scriptLevel={scriptLevel} />
+      </div>
+      <div className="travel-phrase-meaning">{t(kp.meaning, lang)}</div>
+      <p className="travel-phrase-note">
+        <RichTextJp text={t(kp.note, lang)} scriptLevel={scriptLevel} />
+      </p>
+      <div className="travel-phrase-actions">
+        <button
+          type="button"
+          className="audio-btn"
+          aria-label={t(UI_TEXT.ariaListen, lang)}
+          onClick={() =>
+            speakJapanese(kp.jp, {
+              slow: slowAudio,
+              enabled: true,
+            })
+          }
+        >
+          <Volume2 size={13} aria-hidden="true" />
+          <span>{t(UI_TEXT.listen, lang)}</span>
+        </button>
+        <VoicePracticeButton
+          target={kp.jp}
+          lang={lang}
+          scriptLevel={scriptLevel}
+          slowAudio={slowAudio}
+          compact={true}
+          resultContainer={voiceSlot}
+        />
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm"
+          aria-pressed={isSaved}
+          onClick={onSave}
+        >
+          {isSaved ? (
+            <>
+              <BookmarkCheck
+                size={13}
+                color="var(--matcha)"
+                aria-hidden="true"
+              />
+              <span>{t(UI_TEXT.travelSavedToSrs, lang)}</span>
+            </>
+          ) : (
+            <>
+              <Bookmark size={13} aria-hidden="true" />
+              <span>{t(UI_TEXT.travelSaveToSrs, lang)}</span>
+            </>
+          )}
+        </button>
+      </div>
+      <div ref={setVoiceSlot} className="travel-voice-slot" />
+    </div>
+  );
+};
+
 export const EncountersView: React.FC<EncountersViewProps> = ({
   lang,
   scriptLevel,
@@ -241,9 +347,24 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
   const [recapOpen, setRecapOpen] = useState(true);
   const [runNonce, setRunNonce] = useState(0);
 
+  const [npcVoiceSlot, setNpcVoiceSlot] = useState<HTMLDivElement | null>(null);
+  const [closingVoiceSlot, setClosingVoiceSlot] =
+    useState<HTMLDivElement | null>(null);
+  const [resolvedVoiceSlot, setResolvedVoiceSlot] =
+    useState<HTMLDivElement | null>(null);
+  const [voiceChoiceState, setVoiceChoiceState] = useState<VoiceChoiceState>({
+    contextKey: '',
+    isListening: false,
+    interimText: '',
+    feedback: null,
+  });
+
+  const speechRecognitionSupported = isSpeechRecognitionSupported();
   const lastSpokenKeyRef = useRef<string | null>(null);
   const completedEndingRunRef = useRef<string | null>(null);
   const endingStampRef = useRef<HTMLDivElement | null>(null);
+  const voiceChoiceHandleRef = useRef<JapaneseRecognitionHandle | null>(null);
+  const voiceChoiceSeqRef = useRef(0);
 
   // Handle direct jumps from ⌘K Command Palette without setState inside useEffect
   const [prevInitialScenarioId, setPrevInitialScenarioId] = useState<
@@ -443,9 +564,47 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
     onCompleteEncounter,
   ]);
 
+  const voiceChoiceContextKey = `${activeScenarioId ?? ''}|${currentNode?.id ?? ''}|${playMode}|${activeEnding?.id ?? ''}|${runNonce}`;
+  const isVoiceChoiceContextCurrent =
+    voiceChoiceState.contextKey === voiceChoiceContextKey;
+  const isVoiceChoiceListening =
+    isVoiceChoiceContextCurrent && voiceChoiceState.isListening;
+  const voiceChoiceInterim = isVoiceChoiceContextCurrent
+    ? voiceChoiceState.interimText
+    : '';
+  const voiceChoiceFeedback = isVoiceChoiceContextCurrent
+    ? voiceChoiceState.feedback
+    : null;
+
+  // Abort active voice choice recognition whenever node, scenario, mode, ending, or mount changes
+  useEffect(() => {
+    return () => {
+      voiceChoiceSeqRef.current += 1;
+      if (voiceChoiceHandleRef.current) {
+        const current = voiceChoiceHandleRef.current;
+        voiceChoiceHandleRef.current = null;
+        current.abort();
+      }
+    };
+  }, [voiceChoiceContextKey]);
+
   const handleFlowPickChoice = useCallback(
-    (choice: EncounterChoice) => {
+    (choice: EncounterChoice, voiceTranscript?: string) => {
       if (!currentNode) return;
+      if (voiceChoiceHandleRef.current) {
+        voiceChoiceSeqRef.current += 1;
+        const current = voiceChoiceHandleRef.current;
+        voiceChoiceHandleRef.current = null;
+        current.abort();
+      }
+      setVoiceChoiceState({
+        contextKey: voiceChoiceContextKey,
+        isListening: false,
+        interimText: '',
+        feedback: voiceTranscript
+          ? { kind: 'matched', transcript: voiceTranscript }
+          : null,
+      });
       setResolvedChoice(choice);
       setResolvedViaPractice(false);
       setRapport((prev) => prev + choice.rapportDelta);
@@ -467,8 +626,97 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
         });
       }
     },
-    [currentNode, audioEnabled, slowAudio]
+    [currentNode, voiceChoiceContextKey, audioEnabled, slowAudio]
   );
+
+  const handleToggleVoiceChoice = useCallback(() => {
+    if (!speechRecognitionSupported || !currentNode || resolvedChoice || activeEnding) {
+      return;
+    }
+
+    if (voiceChoiceHandleRef.current) {
+      voiceChoiceHandleRef.current.stop();
+      return;
+    }
+
+    const seq = ++voiceChoiceSeqRef.current;
+    const keySnapshot = voiceChoiceContextKey;
+    const choicesSnapshot = currentNode.choices;
+
+    setVoiceChoiceState({
+      contextKey: keySnapshot,
+      isListening: true,
+      interimText: '',
+      feedback: null,
+    });
+
+    voiceChoiceHandleRef.current = startJapaneseRecognition({
+      onInterim: (transcript) => {
+        if (seq !== voiceChoiceSeqRef.current) return;
+        setVoiceChoiceState((prev) =>
+          prev.contextKey === keySnapshot
+            ? { ...prev, interimText: transcript }
+            : prev
+        );
+      },
+      onResult: (alternatives) => {
+        if (seq !== voiceChoiceSeqRef.current) return;
+        const match = matchSpokenChoice(alternatives, choicesSnapshot);
+        if (match.matchedChoice) {
+          const heard = match.bestTranscript || alternatives[0] || '';
+          handleFlowPickChoice(match.matchedChoice, heard);
+        } else {
+          setVoiceChoiceState((prev) =>
+            prev.contextKey === keySnapshot
+              ? {
+                  ...prev,
+                  interimText: '',
+                  feedback: {
+                    kind: 'nomatch',
+                    transcript: match.bestTranscript || alternatives[0] || '',
+                  },
+                }
+              : prev
+          );
+        }
+      },
+      onError: (code) => {
+        if (seq !== voiceChoiceSeqRef.current || code === 'aborted') return;
+        setVoiceChoiceState((prev) =>
+          prev.contextKey === keySnapshot
+            ? {
+                ...prev,
+                interimText: '',
+                feedback: { kind: 'error', code },
+              }
+            : prev
+        );
+      },
+      onEnd: () => {
+        if (seq !== voiceChoiceSeqRef.current) return;
+        voiceChoiceHandleRef.current = null;
+        setVoiceChoiceState((prev) =>
+          prev.contextKey === keySnapshot
+            ? { ...prev, isListening: false }
+            : prev
+        );
+      },
+    });
+  }, [
+    speechRecognitionSupported,
+    currentNode,
+    resolvedChoice,
+    activeEnding,
+    voiceChoiceContextKey,
+    handleFlowPickChoice,
+  ]);
+
+  const handleDismissVoiceChoiceFeedback = useCallback(() => {
+    setVoiceChoiceState((prev) => ({
+      ...prev,
+      feedback: null,
+    }));
+  }, []);
 
   const handlePracticeSolved = useCallback(
     (choice: EncounterChoice) => {
@@ -952,33 +1200,47 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
               </div>
 
               <div className="travel-closing-quote">
-                <div className="travel-closing-quote-copy">
-                  <div className="travel-closing-jp">
-                    <JpText
-                      phrase={activeEnding.closingLine}
+                <div className="travel-closing-quote-row">
+                  <div className="travel-closing-quote-copy">
+                    <div className="travel-closing-jp">
+                      <JpText
+                        phrase={activeEnding.closingLine}
+                        scriptLevel={scriptLevel}
+                      />
+                    </div>
+                    <div className="travel-closing-tr">
+                      {t(activeEnding.closingTranslation, lang)}
+                    </div>
+                  </div>
+
+                  <div className="travel-closing-quote-actions">
+                    <button
+                      type="button"
+                      className="audio-btn"
+                      aria-label={t(UI_TEXT.ariaListen, lang)}
+                      onClick={() =>
+                        speakJapanese(activeEnding.closingLine, {
+                          slow: slowAudio,
+                          enabled: true,
+                          voiceGender: activeScenario.npc.voice,
+                        })
+                      }
+                    >
+                      <Volume2 size={14} aria-hidden="true" />
+                      <span>{t(UI_TEXT.listen, lang)}</span>
+                    </button>
+                    <VoicePracticeButton
+                      target={activeEnding.closingLine}
+                      lang={lang}
                       scriptLevel={scriptLevel}
+                      slowAudio={slowAudio}
+                      voiceGender={activeScenario.npc.voice}
+                      compact={true}
+                      resultContainer={closingVoiceSlot}
                     />
                   </div>
-                  <div className="travel-closing-tr">
-                    {t(activeEnding.closingTranslation, lang)}
-                  </div>
                 </div>
-
-                <button
-                  type="button"
-                  className="audio-btn"
-                  aria-label={t(UI_TEXT.ariaListen, lang)}
-                  onClick={() =>
-                    speakJapanese(activeEnding.closingLine, {
-                      slow: slowAudio,
-                      enabled: true,
-                      voiceGender: activeScenario.npc.voice,
-                    })
-                  }
-                >
-                  <Volume2 size={14} aria-hidden="true" />
-                  <span>{t(UI_TEXT.listen, lang)}</span>
-                </button>
+                <div ref={setClosingVoiceSlot} className="travel-voice-slot" />
               </div>
 
               <p className="travel-ending-summary">
@@ -1215,60 +1477,17 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                   );
                   const isSaved = Boolean(srsItems[kpChallenge.id]);
                   return (
-                    <div key={kp.id} className="travel-phrase-card">
-                      <div className="travel-phrase-jp">
-                        <JpText phrase={kp.jp} scriptLevel={scriptLevel} />
-                      </div>
-                      <div className="travel-phrase-meaning">
-                        {t(kp.meaning, lang)}
-                      </div>
-                      <p className="travel-phrase-note">
-                        <RichTextJp
-                          text={t(kp.note, lang)}
-                          scriptLevel={scriptLevel}
-                        />
-                      </p>
-                      <div className="travel-phrase-actions">
-                        <button
-                          type="button"
-                          className="audio-btn"
-                          aria-label={t(UI_TEXT.ariaListen, lang)}
-                          onClick={() =>
-                            speakJapanese(kp.jp, {
-                              slow: slowAudio,
-                              enabled: true,
-                            })
-                          }
-                        >
-                          <Volume2 size={13} aria-hidden="true" />
-                          <span>{t(UI_TEXT.listen, lang)}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          aria-pressed={isSaved}
-                          onClick={() =>
-                            onSaveEncounterPhraseToSrs(kpChallenge, false)
-                          }
-                        >
-                          {isSaved ? (
-                            <>
-                              <BookmarkCheck
-                                size={13}
-                                color="var(--matcha)"
-                                aria-hidden="true"
-                              />
-                              <span>{t(UI_TEXT.travelSavedToSrs, lang)}</span>
-                            </>
-                          ) : (
-                            <>
-                              <Bookmark size={13} aria-hidden="true" />
-                              <span>{t(UI_TEXT.travelSaveToSrs, lang)}</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
+                    <TravelKeyPhraseCard
+                      key={kp.id}
+                      kp={kp}
+                      lang={lang}
+                      scriptLevel={scriptLevel}
+                      slowAudio={slowAudio}
+                      isSaved={isSaved}
+                      onSave={() =>
+                        onSaveEncounterPhraseToSrs(kpChallenge, false)
+                      }
+                    />
                   );
                 })}
               </div>
@@ -1401,6 +1620,16 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                   <span>{t(UI_TEXT.listen, lang)}</span>
                 </button>
 
+                <VoicePracticeButton
+                  target={currentNode.npcLine}
+                  lang={lang}
+                  scriptLevel={scriptLevel}
+                  slowAudio={slowAudio}
+                  voiceGender={activeScenario.npc.voice}
+                  compact={true}
+                  resultContainer={npcVoiceSlot}
+                />
+
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -1420,6 +1649,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                   )}
                 </button>
               </div>
+              <div ref={setNpcVoiceSlot} className="travel-voice-slot" />
             </div>
           </article>
 
@@ -1428,6 +1658,28 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
             {resolvedChoice ? (
               /* Cultural Tip ("Reading the Air") Panel */
               <div className="travel-cultural-panel" role="status">
+                {voiceChoiceFeedback?.kind === 'matched' && (
+                  <div
+                    className="travel-voice-feedback is-matched"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <CheckCircle2
+                      size={14}
+                      className="travel-voice-feedback-icon"
+                      aria-hidden="true"
+                    />
+                    <span className="travel-voice-feedback-badge">
+                      {t(UI_TEXT.voiceChoiceMatched, lang)}
+                    </span>
+                    {voiceChoiceFeedback.transcript && (
+                      <span className="travel-voice-feedback-heard">
+                        「{voiceChoiceFeedback.transcript}」
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 <div className="travel-cultural-header">
                   <span
                     className={`travel-cultural-kicker ${
@@ -1508,6 +1760,15 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                       <span>{t(UI_TEXT.listen, lang)}</span>
                     </button>
 
+                    <VoicePracticeButton
+                      target={resolvedChoice.jp}
+                      lang={lang}
+                      scriptLevel={scriptLevel}
+                      slowAudio={slowAudio}
+                      compact={true}
+                      resultContainer={resolvedVoiceSlot}
+                    />
+
                     {resolvedChallengeForSrs && (
                       <button
                         type="button"
@@ -1555,6 +1816,8 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                     <ArrowRight size={15} aria-hidden="true" />
                   </button>
                 </div>
+
+                <div ref={setResolvedVoiceSlot} className="travel-voice-slot" />
               </div>
             ) : playMode === 'flow' ? (
               /* FLOW MODE: Direct Tactile Branching Choices */
@@ -1568,6 +1831,143 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                       {t(currentNode.prompt, lang)}
                     </h3>
                   </div>
+                </div>
+
+                <div className="travel-voice-choice-bar">
+                  <button
+                    id="btn-travel-voice-choice"
+                    type="button"
+                    className={`travel-voice-choice-btn ${
+                      isVoiceChoiceListening ? 'is-listening' : ''
+                    }`}
+                    disabled={!speechRecognitionSupported}
+                    aria-pressed={
+                      speechRecognitionSupported
+                        ? isVoiceChoiceListening
+                        : undefined
+                    }
+                    aria-label={
+                      !speechRecognitionSupported
+                        ? t(UI_TEXT.voiceUnsupportedTooltip, lang)
+                        : isVoiceChoiceListening
+                          ? t(UI_TEXT.ariaVoiceStop, lang)
+                          : t(UI_TEXT.ariaVoiceSpeakChoice, lang)
+                    }
+                    title={
+                      !speechRecognitionSupported
+                        ? t(UI_TEXT.voiceUnsupportedTooltip, lang)
+                        : isVoiceChoiceListening
+                          ? t(UI_TEXT.ariaVoiceStop, lang)
+                          : t(UI_TEXT.ariaVoiceSpeakChoice, lang)
+                    }
+                    onClick={
+                      speechRecognitionSupported
+                        ? handleToggleVoiceChoice
+                        : undefined
+                    }
+                  >
+                    {!speechRecognitionSupported ? (
+                      <MicOff size={15} aria-hidden="true" />
+                    ) : isVoiceChoiceListening ? (
+                      <Square size={11} fill="currentColor" aria-hidden="true" />
+                    ) : (
+                      <Mic size={15} aria-hidden="true" />
+                    )}
+                    <span>
+                      {isVoiceChoiceListening
+                        ? t(UI_TEXT.voiceListening, lang)
+                        : t(UI_TEXT.voiceSpeakChoice, lang)}
+                    </span>
+                  </button>
+
+                  {isVoiceChoiceListening && (
+                    <div
+                      className="travel-voice-feedback is-listening"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      <div className="travel-voice-feedback-main">
+                        <span
+                          className="voice-listening-dot"
+                          aria-hidden="true"
+                        />
+                        <span className="travel-voice-feedback-badge">
+                          {t(UI_TEXT.voiceSpeakChoiceListening, lang)}
+                        </span>
+                        {voiceChoiceInterim && (
+                          <span className="travel-voice-feedback-heard">
+                            「{voiceChoiceInterim}」
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {!isVoiceChoiceListening &&
+                    voiceChoiceFeedback?.kind === 'nomatch' && (
+                      <div
+                        className="travel-voice-feedback is-nomatch"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        <div className="travel-voice-feedback-main">
+                          <AlertCircle
+                            size={14}
+                            className="travel-voice-feedback-icon"
+                            aria-hidden="true"
+                          />
+                          {voiceChoiceFeedback.transcript && (
+                            <span className="travel-voice-feedback-heard">
+                              「{voiceChoiceFeedback.transcript}」
+                            </span>
+                          )}
+                          <span className="travel-voice-feedback-text">
+                            {t(UI_TEXT.voiceChoiceNoMatch, lang)}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="voice-result-icon-btn"
+                          onClick={handleDismissVoiceChoiceFeedback}
+                          aria-label={t(UI_TEXT.voiceDismiss, lang)}
+                          title={t(UI_TEXT.voiceDismiss, lang)}
+                        >
+                          <X size={12} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+
+                  {!isVoiceChoiceListening &&
+                    voiceChoiceFeedback?.kind === 'error' && (
+                      <div
+                        className="travel-voice-feedback is-error"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        <div className="travel-voice-feedback-main">
+                          <AlertCircle
+                            size={14}
+                            className="travel-voice-feedback-icon"
+                            aria-hidden="true"
+                          />
+                          <span className="travel-voice-feedback-text">
+                            {getVoiceErrorMessage(
+                              voiceChoiceFeedback.code,
+                              lang
+                            )}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="voice-result-icon-btn"
+                          onClick={handleDismissVoiceChoiceFeedback}
+                          aria-label={t(UI_TEXT.voiceDismiss, lang)}
+                          title={t(UI_TEXT.voiceDismiss, lang)}
+                        >
+                          <X size={12} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
                 </div>
 
                 <div className="travel-choices-list">

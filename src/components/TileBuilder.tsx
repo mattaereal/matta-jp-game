@@ -15,8 +15,11 @@ import {
   Eye,
   EyeOff,
   HelpCircle,
+  Mic,
+  MicOff,
   RotateCcw,
   Sparkles,
+  Square,
   Volume2,
   X,
   XCircle,
@@ -32,6 +35,7 @@ import type {
 } from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
+import { VoicePracticeButton } from './VoicePracticeButton';
 import { matchesTypedAnswer } from '../utils/jpText';
 import {
   diagnoseTileMistake,
@@ -40,6 +44,13 @@ import {
 } from '../utils/diagnoseMistake';
 import { resolveAssetUrl } from '../utils/assets';
 import { speakJapanese } from '../utils/speech';
+import {
+  getVoiceErrorMessage,
+  isSpeechRecognitionSupported,
+  startJapaneseRecognition,
+  type JapaneseRecognitionHandle,
+  type VoiceRecognitionErrorCode,
+} from '../utils/speechRecognition';
 
 export interface TileBuilderProps {
   challenge: GrammarChallenge;
@@ -304,7 +315,13 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const [hadWrongAttempt, setHadWrongAttempt] = useState(false);
   const [earnedGoldHanko, setEarnedGoldHanko] = useState(false);
   const [shake, setShake] = useState(false);
+  const [isDictating, setIsDictating] = useState(false);
+  const [dictationError, setDictationError] =
+    useState<VoiceRecognitionErrorCode | null>(null);
+  const [voiceFeedbackSlot, setVoiceFeedbackSlot] =
+    useState<HTMLDivElement | null>(null);
 
+  const speechRecognitionSupported = isSpeechRecognitionSupported();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const trayRef = useRef<HTMLDivElement | null>(null);
   const trayTileRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -316,6 +333,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const suppressClickTimerRef = useRef<number | null>(null);
   const shakeTimerRef = useRef<number | null>(null);
   const pendingFocusTileIdRef = useRef<string | null>(null);
+  const dictationHandleRef = useRef<JapaneseRecognitionHandle | null>(null);
 
   const selectedIdsRef = useRef<string[]>(selectedIds);
   const statusRef = useRef(status);
@@ -554,8 +572,69 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       if (shakeTimerRef.current !== null) {
         window.clearTimeout(shakeTimerRef.current);
       }
+      if (dictationHandleRef.current) {
+        dictationHandleRef.current.abort();
+        dictationHandleRef.current = null;
+      }
     };
   }, []);
+
+  const abortDictation = useCallback(() => {
+    if (dictationHandleRef.current) {
+      const current = dictationHandleRef.current;
+      dictationHandleRef.current = null;
+      current.abort();
+    }
+    setIsDictating(false);
+  }, []);
+
+  useEffect(() => {
+    if (answerMode !== 'type' || status === 'correct') {
+      if (dictationHandleRef.current) {
+        const current = dictationHandleRef.current;
+        dictationHandleRef.current = null;
+        current.abort();
+      }
+    }
+  }, [answerMode, status]);
+
+  const handleToggleDictation = useCallback(() => {
+    if (!speechRecognitionSupported || status === 'correct') return;
+
+    if (dictationHandleRef.current) {
+      dictationHandleRef.current.stop();
+      return;
+    }
+
+    setDictationError(null);
+    setIsDictating(true);
+
+    dictationHandleRef.current = startJapaneseRecognition({
+      onInterim: (transcript) => {
+        setTypedInput(transcript);
+        if (statusRef.current === 'wrong') {
+          clearWrongState();
+        }
+      },
+      onResult: (alternatives) => {
+        const best = alternatives[0];
+        if (best) {
+          setTypedInput(best);
+          if (statusRef.current === 'wrong') {
+            clearWrongState();
+          }
+        }
+      },
+      onError: (code) => {
+        if (code === 'aborted') return;
+        setDictationError(code);
+      },
+      onEnd: () => {
+        dictationHandleRef.current = null;
+        setIsDictating(false);
+      },
+    });
+  }, [clearWrongState, speechRecognitionSupported, status]);
 
   const handleTilePointerDown = (
     e: React.PointerEvent<HTMLButtonElement>,
@@ -585,6 +664,8 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
 
   const handleModeSwitch = (mode: AnswerMode) => {
     cancelActiveDrag();
+    abortDictation();
+    setDictationError(null);
     setInsertIndex(null);
     if (mode !== answerMode && status === 'wrong') {
       clearWrongState();
@@ -731,6 +812,8 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const handleClear = () => {
     if (status === 'correct') return;
     cancelActiveDrag();
+    abortDictation();
+    setDictationError(null);
     setSelectedIds([]);
     setInsertIndex(null);
     setTypedInput('');
@@ -759,6 +842,8 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
     }
 
     cancelActiveDrag();
+    abortDictation();
+    setDictationError(null);
     setInsertIndex(null);
 
     if (isCorrect) {
@@ -798,6 +883,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
       onResult(challenge, false, { goldHanko: false });
     }
   }, [
+    abortDictation,
     answerMode,
     audioEnabled,
     cancelActiveDrag,
@@ -1078,28 +1164,88 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
 
       {answerMode === 'type' ? (
         <div className="type-answer-box">
-          <input
-            id={`type-input-${challenge.id}`}
-            type="text"
-            className={`type-input ${status === 'wrong' ? 'is-wrong' : ''}`}
-            value={typedInput}
-            onChange={(e) => {
-              setTypedInput(e.target.value);
-              if (status === 'wrong') {
-                clearWrongState();
+          <div className="type-input-row">
+            <input
+              id={`type-input-${challenge.id}`}
+              type="text"
+              className={`type-input ${status === 'wrong' ? 'is-wrong' : ''} ${
+                isDictating ? 'is-dictating' : ''
+              }`}
+              value={typedInput}
+              onChange={(e) => {
+                setTypedInput(e.target.value);
+                if (dictationError) {
+                  setDictationError(null);
+                }
+                if (status === 'wrong') {
+                  clearWrongState();
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === 'Enter' && canCheck) {
+                  e.preventDefault();
+                  handleCheck();
+                }
+              }}
+              placeholder={t(UI_TEXT.typePlaceholder, lang)}
+              disabled={status === 'correct'}
+              autoComplete="off"
+            />
+            <button
+              id="btn-voice-dictate"
+              type="button"
+              className={`voice-dictate-btn ${isDictating ? 'is-listening' : ''}`}
+              disabled={!speechRecognitionSupported || status === 'correct'}
+              aria-pressed={speechRecognitionSupported ? isDictating : undefined}
+              aria-label={
+                !speechRecognitionSupported
+                  ? t(UI_TEXT.voiceUnsupportedTooltip, lang)
+                  : isDictating
+                    ? t(UI_TEXT.ariaVoiceStop, lang)
+                    : t(UI_TEXT.ariaVoiceDictate, lang)
               }
-            }}
-            onKeyDown={(e) => {
-              if (e.nativeEvent.isComposing) return;
-              if (e.key === 'Enter' && canCheck) {
-                e.preventDefault();
-                handleCheck();
+              title={
+                !speechRecognitionSupported
+                  ? t(UI_TEXT.voiceUnsupportedTooltip, lang)
+                  : isDictating
+                    ? t(UI_TEXT.voiceDictateListening, lang)
+                    : t(UI_TEXT.voiceDictate, lang)
               }
-            }}
-            placeholder={t(UI_TEXT.typePlaceholder, lang)}
-            disabled={status === 'correct'}
-            autoComplete="off"
-          />
+              onClick={handleToggleDictation}
+            >
+              {!speechRecognitionSupported ? (
+                <MicOff size={16} aria-hidden="true" />
+              ) : isDictating ? (
+                <Square size={12} fill="currentColor" aria-hidden="true" />
+              ) : (
+                <Mic size={16} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          {isDictating && (
+            <div className="voice-dictate-status" role="status" aria-live="polite">
+              <span className="voice-listening-dot" aria-hidden="true" />
+              <span>{t(UI_TEXT.voiceDictateListening, lang)}</span>
+            </div>
+          )}
+          {!isDictating && dictationError && (
+            <div
+              className="voice-dictate-status is-error"
+              role="status"
+              aria-live="polite"
+            >
+              <span>{getVoiceErrorMessage(dictationError, lang)}</span>
+              <button
+                type="button"
+                className="voice-result-icon-btn"
+                onClick={() => setDictationError(null)}
+                aria-label={t(UI_TEXT.voiceDismiss, lang)}
+              >
+                <X size={11} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <>
@@ -1373,15 +1519,17 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
               {t(UI_TEXT.clearTray, lang)}
             </button>
           )}
-          <button
-            type="button"
-            className={`btn btn-ghost btn-sm ${showHint ? 'is-toggled' : ''}`}
-            aria-pressed={showHint}
-            onClick={handleToggleHint}
-          >
-            <HelpCircle size={13} />
-            {showHint ? t(UI_TEXT.hideHint, lang) : t(UI_TEXT.showHint, lang)}
-          </button>
+          {status !== 'correct' && (
+            <button
+              type="button"
+              className={`btn btn-ghost btn-sm ${showHint ? 'is-toggled' : ''}`}
+              aria-pressed={showHint}
+              onClick={handleToggleHint}
+            >
+              <HelpCircle size={13} />
+              {showHint ? t(UI_TEXT.hideHint, lang) : t(UI_TEXT.showHint, lang)}
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-ghost btn-sm"
@@ -1566,9 +1714,16 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                   })
                 }
               >
-                <Volume2 size={13} />
+                <Volume2 size={13} aria-hidden="true" />
                 {t(UI_TEXT.listen, lang)}
               </button>
+              <VoicePracticeButton
+                target={challenge.solution}
+                lang={lang}
+                scriptLevel={scriptLevel}
+                slowAudio={slowAudio}
+                resultContainer={voiceFeedbackSlot}
+              />
               {earnedGoldHanko ? (
                 <span className="hanko-stamp is-gold">
                   <Sparkles size={12} />
@@ -1583,6 +1738,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
           <div className="feedback-solution">
             <JpText phrase={challenge.solution} scriptLevel={scriptLevel} />
           </div>
+          <div ref={setVoiceFeedbackSlot} className="feedback-voice-slot" />
           <p className="feedback-note">{t(challenge.grammarNote, lang)}</p>
 
           {earnedGoldHanko && (

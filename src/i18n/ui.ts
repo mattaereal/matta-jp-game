@@ -1425,6 +1425,138 @@ export const UI_TEXT = {
     es: 'Elige tu capítulo de Minna no Nihongo (1 al 25)',
   },
 
+  // Single Translation Toggle (Story Mode)
+  showTranslation: {
+    en: 'Show Translation',
+    es: 'Mostrar traducción',
+  },
+  translationToggleHide: {
+    en: 'Hide',
+    es: 'Ocultar',
+  },
+  translationToggleShow: {
+    en: 'Translation',
+    es: 'Traducción',
+  },
+  ariaToggleTranslation: {
+    en: 'Show or hide translation',
+    es: 'Mostrar u ocultar traducción',
+  },
+  tapToRevealTranslation: {
+    en: 'Tap to reveal translation',
+    es: 'Toca para ver la traducción',
+  },
+
+  // Voice Practice, Dictation & Voice Choice Speaking (Web Speech Recognition)
+  voiceSpeak: {
+    en: 'Speak',
+    es: 'Repetir',
+  },
+  voiceListening: {
+    en: 'Listening…',
+    es: 'Escuchando…',
+  },
+  voiceStop: {
+    en: 'Stop',
+    es: 'Detener',
+  },
+  voiceGreat: {
+    en: 'Great!',
+    es: '¡Muy bien!',
+  },
+  voiceClose: {
+    en: 'Almost!',
+    es: '¡Casi!',
+  },
+  voiceRetry: {
+    en: 'Try again',
+    es: 'Intenta de nuevo',
+  },
+  voiceHeardLabel: {
+    en: 'Heard',
+    es: 'Escuchado',
+  },
+  voiceTryAgainAction: {
+    en: 'Try again',
+    es: 'Repetir',
+  },
+  voiceListenModel: {
+    en: 'Hear model',
+    es: 'Escuchar modelo',
+  },
+  voiceDismiss: {
+    en: 'Dismiss feedback',
+    es: 'Cerrar resultado',
+  },
+  voiceUnsupportedTooltip: {
+    en: 'Microphone available in Chrome, Edge, or Safari',
+    es: 'Micrófono disponible en Chrome, Edge o Safari',
+  },
+  ariaVoicePractice: {
+    en: 'Practice speaking in Japanese',
+    es: 'Practicar pronunciación en japonés',
+  },
+  ariaVoiceStop: {
+    en: 'Stop listening',
+    es: 'Detener micrófono',
+  },
+  voiceDictate: {
+    en: 'Dictate in Japanese',
+    es: 'Dictar en japonés',
+  },
+  voiceDictateListening: {
+    en: 'Listening… tap to stop',
+    es: 'Escuchando… toca para detener',
+  },
+  ariaVoiceDictate: {
+    en: 'Dictate Japanese answer by voice',
+    es: 'Dictar respuesta en japonés por voz',
+  },
+  voiceSpeakChoice: {
+    en: 'Speak your reply',
+    es: 'Di tu respuesta',
+  },
+  voiceSpeakChoiceListening: {
+    en: 'Listening… say one of the replies',
+    es: 'Escuchando… di una de las respuestas',
+  },
+  voiceChoiceMatched: {
+    en: 'Matched reply!',
+    es: '¡Respuesta reconocida!',
+  },
+  voiceChoiceNoMatch: {
+    en: "Couldn't match a reply — try speaking again or tap an option.",
+    es: 'No coincidió con ninguna opción. Intenta decirla de nuevo o tócala.',
+  },
+  ariaVoiceSpeakChoice: {
+    en: 'Speak one of the Japanese replies aloud',
+    es: 'Decir en voz alta una de las respuestas en japonés',
+  },
+  voiceErrUnsupported: {
+    en: 'Microphone available in Chrome, Edge, or Safari.',
+    es: 'Micrófono disponible en Chrome, Edge o Safari.',
+  },
+  voiceErrNotAllowed: {
+    en: 'Microphone access was blocked. Allow it in your browser settings.',
+    es: 'El permiso del micrófono está bloqueado. Habilítalo en tu navegador.',
+  },
+  voiceErrNoSpeech: {
+    en: "Didn't hear any speech. Tap the mic and try again.",
+    es: 'No se escuchó voz. Toca el micrófono e intenta de nuevo.',
+  },
+  voiceErrAudioCapture: {
+    en: 'No microphone was found on this device.',
+    es: 'No se encontró ningún micrófono en este dispositivo.',
+  },
+  voiceErrNetwork: {
+    en: 'Connection error during voice recognition. Please try again.',
+    es: 'Error de conexión al reconocer tu voz. Intenta de nuevo.',
+  },
+  voiceErrUnknown: {
+    en: 'Could not recognize your voice. Please try again.',
+    es: 'No se pudo reconocer tu voz. Intenta de nuevo.',
+  },
+
   roleNames: {
     noun: { en: 'Noun', es: 'Sust.' },
     particle: { en: 'Particle', es: 'Partícula' },

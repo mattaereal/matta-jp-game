@@ -7,8 +7,8 @@ import {
   Check,
   CheckCircle2,
   Compass,
-  Ear,
   Eye,
+  EyeOff,
   Lightbulb,
   Lock,
   MapPin,
@@ -41,6 +41,7 @@ import { JpText } from './JpText';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { SakuraOverlay } from './SakuraOverlay';
 import { TileBuilder } from './TileBuilder';
+import { VoicePracticeButton } from './VoicePracticeButton';
 import { resolveAssetUrl } from '../utils/assets';
 import { triggerCelebrationBurst } from '../utils/celebration';
 import { speakJapanese } from '../utils/speech';
@@ -113,6 +114,8 @@ export const StoryMode: React.FC<StoryModeProps> = ({
   >({});
   const [peekedLines, setPeekedLines] = useState<Record<string, boolean>>({});
   const [stampBookOpen, setStampBookOpen] = useState(false);
+  const [voiceFeedbackSlot, setVoiceFeedbackSlot] =
+    useState<HTMLDivElement | null>(null);
 
   const bgWrapperRef = useRef<HTMLDivElement | null>(null);
   const lastSpokenKeyRef = useRef<string | null>(null);
@@ -365,6 +368,11 @@ export const StoryMode: React.FC<StoryModeProps> = ({
       onEarnStamp(act.id);
       triggerCelebrationBurst(isFinalChapter25Act ? 'graduation' : 'sakura');
     }
+  };
+
+  const handleToggleTranslation = () => {
+    setPeekedLines({});
+    onToggleHideTranslation();
   };
 
   const handlePeekLine = () => {
@@ -728,13 +736,35 @@ export const StoryMode: React.FC<StoryModeProps> = ({
 
                     <div className="action-group" style={{ gap: 6 }}>
                       <button
+                        id="btn-toggle-translation"
                         type="button"
                         className={`peek-btn ${hideTranslation ? 'is-active' : ''}`}
                         aria-pressed={hideTranslation}
-                        onClick={onToggleHideTranslation}
+                        aria-label={t(
+                          hideTranslation
+                            ? UI_TEXT.showTranslation
+                            : UI_TEXT.hideTranslation,
+                          lang
+                        )}
+                        title={t(
+                          hideTranslation
+                            ? UI_TEXT.showTranslation
+                            : UI_TEXT.hideTranslation,
+                          lang
+                        )}
+                        onClick={handleToggleTranslation}
                       >
-                        <Ear size={12} />
-                        {t(UI_TEXT.listeningFirst, lang)}
+                        {hideTranslation ? (
+                          <Eye size={12} aria-hidden="true" />
+                        ) : (
+                          <EyeOff size={12} aria-hidden="true" />
+                        )}
+                        {t(
+                          hideTranslation
+                            ? UI_TEXT.translationToggleShow
+                            : UI_TEXT.translationToggleHide,
+                          lang
+                        )}
                       </button>
                       <button
                         type="button"
@@ -748,9 +778,18 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                           })
                         }
                       >
-                        <Volume2 size={13} />
+                        <Volume2 size={13} aria-hidden="true" />
                         {t(UI_TEXT.listen, lang)}
                       </button>
+                      <VoicePracticeButton
+                        target={activeDialogueLine.jp}
+                        lang={lang}
+                        scriptLevel={scriptLevel}
+                        slowAudio={slowAudio}
+                        voiceGender={speakerVoiceGender}
+                        compact={true}
+                        resultContainer={voiceFeedbackSlot}
+                      />
                     </div>
                   </div>
 
@@ -769,6 +808,11 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                             ? `vn-tr-blurred ${isCurrentLinePeeked ? 'is-revealed' : ''}`
                             : ''
                         }`}
+                        title={
+                          hideTranslation && !isCurrentLinePeeked
+                            ? t(UI_TEXT.tapToRevealTranslation, lang)
+                            : undefined
+                        }
                         onClick={
                           hideTranslation && !isCurrentLinePeeked
                             ? handlePeekLine
@@ -797,18 +841,13 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                       >
                         {t(activeDialogueLine.tr, lang)}
                       </div>
-                      {hideTranslation && !isCurrentLinePeeked && (
-                        <button
-                          type="button"
-                          className="peek-btn"
-                          onClick={handlePeekLine}
-                        >
-                          <Eye size={12} />
-                          {t(UI_TEXT.peekTranslation, lang)}
-                        </button>
-                      )}
                     </div>
                   )}
+
+                  <div
+                    ref={setVoiceFeedbackSlot}
+                    className="vn-voice-feedback-slot"
+                  />
                 </div>
               </div>
             ) : (
