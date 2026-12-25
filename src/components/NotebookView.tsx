@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
   CheckCircle2,
@@ -6,8 +6,11 @@ import {
   Download,
   Eye,
   EyeOff,
+  GraduationCap,
+  List,
   Play,
   RotateCcw,
+  Search,
   Sparkles,
   Trash2,
   Upload,
@@ -22,6 +25,7 @@ import type {
   ScriptLevel,
   SrsItem,
   UserProgress,
+  VocabItem,
 } from '../types/game';
 import { CH14_BRIDGE_ITEMS } from '../data/chapter13';
 import {
@@ -34,13 +38,50 @@ import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
 import { TileBuilder } from './TileBuilder';
-import { formatGrammarTag } from '../utils/jpText';
-import { speakJapanese } from '../utils/speech';
+import { VocabTrainerView } from './VocabTrainerView';
+import { formatGrammarTag, toPlainKanji } from '../utils/jpText';
+import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import {
   exportProgressJson,
   importProgressData,
   isSrsDue,
 } from '../utils/storage';
+
+export type NotebookVocabMode = 'list' | 'train';
+type NotebookVocabPosFilter = 'all' | 'verb' | 'adj' | 'noun' | 'expr';
+
+const NOOP_AWARD_XP = (): void => undefined;
+
+function classifyNotebookVocabPos(item: VocabItem): Exclude<NotebookVocabPosFilter, 'all'> {
+  if (item.verbGroup || /\bverb\b/i.test(item.tag.en)) return 'verb';
+  if (/adj/i.test(item.tag.en)) return 'adj';
+  if (
+    /noun|place|time|food|body|family|counter|position|transport|pronoun/i.test(
+      item.tag.en
+    )
+  ) {
+    return 'noun';
+  }
+  return 'expr';
+}
+
+function normalizeVocabFilterText(raw: string): string {
+  const folded = raw
+    .normalize('NFKC')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  let out = '';
+  for (let i = 0; i < folded.length; i += 1) {
+    const code = folded.charCodeAt(i);
+    if (code >= 0x30a1 && code <= 0x30f6) {
+      out += String.fromCharCode(code - 0x60);
+    } else {
+      out += folded[i];
+    }
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
 
 interface NotebookViewProps {
   activeChapter: ChapterId;
@@ -62,10 +103,13 @@ interface NotebookViewProps {
     isCorrect: boolean,
     meta?: { goldHanko?: boolean }
   ) => void;
+  onAwardXp?: (amount: number) => void;
   onImportProgress: (next: UserProgress) => void;
   onResetProgress: () => void;
   focusChapter?: ChapterId | null;
   onConsumeFocusChapter?: () => void;
+  initialVocabMode?: NotebookVocabMode | null;
+  onConsumeInitialVocabMode?: () => void;
 }
 
 interface SrsQuizEntry {
@@ -101,14 +145,23 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   onGradeSrs,
   onToggleSrsMastered,
   onChallengeResult,
+  onAwardXp,
   onImportProgress,
   onResetProgress,
   focusChapter,
   onConsumeFocusChapter,
+  initialVocabMode,
+  onConsumeInitialVocabMode,
 }) => {
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [nowTs, setNowTs] = useState<number>(() => Date.now());
+  const [vocabMode, setVocabMode] = useState<NotebookVocabMode>(
+    () => initialVocabMode ?? 'list'
+  );
+  const [vocabSearch, setVocabSearch] = useState('');
+  const [vocabPosFilter, setVocabPosFilter] =
+    useState<NotebookVocabPosFilter>('all');
 
   // Active-recall SRS quiz modal state (retain last session payload while closing so exit transitions never collapse)
   const [quizOpen, setQuizOpen] = useState(false);
@@ -125,6 +178,15 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const grammarSectionRef = useRef<HTMLDivElement | null>(null);
+  const vocabSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const [prevActiveChapter, setPrevActiveChapter] =
+    useState<ChapterId>(activeChapter);
+  if (activeChapter !== prevActiveChapter) {
+    setPrevActiveChapter(activeChapter);
+    setVocabSearch('');
+    setVocabPosFilter('all');
+  }
 
   const [grammarScrollTick, setGrammarScrollTick] = useState<number>(() =>
     focusChapter ? 1 : 0
@@ -139,11 +201,32 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     }
   }
 
+  const [vocabScrollTick, setVocabScrollTick] = useState<number>(() =>
+    initialVocabMode === 'train' ? 1 : 0
+  );
+  const [prevInitialVocabMode, setPrevInitialVocabMode] =
+    useState<NotebookVocabMode | null>(initialVocabMode ?? null);
+  if ((initialVocabMode ?? null) !== prevInitialVocabMode) {
+    setPrevInitialVocabMode(initialVocabMode ?? null);
+    if (initialVocabMode) {
+      setVocabMode(initialVocabMode);
+      if (initialVocabMode === 'train') {
+        setVocabScrollTick((tick) => tick + 1);
+      }
+    }
+  }
+
   // Consume focusChapter prop separately so clearing it does not cancel the scheduled grammar scroll
   useEffect(() => {
     if (!focusChapter) return;
     onConsumeFocusChapter?.();
   }, [focusChapter, onConsumeFocusChapter]);
+
+  // Consume initialVocabMode prop separately so clearing it does not cancel the scheduled vocab scroll
+  useEffect(() => {
+    if (!initialVocabMode) return;
+    onConsumeInitialVocabMode?.();
+  }, [initialVocabMode, onConsumeInitialVocabMode]);
 
   // Smoothly scroll Grammar Reference into view after CommandPalette's exit & scroll-lock finish
   useEffect(() => {
@@ -173,6 +256,76 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     };
   }, [grammarScrollTick]);
 
+  // Smoothly scroll Vocabulary Trainer into view after CommandPalette's exit & scroll-lock finish
+  useEffect(() => {
+    if (vocabScrollTick === 0) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delayMs = prefersReduced ? 40 : 220;
+
+    const timerId = window.setTimeout(() => {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          vocabSectionRef.current?.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      });
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timerId);
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [vocabScrollTick]);
+
+  const selectedChapter = useMemo(
+    () => getChapterModule(activeChapter),
+    [activeChapter]
+  );
+
+  const vocabPosCounts = useMemo(() => {
+    const counts: Record<NotebookVocabPosFilter, number> = {
+      all: selectedChapter.vocabList.length,
+      verb: 0,
+      adj: 0,
+      noun: 0,
+      expr: 0,
+    };
+    for (const item of selectedChapter.vocabList) {
+      counts[classifyNotebookVocabPos(item)] += 1;
+    }
+    return counts;
+  }, [selectedChapter]);
+
+  const filteredVocabList = useMemo(() => {
+    const q = normalizeVocabFilterText(vocabSearch);
+    return selectedChapter.vocabList.filter((item) => {
+      if (
+        vocabPosFilter !== 'all' &&
+        classifyNotebookVocabPos(item) !== vocabPosFilter
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      const haystacks = [
+        normalizeVocabFilterText(item.meaning.en),
+        normalizeVocabFilterText(item.meaning.es),
+        normalizeVocabFilterText(item.jp.kana),
+        normalizeVocabFilterText(item.jp.romaji),
+        normalizeVocabFilterText(toPlainKanji(item.jp.ruby)),
+        normalizeVocabFilterText(item.tag.en),
+        normalizeVocabFilterText(item.tag.es),
+      ];
+      return haystacks.some((h) => h.includes(q));
+    });
+  }, [selectedChapter, vocabPosFilter, vocabSearch]);
+
   // Build master lookup of all authored GrammarChallenges across all 25 chapters + Review Arcade
   const { challengeById, allPoolChallenges } = useMemo(() => {
     const map: Record<string, GrammarChallenge> = {};
@@ -190,16 +343,26 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     return { challengeById: map, allPoolChallenges: pool };
   }, []);
 
-  const resolveChallenge = (item: SrsItem): GrammarChallenge | null => {
-    if (
-      item.challengeSnapshot &&
-      Array.isArray(item.challengeSnapshot.tiles) &&
-      item.challengeSnapshot.tiles.length > 0
-    ) {
-      return item.challengeSnapshot;
-    }
-    return challengeById[item.id] ?? null;
-  };
+  // Stop speech cleanly when unmounting NotebookView
+  useEffect(() => {
+    return () => {
+      stopJapaneseSpeech();
+    };
+  }, []);
+
+  const resolveChallenge = useCallback(
+    (item: SrsItem): GrammarChallenge | null => {
+      if (
+        item.challengeSnapshot &&
+        Array.isArray(item.challengeSnapshot.tiles) &&
+        item.challengeSnapshot.tiles.length > 0
+      ) {
+        return item.challengeSnapshot;
+      }
+      return challengeById[item.id] ?? null;
+    },
+    [challengeById]
+  );
 
   const srsItems = useMemo(() => {
     return Object.values(progress.srsItems).sort((a, b) => {
@@ -216,6 +379,17 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     () => srsItems.filter((item) => isSrsDue(item, nowTs)),
     [srsItems, nowTs]
   );
+
+  const playableDueEntries = useMemo<SrsQuizEntry[]>(() => {
+    const entries: SrsQuizEntry[] = [];
+    for (const item of dueItems) {
+      const ch = resolveChallenge(item);
+      if (ch) {
+        entries.push({ id: item.id, challenge: ch, isSrsCard: true });
+      }
+    }
+    return entries;
+  }, [dueItems, resolveChallenge]);
 
   const activeCount = useMemo(
     () => srsItems.filter((item) => !item.mastered).length,
@@ -264,14 +438,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   };
 
   const handleStartDuePractice = () => {
-    const entries: SrsQuizEntry[] = [];
-    for (const item of dueItems) {
-      const ch = resolveChallenge(item);
-      if (ch) {
-        entries.push({ id: item.id, challenge: ch, isSrsCard: true });
-      }
-    }
-    startQuizSession('due', entries);
+    startQuizSession('due', playableDueEntries);
   };
 
   const handleStartMorningWarmup = () => {
@@ -509,7 +676,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
           </div>
 
           <div className="action-group" style={{ gap: 8 }}>
-            {dueItems.length > 0 && (
+            {playableDueEntries.length > 0 && (
               <button
                 id="srs-practice-due-btn"
                 type="button"
@@ -517,7 +684,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                 onClick={handleStartDuePractice}
               >
                 <Play size={14} aria-hidden="true" />
-                {t(UI_TEXT.srsPracticeDue, lang)} ({dueItems.length})
+                {t(UI_TEXT.srsPracticeDue, lang)} ({playableDueEntries.length})
               </button>
             )}
             <button
@@ -600,7 +767,10 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
                           marginTop: 4,
                         }}
                       >
-                        {t(item.grammarNote, lang)}
+                        <RichTextJp
+                          text={t(item.grammarNote, lang)}
+                          scriptLevel={scriptLevel}
+                        />
                       </div>
                     </div>
                   )}
@@ -671,9 +841,23 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
 
       {/* Active Chapter Grammar & Vocabulary Guide (synced with Header selector) */}
       {(() => {
-        const selectedChapter = getChapterModule(activeChapter);
         const chPrefix = lang === 'es' ? 'Cap.' : 'Ch.';
         const showCh14Bridge = activeChapter === 13 || activeChapter === 14;
+        const posFilterOptions: ReadonlyArray<{
+          id: NotebookVocabPosFilter;
+          labelKey:
+            | 'notebookVocabFilterAll'
+            | 'notebookVocabFilterVerbs'
+            | 'notebookVocabFilterAdj'
+            | 'notebookVocabFilterNouns'
+            | 'notebookVocabFilterExpr';
+        }> = [
+          { id: 'all', labelKey: 'notebookVocabFilterAll' },
+          { id: 'verb', labelKey: 'notebookVocabFilterVerbs' },
+          { id: 'adj', labelKey: 'notebookVocabFilterAdj' },
+          { id: 'noun', labelKey: 'notebookVocabFilterNouns' },
+          { id: 'expr', labelKey: 'notebookVocabFilterExpr' },
+        ];
         return (
           <>
             {/* Core Grammar Reference (Active Chapter) */}
@@ -772,76 +956,215 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
               </div>
             </div>
 
-            {/* Essential Vocabulary Grid (Selected Chapter) */}
-            <div className="section-card">
-              <h3 className="section-heading">
-                <span>
-                  {chPrefix} {selectedChapter.id} ·{' '}
-                  {lang === 'es'
-                    ? 'Vocabulario esencial'
-                    : 'Essential Vocabulary'}
-                </span>
-                <span className="grammar-tag">
-                  {selectedChapter.vocabList.length}{' '}
-                  {lang === 'es' ? 'palabras' : 'words'}
-                </span>
-              </h3>
-              <div className="vocab-grid">
-                {selectedChapter.vocabList.map((item) => (
+            {/* Essential Vocabulary Reference + MNN Vocabulary Trainer */}
+            <div
+              ref={vocabSectionRef}
+              className="section-card notebook-vocab-section"
+            >
+              <div className="notebook-vocab-header">
+                <h3 className="section-heading" style={{ marginBottom: 0 }}>
+                  <span>
+                    {chPrefix} {selectedChapter.id} ·{' '}
+                    {lang === 'es'
+                      ? 'Vocabulario esencial'
+                      : 'Essential Vocabulary'}
+                  </span>
+                </h3>
+
+                <div
+                  className="notebook-vocab-seg"
+                  role="tablist"
+                  aria-label={t(UI_TEXT.ariaNotebookVocabMode, lang)}
+                >
                   <button
-                    key={item.id}
+                    id="btn-notebook-vocab-list"
                     type="button"
-                    className="vocab-card"
-                    onClick={() =>
-                      speakJapanese(item.jp, {
-                        slow: slowAudio,
-                        enabled: audioEnabled,
-                      })
-                    }
+                    role="tab"
+                    aria-selected={vocabMode === 'list'}
+                    className={`notebook-vocab-seg-btn ${vocabMode === 'list' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      if (vocabMode === 'list') return;
+                      stopJapaneseSpeech();
+                      setVocabMode('list');
+                    }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        width: '100%',
-                        gap: 6,
-                      }}
-                    >
-                      {item.verbGroup ? (
-                        <span
-                          className={`bridge-group-badge ${
-                            item.verbGroup === 'II'
-                              ? 'is-group-2'
-                              : item.verbGroup === 'III'
-                                ? 'is-group-3'
-                                : ''
-                          }`}
-                        >
-                          {t(item.tag, lang)}
-                        </span>
-                      ) : (
-                        <span className="vocab-tag">{t(item.tag, lang)}</span>
-                      )}
-                      <Volume2
-                        size={13}
-                        color="var(--indigo)"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <span className="vocab-jp">
-                      <JpText
-                        phrase={item.jp}
-                        scriptLevel={scriptLevel}
-                        interactiveKanji={false}
-                      />
-                    </span>
-                    <span className="vocab-meaning">
-                      {t(item.meaning, lang)}
+                    <List size={14} aria-hidden="true" />
+                    <span>
+                      {t(UI_TEXT.notebookVocabListTab, lang)} (
+                      {selectedChapter.vocabList.length})
                     </span>
                   </button>
-                ))}
+                  <button
+                    id="btn-notebook-vocab-train"
+                    type="button"
+                    role="tab"
+                    aria-selected={vocabMode === 'train'}
+                    className={`notebook-vocab-seg-btn ${vocabMode === 'train' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      if (vocabMode === 'train') return;
+                      stopJapaneseSpeech();
+                      setVocabMode('train');
+                    }}
+                  >
+                    <GraduationCap size={14} aria-hidden="true" />
+                    <span>{t(UI_TEXT.notebookVocabTrainTab, lang)}</span>
+                  </button>
+                </div>
               </div>
+
+              {vocabMode === 'train' ? (
+                <div className="notebook-vocab-trainer-slot">
+                  <VocabTrainerView
+                    activeChapter={activeChapter}
+                    currentChapter={currentChapter}
+                    lang={lang}
+                    scriptLevel={scriptLevel}
+                    audioEnabled={audioEnabled}
+                    slowAudio={slowAudio}
+                    srsItems={progress.srsItems}
+                    onSaveVocabToSrs={onToggleSaveSrs}
+                    onAwardXp={onAwardXp ?? NOOP_AWARD_XP}
+                  />
+                </div>
+              ) : (
+                <>
+                  <div className="notebook-vocab-toolbar">
+                    <div className="notebook-vocab-search-wrap">
+                      <Search
+                        size={14}
+                        className="notebook-vocab-search-icon"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="notebook-vocab-search"
+                        type="search"
+                        className="notebook-vocab-search-input"
+                        value={vocabSearch}
+                        onChange={(e) => setVocabSearch(e.target.value)}
+                        placeholder={t(
+                          UI_TEXT.notebookVocabSearchPlaceholder,
+                          lang
+                        )}
+                        aria-label={t(
+                          UI_TEXT.notebookVocabSearchPlaceholder,
+                          lang
+                        )}
+                      />
+                      {vocabSearch && (
+                        <button
+                          type="button"
+                          className="notebook-vocab-search-clear"
+                          onClick={() => setVocabSearch('')}
+                          aria-label={t(UI_TEXT.clearTray, lang)}
+                        >
+                          <X size={13} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div
+                      className="notebook-vocab-pos-chips"
+                      role="group"
+                      aria-label={t(UI_TEXT.ariaNotebookVocabFilter, lang)}
+                    >
+                      {posFilterOptions.map((opt) => {
+                        const count = vocabPosCounts[opt.id];
+                        if (opt.id !== 'all' && count === 0) return null;
+                        const isActive = vocabPosFilter === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={isActive}
+                            className={`notebook-vocab-pos-chip ${isActive ? 'is-active' : ''}`}
+                            onClick={() => setVocabPosFilter(opt.id)}
+                          >
+                            <span>{t(UI_TEXT[opt.labelKey], lang)}</span>
+                            <span className="notebook-vocab-pos-count">
+                              {count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {filteredVocabList.length === 0 ? (
+                    <div className="notebook-vocab-empty" role="status">
+                      <span>{t(UI_TEXT.notebookVocabNoMatches, lang)}</span>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => {
+                          setVocabSearch('');
+                          setVocabPosFilter('all');
+                        }}
+                      >
+                        {t(UI_TEXT.notebookVocabResetFilter, lang)}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="vocab-grid">
+                      {filteredVocabList.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="vocab-card"
+                          onClick={() =>
+                            speakJapanese(item.jp, {
+                              slow: slowAudio,
+                              enabled: audioEnabled,
+                            })
+                          }
+                        >
+                          <div
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              width: '100%',
+                              gap: 6,
+                            }}
+                          >
+                            {item.verbGroup ? (
+                              <span
+                                className={`bridge-group-badge ${
+                                  item.verbGroup === 'II'
+                                    ? 'is-group-2'
+                                    : item.verbGroup === 'III'
+                                      ? 'is-group-3'
+                                      : ''
+                                }`}
+                              >
+                                {t(item.tag, lang)}
+                              </span>
+                            ) : (
+                              <span className="vocab-tag">
+                                {t(item.tag, lang)}
+                              </span>
+                            )}
+                            <Volume2
+                              size={13}
+                              color="var(--indigo)"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <span className="vocab-jp">
+                            <JpText
+                              phrase={item.jp}
+                              scriptLevel={scriptLevel}
+                              interactiveKanji={false}
+                            />
+                          </span>
+                          <span className="vocab-meaning">
+                            {t(item.meaning, lang)}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
             {/* Chapter 14 Preview · Verb Groups & て-Form Bridge (visible on Ch. 13 & Ch. 14) */}

@@ -1,5 +1,6 @@
 import { ALL_CHAPTERS_LIST } from '../data/chapters';
-import { KANJI_BY_CHAR } from '../data/scriptPractice';
+import { KANJI_BY_CHAR, type KanjiEntry } from '../data/scriptPractice';
+import { EXTRA_KANJI_N5_ENTRIES } from '../data/scriptPracticeExtra';
 import { VISUAL_CARDS } from '../data/visualCards';
 import type { BilingualText, JpPhrase } from '../types/game';
 import { parseRubySegments, toPlainKanji } from './jpText';
@@ -229,6 +230,7 @@ let indexBuilt = false;
 const exactByKanjiAndReading = new Map<string, IndexedEntry>();
 const stemByKanjiAndReading = new Map<string, IndexedEntry>();
 const exactByKanji = new Map<string, IndexedEntry>();
+const extraKanjiByChar = new Map<string, KanjiEntry>();
 const externalKanjiByChar = new Map<string, ExternalKanjiCharEntry>();
 
 function cleanLookupKey(raw: string): string {
@@ -302,8 +304,16 @@ function ensureIndex(): void {
     indexPhrase(card.jp, card.meaning, card.chapter);
   }
 
-  // 3. Supplement with N5 kanji study examples from scriptPractice
+  // 3. Supplement with all 125 N5 kanji study examples (100 base + 25 extra)
   for (const entry of Object.values(KANJI_BY_CHAR)) {
+    for (const ex of entry.examples) {
+      indexPhrase(ex.jp, ex.meaning, entry.chapter);
+    }
+  }
+  for (const entry of EXTRA_KANJI_N5_ENTRIES) {
+    if (!KANJI_BY_CHAR[entry.kanji] && !extraKanjiByChar.has(entry.kanji)) {
+      extraKanjiByChar.set(entry.kanji, entry);
+    }
     for (const ex of entry.examples) {
       indexPhrase(ex.jp, ex.meaning, entry.chapter);
     }
@@ -402,9 +412,9 @@ export function lookupKanjiInfo(
     };
   }
 
-  // 5. Single-kanji dictionary lookup (`KANJI_BY_CHAR` + any runtime-registered entries)
+  // 5. Single-kanji dictionary lookup (`KANJI_BY_CHAR` + 25 extra N5 kanji + runtime entries)
   if (cleanK.length === 1) {
-    const builtInKanji = KANJI_BY_CHAR[cleanK];
+    const builtInKanji = KANJI_BY_CHAR[cleanK] ?? extraKanjiByChar.get(cleanK);
     if (builtInKanji) {
       return {
         kanji,

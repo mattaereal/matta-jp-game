@@ -17,6 +17,63 @@
    A. SCENARIO LIBRARY / HUB VIEW
    ============================================================================ */
 
+.travel-section-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  background: var(--seg-bg);
+  border: var(--seg-border);
+  border-radius: var(--radius-seg);
+  box-shadow: var(--seg-shadow);
+  max-width: 100%;
+}
+
+.travel-section-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-seg-item);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.travel-section-tab svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .travel-section-tab:hover {
+    color: var(--ink-primary);
+  }
+  .travel-section-tab.is-active:hover {
+    color: var(--seg-active-color);
+  }
+}
+
+.travel-section-tab.is-active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-color);
+  box-shadow: var(--seg-active-shadow);
+}
+
+:root[data-ui-style='keycap'] .travel-section-tab.is-active {
+  color: var(--ink-primary);
+}
+
 .travel-hub-header {
   display: flex;
   flex-wrap: wrap;
@@ -2032,6 +2089,18 @@
 }
 
 @media (max-width: 768px) {
+  .travel-section-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .travel-section-tab {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
   .travel-hub-header {
     align-items: flex-start;
     gap: 10px;
@@ -2154,6 +2223,19 @@
   .travel-voice-choice-btn {
     padding: 8px 12px;
     font-size: 12.5px;
+  }
+}
+
+@media (max-width: 395px) {
+  .travel-section-tab {
+    padding: 7px 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .travel-section-tab > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

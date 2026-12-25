@@ -39,6 +39,7 @@ export const DEFAULT_PROGRESS: UserProgress = {
   goldHankos: [],
   completedStemIds: [],
   masteredVisualIds: [],
+  masteredScriptIds: [],
   bestVisualStreak: 0,
   encounterProgress: {},
 };
@@ -253,6 +254,7 @@ export function sanitizeProgress(raw: unknown): UserProgress {
     goldHankos: sanitizeStringArray(raw.goldHankos),
     completedStemIds: sanitizeStringArray(raw.completedStemIds),
     masteredVisualIds: sanitizeStringArray(raw.masteredVisualIds),
+    masteredScriptIds: sanitizeStringArray(raw.masteredScriptIds),
     bestVisualStreak: sanitizeNonNegNumber(raw.bestVisualStreak, 0),
     encounterProgress,
   };
@@ -284,6 +286,7 @@ export function importProgressData(
     Array.isArray(parsed.completedChallengeIds) ||
     Array.isArray(parsed.discoveredHotspotIds) ||
     Array.isArray(parsed.masteredVisualIds) ||
+    Array.isArray(parsed.masteredScriptIds) ||
     isRecord(parsed.srsItems) ||
     isRecord(parsed.encounterProgress);
 
@@ -382,6 +385,7 @@ function hasExistingSavedProgress(): boolean {
     progress.xp > 0 ||
     progress.completedChallengeIds.length > 0 ||
     progress.masteredVisualIds.length > 0 ||
+    progress.masteredScriptIds.length > 0 ||
     Object.keys(progress.encounterProgress).length > 0
   );
 }

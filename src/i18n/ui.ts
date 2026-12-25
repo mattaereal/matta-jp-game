@@ -829,7 +829,7 @@ export const UI_TEXT = {
   },
   visualFilterPlace: {
     en: 'Places & Nature',
-    es: 'Lugares y Clima',
+    es: 'Lugares y clima',
   },
   visualPromptImgToJp: {
     en: 'What is shown in this illustration?',
@@ -951,7 +951,7 @@ export const UI_TEXT = {
   },
   cmdkQuickScriptLabel: {
     en: 'Kana & Kanji Practice',
-    es: 'Práctica de Hiragana, Katakana y Kanji',
+    es: 'Práctica de hiragana, katakana y kanji',
   },
   cmdkQuickScriptSub: {
     en: 'Interactive Hiragana, Katakana & N5 Kanji charts and quiz',
@@ -1631,8 +1631,8 @@ export const UI_TEXT = {
     es: 'Cap. 16–25',
   },
   scriptKanjiAll: {
-    en: 'All (100)',
-    es: 'Todos (100)',
+    en: 'All (125)',
+    es: 'Todos (125)',
   },
   scriptQuizKanaToRomaji: {
     en: 'Kana → Romaji',
@@ -1761,6 +1761,104 @@ export const UI_TEXT = {
   ariaScriptKanjiGrid: {
     en: 'JLPT N5 kanji grid',
     es: 'Cuadrícula de kanji N5',
+  },
+
+  // Travel Hub Section Switcher (Scenarios vs Real Japanese)
+  travelTabScenarios: {
+    en: 'Scenarios',
+    es: 'Escenarios',
+  },
+  travelTabRealJp: {
+    en: 'Real Japanese',
+    es: 'Japonés real',
+  },
+  ariaTravelSectionTabs: {
+    en: 'Travel hub sections',
+    es: 'Secciones de viaje',
+  },
+
+  // Notebook Vocabulary Reference Toggle & Filter
+  notebookVocabListTab: {
+    en: 'List',
+    es: 'Lista',
+  },
+  notebookVocabTrainTab: {
+    en: 'Vocab Trainer',
+    es: 'Entrenar',
+  },
+  ariaNotebookVocabMode: {
+    en: 'Vocabulary study view',
+    es: 'Vista de vocabulario',
+  },
+  ariaNotebookVocabFilter: {
+    en: 'Filter vocabulary by word type',
+    es: 'Filtrar vocabulario por tipo de palabra',
+  },
+  notebookVocabSearchPlaceholder: {
+    en: 'Filter words (JP, romaji, EN/ES)...',
+    es: 'Filtrar palabras (japonés, romaji, ES/EN)...',
+  },
+  notebookVocabFilterAll: {
+    en: 'All',
+    es: 'Todas',
+  },
+  notebookVocabFilterVerbs: {
+    en: 'Verbs',
+    es: 'Verbos',
+  },
+  notebookVocabFilterAdj: {
+    en: 'Adj.',
+    es: 'Adj.',
+  },
+  notebookVocabFilterNouns: {
+    en: 'Nouns',
+    es: 'Sust.',
+  },
+  notebookVocabFilterExpr: {
+    en: 'Expr.',
+    es: 'Expr.',
+  },
+  notebookVocabNoMatches: {
+    en: 'No matching words in this chapter.',
+    es: 'No hay palabras que coincidan en este capítulo.',
+  },
+  notebookVocabResetFilter: {
+    en: 'Show all',
+    es: 'Ver todas',
+  },
+
+  // Command Palette: Real Japanese & MNN Vocabulary Trainer
+  cmdkQuickRealJpLabel: {
+    en: 'Real Japanese — Connectors, Aizuchi & Traditions',
+    es: 'Japonés real · Conectores, reacciones y tradiciones',
+  },
+  cmdkQuickRealJpSub: {
+    en: '45 authentic expressions, registers & conversational drills',
+    es: '45 expresiones cotidianas, registros y charlas interactivas',
+  },
+  cmdkQuickVocabTrainerLabel: {
+    en: 'MNN Vocabulary Trainer',
+    es: 'Entrenador de vocabulario MNN',
+  },
+  cmdkQuickVocabTrainerSub: {
+    en: 'Fast 10-word recall drills across all 25 chapters',
+    es: 'Rondas rápidas de 10 palabras de los 25 capítulos',
+  },
+  cmdkGroupRealJp: {
+    en: 'Real Japanese Expressions',
+    es: 'Expresiones de japonés real',
+  },
+  cmdkRealJpRegFormal: {
+    en: 'Formal',
+    es: 'Formal',
+  },
+  cmdkRealJpRegEveryday: {
+    en: 'Everyday',
+    es: 'Cotidiano',
+  },
+  cmdkRealJpRegCasual: {
+    en: 'With Friends',
+    es: 'Con amigos',
   },
 
   roleNames: {

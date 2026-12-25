@@ -69,6 +69,8 @@ interface ReviewArcadeProps {
   onCompleteStem: (stemId: string) => void;
   onFinishBlitz: (score: number) => void;
   onAwardScriptXp: (amount: number) => void;
+  masteredScriptIds?: string[];
+  onToggleMasteredScript?: (id: string) => void;
   initialSubMode?: ArcadeSubMode | null;
   onConsumeInitialSubMode?: () => void;
 }
@@ -187,6 +189,8 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   onCompleteStem,
   onFinishBlitz,
   onAwardScriptXp,
+  masteredScriptIds,
+  onToggleMasteredScript,
   initialSubMode,
   onConsumeInitialSubMode,
 }) => {
@@ -1401,6 +1405,8 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
           audioEnabled={audioEnabled}
           slowAudio={slowAudio}
           onAwardXp={onAwardScriptXp}
+          masteredScriptIds={masteredScriptIds}
+          onToggleMasteredScript={onToggleMasteredScript}
         />
       )}
     </section>

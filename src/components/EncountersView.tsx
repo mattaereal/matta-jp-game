@@ -48,6 +48,7 @@ import type {
   SrsItem,
 } from '../types/game';
 import { ENCOUNTER_SCENARIOS, getEncounterById } from '../data/encounters';
+import { REAL_JP_EXPRESSIONS } from '../data/realJapanese';
 import { UI_TEXT, t } from '../i18n/ui';
 import { resolveAssetUrl } from '../utils/assets';
 import { triggerCelebrationBurst } from '../utils/celebration';
@@ -67,10 +68,15 @@ import {
   type VoiceRecognitionErrorCode,
 } from '../utils/speechRecognition';
 import { JpText } from './JpText';
+import { RealJapaneseView } from './RealJapaneseView';
 import { RichTextJp } from './RichTextJp';
 import { TileBuilder } from './TileBuilder';
 import { VoicePracticeButton } from './VoicePracticeButton';
 import '../styles/encounters.css';
+
+export type TravelSection = 'scenarios' | 'real-jp';
+
+const NOOP_AWARD_XP = (): void => undefined;
 
 export interface EncountersViewProps {
   lang: Lang;
@@ -94,8 +100,11 @@ export interface EncountersViewProps {
     challenge: GrammarChallenge,
     wasMistake: boolean
   ) => void;
+  onAwardXp?: (amount: number) => void;
   initialScenarioId?: string | null;
   onConsumeInitialScenario?: () => void;
+  initialSection?: TravelSection | null;
+  onConsumeInitialSection?: () => void;
 }
 
 type CategoryFilter = 'all' | EncounterCategory;
@@ -320,9 +329,17 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
   srsItems = {},
   onCompleteEncounter,
   onSaveEncounterPhraseToSrs,
+  onAwardXp,
   initialScenarioId,
   onConsumeInitialScenario,
+  initialSection,
+  onConsumeInitialSection,
 }) => {
+  const [section, setSection] = useState<TravelSection>(() =>
+    initialScenarioId && getEncounterById(initialScenarioId)
+      ? 'scenarios'
+      : (initialSection ?? 'scenarios')
+  );
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [activeScenarioId, setActiveScenarioId] = useState<string | null>(() =>
     initialScenarioId && getEncounterById(initialScenarioId)
@@ -376,6 +393,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
     if (initialScenarioId) {
       const target = getEncounterById(initialScenarioId);
       if (target) {
+        setSection('scenarios');
         setActiveScenarioId(target.id);
         setCurrentNodeId(target.startNodeId);
         setRapport(0);
@@ -390,10 +408,31 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
     }
   }
 
+  const [prevInitialSection, setPrevInitialSection] =
+    useState<TravelSection | null>(initialSection ?? null);
+
+  if ((initialSection ?? null) !== prevInitialSection) {
+    setPrevInitialSection(initialSection ?? null);
+    if (initialSection) {
+      setSection(initialSection);
+      if (initialSection === 'real-jp') {
+        setActiveScenarioId(null);
+        setCurrentNodeId('');
+        setResolvedChoice(null);
+        setSelectedPracticeChoice(null);
+      }
+    }
+  }
+
   useEffect(() => {
     if (!initialScenarioId) return;
     onConsumeInitialScenario?.();
   }, [initialScenarioId, onConsumeInitialScenario]);
+
+  useEffect(() => {
+    if (!initialSection) return;
+    onConsumeInitialSection?.();
+  }, [initialSection, onConsumeInitialSection]);
 
   // Stop speech cleanly when unmounting the view
   useEffect(() => {
@@ -764,7 +803,16 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
       }
       const target = event.target as HTMLElement | null;
       const tag = target?.tagName;
-      if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable ||
+        Boolean(target?.closest('button, a, [role="button"], [role="tab"]'))
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) {
         return;
       }
       event.preventDefault();
@@ -808,6 +856,59 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
 
     return (
       <section className="travel-view" aria-label={t(UI_TEXT.travelTitle, lang)}>
+        <div
+          className="travel-section-tabs"
+          role="tablist"
+          aria-label={t(UI_TEXT.ariaTravelSectionTabs, lang)}
+        >
+          <button
+            id="btn-travel-tab-scenarios"
+            type="button"
+            role="tab"
+            aria-selected={section === 'scenarios'}
+            className={`travel-section-tab ${section === 'scenarios' ? 'is-active' : ''}`}
+            onClick={() => {
+              if (section === 'scenarios') return;
+              stopJapaneseSpeech();
+              setSection('scenarios');
+            }}
+          >
+            <Compass size={15} aria-hidden="true" />
+            <span>
+              {t(UI_TEXT.travelTabScenarios, lang)} ({orderedScenarios.length})
+            </span>
+          </button>
+          <button
+            id="btn-travel-tab-realjp"
+            type="button"
+            role="tab"
+            aria-selected={section === 'real-jp'}
+            className={`travel-section-tab ${section === 'real-jp' ? 'is-active' : ''}`}
+            onClick={() => {
+              if (section === 'real-jp') return;
+              stopJapaneseSpeech();
+              setSection('real-jp');
+            }}
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            <span>
+              {t(UI_TEXT.travelTabRealJp, lang)} ({REAL_JP_EXPRESSIONS.length})
+            </span>
+          </button>
+        </div>
+
+        {section === 'real-jp' ? (
+          <RealJapaneseView
+            lang={lang}
+            scriptLevel={scriptLevel}
+            audioEnabled={audioEnabled}
+            slowAudio={slowAudio}
+            srsItems={srsItems}
+            onSavePhraseToSrs={onSaveEncounterPhraseToSrs}
+            onAwardXp={onAwardXp ?? NOOP_AWARD_XP}
+          />
+        ) : (
+          <>
         <header className="travel-hub-header">
           <div className="travel-hub-copy">
             <div className="travel-hub-title-row">
@@ -1008,6 +1109,8 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
               );
             })}
           </div>
+        )}
+          </>
         )}
       </section>
     );

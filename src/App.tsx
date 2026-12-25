@@ -17,6 +17,7 @@ import type {
   ArcadeSubMode,
   ChapterId,
   GrammarChallenge,
+  JpPhrase,
   UiStyle,
   UserProgress,
   UserSettings,
@@ -36,14 +37,17 @@ import { recordEncounterCompletion } from './utils/encounterHelpers';
 import { HeaderHud } from './components/HeaderHud';
 import { StoryMode } from './components/StoryMode';
 import { VisualCardsView, type VisualScope } from './components/VisualCardsView';
-import { EncountersView } from './components/EncountersView';
+import { EncountersView, type TravelSection } from './components/EncountersView';
 import { ReviewArcade } from './components/ReviewArcade';
-import { NotebookView } from './components/NotebookView';
+import {
+  NotebookView,
+  type NotebookVocabMode,
+} from './components/NotebookView';
 import { ChapterMapModal } from './components/ChapterMapModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { CommandPalette } from './components/CommandPalette';
 import { KanjiPeekProvider } from './components/KanjiPeek';
-import { stopJapaneseSpeech } from './utils/speech';
+import { speakJapanese, stopJapaneseSpeech } from './utils/speech';
 import { triggerCelebrationBurst } from './utils/celebration';
 import { UI_TEXT, t } from './i18n/ui';
 
@@ -97,6 +101,10 @@ export function App() {
   const [initialEncounterId, setInitialEncounterId] = useState<string | null>(
     null
   );
+  const [initialTravelSection, setInitialTravelSection] =
+    useState<TravelSection | null>(null);
+  const [initialNotebookVocabMode, setInitialNotebookVocabMode] =
+    useState<NotebookVocabMode | null>(null);
   const [arcadeInitialSubMode, setArcadeInitialSubMode] =
     useState<ArcadeSubMode | null>(null);
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
@@ -144,6 +152,14 @@ export function App() {
 
   const handleConsumeInitialEncounter = useCallback(() => {
     setInitialEncounterId(null);
+  }, []);
+
+  const handleConsumeInitialTravelSection = useCallback(() => {
+    setInitialTravelSection(null);
+  }, []);
+
+  const handleConsumeInitialNotebookVocabMode = useCallback(() => {
+    setInitialNotebookVocabMode(null);
   }, []);
 
   const handleConsumeArcadeSubMode = useCallback(() => {
@@ -459,13 +475,25 @@ export function App() {
     });
   };
 
-  const handleAwardScriptXp = useCallback((amount: number) => {
+  const handleAwardXp = useCallback((amount: number) => {
     const safeAmount = Math.max(0, Math.floor(amount));
     if (safeAmount <= 0) return;
     setProgress((prev) => ({
       ...prev,
       xp: prev.xp + safeAmount,
     }));
+  }, []);
+
+  const handleToggleMasteredScript = useCallback((scriptId: string) => {
+    setProgress((prev) => {
+      const exists = prev.masteredScriptIds.includes(scriptId);
+      return {
+        ...prev,
+        masteredScriptIds: exists
+          ? prev.masteredScriptIds.filter((id) => id !== scriptId)
+          : [...prev.masteredScriptIds, scriptId],
+      };
+    });
   }, []);
 
   const handleActiveChapterChange = (activeChapter: ChapterId) => {
@@ -690,8 +718,11 @@ export function App() {
               srsItems={progress.srsItems}
               onCompleteEncounter={handleCompleteEncounter}
               onSaveEncounterPhraseToSrs={handleToggleSaveSrs}
+              onAwardXp={handleAwardXp}
               initialScenarioId={initialEncounterId}
               onConsumeInitialScenario={handleConsumeInitialEncounter}
+              initialSection={initialTravelSection}
+              onConsumeInitialSection={handleConsumeInitialTravelSection}
             />
           )}
 
@@ -716,7 +747,9 @@ export function App() {
               onChallengeResult={handleChallengeResult}
               onCompleteStem={handleCompleteStem}
               onFinishBlitz={handleFinishBlitz}
-              onAwardScriptXp={handleAwardScriptXp}
+              onAwardScriptXp={handleAwardXp}
+              masteredScriptIds={progress.masteredScriptIds}
+              onToggleMasteredScript={handleToggleMasteredScript}
               initialSubMode={arcadeInitialSubMode}
               onConsumeInitialSubMode={handleConsumeArcadeSubMode}
             />
@@ -743,10 +776,13 @@ export function App() {
               onGradeSrs={handleGradeSrs}
               onToggleSrsMastered={handleToggleSrsMastered}
               onChallengeResult={handleChallengeResult}
+              onAwardXp={handleAwardXp}
               onImportProgress={(next) => setProgress(next)}
               onResetProgress={handleResetProgress}
               focusChapter={notebookFocusChapter}
               onConsumeFocusChapter={handleConsumeFocusChapter}
+              initialVocabMode={initialNotebookVocabMode}
+              onConsumeInitialVocabMode={handleConsumeInitialNotebookVocabMode}
             />
           )}
         </main>
@@ -811,8 +847,32 @@ export function App() {
         onJumpToEncounter={(scenarioId) => {
           setChapterMapOpen(false);
           stopJapaneseSpeech();
+          setInitialTravelSection(null);
           setInitialEncounterId(scenarioId);
           setMode('travel');
+        }}
+        onOpenRealJapanese={(phraseToSpeak?: JpPhrase) => {
+          setChapterMapOpen(false);
+          setInitialEncounterId(null);
+          setInitialTravelSection('real-jp');
+          if (!phraseToSpeak) {
+            stopJapaneseSpeech();
+          } else if (mode !== 'travel') {
+            window.setTimeout(() => {
+              speakJapanese(phraseToSpeak, {
+                slow: settings.slowAudio,
+                enabled: true,
+              });
+            }, 60);
+          }
+          setMode('travel');
+        }}
+        onOpenVocabTrainer={() => {
+          setChapterMapOpen(false);
+          stopJapaneseSpeech();
+          setNotebookFocusChapter(null);
+          setInitialNotebookVocabMode('train');
+          setMode('notebook');
         }}
         onNavigateMode={(nextMode, arcadeSubMode) => {
           setChapterMapOpen(false);

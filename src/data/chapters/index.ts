@@ -9,6 +9,7 @@ import type {
   ParticleBlitzItem,
   StemForgeItem,
   StoryAct,
+  VocabItem,
 } from '../../types/game';
 import {
   CH13_GRAMMAR_PATTERNS,
@@ -27,6 +28,8 @@ import {
   STEM_FORGE_DRILLS,
   TE_FORM_FORGE_DRILLS,
 } from '../reviewArcade';
+import { EXTRA_VOCAB_CH01_12 } from '../vocabPacks/vocab_ch01_12';
+import { EXTRA_VOCAB_CH13_25 } from '../vocabPacks/vocab_ch13_25';
 import {
   EXTRA_ARCADE_DRILLS,
   EXTRA_FORGE_DRILLS,
@@ -144,6 +147,41 @@ function stripChapterPrefix(text: string): string {
   return text.replace(/^(?:Ch\.|Cap\.)\s*\d+\s*·\s*/i, '').trim();
 }
 
+const EXTRA_VOCAB_BY_CHAPTER: Partial<Record<ChapterId, VocabItem[]>> = {
+  ...EXTRA_VOCAB_CH01_12,
+  ...EXTRA_VOCAB_CH13_25,
+};
+
+function normalizeVocabKana(raw: string): string {
+  return raw
+    .normalize('NFKC')
+    .replace(/[\s〜~・·。！？.?!()（）「」]/g, '')
+    .trim();
+}
+
+function mergeChapterVocab(
+  base: VocabItem[],
+  extra: VocabItem[] | undefined
+): VocabItem[] {
+  const seenIds = new Set<string>();
+  const seenKana = new Set<string>();
+  const merged: VocabItem[] = [];
+
+  for (const item of [...base, ...(extra ?? [])]) {
+    const normalizedKana = normalizeVocabKana(item.jp.kana);
+    if (seenIds.has(item.id) || (normalizedKana && seenKana.has(normalizedKana))) {
+      continue;
+    }
+    seenIds.add(item.id);
+    if (normalizedKana) {
+      seenKana.add(normalizedKana);
+    }
+    merged.push(item);
+  }
+
+  return merged;
+}
+
 function normalizeChapterModule(chapter: ChapterModule): ChapterModule {
   return {
     ...chapter,
@@ -152,6 +190,10 @@ function normalizeChapterModule(chapter: ChapterModule): ChapterModule {
       en: stripChapterPrefix(chapter.title.en),
       es: stripChapterPrefix(chapter.title.es),
     },
+    vocabList: mergeChapterVocab(
+      chapter.vocabList,
+      EXTRA_VOCAB_BY_CHAPTER[chapter.id]
+    ),
   };
 }
 
@@ -177,7 +219,7 @@ export const ALL_CHAPTERS_MAP: Record<ChapterId, ChapterModule> =
   );
 
 export function getChapterModule(id: ChapterId): ChapterModule {
-  return ALL_CHAPTERS_MAP[id] ?? CHAPTER_13_MODULE;
+  return ALL_CHAPTERS_MAP[id] ?? ALL_CHAPTERS_MAP[13];
 }
 
 /**

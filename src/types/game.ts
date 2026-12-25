@@ -349,6 +349,8 @@ export interface UserProgress {
   completedStemIds: string[];
   /** Visual Match mastered card IDs */
   masteredVisualIds: string[];
+  /** Hiragana, Katakana & Kanji N5 mastered character IDs */
+  masteredScriptIds: string[];
   /** Best streak achieved in Visual Match quiz */
   bestVisualStreak: number;
   /** Standalone Travel Encounters CYOA progress keyed by scenario ID */

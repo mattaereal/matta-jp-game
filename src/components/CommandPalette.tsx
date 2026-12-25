@@ -8,8 +8,10 @@ import {
   Check,
   Compass,
   FileText,
+  GraduationCap,
   Images,
   Languages,
+  MessageCircle,
   NotebookPen,
   Plane,
   Search,
@@ -25,6 +27,7 @@ import type {
   ChapterId,
   ChapterModule,
   GrammarPattern,
+  JpPhrase,
   Lang,
   ScriptLevel,
   UiStyle,
@@ -33,6 +36,11 @@ import type {
 } from '../types/game';
 import { ALL_CHAPTERS_LIST } from '../data/chapters';
 import { ENCOUNTER_SCENARIOS } from '../data/encounters';
+import {
+  REAL_JP_EXPRESSIONS,
+  type RealJpExpression,
+  type RealJpRegister,
+} from '../data/realJapanese';
 import { VISUAL_CARDS } from '../data/visualCards';
 import { UI_TEXT, t } from '../i18n/ui';
 import { JpText } from './JpText';
@@ -60,6 +68,8 @@ export interface CommandPaletteProps {
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
   onJumpToEncounter: (scenarioId: string) => void;
+  onOpenRealJapanese: (phraseToSpeak?: JpPhrase) => void;
+  onOpenVocabTrainer: () => void;
   onNavigateMode: (mode: AppMode, arcadeSubMode?: ArcadeSubMode) => void;
 }
 
@@ -78,6 +88,7 @@ const SR_ONLY_STYLE: CSSProperties = {
 const MAX_RESULTS_PER_GROUP = 12;
 const EMPTY_CHAPTER_LIMIT = 5;
 const EMPTY_ENCOUNTER_LIMIT = 3;
+const EMPTY_REAL_JP_LIMIT = 3;
 const EMPTY_GRAMMAR_LIMIT = 4;
 const EMPTY_VOCAB_LIMIT = 6;
 const EMPTY_VISUAL_LIMIT = 4;
@@ -178,23 +189,34 @@ interface IndexedEncounter {
   fields: SearchFields;
 }
 
+interface IndexedRealJp {
+  key: string;
+  expr: RealJpExpression;
+  fields: SearchFields;
+}
+
 interface QuickActionDef {
   key: string;
   id: AppMode;
   arcadeSubMode?: ArcadeSubMode;
+  customAction?: 'real-jp' | 'vocab-trainer';
   labelKey:
     | 'navStory'
     | 'navVisual'
     | 'navTravel'
+    | 'cmdkQuickRealJpLabel'
     | 'navArcade'
     | 'cmdkQuickScriptLabel'
+    | 'cmdkQuickVocabTrainerLabel'
     | 'navNotebook';
   subKey:
     | 'cmdkQuickStorySub'
     | 'cmdkQuickVisualSub'
     | 'cmdkQuickTravelSub'
+    | 'cmdkQuickRealJpSub'
     | 'cmdkQuickArcadeSub'
     | 'cmdkQuickScriptSub'
+    | 'cmdkQuickVocabTrainerSub'
     | 'cmdkQuickNotebookSub';
   keywords: string[];
 }
@@ -248,6 +270,43 @@ const QUICK_ACTIONS: QuickActionDef[] = [
     ],
   },
   {
+    key: 'real-japanese',
+    id: 'travel',
+    customAction: 'real-jp',
+    labelKey: 'cmdkQuickRealJpLabel',
+    subKey: 'cmdkQuickRealJpSub',
+    keywords: [
+      'real',
+      'japanese',
+      'japones',
+      'aizuchi',
+      'connectors',
+      'conectores',
+      'reactions',
+      'reacciones',
+      'traditions',
+      'tradicionales',
+      'fiestas',
+      'holidays',
+      'casual',
+      'formal',
+      'register',
+      'registro',
+      'naruhodo',
+      'なるほど',
+      'sokka',
+      'そっか',
+      'teka',
+      'てか',
+      'kedo',
+      'けど',
+      'sorekara',
+      'それから',
+      'natural',
+      'charla',
+    ],
+  },
+  {
     key: 'arcade',
     id: 'arcade',
     labelKey: 'navArcade',
@@ -289,6 +348,30 @@ const QUICK_ACTIONS: QuickActionDef[] = [
       'romaji',
       'trazos',
       'strokes',
+    ],
+  },
+  {
+    key: 'vocab-trainer',
+    id: 'notebook',
+    customAction: 'vocab-trainer',
+    labelKey: 'cmdkQuickVocabTrainerLabel',
+    subKey: 'cmdkQuickVocabTrainerSub',
+    keywords: [
+      'vocab',
+      'vocabulary',
+      'vocabulario',
+      'trainer',
+      'entrenador',
+      'entrenar',
+      'mnn',
+      'minna',
+      'words',
+      'palabras',
+      'quiz',
+      'drill',
+      'practica',
+      'practice',
+      'repaso',
     ],
   },
   {
@@ -502,6 +585,74 @@ const INDEXED_ENCOUNTERS: IndexedEncounter[] = [...ENCOUNTER_SCENARIOS]
     },
   }));
 
+function getRealJpCategorySynonyms(category: RealJpExpression['category']): string[] {
+  switch (category) {
+    case 'reactions':
+      return ['reactions', 'reacciones', 'aizuchi', '相槌'];
+    case 'connectors':
+      return ['connectors', 'conectores', 'transitions', 'charla'];
+    case 'traditions':
+      return ['traditions', 'tradiciones', 'tradicionales', 'holidays', 'fiestas', 'festivos', 'seasonal'];
+  }
+}
+
+function getRealJpRegisterSynonyms(register: RealJpRegister): string[] {
+  switch (register) {
+    case 'formal':
+      return ['formal', 'keigo', 'polite', 'cortes'];
+    case 'everyday':
+      return ['everyday', 'cotidiano', 'daily', 'diario'];
+    case 'casual':
+      return ['casual', 'friends', 'amigos', 'informal'];
+  }
+}
+
+const INDEXED_REAL_JP: IndexedRealJp[] = REAL_JP_EXPRESSIONS.map((expr) => ({
+  key: `realjp-${expr.id}`,
+  expr,
+  fields: {
+    primary: [
+      normalizeSearchText(expr.jp.kana),
+      normalizeSearchText(expr.jp.romaji),
+      normalizeSearchText(toPlainKanji(expr.jp.ruby)),
+      normalizeSearchText(expr.meaning.en),
+      normalizeSearchText(expr.meaning.es),
+    ],
+    secondary: [
+      ...getRealJpCategorySynonyms(expr.category),
+      ...getRealJpRegisterSynonyms(expr.register),
+      normalizeSearchText(expr.usageNote.en),
+      normalizeSearchText(expr.usageNote.es),
+      normalizeSearchText(expr.example.jp.kana),
+      normalizeSearchText(expr.example.jp.romaji),
+      normalizeSearchText(expr.example.translation.en),
+      normalizeSearchText(expr.example.translation.es),
+      'real japanese',
+      'japones real',
+    ],
+  },
+}));
+
+const EMPTY_REAL_JP_DEFAULTS: IndexedRealJp[] = (() => {
+  const picks: IndexedRealJp[] = [];
+  for (const cat of ['reactions', 'connectors', 'traditions'] as const) {
+    const first = INDEXED_REAL_JP.find((entry) => entry.expr.category === cat);
+    if (first) picks.push(first);
+  }
+  return picks.slice(0, EMPTY_REAL_JP_LIMIT);
+})();
+
+function formatRealJpRegisterBadge(register: RealJpRegister, lang: Lang): string {
+  switch (register) {
+    case 'formal':
+      return t(UI_TEXT.cmdkRealJpRegFormal, lang);
+    case 'everyday':
+      return t(UI_TEXT.cmdkRealJpRegEveryday, lang);
+    case 'casual':
+      return t(UI_TEXT.cmdkRealJpRegCasual, lang);
+  }
+}
+
 /**
  * Scores an indexed entry against normalized query tokens.
  * Returns 0 if any token fails to match; otherwise returns a weighted score
@@ -586,6 +737,12 @@ function formatChapterBadge(chapter: ChapterId, lang: Lang): string {
 }
 
 function renderQuickIcon(action: QuickActionDef) {
+  if (action.customAction === 'real-jp') {
+    return <MessageCircle size={16} aria-hidden="true" />;
+  }
+  if (action.customAction === 'vocab-trainer') {
+    return <GraduationCap size={16} aria-hidden="true" />;
+  }
   if (action.arcadeSubMode === 'script-practice') {
     return <Languages size={16} aria-hidden="true" />;
   }
@@ -616,6 +773,8 @@ interface CommandPaletteBodyProps {
   onJumpToGrammar: (chapter: ChapterId) => void;
   onJumpToVisualCard: (cardId: string) => void;
   onJumpToEncounter: (scenarioId: string) => void;
+  onOpenRealJapanese: (phraseToSpeak?: JpPhrase) => void;
+  onOpenVocabTrainer: () => void;
   onNavigateMode: (mode: AppMode, arcadeSubMode?: ArcadeSubMode) => void;
 }
 
@@ -632,6 +791,8 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
   onJumpToGrammar,
   onJumpToVisualCard,
   onJumpToEncounter,
+  onOpenRealJapanese,
+  onOpenVocabTrainer,
   onNavigateMode,
 }) => {
   const [query, setQuery] = useState('');
@@ -814,10 +975,27 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
       .map((r) => r.entry);
   }, [isEmptyQuery, tokens, compactQuery, currentChapter]);
 
+  const realJpResults = useMemo(() => {
+    if (isEmptyQuery) {
+      return EMPTY_REAL_JP_DEFAULTS;
+    }
+
+    return INDEXED_REAL_JP.map((entry, idx) => ({
+      entry,
+      idx,
+      score: scoreEntry(entry.fields, tokens, compactQuery, currentChapter),
+    }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score || a.idx - b.idx)
+      .slice(0, MAX_RESULTS_PER_GROUP)
+      .map((r) => r.entry);
+  }, [isEmptyQuery, tokens, compactQuery, currentChapter]);
+
   const hasAnyResults =
     quickActionResults.length > 0 ||
     uiStyleActionResults.length > 0 ||
     encounterResults.length > 0 ||
+    realJpResults.length > 0 ||
     chapterResults.length > 0 ||
     grammarResults.length > 0 ||
     vocabResults.length > 0 ||
@@ -895,7 +1073,13 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                 value={`quick-${action.key}`}
                 className="cmdk-item"
                 onSelect={() => {
-                  onNavigateMode(action.id, action.arcadeSubMode);
+                  if (action.customAction === 'real-jp') {
+                    onOpenRealJapanese();
+                  } else if (action.customAction === 'vocab-trainer') {
+                    onOpenVocabTrainer();
+                  } else {
+                    onNavigateMode(action.id, action.arcadeSubMode);
+                  }
                   onClose();
                 }}
               >
@@ -993,6 +1177,54 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
                 <span className="cmdk-item-badges">
                   <span className="cmdk-item-badge">
                     {t(UI_TEXT.navTravel, lang)}
+                  </span>
+                </span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+        ) : null}
+
+        {realJpResults.length > 0 ? (
+          <Command.Group
+            heading={t(UI_TEXT.cmdkGroupRealJp, lang)}
+            className="cmdk-group"
+          >
+            {realJpResults.map(({ key, expr }) => (
+              <Command.Item
+                key={key}
+                value={key}
+                className="cmdk-item"
+                onSelect={() => {
+                  speakJapanese(expr.jp, {
+                    slow: slowAudio,
+                    enabled: true,
+                  });
+                  onOpenRealJapanese(expr.jp);
+                  onClose();
+                }}
+              >
+                <span className="cmdk-item-icon">
+                  <MessageCircle size={16} aria-hidden="true" />
+                </span>
+                <span className="cmdk-item-text">
+                  <span className="cmdk-item-main">
+                    <JpText
+                      phrase={expr.jp}
+                      scriptLevel={scriptLevel}
+                      interactiveKanji={false}
+                    />{' '}
+                    — {expr.meaning[lang]}
+                  </span>
+                  <span className="cmdk-item-sub">
+                    {expr.jp.kana} · {expr.jp.romaji}
+                  </span>
+                </span>
+                <span className="cmdk-item-badges">
+                  <span className="cmdk-item-badge is-audio">
+                    {t(UI_TEXT.cmdkListenBadge, lang)}
+                  </span>
+                  <span className="cmdk-item-badge">
+                    {formatRealJpRegisterBadge(expr.register, lang)}
                   </span>
                 </span>
               </Command.Item>
@@ -1204,6 +1436,7 @@ const CommandPaletteBody: FC<CommandPaletteBodyProps> = ({
               <JpText
                 phrase={selectedVocab.item.jp}
                 scriptLevel={scriptLevel}
+                interactiveKanji={false}
               />
             </strong>
             <span className="cmdk-vocab-preview-reading">
@@ -1270,6 +1503,8 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
   onJumpToGrammar,
   onJumpToVisualCard,
   onJumpToEncounter,
+  onOpenRealJapanese,
+  onOpenVocabTrainer,
   onNavigateMode,
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -1324,6 +1559,8 @@ export const CommandPalette: FC<CommandPaletteProps> = ({
               onJumpToGrammar={onJumpToGrammar}
               onJumpToVisualCard={onJumpToVisualCard}
               onJumpToEncounter={onJumpToEncounter}
+              onOpenRealJapanese={onOpenRealJapanese}
+              onOpenVocabTrainer={onOpenVocabTrainer}
               onNavigateMode={onNavigateMode}
             />
           </Dialog.Popup>

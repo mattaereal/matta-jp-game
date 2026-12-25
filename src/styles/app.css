@@ -3485,9 +3485,229 @@
   border-radius: var(--radius-sm);
 }
 
+.notebook-vocab-section {
+  scroll-margin-top: 76px;
+}
+
+.notebook-vocab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.notebook-vocab-seg {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 3px;
+  background: var(--seg-bg);
+  border: var(--seg-border);
+  border-radius: var(--radius-seg);
+  box-shadow: var(--seg-shadow);
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.notebook-vocab-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-seg-item);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.notebook-vocab-seg-btn svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notebook-vocab-seg-btn:hover {
+    color: var(--ink-primary);
+  }
+  .notebook-vocab-seg-btn.is-active:hover {
+    color: var(--seg-active-color);
+  }
+}
+
+.notebook-vocab-seg-btn.is-active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-color);
+  box-shadow: var(--seg-active-shadow);
+}
+
+:root[data-ui-style='keycap'] .notebook-vocab-seg-btn.is-active {
+  color: var(--ink-primary);
+}
+
+.notebook-vocab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.notebook-vocab-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 340px;
+}
+
+.notebook-vocab-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.notebook-vocab-search-input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 30px 7px 32px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.notebook-vocab-search-input:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px rgba(44, 74, 99, 0.14);
+}
+
+.notebook-vocab-search-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.notebook-vocab-search-clear:hover {
+  color: var(--ink-primary);
+  background: var(--bg-washi-deep);
+}
+
+.notebook-vocab-pos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.notebook-vocab-pos-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: var(--chip-border);
+  border-radius: var(--radius-chip);
+  background: var(--chip-bg);
+  color: var(--ink-secondary);
+  box-shadow: var(--chip-shadow);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.12s var(--ease-out-quart);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notebook-vocab-pos-chip:hover {
+    color: var(--ink-primary);
+    box-shadow: var(--chip-hover-shadow);
+    transform: var(--btn-util-hover-transform);
+  }
+  .notebook-vocab-pos-chip.is-active:hover {
+    color: var(--chip-active-color);
+  }
+}
+
+.notebook-vocab-pos-chip:active {
+  transform: var(--btn-util-active-transform);
+  box-shadow: var(--btn-util-active-shadow);
+}
+
+.notebook-vocab-pos-chip.is-active {
+  background: var(--chip-active-alt-bg);
+  color: var(--chip-active-color);
+  border-color: var(--ink-primary);
+  box-shadow: var(--chip-active-alt-shadow);
+}
+
+:root[data-ui-style='keycap'] .notebook-vocab-pos-chip.is-active {
+  border-color: var(--indigo);
+}
+
+.notebook-vocab-pos-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.notebook-vocab-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface-inset);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.notebook-vocab-trainer-slot .vt-root {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 4px 0 0;
+}
+
 .vocab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -6435,6 +6655,7 @@
   /* Prevent iOS Safari auto-zoom on form fields & mobile selects */
   .type-input,
   .cmdk-input,
+  .notebook-vocab-search-input,
   .tailor-select,
   select {
     font-size: 16px;
@@ -6980,6 +7201,49 @@
     gap: 12px;
   }
 
+  .notebook-vocab-header {
+    align-items: stretch;
+  }
+
+  .notebook-vocab-seg {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notebook-vocab-seg-btn {
+    padding: 7px 8px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .notebook-vocab-seg-btn > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .notebook-vocab-search-wrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .notebook-vocab-pos-chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 3px 4px 0;
+  }
+
+  .notebook-vocab-pos-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vocab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .srs-due-banner {
     padding: 11px 12px;
     gap: 10px;
@@ -7482,6 +7746,12 @@
     width: 12px;
     height: 12px;
   }
+
+  .notebook-vocab-seg-btn {
+    padding: 7px 5px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
 }
 
 /* ---------- Reduced Motion Accessibility ---------- */
@@ -7538,6 +7808,8 @@
   .btn-success:hover,
   .act-pill:hover,
   .vocab-card:hover,
+  .notebook-vocab-pos-chip:hover,
+  .notebook-vocab-pos-chip:active,
   .desire-option-card:hover,
   .puzzle-option-btn:hover:not(:disabled),
   .puzzle-option-btn:active:not(:disabled),
