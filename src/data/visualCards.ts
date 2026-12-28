@@ -438,7 +438,7 @@ export const VISUAL_CARDS: VisualCard[] = [
       ruby: '日本[にほん]の 桜[さくら]は とても きれいです。',
       kana: 'にほんの さくらは とても きれいです。',
       romaji: 'Nihon no sakura wa totemo kirei desu.',
-      tts: 'にほんの さくらは とても きれいです。',
+      tts: '日本の さくらは とても きれいです。',
     },
     exampleTranslation: {
       en: 'Japan’s cherry blossoms are very beautiful.',

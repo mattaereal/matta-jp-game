@@ -3181,6 +3181,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 ruby: 'ピアノを …… ことが できます。',
                 kana: 'ピアノを …… ことが できます。',
                 romaji: 'Piano o ... koto ga dekimasu.',
+                tts: 'ピアノを、ことができます。',
               },
               options: [
                 {
@@ -4144,7 +4145,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                 ruby: '日本[にほん]の 旅館[りょかん]に …… ことが あります。',
                 kana: 'にほんの りょかんに …… ことが あります。',
                 romaji: 'Nihon no ryokan ni ... koto ga arimasu.',
-                tts: 'にほんの りょかんに ことが あります。',
+                tts: '日本の旅館に、ことがあります。',
               },
               options: [
                 {
@@ -4157,7 +4158,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                     ruby: '日本[にほん]の 旅館[りょかん]に 泊[と]まった ことが あります。',
                     kana: 'にほんの りょかんに とまった ことが あります。',
                     romaji: 'Nihon no ryokan ni tomatta koto ga arimasu.',
-                    tts: 'にほんの りょかんに とまった ことが あります。',
+                    tts: '日本の りょかんに とまった ことが あります。',
                   },
                   isCorrect: true,
                   feedback: {
@@ -4175,7 +4176,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                     ruby: '日本[にほん]の 旅館[りょかん]に 泊[と]まる ことが あります。',
                     kana: 'にほんの りょかんに とまる ことが あります。',
                     romaji: 'Nihon no ryokan ni tomaru koto ga arimasu.',
-                    tts: 'にほんの りょかんに とまる ことが あります。',
+                    tts: '日本の りょかんに とまる ことが あります。',
                   },
                   isCorrect: false,
                   feedback: {
@@ -4193,7 +4194,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
                     ruby: '日本[にほん]の 旅館[りょかん]に 泊[と]まりた ことが あります。',
                     kana: 'にほんの りょかんに とまりた ことが あります。',
                     romaji: 'Nihon no ryokan ni tomarita koto ga arimasu.',
-                    tts: 'にほんの りょかんに とまりた ことが あります。',
+                    tts: '日本の りょかんに とまりた ことが あります。',
                   },
                   isCorrect: false,
                   feedback: {
@@ -4269,7 +4270,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ruby: 'きょうの 空[そら]は とても きれいですね！日本[にほん]の 山[やま]が 好[す]きですか。',
               kana: 'きょうの そらは とても きれいですね！にほんの やまが すきですか。',
               romaji: 'Kyou no sora wa totemo kirei desu ne! Nihon no yama ga suki desu ka.',
-              tts: 'きょうの そらは とても きれいですね！にほんの やまが すきですか。',
+              tts: 'きょうの そらは とても きれいですね！日本の やまが すきですか。',
             },
             npcTranslation: {
               en: 'Today’s sky is so pretty! Do you like mountains in Japan?',

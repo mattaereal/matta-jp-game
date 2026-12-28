@@ -899,7 +899,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'v20-6',
-        jp: { ruby: '〜くん', kana: '〜くん', romaji: '~kun' },
+        jp: { ruby: '〜くん', kana: '〜くん', romaji: '~kun', tts: 'くん' },
         meaning: { en: 'friendly suffix for boys / male peers', es: 'sufijo cercano (para amigos / chicos)' },
         tag: { en: 'Expr', es: 'Expresión' },
       },
@@ -1878,7 +1878,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
       },
       {
         id: 'v21-13',
-        jp: { ruby: '〜について', kana: '〜について', romaji: '~ni tsuite' },
+        jp: { ruby: '〜について', kana: '〜について', romaji: '~ni tsuite', tts: 'について' },
         meaning: { en: 'about / concerning ~', es: 'sobre / acerca de ~' },
         tag: { en: 'Expr', es: 'Expresión' },
       },
@@ -3853,7 +3853,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             kana: 'はるかさんが おいしい ばんごはんを つくって くれました。にほんに きてから、ともだちが いろいろ てつだって くれました。せんせいにも かんじを おしえて もらいました。みんな、ありがとう！',
             romaji:
               'Haruka-san ga oishii bangohan o tsukutte kuremashita. Nihon ni kite kara, tomodachi ga iroiro tetsudatte kuremashita. Sensei ni mo kanji o oshiete moraimashita. Minna, arigatou!',
-            tts: 'はるかさんが おいしい ばんごはんを つくって くれました。にほんに きてから、ともだちが いろいろ てつだって くれました。せんせいにも かんじを おしえて もらいました。みんな、ありがとう！',
+            tts: 'はるかさんが おいしい ばんごはんを つくって くれました。日本に きてから、ともだちが いろいろ てつだって くれました。せんせいにも かんじを おしえて もらいました。みんな、ありがとう！',
           },
           translation: {
             en: 'Haruka kindly cooked a delicious dinner for me. Since coming to Japan, my friends have helped me with so many things. My teacher taught me kanji too. Thank you, everyone!',

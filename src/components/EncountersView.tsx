@@ -223,6 +223,29 @@ function getRapportStatus(rapport: number): {
   return { level, tone: 'steady', labelKey: 'travelRapportSteady' };
 }
 
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededShuffleArray<T>(items: readonly T[], seed: number): T[] {
+  const arr = [...items];
+  let s = seed >>> 0 || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let tVal = Math.imul(s ^ (s >>> 15), 1 | s);
+    tVal = (tVal + Math.imul(tVal ^ (tVal >>> 7), 61 | tVal)) ^ tVal;
+    const rand = ((tVal ^ (tVal >>> 14)) >>> 0) / 4294967296;
+    const j = Math.floor(rand * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 type VoiceChoiceFeedback =
   | { kind: 'matched'; transcript: string }
   | { kind: 'nomatch'; transcript: string }
@@ -500,6 +523,14 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
     return activeScenario.nodes[currentNodeId] ?? null;
   }, [activeScenario, currentNodeId]);
 
+  const displayedChoices: EncounterChoice[] = useMemo(() => {
+    if (!activeScenario || !currentNode) return [];
+    return seededShuffleArray(
+      currentNode.choices,
+      hashString(`${activeScenario.id}:${currentNode.id}:${runNonce}`)
+    );
+  }, [activeScenario, currentNode, runNonce]);
+
   const activeEnding: EncounterEnding | null = useMemo(() => {
     if (!activeScenario) return null;
     return activeScenario.endings[currentNodeId] ?? null;
@@ -680,7 +711,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
 
     const seq = ++voiceChoiceSeqRef.current;
     const keySnapshot = voiceChoiceContextKey;
-    const choicesSnapshot = currentNode.choices;
+    const choicesSnapshot = displayedChoices;
 
     setVoiceChoiceState({
       contextKey: keySnapshot,
@@ -744,6 +775,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
   }, [
     speechRecognitionSupported,
     currentNode,
+    displayedChoices,
     resolvedChoice,
     activeEnding,
     voiceChoiceContextKey,
@@ -2075,7 +2107,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                 </div>
 
                 <div className="travel-choices-list">
-                  {currentNode.choices.map((choice) => (
+                  {displayedChoices.map((choice) => (
                     <div key={choice.id} className="travel-choice-card">
                       <button
                         id={`travel-choice-${choice.id}`}
@@ -2195,7 +2227,7 @@ export const EncountersView: React.FC<EncountersViewProps> = ({
                 </p>
 
                 <div className="travel-choices-list">
-                  {currentNode.choices.map((choice) => (
+                  {displayedChoices.map((choice) => (
                     <button
                       key={choice.id}
                       id={`travel-intent-${choice.id}`}

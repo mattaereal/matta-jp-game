@@ -1,0 +1,143 @@
+/* ============================================================================
+   Autoplay Unlock Bar — Gentle Mobile/Safari 1-Tap Audio Activation
+   Honors Woodblock (0px ink-stamp) and Keycap (6px tactile) design tokens.
+   ============================================================================ */
+
+.autoplay-unlock-bar {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: inline-flex;
+  align-items: stretch;
+  max-width: calc(100vw - 32px);
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: inset 4px 0 0 var(--vermilion), var(--shadow-popover);
+  overflow: hidden;
+  animation: fadeSlideUp 220ms var(--ease-out-quart) both;
+}
+
+.autoplay-unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 13px 8px 15px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-align: left;
+  transition:
+    background-color 140ms var(--ease-out-quart),
+    color 140ms var(--ease-out-quart);
+}
+
+.autoplay-unlock-btn:hover {
+  background: var(--vermilion-soft);
+}
+
+.autoplay-unlock-btn:active {
+  background: #f5d8d0;
+}
+
+.autoplay-unlock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border: 1px solid rgba(198, 72, 47, 0.32);
+  border-radius: var(--radius-xs);
+}
+
+.autoplay-unlock-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.autoplay-unlock-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  min-width: 38px;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  border-left: 1px solid var(--surface-border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
+  transition:
+    background-color 140ms var(--ease-out-quart),
+    color 140ms var(--ease-out-quart);
+}
+
+.autoplay-unlock-dismiss:hover {
+  background: var(--bg-washi);
+  color: var(--ink-primary);
+}
+
+.autoplay-unlock-dismiss:active {
+  background: var(--bg-washi-deep);
+}
+
+.autoplay-unlock-btn:focus-visible,
+.autoplay-unlock-dismiss:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: -2px;
+}
+
+/* Keycap UI Style (6px soft-square, layered tactile ring) */
+:root[data-ui-style='keycap'] .autoplay-unlock-bar {
+  background: linear-gradient(180deg, #ffffff 0%, #faf5eb 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  box-shadow:
+    inset 3.5px 0 0 var(--vermilion),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    var(--ring-lifted);
+}
+
+:root[data-ui-style='keycap'] .autoplay-unlock-icon {
+  border-color: rgba(198, 72, 47, 0.2);
+}
+
+:root[data-ui-style='keycap'] .autoplay-unlock-dismiss {
+  border-left-color: var(--border-warm);
+}
+
+/* Mobile: float centered right above the 58px fixed bottom tab bar */
+@media (max-width: 768px) {
+  .autoplay-unlock-bar {
+    left: 12px;
+    right: 12px;
+    bottom: calc(58px + 12px + env(safe-area-inset-bottom, 0px));
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    margin-inline: auto;
+  }
+
+  .autoplay-unlock-btn {
+    min-height: 42px;
+    padding: 9px 12px 9px 14px;
+    font-size: 13.5px;
+  }
+
+  .autoplay-unlock-dismiss {
+    width: 40px;
+    min-width: 40px;
+    min-height: 42px;
+  }
+}

@@ -220,6 +220,7 @@ export function toSpeechText(phrase: JpPhrase): string {
 }
 
 const HAS_JAPANESE_RE = /[\u3040-\u30ff\u4e00-\u9faf々]/;
+const STANDALONE_JP_TOKEN_RE = /^(?:10|atm|cd|sns|line|wi[-－‐–]?fi)$/i;
 
 /** Convert full-width ASCII letters & digits to half-width ASCII */
 function toHalfWidthAscii(str: string): string {
@@ -228,6 +229,713 @@ function toHalfWidthAscii(str: string): string {
     .replace(/[Ａ-Ｚａ-ｚ]/g, (ch) =>
       String.fromCharCode(ch.charCodeAt(0) - 0xfee0)
     );
+}
+
+const KANJI_DIGITS: Record<string, number> = {
+  '〇': 0,
+  '零': 0,
+  '一': 1,
+  '二': 2,
+  '三': 3,
+  '四': 4,
+  '五': 5,
+  '六': 6,
+  '七': 7,
+  '八': 8,
+  '九': 9,
+};
+
+const KANJI_UNITS: Record<string, number> = {
+  十: 10,
+  百: 100,
+  千: 1000,
+  万: 10000,
+};
+
+/**
+ * Parses an ASCII integer (`0`–`999999`) or well-formed Japanese Kanji numeral
+ * (`〇零一二三四五六七八九十百千万`). Rejects malformed adjacent-digit sequences
+ * like `二三` so expressions such as `二、三日` are never misparsed as `23日`.
+ */
+function parseJapaneseInteger(raw: string): number | null {
+  if (!raw) return null;
+  if (/^[0-9]+$/.test(raw)) {
+    const val = Number.parseInt(raw, 10);
+    return Number.isFinite(val) && val <= 999999 ? val : null;
+  }
+  if (raw === '〇' || raw === '零') return 0;
+
+  let total = 0;
+  let section = 0;
+  let currentDigit: number | null = null;
+  let lastUnit = Number.POSITIVE_INFINITY;
+
+  for (const ch of raw) {
+    if (ch in KANJI_DIGITS) {
+      if (currentDigit !== null) return null;
+      const digit = KANJI_DIGITS[ch];
+      if (digit === 0) return null;
+      currentDigit = digit;
+      continue;
+    }
+    const unit = KANJI_UNITS[ch];
+    if (unit === undefined) return null;
+
+    if (unit === 10000) {
+      if (total > 0) return null;
+      const manValue = section + (currentDigit ?? (section === 0 ? 1 : 0));
+      if (manValue <= 0) return null;
+      total += manValue * 10000;
+      section = 0;
+      currentDigit = null;
+      lastUnit = Number.POSITIVE_INFINITY;
+    } else {
+      if (unit >= lastUnit) return null;
+      section += (currentDigit ?? 1) * unit;
+      currentDigit = null;
+      lastUnit = unit;
+    }
+  }
+
+  const result = total + section + (currentDigit ?? 0);
+  return result >= 0 && result <= 999999 ? result : null;
+}
+
+const ONES_KANA = [
+  '',
+  'いち',
+  'に',
+  'さん',
+  'よん',
+  'ご',
+  'ろく',
+  'なな',
+  'はち',
+  'きゅう',
+] as const;
+
+const HUNDREDS_KANA = [
+  '',
+  'ひゃく',
+  'にひゃく',
+  'さんびゃく',
+  'よんひゃく',
+  'ごひゃく',
+  'ろっぴゃく',
+  'ななひゃく',
+  'はっぴゃく',
+  'きゅうひゃく',
+] as const;
+
+const THOUSANDS_KANA = [
+  '',
+  'せん',
+  'にせん',
+  'さんぜん',
+  'よんせん',
+  'ごせん',
+  'ろくせん',
+  'ななせん',
+  'はっせん',
+  'きゅうせん',
+] as const;
+
+function under10000ToKana(n: number): string {
+  let out = '';
+  const thousands = Math.floor(n / 1000);
+  const hundreds = Math.floor((n % 1000) / 100);
+  const tens = Math.floor((n % 100) / 10);
+  const ones = n % 10;
+
+  if (thousands > 0) out += THOUSANDS_KANA[thousands];
+  if (hundreds > 0) out += HUNDREDS_KANA[hundreds];
+  if (tens === 1) out += 'じゅう';
+  else if (tens > 1) out += `${ONES_KANA[tens]}じゅう`;
+  if (ones > 0) out += ONES_KANA[ones];
+  return out;
+}
+
+function numberToJapaneseKana(n: number): string {
+  if (n === 0) return 'ぜろ';
+  const man = Math.floor(n / 10000);
+  const rem = n % 10000;
+  let out = '';
+  if (man > 0) {
+    out += `${under10000ToKana(man)}まん`;
+  }
+  if (rem > 0) {
+    out += under10000ToKana(rem);
+  }
+  return out;
+}
+
+function formatRegularSokuonCounter(
+  n: number,
+  base: string,
+  onesOverrides: Partial<Record<number, string>>,
+  tenForm?: string
+): string {
+  const last = n % 10;
+  if (last === 0) {
+    if (tenForm && n % 100 !== 0) {
+      const hundredsAndUp = n - (n % 100);
+      const tensDigit = (n % 100) / 10;
+      const prefix =
+        (hundredsAndUp > 0 ? numberToJapaneseKana(hundredsAndUp) : '') +
+        (tensDigit > 1 ? ONES_KANA[tensDigit] : '');
+      return `${prefix}${tenForm}`;
+    }
+    return `${numberToJapaneseKana(n)}${base}`;
+  }
+  const prefix = n > 10 ? numberToJapaneseKana(n - last) : '';
+  const override = onesOverrides[last];
+  if (override) {
+    return `${prefix}${override}`;
+  }
+  return `${prefix}${ONES_KANA[last]}${base}`;
+}
+
+const NATIVE_COUNTER_KANA: Record<number, string> = {
+  1: 'ひとつ',
+  2: 'ふたつ',
+  3: 'みっつ',
+  4: 'よっつ',
+  5: 'いつつ',
+  6: 'むっつ',
+  7: 'ななつ',
+  8: 'やっつ',
+  9: 'ここのつ',
+};
+
+const SPECIAL_DAY_KANA: Record<number, string> = {
+  2: 'ふつか',
+  3: 'みっか',
+  4: 'よっか',
+  5: 'いつか',
+  6: 'むいか',
+  7: 'なのか',
+  8: 'ようか',
+  9: 'ここのか',
+  10: 'とおか',
+  14: 'じゅうよっか',
+  20: 'はつか',
+  24: 'にじゅうよっか',
+};
+
+type JpCounterKind =
+  | 'hour'
+  | 'hourDuration'
+  | 'minute'
+  | 'person'
+  | 'floor'
+  | 'native'
+  | 'flat'
+  | 'machine'
+  | 'times'
+  | 'book'
+  | 'cylindrical'
+  | 'cup'
+  | 'age'
+  | 'yen'
+  | 'day'
+  | 'monthDuration'
+  | 'week'
+  | 'year'
+  | 'month'
+  | 'piece'
+  | 'ordinal'
+  | 'point'
+  | 'lesson';
+
+function formatCounterKana(
+  n: number,
+  kind: JpCounterKind,
+  isAfterMonth = false
+): string | null {
+  switch (kind) {
+    case 'hour': {
+      if (n < 0 || n > 24) return null;
+      if (n === 0) return 'れいじ';
+      return formatRegularSokuonCounter(n, 'じ', {
+        4: 'よじ',
+        7: 'しちじ',
+        9: 'くじ',
+      });
+    }
+    case 'hourDuration': {
+      if (n < 1 || n > 99) return null;
+      return formatRegularSokuonCounter(n, 'じかん', {
+        4: 'よじかん',
+        7: 'しちじかん',
+        9: 'くじかん',
+      });
+    }
+    case 'minute': {
+      if (n < 0 || n > 99) return null;
+      if (n === 0) return 'ぜろふん';
+      return formatRegularSokuonCounter(
+        n,
+        'ふん',
+        {
+          1: 'いっぷん',
+          3: 'さんぷん',
+          4: 'よんぷん',
+          6: 'ろっぷん',
+          7: 'ななふん',
+          8: 'はっぷん',
+        },
+        'じゅっぷん'
+      );
+    }
+    case 'person': {
+      if (n < 1 || n > 999) return null;
+      if (n === 1) return 'ひとり';
+      if (n === 2) return 'ふたり';
+      return formatRegularSokuonCounter(n, 'にん', {
+        4: 'よにん',
+      });
+    }
+    case 'floor': {
+      if (n < 1 || n > 99) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'かい',
+        {
+          1: 'いっかい',
+          3: 'さんがい',
+          6: 'ろっかい',
+          8: 'はっかい',
+        },
+        'じゅっかい'
+      );
+    }
+    case 'native': {
+      return NATIVE_COUNTER_KANA[n] ?? null;
+    }
+    case 'flat': {
+      if (n < 1 || n > 999) return null;
+      return `${numberToJapaneseKana(n)}まい`;
+    }
+    case 'machine': {
+      if (n < 1 || n > 999) return null;
+      return `${numberToJapaneseKana(n)}だい`;
+    }
+    case 'times': {
+      if (n < 1 || n > 999) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'かい',
+        {
+          1: 'いっかい',
+          6: 'ろっかい',
+          8: 'はっかい',
+        },
+        'じゅっかい'
+      );
+    }
+    case 'book': {
+      if (n < 1 || n > 999) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'さつ',
+        {
+          1: 'いっさつ',
+          8: 'はっさつ',
+        },
+        'じゅっさつ'
+      );
+    }
+    case 'cylindrical': {
+      if (n < 1 || n > 999) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'ほん',
+        {
+          1: 'いっぽん',
+          3: 'さんぼん',
+          6: 'ろっぽん',
+          8: 'はっぽん',
+        },
+        'じゅっぽん'
+      );
+    }
+    case 'cup': {
+      if (n < 1 || n > 999) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'はい',
+        {
+          1: 'いっぱい',
+          3: 'さんばい',
+          6: 'ろっぱい',
+          8: 'はっぱい',
+        },
+        'じゅっぱい'
+      );
+    }
+    case 'age': {
+      if (n < 1 || n > 120) return null;
+      if (n === 20) return 'はたち';
+      return formatRegularSokuonCounter(
+        n,
+        'さい',
+        {
+          1: 'いっさい',
+          8: 'はっさい',
+        },
+        'じゅっさい'
+      );
+    }
+    case 'yen': {
+      if (n < 1 || n > 999999) return null;
+      if (n === 4) return 'よえん';
+      return `${numberToJapaneseKana(n)}えん`;
+    }
+    case 'day': {
+      if (n < 1 || n > 365) return null;
+      if (n === 1) return isAfterMonth ? 'ついたち' : 'いちにち';
+      if (SPECIAL_DAY_KANA[n]) return SPECIAL_DAY_KANA[n];
+      return `${numberToJapaneseKana(n)}にち`;
+    }
+    case 'monthDuration': {
+      if (n < 1 || n > 99) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'かげつ',
+        {
+          1: 'いっかげつ',
+          6: 'ろっかげつ',
+          8: 'はっかげつ',
+        },
+        'じゅっかげつ'
+      );
+    }
+    case 'week': {
+      if (n < 1 || n > 99) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'しゅうかん',
+        {
+          1: 'いっしゅうかん',
+          8: 'はっしゅうかん',
+        },
+        'じゅっしゅうかん'
+      );
+    }
+    case 'year': {
+      if (n < 1 || n > 9999) return null;
+      if (n <= 99 && n % 10 === 4) {
+        const prefix = n > 10 ? numberToJapaneseKana(n - 4) : '';
+        return `${prefix}よねん`;
+      }
+      return `${numberToJapaneseKana(n)}ねん`;
+    }
+    case 'month': {
+      if (n < 1 || n > 12) return null;
+      if (n === 4) return 'しがつ';
+      if (n === 7) return 'しちがつ';
+      if (n === 9) return 'くがつ';
+      return `${numberToJapaneseKana(n)}がつ`;
+    }
+    case 'piece': {
+      if (n < 1 || n > 99) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'こ',
+        {
+          1: 'いっこ',
+          6: 'ろっこ',
+          8: 'はっこ',
+        },
+        'じゅっこ'
+      );
+    }
+    case 'ordinal': {
+      if (n < 1 || n > 99) return null;
+      return `${numberToJapaneseKana(n)}ばん`;
+    }
+    case 'point': {
+      if (n < 1 || n > 100) return null;
+      if (n === 100) return 'ひゃくてん';
+      return formatRegularSokuonCounter(
+        n,
+        'てん',
+        {
+          1: 'いってん',
+          8: 'はってん',
+        },
+        'じゅってん'
+      );
+    }
+    case 'lesson': {
+      if (n < 1 || n > 50) return null;
+      return formatRegularSokuonCounter(
+        n,
+        'か',
+        {
+          1: 'いっか',
+          6: 'ろっか',
+          8: 'はっか',
+        },
+        'じゅっか'
+      );
+    }
+  }
+}
+
+const LOANWORD_JP_EQUIVALENCES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/ic(?:カード|かーど)|アイシーカード/gi, 'あいしーかーど'],
+  [/(?<![a-z])ic(?![a-z])|アイシー/gi, 'あいしー'],
+  [/(?<![a-z])wi[-－‐–]?fi(?![a-z])|ワイファイ/gi, 'わいふぁい'],
+  [/(?<![a-z])line(?![a-z])|ライン/gi, 'らいん'],
+  [
+    /(?<![a-z])atm(?![a-z])|エーティーエム|エーティエム|えーてぃえむ/gi,
+    'えーてぃーえむ',
+  ],
+  [/(?<![a-z])cd(?![a-z])|シーディー?|しーでぃー?/gi, 'しーでぃー'],
+  [/(?<![a-z])sns(?![a-z])|エスエヌエス/gi, 'えすえぬえす'],
+];
+
+const KANJI_COUNTER_RE =
+  /(?<![0-9〇零一二三四五六七八九十百千万])([0-9]+|[〇零一二三四五六七八九十百千万]+)(時間半|時間|時半|時|週間|(?:か月|ヶ月|カ月|ケ月|け月|箇月)半|か月|ヶ月|カ月|ケ月|け月|箇月|年半|年|分|人|階|つ|枚|台|回|冊|本|杯|[歳才]|円|日|月|個|番|点|課)/g;
+
+const ARABIC_KANA_COUNTER_RE =
+  /(?<![0-9])([0-9]+)(じかんはん|じかん|じはん|じ|しゅうかん|かげつはん|かげつ|ねんはん|ねん|ふん|ぷん|にん|がい|かい|まい|だい|さつ|ほん|ぼん|ぽん|はい|ばい|ぱい|さい|えん|にち|がつ|ばん|てん)/g;
+
+const STANDALONE_TEN_RE =
+  /(?<![0-9一二三四五六七八九十百千万])(?:10|十)(?![0-9一二三四五六七八九十百千万時分人階つ枚台回冊本杯歳才円日ヶか月週間年個番点課字])/g;
+
+/**
+ * Symmetric canonical kana reading variants for standard Japanese counter pronunciations
+ * (e.g. `ななじ`↔`しちじ`, `じっぷん`↔`じゅっぷん`, `さんがい`↔`さんかい`).
+ * Deliberately excludes tested MNN I error readings (`きゅうじ`, `よんじ`, `よんにん`).
+ */
+const KANA_COUNTER_READING_VARIANTS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/ななじ(?!ゅ)/g, 'しちじ'],
+  [/じっぷん/g, 'じゅっぷん'],
+  [/しちふん/g, 'ななふん'],
+  [/はちふん/g, 'はっぷん'],
+  [/さんがい/g, 'さんかい'],
+  [/じっかい/g, 'じゅっかい'],
+  [/はちかい/g, 'はっかい'],
+  [/しちにん/g, 'ななにん'],
+  [/じっぽん/g, 'じゅっぽん'],
+  [/はちほん/g, 'はっぽん'],
+  [/じっぱい/g, 'じゅっぱい'],
+  [/はちはい/g, 'はっぱい'],
+  [/じっさつ/g, 'じゅっさつ'],
+  [/じっかげつ/g, 'じゅっかげつ'],
+  [/はちかげつ/g, 'はっかげつ'],
+  [/じっしゅうかん/g, 'じゅっしゅうかん'],
+  [/はちしゅうかん/g, 'はっしゅうかん'],
+  [/しちねん/g, 'ななねん'],
+  [/にじゅっさい/g, 'はたち'],
+];
+
+function resolveKanjiCounter(
+  rawCounter: string
+): { kind: JpCounterKind; half: boolean } | null {
+  switch (rawCounter) {
+    case '時間半':
+      return { kind: 'hourDuration', half: true };
+    case '時間':
+      return { kind: 'hourDuration', half: false };
+    case '時半':
+      return { kind: 'hour', half: true };
+    case '時':
+      return { kind: 'hour', half: false };
+    case '週間':
+      return { kind: 'week', half: false };
+    case 'か月半':
+    case 'ヶ月半':
+    case 'カ月半':
+    case 'ケ月半':
+    case 'け月半':
+    case '箇月半':
+      return { kind: 'monthDuration', half: true };
+    case 'か月':
+    case 'ヶ月':
+    case 'カ月':
+    case 'ケ月':
+    case 'け月':
+    case '箇月':
+      return { kind: 'monthDuration', half: false };
+    case '年半':
+      return { kind: 'year', half: true };
+    case '年':
+      return { kind: 'year', half: false };
+    case '分':
+      return { kind: 'minute', half: false };
+    case '人':
+      return { kind: 'person', half: false };
+    case '階':
+      return { kind: 'floor', half: false };
+    case 'つ':
+      return { kind: 'native', half: false };
+    case '枚':
+      return { kind: 'flat', half: false };
+    case '台':
+      return { kind: 'machine', half: false };
+    case '回':
+      return { kind: 'times', half: false };
+    case '冊':
+      return { kind: 'book', half: false };
+    case '本':
+      return { kind: 'cylindrical', half: false };
+    case '杯':
+      return { kind: 'cup', half: false };
+    case '歳':
+    case '才':
+      return { kind: 'age', half: false };
+    case '円':
+      return { kind: 'yen', half: false };
+    case '日':
+      return { kind: 'day', half: false };
+    case '月':
+      return { kind: 'month', half: false };
+    case '個':
+      return { kind: 'piece', half: false };
+    case '番':
+      return { kind: 'ordinal', half: false };
+    case '点':
+      return { kind: 'point', half: false };
+    case '課':
+      return { kind: 'lesson', half: false };
+    default:
+      return null;
+  }
+}
+
+function resolveArabicKanaCounter(
+  rawCounter: string,
+  n: number
+): { kind: JpCounterKind; half: boolean } | null {
+  switch (rawCounter) {
+    case 'じかんはん':
+      return { kind: 'hourDuration', half: true };
+    case 'じかん':
+      return { kind: 'hourDuration', half: false };
+    case 'じはん':
+      return { kind: 'hour', half: true };
+    case 'じ':
+      return { kind: 'hour', half: false };
+    case 'しゅうかん':
+      return { kind: 'week', half: false };
+    case 'かげつはん':
+      return { kind: 'monthDuration', half: true };
+    case 'かげつ':
+      return { kind: 'monthDuration', half: false };
+    case 'ねんはん':
+      return { kind: 'year', half: true };
+    case 'ねん':
+      return { kind: 'year', half: false };
+    case 'ふん':
+    case 'ぷん':
+      return { kind: 'minute', half: false };
+    case 'にん':
+      // Reject erroneous `1にん` / `2にん` (must be `ひとり` / `ふたり`)
+      return n >= 3 ? { kind: 'person', half: false } : null;
+    case 'がい':
+      return { kind: 'floor', half: false };
+    case 'かい':
+      return { kind: 'times', half: false };
+    case 'まい':
+      return { kind: 'flat', half: false };
+    case 'だい':
+      return { kind: 'machine', half: false };
+    case 'さつ':
+      return { kind: 'book', half: false };
+    case 'ほん':
+    case 'ぼん':
+    case 'ぽん':
+      return { kind: 'cylindrical', half: false };
+    case 'はい':
+    case 'ばい':
+    case 'ぱい':
+      return { kind: 'cup', half: false };
+    case 'さい':
+      return { kind: 'age', half: false };
+    case 'えん':
+      return { kind: 'yen', half: false };
+    case 'にち':
+      return { kind: 'day', half: false };
+    case 'がつ':
+      return { kind: 'month', half: false };
+    case 'ばん':
+      return { kind: 'ordinal', half: false };
+    case 'てん':
+      return { kind: 'point', half: false };
+    default:
+      return null;
+  }
+}
+
+/** Applies canonical kana counter reading variants (used after katakana→hiragana too). */
+export function normalizeJpKanaReadingVariants(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of KANA_COUNTER_READING_VARIANTS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
+/**
+ * Symmetrically normalizes Japanese Arabic/Kanji numbers + MNN I counters
+ * (hours, minutes, people, floors, native counters, yen, dates, durations, etc.)
+ * and common Latin/katakana loanwords (`LINE`, `ICカード`, `Wi-Fi`, `ATM`, `CD`, `SNS`)
+ * into canonical hiragana for both Free-Type matching and Web Speech evaluation.
+ */
+export function normalizeJpCountersAndLoanwords(text: string): string {
+  let out = text;
+
+  // 1. Loanword / acronym equivalences (LINE, ICカード, Wi-Fi, ATM, CD, SNS)
+  for (const [pattern, replacement] of LOANWORD_JP_EQUIVALENCES) {
+    out = out.replace(pattern, replacement);
+  }
+
+  // 2. Arabic or Kanji numeral + Kanji counter (longest counter match first)
+  out = out.replace(
+    KANJI_COUNTER_RE,
+    (match, rawNum: string, rawCounter: string, offset: number, full: string) => {
+      const n = parseJapaneseInteger(rawNum);
+      if (n === null) return match;
+      const resolved = resolveKanjiCounter(rawCounter);
+      if (!resolved) return match;
+      const isAfterMonth =
+        resolved.kind === 'day' &&
+        offset > 0 &&
+        (full[offset - 1] === '月' ||
+          full.slice(Math.max(0, offset - 2), offset) === 'がつ');
+      const baseKana = formatCounterKana(n, resolved.kind, isAfterMonth);
+      if (!baseKana) return match;
+      return resolved.half ? `${baseKana}はん` : baseKana;
+    }
+  );
+
+  // 3. Arabic digits + Kana counter (e.g. `7じ`, `7じはん`, `3にん`, `15ふん`, `100えん`)
+  out = out.replace(
+    ARABIC_KANA_COUNTER_RE,
+    (match, rawNum: string, rawCounter: string, offset: number, full: string) => {
+      const n = parseJapaneseInteger(rawNum);
+      if (n === null) return match;
+      const resolved = resolveArabicKanaCounter(rawCounter, n);
+      if (!resolved) return match;
+      const isAfterMonth =
+        resolved.kind === 'day' &&
+        offset > 0 &&
+        (full[offset - 1] === '月' ||
+          full.slice(Math.max(0, offset - 2), offset) === 'がつ');
+      const baseKana = formatCounterKana(n, resolved.kind, isAfterMonth);
+      if (!baseKana) return match;
+      return resolved.half ? `${baseKana}はん` : baseKana;
+    }
+  );
+
+  // 4. Standalone native 10 (`10` / `十` -> `とお`) after compound counters are resolved
+  out = out.replace(STANDALONE_TEN_RE, 'とお');
+
+  // 5. Canonical kana reading variants (`ななじ`->`しちじ`, `じっぷん`->`じゅっぷん`, `さんがい`->`さんかい`, etc.)
+  return normalizeJpKanaReadingVariants(out);
 }
 
 /**
@@ -260,23 +968,21 @@ const JP_EQUIVALENCES: Array<[RegExp, string]> = [
   [/綺麗/g, 'きれい'],
   [/物/g, 'もの'],
   [/所/g, 'ところ'],
-  [/一つ|1つ/g, 'ひとつ'],
-  [/二つ|2つ/g, 'ふたつ'],
-  [/三つ|3つ/g, 'みっつ'],
-  [/四つ|4つ/g, 'よっつ'],
-  [/五つ|5つ/g, 'いつつ'],
-  [/七時|7時/g, 'しちじ'],
-  [/十二時半|12時半/g, 'じゅうにじはん'],
-  [/一年|1年/g, 'いちねん'],
-  [/三人|3人/g, 'さんにん'],
 ];
 
 function applyJpEquivalences(text: string): string {
-  let out = text;
+  let out = normalizeJpCountersAndLoanwords(text);
   for (const [pattern, replacement] of JP_EQUIVALENCES) {
     out = out.replace(pattern, replacement);
   }
   return out;
+}
+
+function normalizeJapaneseScriptCore(halfWidth: string): string {
+  const stripped = halfWidth
+    .toLowerCase()
+    .replace(/[\s　。、！？.,!?'"「」『』（）()~〜・]/g, '');
+  return applyJpEquivalences(stripped);
 }
 
 /**
@@ -284,6 +990,7 @@ function applyJpEquivalences(text: string): string {
  * - Macrons & katakana dashes (`ra-men` -> `raamen` -> `ramen`)
  * - Spaced particle tolerance (`ha` -> `wa`, `he` -> `e`, `wo` -> `o`)
  * - Polite negative variants (`dewa/deha arimasen` -> `ja arimasen`, `taku arimasen` -> `takunai desu`)
+ * - Loanword acronyms (`Wi-Fi`/`Wifi` -> `waifai`, `LINE` -> `rain`, `IC` -> `aishii`, `ATM` -> `eetiiemu`, `CD` -> `shiidii`, `SNS` -> `esuenuesu`)
  * - Kunrei / IME variants (`si`->`shi`, `ti`->`chi`, `tu`->`tsu`, `hu`->`fu`, `jya`->`ja`, `ty`->`ch`, `nn`->`n`, `m(?=[bp])`->`n`)
  * - Symmetric long vowels (`oo`/`ou`/`oh` -> `o`, `uu` -> `u`, `aa` -> `a`, `ii` -> `i`, `ee` -> `e`)
  */
@@ -291,6 +998,8 @@ function normalizeRomajiCore(raw: string): string {
   let s = toHalfWidthAscii(raw)
     .trim()
     .toLowerCase()
+    // Normalize hyphenated Wi-Fi before katakana-dash vowel doubling
+    .replace(/\bwi[-－‐–]?fi\b/g, 'waifai')
     .replace(/ō|ô/g, 'ou')
     .replace(/ū|û/g, 'uu')
     .replace(/ā|â/g, 'aa')
@@ -304,6 +1013,15 @@ function normalizeRomajiCore(raw: string): string {
     .replace(/'/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+  // Common loanword acronym equivalences in Romaji
+  s = s
+    .replace(/\bwi\s+fi\b/g, 'waifai')
+    .replace(/\bline\b/g, 'rain')
+    .replace(/\bic\b/g, 'aishii')
+    .replace(/\batm\b/g, 'eetiiemu')
+    .replace(/\bcd\b/g, 'shiidii')
+    .replace(/\bsns\b/g, 'esuenuesu');
 
   // Spaced polite-negative equivalences
   s = s
@@ -363,17 +1081,15 @@ function normalizeRomajiCore(raw: string): string {
 
 /**
  * Normalizes user typed input (Romaji, Kana, or Kanji) for forgiving comparison.
- * Handles long vowels, punctuation, spaces, full-width digits/letters, and case.
+ * Handles long vowels, punctuation, spaces, full-width digits/letters, counters,
+ * loanwords, and case.
  */
 export function normalizeJapaneseInput(raw: string): string {
   const halfWidth = toHalfWidthAscii(raw).trim();
   if (!halfWidth) return '';
 
   if (HAS_JAPANESE_RE.test(halfWidth)) {
-    const stripped = halfWidth
-      .toLowerCase()
-      .replace(/[\s　。、！？.,!?'"「」『』（）()~〜・]/g, '');
-    return applyJpEquivalences(stripped);
+    return normalizeJapaneseScriptCore(halfWidth);
   }
 
   return normalizeRomajiCore(halfWidth);
@@ -392,6 +1108,7 @@ function buildRomajiParticleRegex(romajiCandidate: string): RegExp | null {
   const cleaned = toHalfWidthAscii(romajiCandidate)
     .trim()
     .toLowerCase()
+    .replace(/\bwi[-－‐–]?fi\b/g, 'waifai')
     .replace(/[。、！？.,!?"「」『』（）()~〜・]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -434,10 +1151,12 @@ export function matchesTypedAnswer(
   challengeOrSolution: GrammarChallenge | JpPhrase,
   extraAccepted: string[] = []
 ): boolean {
+  const halfWidthInput = toHalfWidthAscii(input).trim();
   const normInput = normalizeJapaneseInput(input);
   if (!normInput) return false;
 
-  const isJpInput = HAS_JAPANESE_RE.test(input);
+  const isJpInput = HAS_JAPANESE_RE.test(halfWidthInput);
+  const isStandaloneJpToken = STANDALONE_JP_TOKEN_RE.test(halfWidthInput);
   const solution = isGrammarChallenge(challengeOrSolution)
     ? challengeOrSolution.solution
     : challengeOrSolution;
@@ -455,6 +1174,9 @@ export function matchesTypedAnswer(
     solution.romaji,
     ...allExtras,
   ];
+  if (solution.tts) {
+    rawCandidates.push(solution.tts);
+  }
 
   const romajiCandidates: string[] = [solution.romaji];
   for (const extra of allExtras) {
@@ -511,6 +1233,24 @@ export function matchesTypedAnswer(
   }
   if (normalizedSet.has(normInput)) {
     return true;
+  }
+
+  // Symmetric Japanese-script check for standalone ASCII tokens (`10`, `ATM`, `CD`, `SNS`, `LINE`, `Wi-Fi`)
+  // and Japanese input compared against pure-ASCII acronym targets (e.g. `エーティーエム` vs `ATM`)
+  if (isJpInput || isStandaloneJpToken) {
+    const jpScriptInput = normalizeJapaneseScriptCore(halfWidthInput);
+    for (const cand of rawCandidates) {
+      const halfCand = toHalfWidthAscii(cand).trim();
+      if (!halfCand) continue;
+      if (
+        HAS_JAPANESE_RE.test(halfCand) ||
+        STANDALONE_JP_TOKEN_RE.test(halfCand)
+      ) {
+        if (normalizeJapaneseScriptCore(halfCand) === jpScriptInput) {
+          return true;
+        }
+      }
+    }
   }
 
   // Mixed Kanji/Kana tile-level match for Japanese-script input

@@ -842,7 +842,7 @@ export const HIRAGANA_CHARS: KanaChar[] = [
     romaji: 'n',
     acceptedRomaji: ['nn'],
     example: {
-      jp: { ruby: '日本[にほん]', kana: 'にほん', romaji: 'Nihon' },
+      jp: { ruby: '日本[にほん]', kana: 'にほん', romaji: 'Nihon', tts: '日本' },
       meaning: { en: 'Japan', es: 'Japón' },
     },
     mnemonic: {
@@ -4098,7 +4098,7 @@ export const KANJI_N5_ENTRIES: KanjiEntry[] = [
     primaryReading: 'にち / ひ',
     examples: [
       {
-        jp: { ruby: '日本[にほん]', kana: 'にほん', romaji: 'Nihon' },
+        jp: { ruby: '日本[にほん]', kana: 'にほん', romaji: 'Nihon', tts: '日本' },
         meaning: { en: 'Japan', es: 'Japón' },
       },
       {
@@ -4127,7 +4127,7 @@ export const KANJI_N5_ENTRIES: KanjiEntry[] = [
         meaning: { en: 'Bookstore', es: 'Librería' },
       },
       {
-        jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo' },
+        jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: '日本語' },
         meaning: { en: 'Japanese language', es: 'Idioma japonés' },
       },
     ],
@@ -4148,7 +4148,7 @@ export const KANJI_N5_ENTRIES: KanjiEntry[] = [
     primaryReading: 'ひと / じん',
     examples: [
       {
-        jp: { ruby: '日本人[にほんじん]', kana: 'にほんじん', romaji: 'Nihonjin' },
+        jp: { ruby: '日本人[にほんじん]', kana: 'にほんじん', romaji: 'Nihonjin', tts: '日本人' },
         meaning: { en: 'Japanese person', es: 'Persona japonesa' },
       },
       {
@@ -4650,7 +4650,7 @@ export const KANJI_N5_ENTRIES: KanjiEntry[] = [
     primaryReading: 'ご',
     examples: [
       {
-        jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo' },
+        jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: '日本語' },
         meaning: { en: 'Japanese language', es: 'Idioma japonés' },
       },
       {

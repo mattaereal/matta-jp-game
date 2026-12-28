@@ -77,6 +77,61 @@ export interface StoryModeProps {
 
 type StoryPhase = 'intro' | 'branch' | 'dialogue' | 'complete';
 
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededShuffleArray<T>(items: readonly T[], seed: number): T[] {
+  const arr = [...items];
+  let s = seed >>> 0 || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let tVal = Math.imul(s ^ (s >>> 15), 1 | s);
+    tVal = (tVal + Math.imul(tVal ^ (tVal >>> 7), 61 | tVal)) ^ tVal;
+    const rand = ((tVal ^ (tVal >>> 14)) >>> 0) / 4294967296;
+    const j = Math.floor(rand * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * Detects generic positional labels like `Button 1 / 2 / 3` or `Clue A / B / C`
+ * so shuffled options preserve sequential visual slot numbering without leaking
+ * the original unshuffled index.
+ */
+function hasOrdinalSlotLabels(
+  options: readonly { label: BilingualText }[]
+): boolean {
+  if (options.length < 2) return false;
+  const checkLang = (lang: Lang): boolean => {
+    const first = options[0].label[lang].trim();
+    const numMatch = first.match(/^(.+\s)1$/);
+    if (numMatch) {
+      const prefix = numMatch[1];
+      return options.every(
+        (opt, idx) => opt.label[lang].trim() === `${prefix}${idx + 1}`
+      );
+    }
+    const alphaMatch = first.match(/^(.+\s)A$/);
+    if (alphaMatch) {
+      const prefix = alphaMatch[1];
+      return options.every(
+        (opt, idx) =>
+          opt.label[lang].trim() ===
+          `${prefix}${String.fromCharCode(65 + idx)}`
+      );
+    }
+    return false;
+  };
+  return checkLang('en') && checkLang('es');
+}
+
 export const StoryMode: React.FC<StoryModeProps> = ({
   activeChapter,
   currentChapter,
@@ -408,6 +463,20 @@ export const StoryMode: React.FC<StoryModeProps> = ({
   );
 
   const selectedHotspotPuzzle = selectedHotspot?.puzzle;
+  const displayedPuzzleOptions = useMemo(() => {
+    if (!selectedHotspot || !selectedHotspotPuzzle) return [];
+    const shuffled = seededShuffleArray(
+      selectedHotspotPuzzle.options,
+      hashString(`${act.id}:${selectedHotspot.id}`)
+    );
+    if (!hasOrdinalSlotLabels(selectedHotspotPuzzle.options)) {
+      return shuffled;
+    }
+    return shuffled.map((opt, idx) => ({
+      ...opt,
+      label: selectedHotspotPuzzle.options[idx]?.label ?? opt.label,
+    }));
+  }, [act.id, selectedHotspot, selectedHotspotPuzzle]);
   const isSelectedPuzzleSolved = selectedHotspot
     ? progress.solvedPuzzleIds.includes(selectedHotspot.id)
     : false;
@@ -1004,7 +1073,7 @@ export const StoryMode: React.FC<StoryModeProps> = ({
                       )}
 
                       <div className="puzzle-options-grid">
-                        {selectedHotspotPuzzle.options.map((opt) => {
+                        {displayedPuzzleOptions.map((opt) => {
                           const isPicked = selectedPuzzleOptionId === opt.id;
                           const optClass =
                             isSelectedPuzzleSolved && opt.isCorrect

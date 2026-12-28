@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
+  Check,
   CheckCircle2,
   Coffee,
   Download,
   Eye,
   EyeOff,
+  Flame,
   GraduationCap,
   List,
   Play,
@@ -25,8 +27,10 @@ import type {
   ScriptLevel,
   SrsItem,
   UserProgress,
+  UserSettings,
   VocabItem,
 } from '../types/game';
+import type { CloudSyncStatus } from '../services/cloudSync';
 import { CH14_BRIDGE_ITEMS } from '../data/chapter13';
 import {
   ALL_ARCADE_DRILLS,
@@ -34,6 +38,7 @@ import {
   getChapterModule,
 } from '../data/chapters';
 import { UI_TEXT, t } from '../i18n/ui';
+import { AccountSyncPanel } from './AccountSyncPanel';
 import { JpText } from './JpText';
 import { RichTextJp } from './RichTextJp';
 import { ResponsiveOverlay } from './ResponsiveOverlay';
@@ -43,6 +48,9 @@ import { formatGrammarTag, toPlainKanji } from '../utils/jpText';
 import { speakJapanese, stopJapaneseSpeech } from '../utils/speech';
 import {
   exportProgressJson,
+  getEffectiveDailyStreak,
+  getLocalDateKey,
+  getPreviousDateKey,
   importProgressData,
   isSrsDue,
 } from '../utils/storage';
@@ -51,6 +59,11 @@ export type NotebookVocabMode = 'list' | 'train';
 type NotebookVocabPosFilter = 'all' | 'verb' | 'adj' | 'noun' | 'expr';
 
 const NOOP_AWARD_XP = (): void => undefined;
+
+const WEEKDAY_SHORT: Record<Lang, readonly string[]> = {
+  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  es: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+};
 
 function classifyNotebookVocabPos(item: VocabItem): Exclude<NotebookVocabPosFilter, 'all'> {
   if (item.verbGroup || /\bverb\b/i.test(item.tag.en)) return 'verb';
@@ -94,6 +107,7 @@ interface NotebookViewProps {
   onAnswerModeChange: (mode: AnswerMode) => void;
   showTileGlosses: boolean;
   onToggleTileGlosses: () => void;
+  settings: UserSettings;
   progress: UserProgress;
   onToggleSaveSrs: (challenge: GrammarChallenge, wasMistake: boolean) => void;
   onGradeSrs: (id: string, isCorrect: boolean) => void;
@@ -105,7 +119,11 @@ interface NotebookViewProps {
   ) => void;
   onAwardXp?: (amount: number) => void;
   onImportProgress: (next: UserProgress) => void;
+  onMergeCloudProgress: (merged: UserProgress) => void;
   onResetProgress: () => void;
+  cloudSyncStatus?: CloudSyncStatus;
+  cloudSyncError?: string | null;
+  onRequestManualCloudSync?: () => Promise<void>;
   focusChapter?: ChapterId | null;
   onConsumeFocusChapter?: () => void;
   initialVocabMode?: NotebookVocabMode | null;
@@ -140,6 +158,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   onAnswerModeChange,
   showTileGlosses,
   onToggleTileGlosses,
+  settings,
   progress,
   onToggleSaveSrs,
   onGradeSrs,
@@ -147,7 +166,11 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
   onChallengeResult,
   onAwardXp,
   onImportProgress,
+  onMergeCloudProgress,
   onResetProgress,
+  cloudSyncStatus,
+  cloudSyncError,
+  onRequestManualCloudSync,
   focusChapter,
   onConsumeFocusChapter,
   initialVocabMode,
@@ -575,6 +598,44 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
     );
   };
 
+  const todayDateKey = getLocalDateKey();
+  const effectiveDailyStreak = getEffectiveDailyStreak(progress, todayDateKey);
+  const bestDailyStreak = Math.max(
+    progress.bestDailyStreak,
+    effectiveDailyStreak
+  );
+  const studiedToday =
+    progress.lastStudyDate === todayDateKey ||
+    progress.studyDates.includes(todayDateKey);
+
+  const last7StudyDays = useMemo(() => {
+    const studiedSet = new Set(progress.studyDates);
+    if (progress.lastStudyDate) {
+      studiedSet.add(progress.lastStudyDate);
+    }
+    const days: Array<{
+      dateKey: string;
+      weekdayLabel: string;
+      dayNumber: number;
+      studied: boolean;
+      isToday: boolean;
+    }> = [];
+    let cursor = todayDateKey;
+    for (let i = 0; i < 7; i += 1) {
+      const [year, month, day] = cursor.split('-').map(Number);
+      const localNoon = new Date(year, month - 1, day, 12, 0, 0);
+      days.push({
+        dateKey: cursor,
+        weekdayLabel: WEEKDAY_SHORT[lang][localNoon.getDay()],
+        dayNumber: day,
+        studied: studiedSet.has(cursor),
+        isToday: i === 0,
+      });
+      cursor = getPreviousDateKey(cursor);
+    }
+    return days.reverse();
+  }, [lang, progress.lastStudyDate, progress.studyDates, todayDateKey]);
+
   return (
     <section className="notebook-grid">
       <div className="page-header" style={{ marginBottom: 0 }}>
@@ -643,6 +704,113 @@ export const NotebookView: React.FC<NotebookViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Daily Study Streak (Real Local Calendar) */}
+      <div
+        id="notebook-daily-streak-card"
+        className="section-card daily-streak-card"
+      >
+        <div className="daily-streak-header">
+          <div className="daily-streak-title-group">
+            <Flame
+              size={17}
+              aria-hidden="true"
+              className={`daily-streak-flame ${studiedToday ? 'is-active' : ''}`}
+            />
+            <h3 className="daily-streak-heading">
+              {t(UI_TEXT.dailyStreakTitle, lang)}
+            </h3>
+          </div>
+          <span
+            id="daily-streak-status-badge"
+            className={`daily-streak-status ${studiedToday ? 'is-done' : 'is-todo'}`}
+          >
+            {studiedToday && (
+              <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+            )}
+            <span>
+              {studiedToday
+                ? t(UI_TEXT.dailyStreakDoneToday, lang)
+                : t(UI_TEXT.dailyStreakTodoToday, lang)}
+            </span>
+          </span>
+        </div>
+
+        <div className="daily-streak-body">
+          <div className="daily-streak-metrics">
+            <div className="daily-streak-primary">
+              <span className="daily-streak-count">{effectiveDailyStreak}</span>
+              <span className="daily-streak-unit">
+                {effectiveDailyStreak === 1
+                  ? t(UI_TEXT.dailyStreakDaySingular, lang)
+                  : t(UI_TEXT.dailyStreakDayPlural, lang)}
+              </span>
+            </div>
+            <div className="daily-streak-best">
+              <span>{t(UI_TEXT.dailyStreakBest, lang)}:</span>{' '}
+              <strong>
+                {bestDailyStreak}{' '}
+                {bestDailyStreak === 1
+                  ? t(UI_TEXT.dailyStreakDaySingular, lang)
+                  : t(UI_TEXT.dailyStreakDayPlural, lang)}
+              </strong>
+            </div>
+          </div>
+
+          <ol
+            className="daily-streak-calendar"
+            aria-label={t(UI_TEXT.dailyStreakWeekAria, lang)}
+          >
+            {last7StudyDays.map((day) => {
+              const statusText = day.studied
+                ? t(UI_TEXT.dailyStreakStudied, lang)
+                : t(UI_TEXT.dailyStreakNotStudied, lang);
+              const todaySuffix = day.isToday
+                ? ` (${t(UI_TEXT.dailyStreakTodayTag, lang)})`
+                : '';
+              const dayAria = `${day.weekdayLabel} ${day.dayNumber}${todaySuffix}: ${statusText}`;
+              return (
+                <li
+                  key={day.dateKey}
+                  className={`daily-streak-day ${day.isToday ? 'is-today' : ''}`}
+                  data-date={day.dateKey}
+                  data-studied={day.studied ? 'true' : 'false'}
+                  title={dayAria}
+                >
+                  <span className="daily-streak-weekday" aria-hidden="true">
+                    {day.weekdayLabel}
+                  </span>
+                  <span
+                    className={`daily-streak-stamp ${day.studied ? 'is-studied' : ''}`}
+                    role="img"
+                    aria-label={dayAria}
+                  >
+                    {day.studied ? (
+                      <Check size={15} strokeWidth={2.75} aria-hidden="true" />
+                    ) : (
+                      <span className="daily-streak-daynum" aria-hidden="true">
+                        {day.dayNumber}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+
+      {/* Opt-In Cloud Sync & Sensei Dashboard */}
+      <AccountSyncPanel
+        lang={lang}
+        progress={progress}
+        settings={settings}
+        onMergeCloudProgress={onMergeCloudProgress}
+        externalSyncManaged={Boolean(onRequestManualCloudSync)}
+        externalSyncStatus={cloudSyncStatus}
+        externalSyncError={cloudSyncError}
+        onRequestManualSync={onRequestManualCloudSync}
+      />
 
       {/* SRS Review Queue & Active-Recall Runner */}
       <div className="section-card">

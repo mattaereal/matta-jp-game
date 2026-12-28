@@ -1861,6 +1861,52 @@ export const UI_TEXT = {
     es: 'Con amigos',
   },
 
+  // Daily Study Streak (Calendar Streak)
+  dailyStreakTitle: {
+    en: 'Daily Study Streak',
+    es: 'Racha diaria de estudio',
+  },
+  dailyStreakHudLabel: {
+    en: 'Daily streak',
+    es: 'Racha diaria',
+  },
+  dailyStreakDaySingular: {
+    en: 'day',
+    es: 'día',
+  },
+  dailyStreakDayPlural: {
+    en: 'days',
+    es: 'días',
+  },
+  dailyStreakBest: {
+    en: 'Best',
+    es: 'Mejor racha',
+  },
+  dailyStreakDoneToday: {
+    en: 'Done today',
+    es: 'Hoy completado',
+  },
+  dailyStreakTodoToday: {
+    en: 'Do 1 exercise today',
+    es: 'Haz 1 ejercicio hoy',
+  },
+  dailyStreakWeekAria: {
+    en: 'Last 7 days of study activity',
+    es: 'Últimos 7 días de actividad de estudio',
+  },
+  dailyStreakStudied: {
+    en: 'Studied',
+    es: 'Estudiado',
+  },
+  dailyStreakNotStudied: {
+    en: 'Not studied yet',
+    es: 'Sin estudiar todavía',
+  },
+  dailyStreakTodayTag: {
+    en: 'Today',
+    es: 'Hoy',
+  },
+
   roleNames: {
     noun: { en: 'Noun', es: 'Sust.' },
     particle: { en: 'Particle', es: 'Partícula' },

@@ -60,7 +60,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           ruby: 'ふう…もうすぐ 日本[にほん]ですね。',
           kana: 'ふう…もうすぐ にほんですね。',
           romaji: 'Fuu... mou sugu Nihon desu ne.',
-          tts: 'ふう、もうすぐ にほんですね。',
+          tts: 'ふう、もうすぐ 日本ですね。',
         },
         npcTranslation: {
           en: 'Phew… almost back in Japan.',
@@ -438,7 +438,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
             tiles: [
               {
                 id: 'nihongo',
-                jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo' },
+                jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: '日本語' },
                 role: 'noun',
                 gloss: { en: 'Japanese language', es: 'idioma japonés' },
               },
@@ -1702,7 +1702,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               },
               {
                 id: 'iccard',
-                jp: { ruby: 'ICカード', kana: 'アイシーカード', romaji: 'aishii kaado' },
+                jp: { ruby: 'ICカード', kana: 'アイシーカード', romaji: 'aishii kaado', tts: 'アイシーカード' },
                 role: 'noun',
                 gloss: { en: 'IC card', es: 'tarjeta IC' },
               },

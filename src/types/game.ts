@@ -336,6 +336,14 @@ export interface UserProgress {
   xp: number;
   streak: number;
   bestStreak: number;
+  /** Consecutive calendar days studied */
+  dailyStreak: number;
+  /** Best consecutive calendar-day streak achieved */
+  bestDailyStreak: number;
+  /** Most recent local calendar study date in YYYY-MM-DD format */
+  lastStudyDate: string | null;
+  /** Recent unique local YYYY-MM-DD dates studied (capped to last 90 days) */
+  studyDates: string[];
   completedChallengeIds: string[];
   discoveredHotspotIds: string[];
   srsItems: Record<string, SrsItem>;

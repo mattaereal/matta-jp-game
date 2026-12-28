@@ -502,7 +502,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                 ruby: 'すてきですね！日本[にほん]の はがきは とても きれいですよ。',
                 kana: 'すてきですね！にほんの はがきは とても きれいですよ。',
                 romaji: 'Suteki desu ne! Nihon no hagaki wa totemo kirei desu yo.',
-                tts: 'すてきですね！にほんの はがきは とても きれいですよ。',
+                tts: 'すてきですね！日本の はがきは とても きれいですよ。',
               },
               translation: {
                 en: 'How nice! Japanese postcards are really pretty.',
@@ -1846,7 +1846,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                   ruby: '日本[にほん] 料理[りょうり]',
                   kana: 'にほん りょうり',
                   romaji: 'Nihon ryouri',
-                  tts: 'にほん りょうり',
+                  tts: '日本料理',
                 },
                 role: 'noun',
                 gloss: { en: 'Japanese food', es: 'comida japonesa' },

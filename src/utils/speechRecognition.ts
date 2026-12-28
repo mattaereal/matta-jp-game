@@ -1,6 +1,10 @@
 import type { JpPhrase, Lang } from '../types/game';
 import { UI_TEXT, t } from '../i18n/ui';
-import { toPlainKanji } from './jpText';
+import {
+  normalizeJpCountersAndLoanwords,
+  normalizeJpKanaReadingVariants,
+  toPlainKanji,
+} from './jpText';
 import { stopJapaneseSpeech } from './speech';
 
 export type VoiceRecognitionErrorCode =
@@ -316,52 +320,15 @@ function toHalfWidthAscii(str: string): string {
 }
 
 /**
- * Common digit/kanji counter & everyday N5 spoken equivalences applied
+ * Everyday N5 spoken kanji/kana & polite-negative equivalences applied
  * symmetrically to both recognized speech and target phrases.
  */
-const SPOKEN_COUNTER_AND_WORD_EQUIVALENCES: Array<[RegExp, string]> = [
-  // Common counters Web Speech outputs as Arabic numerals
-  [/1つ|一つ/g, 'ひとつ'],
-  [/2つ|二つ/g, 'ふたつ'],
-  [/3つ|三つ/g, 'みっつ'],
-  [/4つ|四つ/g, 'よっつ'],
-  [/5つ|五つ/g, 'いつつ'],
-  [/6つ|六つ/g, 'むっつ'],
-  [/7つ|七つ/g, 'ななつ'],
-  [/8つ|八つ/g, 'やっつ'],
-  [/9つ|九つ/g, 'ここのつ'],
-  [/10|十/g, 'じゅう'],
-  [/1人|一人/g, 'ひとり'],
-  [/2人|二人/g, 'ふたり'],
-  [/3人|三人/g, 'さんにん'],
-  [/4人|四人/g, 'よにん'],
-  [/5人|五人/g, 'ごにん'],
-  [/1杯|一杯/g, 'いっぱい'],
-  [/2杯|二杯/g, 'にはい'],
-  [/3杯|三杯/g, 'さんばい'],
-  [/1枚|一枚/g, 'いちまい'],
-  [/2枚|二枚/g, 'にまい'],
-  [/1本|一本/g, 'いっぽん'],
-  [/2本|二本/g, 'にほん'],
-  [/1個|一個/g, 'いっこ'],
-  [/2個|二個/g, 'にこ'],
-  [/12時半|十二時半/g, 'じゅうにじはん'],
-  [/1時|一時/g, 'いちじ'],
-  [/2時|二時/g, 'にじ'],
-  [/3時|三時/g, 'さんじ'],
-  [/4時|四時/g, 'よじ'],
-  [/5時|五時/g, 'ごじ'],
-  [/6時|六時/g, 'ろくじ'],
-  [/7時|七時/g, 'しちじ'],
-  [/8時|八時/g, 'はちじ'],
-  [/9時|九時/g, 'くじ'],
-  [/1年|一年/g, 'いちねん'],
-  [/2年|二年/g, 'にねん'],
-  [/3年|三年/g, 'さんねん'],
-  [/100円|百円/g, 'ひゃくえん'],
-  [/500円|五百円/g, 'ごひゃくえん'],
-  [/1000円|千円/g, 'せんえん'],
-  // Frequent N5 kanji/kana spoken forms
+const SPOKEN_WORD_EQUIVALENCES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/ではありません/g, 'じゃありません'],
+  [/たくありません/g, 'たくないです'],
+  [/ほしくありません/g, 'ほしくないです'],
+  [/欲しくありません/g, 'ほしくないです'],
+  [/欲しくないです/g, 'ほしくないです'],
   [/欲しい/g, 'ほしい'],
   [/私/g, 'わたし'],
   [/今日/g, 'きょう'],
@@ -380,15 +347,17 @@ const SPOKEN_COUNTER_AND_WORD_EQUIVALENCES: Array<[RegExp, string]> = [
   [/お腹/g, 'おなか'],
   [/冷たい/g, 'つめたい'],
   [/暖かい|温かい/g, 'あたたかい'],
-  [/ではありません/g, 'じゃありません'],
+  [/物/g, 'もの'],
+  [/所/g, 'ところ'],
 ];
 
 /**
  * Normalizes spoken Japanese transcripts and target strings for robust comparison:
  * - Strips ruby annotations, whitespace, and punctuation (`。？！、…` etc.)
  * - Normalizes full-width digits/ASCII to half-width
+ * - Normalizes Arabic/Kanji numbers + MNN I counters and Latin/katakana loanwords
  * - Converts Katakana to Hiragana
- * - Normalizes common numeric counters and everyday spoken kanji/kana pairs
+ * - Normalizes everyday spoken kanji/kana pairs & canonical counter reading variants
  */
 export function normalizeSpokenJapanese(text: string): string {
   let out = toHalfWidthAscii(text)
@@ -396,15 +365,22 @@ export function normalizeSpokenJapanese(text: string): string {
     .replace(/［[^］]+］/g, '')
     .toLowerCase();
 
-  out = katakanaToHiragana(out);
-
   // Strip spaces and punctuation (Japanese & ASCII)
   out = out.replace(
-    /[\s　。？！、….,?!'"`「」『』（）()［］[\]【】~〜・:;：；\-_]/g,
+    /[\s　。？！、….,?!'"`「」『』（）()［］[\]【】~〜・:;：；\-－‐–_]/g,
     ''
   );
 
-  for (const [pattern, replacement] of SPOKEN_COUNTER_AND_WORD_EQUIVALENCES) {
+  // Normalize numbers, counters, and Latin/katakana loanwords before full katakana->hiragana
+  // so `1ヶ月`/`1カ月`/`ICカード` stay intact and unambiguous
+  out = normalizeJpCountersAndLoanwords(out);
+
+  out = katakanaToHiragana(out);
+
+  // Re-apply kana reading variants in case ASR returned katakana counter readings
+  out = normalizeJpKanaReadingVariants(out);
+
+  for (const [pattern, replacement] of SPOKEN_WORD_EQUIVALENCES) {
     out = out.replace(pattern, replacement);
   }
 

@@ -893,7 +893,7 @@ export const REVIEW_ARCADE_DRILLS: ArcadeDrill[] = [
       },
       {
         id: 'nihonno',
-        jp: { ruby: '日本[にほん]の', kana: 'にほんの', romaji: 'Nihon no', tts: 'にほんの' },
+        jp: { ruby: '日本[にほん]の', kana: 'にほんの', romaji: 'Nihon no', tts: '日本の' },
         role: 'noun',
         gloss: { en: "Japan's / Japanese", es: 'de Japón' },
       },
@@ -1772,7 +1772,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       ruby: '日本[にほん]へ 来[き]ました。',
       kana: 'にほんへ きました。',
       romaji: 'Nihon e kimashita.',
-      tts: 'にほんへ きました。',
+      tts: '日本へ 来ました。',
     },
     correctParticles: ['と'],
     choices: ['と', 'で', 'を', 'より'],
@@ -1917,7 +1917,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
   {
     id: 'pb-17',
     chapter: 13,
-    before: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: 'にほんご' },
+    before: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: '日本語' },
     after: { ruby: '勉強[べんきょう]に 来[き]ました。', kana: 'べんきょうに きました。', romaji: 'benkyou ni kimashita.' },
     correctParticles: ['の'],
     choices: ['の', 'を', 'に', 'で'],

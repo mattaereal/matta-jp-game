@@ -21,6 +21,8 @@ const SETTINGS_STORAGE_KEY = 'matta_mnn_settings_v1';
 const LEGACY_SETTINGS_STORAGE_KEY = 'kotodays_mnn_settings_v2';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_STUDY_DATES = 90;
+const DATE_KEY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** Leitner spaced-repetition intervals in days indexed by box (1..4) */
 export const LEITNER_INTERVALS = [0, 1, 3, 7, 14] as const;
@@ -29,6 +31,10 @@ export const DEFAULT_PROGRESS: UserProgress = {
   xp: 0,
   streak: 0,
   bestStreak: 0,
+  dailyStreak: 0,
+  bestDailyStreak: 0,
+  lastStudyDate: null,
+  studyDates: [],
   completedChallengeIds: [],
   discoveredHotspotIds: [],
   srsItems: {},
@@ -80,6 +86,136 @@ function sanitizeNonNegNumber(val: unknown, fallback = 0): number {
   return typeof val === 'number' && Number.isFinite(val) && val >= 0
     ? Math.floor(val)
     : fallback;
+}
+
+function isValidDateKey(val: unknown): val is string {
+  if (typeof val !== 'string') return false;
+  const match = DATE_KEY_RE.exec(val);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const probe = new Date(0);
+  probe.setUTCFullYear(year, month - 1, day);
+  return (
+    probe.getUTCFullYear() === year &&
+    probe.getUTCMonth() === month - 1 &&
+    probe.getUTCDate() === day
+  );
+}
+
+function sanitizeStudyDates(val: unknown): string[] {
+  if (!Array.isArray(val)) return [];
+  const unique = new Set<string>();
+  for (const item of val) {
+    if (isValidDateKey(item)) {
+      unique.add(item);
+    }
+  }
+  return Array.from(unique).sort().slice(-MAX_STUDY_DATES);
+}
+
+/**
+ * Returns the local calendar date in YYYY-MM-DD format (no UTC off-by-one shift).
+ */
+export function getLocalDateKey(date: Date = new Date()): string {
+  const safeDate = Number.isNaN(date.getTime()) ? new Date() : date;
+  const year = String(safeDate.getFullYear()).padStart(4, '0');
+  const month = String(safeDate.getMonth() + 1).padStart(2, '0');
+  const day = String(safeDate.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Returns the previous calendar day in YYYY-MM-DD format using pure local calendar math.
+ */
+export function getPreviousDateKey(dateKey: string): string {
+  if (!isValidDateKey(dateKey)) return '';
+  const match = DATE_KEY_RE.exec(dateKey);
+  if (!match) return '';
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const prev = new Date(year, month - 1, day - 1, 12, 0, 0);
+  prev.setFullYear(year, month - 1, day - 1);
+  return getLocalDateKey(prev);
+}
+
+/**
+ * Returns the live daily study streak for UI display:
+ * keeps `progress.dailyStreak` if the learner studied today or yesterday, otherwise 0.
+ */
+export function getEffectiveDailyStreak(
+  progress: Pick<UserProgress, 'dailyStreak' | 'lastStudyDate'>,
+  todayKey: string = getLocalDateKey()
+): number {
+  const streak = sanitizeNonNegNumber(progress.dailyStreak, 0);
+  if (streak <= 0 || !progress.lastStudyDate || !isValidDateKey(todayKey)) {
+    return 0;
+  }
+  if (
+    progress.lastStudyDate === todayKey ||
+    progress.lastStudyDate === getPreviousDateKey(todayKey)
+  ) {
+    return streak;
+  }
+  return 0;
+}
+
+/**
+ * Records study activity for `todayKey` (local YYYY-MM-DD), advancing or starting
+ * the real calendar daily study streak and updating `bestDailyStreak` and `studyDates`.
+ */
+export function recordDailyStudyActivity(
+  progress: UserProgress,
+  todayKey: string = getLocalDateKey()
+): UserProgress {
+  const safeTodayKey = isValidDateKey(todayKey) ? todayKey : getLocalDateKey();
+  const currentDailyStreak = sanitizeNonNegNumber(progress.dailyStreak, 0);
+  const currentBestDailyStreak = sanitizeNonNegNumber(
+    progress.bestDailyStreak,
+    0
+  );
+
+  if (progress.lastStudyDate === safeTodayKey) {
+    const hasToday = progress.studyDates.includes(safeTodayKey);
+    const withinCap = progress.studyDates.length <= MAX_STUDY_DATES;
+    if (
+      hasToday &&
+      withinCap &&
+      currentDailyStreak >= 1 &&
+      currentBestDailyStreak >= currentDailyStreak
+    ) {
+      return progress;
+    }
+
+    const nextDailyStreak = Math.max(1, currentDailyStreak);
+    const nextBestDailyStreak = Math.max(
+      currentBestDailyStreak,
+      nextDailyStreak
+    );
+    return {
+      ...progress,
+      dailyStreak: nextDailyStreak,
+      bestDailyStreak: nextBestDailyStreak,
+      lastStudyDate: safeTodayKey,
+      studyDates: sanitizeStudyDates([...progress.studyDates, safeTodayKey]),
+    };
+  }
+
+  const yesterdayKey = getPreviousDateKey(safeTodayKey);
+  const nextDailyStreak =
+    progress.lastStudyDate === yesterdayKey ? currentDailyStreak + 1 : 1;
+  const nextBestDailyStreak = Math.max(currentBestDailyStreak, nextDailyStreak);
+
+  return {
+    ...progress,
+    dailyStreak: nextDailyStreak,
+    bestDailyStreak: nextBestDailyStreak,
+    lastStudyDate: safeTodayKey,
+    studyDates: sanitizeStudyDates([...progress.studyDates, safeTodayKey]),
+  };
 }
 
 function sanitizeBilingualText(val: unknown): { en: string; es: string } | null {
@@ -204,7 +340,7 @@ function sanitizeScenarioSaveState(raw: unknown): ScenarioSaveState | null {
  */
 export function sanitizeProgress(raw: unknown): UserProgress {
   if (!isRecord(raw)) {
-    return { ...DEFAULT_PROGRESS, encounterProgress: {} };
+    return { ...DEFAULT_PROGRESS, studyDates: [], encounterProgress: {} };
   }
 
   const srsItems: Record<string, SrsItem> = {};
@@ -239,11 +375,24 @@ export function sanitizeProgress(raw: unknown): UserProgress {
 
   const streak = sanitizeNonNegNumber(raw.streak, 0);
   const bestStreak = Math.max(streak, sanitizeNonNegNumber(raw.bestStreak, 0));
+  const dailyStreak = sanitizeNonNegNumber(raw.dailyStreak, 0);
+  const bestDailyStreak = Math.max(
+    dailyStreak,
+    sanitizeNonNegNumber(raw.bestDailyStreak, 0)
+  );
+  const lastStudyDate = isValidDateKey(raw.lastStudyDate)
+    ? raw.lastStudyDate
+    : null;
+  const studyDates = sanitizeStudyDates(raw.studyDates);
 
   return {
     xp: sanitizeNonNegNumber(raw.xp, 0),
     streak,
     bestStreak,
+    dailyStreak,
+    bestDailyStreak,
+    lastStudyDate,
+    studyDates,
     completedChallengeIds: sanitizeStringArray(raw.completedChallengeIds),
     discoveredHotspotIds: sanitizeStringArray(raw.discoveredHotspotIds),
     srsItems,
@@ -307,7 +456,9 @@ export function loadProgress(): UserProgress {
     const raw = hasPrimary
       ? primaryRaw
       : localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS, encounterProgress: {} };
+    if (!raw) {
+      return { ...DEFAULT_PROGRESS, studyDates: [], encounterProgress: {} };
+    }
     const parsed: unknown = JSON.parse(raw);
     const progress = sanitizeProgress(parsed);
     if (!hasPrimary) {
@@ -315,7 +466,7 @@ export function loadProgress(): UserProgress {
     }
     return progress;
   } catch {
-    return { ...DEFAULT_PROGRESS, encounterProgress: {} };
+    return { ...DEFAULT_PROGRESS, studyDates: [], encounterProgress: {} };
   }
 }
 
@@ -334,7 +485,7 @@ export function exportProgressJson(progress: UserProgress): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `matta-save-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `matta-save-${getLocalDateKey()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }

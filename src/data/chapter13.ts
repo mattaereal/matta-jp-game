@@ -345,7 +345,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
                 ruby: 'いいですね！電車[でんしゃ]の 中[なか]で 日本[にほん]の 音楽[おんがく]を 聞[き]きたいですね！',
                 kana: 'いいですね！でんしゃの なかで にほんの おんがくを ききたいですね！',
                 romaji: 'Ii desu ne! Densha no naka de Nihon no ongaku o kikitai desu ne!',
-                tts: 'いいですね！でんしゃの なかで にほんの おんがくを ききたいですね！',
+                tts: 'いいですね！でんしゃの なかで 日本の おんがくを ききたいですね！',
               },
               translation: {
                 en: 'Nice! Listening to Japanese music on the train sounds awesome!',
@@ -1846,7 +1846,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         tiles: [
           {
             id: 'nihongo',
-            jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: 'にほんご' },
+            jp: { ruby: '日本語[にほんご]', kana: 'にほんご', romaji: 'Nihongo', tts: '日本語' },
             role: 'noun',
             gloss: { en: 'Japanese', es: 'japonés' },
           },
@@ -2538,7 +2538,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: 'わたしは ずっと いい カメラが ほしかったです。日本[にほん]の 桜[さくら]を 見[み]たかったですか。',
           kana: 'わたしは ずっと いい カメラが ほしかったです。にほんの さくらを みたかったですか。',
           romaji: 'Watashi wa zutto ii kamera ga hoshikatta desu. Nihon no sakura o mitakatta desu ka.',
-          tts: 'わたしは ずっと いい カメラが ほしかったです。にほんの さくらを みたかったですか。',
+          tts: 'わたしは ずっと いい カメラが ほしかったです。日本の さくらを みたかったですか。',
         },
         npcTranslation: {
           en: 'I always wanted a nice camera. Did you want to see Japanese cherry blossoms?',
@@ -2759,7 +2759,7 @@ export const CH13_GRAMMAR_PATTERNS: GrammarPattern[] = [
       ruby: '日本[にほん]で 寿司[すし]を 食[た]べたいです。',
       kana: 'にほんで すしを たべたいです。',
       romaji: 'Nihon de sushi o tabetai desu.',
-      tts: 'にほんで すしを たべたいです。',
+      tts: '日本で すしを たべたいです。',
     },
     exampleTranslation: {
       en: 'I want to eat sushi in Japan.',

@@ -3145,7 +3145,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               ruby: 'そうなんですか！日本[にほん]の 音楽[おんがく]と ラーメンが 好[す]きです。だいきさんは どうですか。',
               kana: 'そうなんですか！にほんの おんがくと ラーメンが すきです。だいきさんは どうですか。',
               romaji: 'Sou nan desu ka! Nihon no ongaku to raamen ga suki desu. Daiki-san wa dou desu ka.',
-              tts: 'そうなんですか！にほんのおんがくとラーメンがすきです。だいきさんはどうですか。',
+              tts: 'そうなんですか！日本のおんがくとラーメンがすきです。だいきさんはどうですか。',
             },
             translation: {
               en: 'Oh really! I love Japanese music and ramen. How about you, Daiki?',
@@ -3153,7 +3153,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             tiles: [
               tile('hm2c_1', 'そうなんですか！', 'そうなんですか！', 'sou nan desu ka!', 'expr', 'oh really! (warm aizuchi)', '¡en serio! (aizuchi cálido)'),
-              tile('hm2c_2', '日本[にほん]の 音楽[おんがく]と ラーメンが', 'にほんの おんがくと ラーメンが', 'Nihon no ongaku to raamen ga', 'noun', 'Japanese music & ramen', 'música japonesa y ramen', 'にほんのおんがくとラーメンが'),
+              tile('hm2c_2', '日本[にほん]の 音楽[おんがく]と ラーメンが', 'にほんの おんがくと ラーメンが', 'Nihon no ongaku to raamen ga', 'noun', 'Japanese music & ramen', 'música japonesa y ramen', '日本のおんがくとラーメンが'),
               tile('hm2c_3', '好[す]きです。', 'すきです。', 'suki desu.', 'adj', 'I like', 'me gustan', 'すきです。'),
               tile('hm2c_4', 'だいきさんは どうですか。', 'だいきさんは どうですか。', 'Daiki-san wa dou desu ka.', 'expr', 'how about you, Daiki?', '¿y tú, Daiki?'),
               tile('hm2c_d1', '知[し]りません。', 'しりません。', 'shirimasen.', 'verb', 'I don’t know', 'no sé', 'しりません。'),

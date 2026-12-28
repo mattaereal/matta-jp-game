@@ -25,10 +25,14 @@ import type {
 import {
   DEFAULT_PROGRESS,
   LEITNER_INTERVALS,
+  getEffectiveDailyStreak,
+  getLocalDateKey,
   gradeSrsItem,
   isSrsDue,
   loadProgress,
   loadSettings,
+  recordDailyStudyActivity,
+  sanitizeProgress,
   saveProgress,
   saveSettings,
   upsertSrsItem,
@@ -47,12 +51,35 @@ import { ChapterMapModal } from './components/ChapterMapModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { CommandPalette } from './components/CommandPalette';
 import { KanjiPeekProvider } from './components/KanjiPeek';
+import { AutoplayUnlockPill } from './components/AutoplayUnlockPill';
+import {
+  getSupabaseClient,
+  isCloudSyncConfigured,
+} from './services/supabaseClient';
+import {
+  mergeUserProgress,
+  pullCloudProgress,
+  pushCloudProgress,
+  type CloudSyncStatus,
+} from './services/cloudSync';
 import { speakJapanese, stopJapaneseSpeech } from './utils/speech';
 import { triggerCelebrationBurst } from './utils/celebration';
 import { UI_TEXT, t } from './i18n/ui';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const CLOUD_SYNC_DEBOUNCE_MS = 1800;
 const SMALL_MOBILE_MEDIA_QUERY = '(max-width: 768px)';
+
+function computeCloudSyncSignature(
+  progress: UserProgress,
+  settings: UserSettings
+): string {
+  return JSON.stringify({
+    p: progress,
+    currentChapter: settings.currentChapter,
+    s: settings,
+  });
+}
 
 function subscribeSmallMobileQuery(callback: () => void): () => void {
   if (
@@ -128,6 +155,161 @@ export function App() {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  // Opt-in background cloud sync (guaranteed zero Supabase calls when unconfigured)
+  const [cloudUserId, setCloudUserId] = useState<string | null>(null);
+  const [cloudInitialSyncedUserId, setCloudInitialSyncedUserId] = useState<
+    string | null
+  >(null);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<CloudSyncStatus>(
+    isCloudSyncConfigured ? 'signed-out' : 'offline'
+  );
+  const [cloudSyncError, setCloudSyncError] = useState<string | null>(null);
+
+  const cloudProgressRef = useRef(progress);
+  const cloudSettingsRef = useRef(settings);
+  const activeCloudUserIdRef = useRef<string | null>(null);
+  const cloudSyncStartedUserRef = useRef<string | null>(null);
+  const cloudLastPushedSigRef = useRef<string>('');
+
+  useEffect(() => {
+    cloudProgressRef.current = progress;
+    cloudSettingsRef.current = settings;
+  }, [progress, settings]);
+
+  const handleMergeCloudProgress = useCallback((merged: UserProgress) => {
+    setProgress(sanitizeProgress(merged));
+  }, []);
+
+  const syncCloudForUser = useCallback(
+    async (userId: string) => {
+      if (!isCloudSyncConfigured) return;
+      setCloudSyncStatus('syncing');
+      setCloudSyncError(null);
+
+      const pullRes = await pullCloudProgress(userId);
+      if (activeCloudUserIdRef.current !== userId) return;
+
+      if (!pullRes.ok) {
+        setCloudSyncStatus('error');
+        setCloudSyncError(pullRes.error);
+        setCloudInitialSyncedUserId(userId);
+        return;
+      }
+
+      const localProgress = cloudProgressRef.current;
+      const localSettings = cloudSettingsRef.current;
+      const finalProgress = sanitizeProgress(
+        pullRes.data
+          ? mergeUserProgress(localProgress, pullRes.data.progress)
+          : localProgress
+      );
+
+      cloudLastPushedSigRef.current = computeCloudSyncSignature(
+        finalProgress,
+        localSettings
+      );
+
+      if (pullRes.data) {
+        handleMergeCloudProgress(finalProgress);
+      }
+
+      const pushRes = await pushCloudProgress(
+        userId,
+        finalProgress,
+        localSettings
+      );
+      if (activeCloudUserIdRef.current !== userId) return;
+
+      setCloudInitialSyncedUserId(userId);
+      if (pushRes.ok) {
+        setCloudSyncStatus('synced');
+      } else {
+        setCloudSyncStatus('error');
+        setCloudSyncError(pushRes.error);
+      }
+    },
+    [handleMergeCloudProgress]
+  );
+
+  const handleManualCloudSync = useCallback(async () => {
+    if (!isCloudSyncConfigured) return;
+    const uid = activeCloudUserIdRef.current;
+    if (!uid) return;
+    await syncCloudForUser(uid);
+  }, [syncCloudForUser]);
+
+  useEffect(() => {
+    if (!isCloudSyncConfigured) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    let cancelled = false;
+
+    const applySessionUserId = (nextUserId: string | null) => {
+      if (cancelled) return;
+      activeCloudUserIdRef.current = nextUserId;
+
+      if (!nextUserId) {
+        setCloudUserId(null);
+        setCloudInitialSyncedUserId(null);
+        setCloudSyncStatus('signed-out');
+        setCloudSyncError(null);
+        cloudSyncStartedUserRef.current = null;
+        cloudLastPushedSigRef.current = '';
+        return;
+      }
+
+      setCloudUserId(nextUserId);
+      if (cloudSyncStartedUserRef.current !== nextUserId) {
+        cloudSyncStartedUserRef.current = nextUserId;
+        void syncCloudForUser(nextUserId);
+      }
+    };
+
+    void supabase.auth.getSession().then(({ data }) => {
+      applySessionUserId(data.session?.user?.id ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      applySessionUserId(session?.user?.id ?? null);
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+  }, [syncCloudForUser]);
+
+  useEffect(() => {
+    if (!isCloudSyncConfigured || !cloudUserId) return;
+    if (cloudInitialSyncedUserId !== cloudUserId) return;
+
+    const nextSig = computeCloudSyncSignature(progress, settings);
+    if (nextSig === cloudLastPushedSigRef.current) return;
+
+    const timerId = window.setTimeout(() => {
+      if (activeCloudUserIdRef.current !== cloudUserId) return;
+      setCloudSyncStatus('syncing');
+      setCloudSyncError(null);
+      void pushCloudProgress(cloudUserId, progress, settings).then((res) => {
+        if (activeCloudUserIdRef.current !== cloudUserId) return;
+        if (res.ok) {
+          cloudLastPushedSigRef.current = nextSig;
+          setCloudSyncStatus('synced');
+        } else {
+          setCloudSyncStatus('error');
+          setCloudSyncError(res.error);
+        }
+      });
+    }, CLOUD_SYNC_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [cloudInitialSyncedUserId, cloudUserId, progress, settings]);
 
   const updateSettings = (patch: Partial<UserSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
@@ -329,7 +511,7 @@ export function App() {
             }
           : prev.srsItems;
 
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + earnedXp,
         streak: nextStreak,
@@ -339,7 +521,7 @@ export function App() {
           : [...prev.completedChallengeIds, challenge.id],
         goldHankos: nextGoldHankos,
         srsItems: nextSrsItems,
-      };
+      });
     });
   };
 
@@ -348,7 +530,7 @@ export function App() {
       const item = prev.srsItems[id];
       if (!item) return prev;
       const nextStreak = isCorrect ? prev.streak + 1 : 0;
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + (isCorrect ? 15 : 0),
         streak: nextStreak,
@@ -357,7 +539,7 @@ export function App() {
           ...prev.srsItems,
           [id]: gradeSrsItem(item, isCorrect),
         },
-      };
+      });
     });
   };
 
@@ -404,9 +586,11 @@ export function App() {
     setProgress((prev) => {
       const alreadySolved = prev.solvedPuzzleIds.includes(puzzleId);
       const hasStamp = stampId ? prev.stamps.includes(stampId) : true;
-      if (alreadySolved && hasStamp) return prev;
+      if (alreadySolved && hasStamp) {
+        return recordDailyStudyActivity(prev);
+      }
 
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + (alreadySolved ? 0 : 20),
         solvedPuzzleIds: alreadySolved
@@ -414,7 +598,7 @@ export function App() {
           : [...prev.solvedPuzzleIds, puzzleId],
         stamps:
           stampId && !hasStamp ? [...prev.stamps, stampId] : prev.stamps,
-      };
+      });
     });
   };
 
@@ -441,25 +625,27 @@ export function App() {
     }
 
     setProgress((prev) => {
-      if (prev.stamps.includes(stampId)) return prev;
-      return {
+      if (prev.stamps.includes(stampId)) {
+        return recordDailyStudyActivity(prev);
+      }
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + 30,
         stamps: [...prev.stamps, stampId],
-      };
+      });
     });
   };
 
   const handleCompleteStem = (stemId: string) => {
     setProgress((prev) => {
       const alreadyDone = prev.completedStemIds.includes(stemId);
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + (alreadyDone ? 5 : 15),
         completedStemIds: alreadyDone
           ? prev.completedStemIds
           : [...prev.completedStemIds, stemId],
-      };
+      });
     });
   };
 
@@ -467,32 +653,36 @@ export function App() {
     setProgress((prev) => {
       const safeScore = Math.max(0, Math.floor(score));
       const bonusXp = Math.min(safeScore * 3, 60);
-      return {
+      const next: UserProgress = {
         ...prev,
         xp: prev.xp + bonusXp,
         bestBlitzScore: Math.max(prev.bestBlitzScore, safeScore),
       };
+      return safeScore > 0 ? recordDailyStudyActivity(next) : next;
     });
   };
 
   const handleAwardXp = useCallback((amount: number) => {
     const safeAmount = Math.max(0, Math.floor(amount));
     if (safeAmount <= 0) return;
-    setProgress((prev) => ({
-      ...prev,
-      xp: prev.xp + safeAmount,
-    }));
+    setProgress((prev) =>
+      recordDailyStudyActivity({
+        ...prev,
+        xp: prev.xp + safeAmount,
+      })
+    );
   }, []);
 
   const handleToggleMasteredScript = useCallback((scriptId: string) => {
     setProgress((prev) => {
       const exists = prev.masteredScriptIds.includes(scriptId);
-      return {
+      const next: UserProgress = {
         ...prev,
         masteredScriptIds: exists
           ? prev.masteredScriptIds.filter((id) => id !== scriptId)
           : [...prev.masteredScriptIds, scriptId],
       };
+      return exists ? next : recordDailyStudyActivity(next);
     });
   }, []);
 
@@ -515,12 +705,13 @@ export function App() {
 
     setProgress((prev) => {
       const prevExists = prev.masteredVisualIds.includes(cardId);
-      return {
+      const next: UserProgress = {
         ...prev,
         masteredVisualIds: prevExists
           ? prev.masteredVisualIds.filter((id) => id !== cardId)
           : [...prev.masteredVisualIds, cardId],
       };
+      return prevExists ? next : recordDailyStudyActivity(next);
     });
   };
 
@@ -532,14 +723,14 @@ export function App() {
     if (!isCorrect) return;
     setProgress((prev) => {
       const alreadyMastered = prev.masteredVisualIds.includes(cardId);
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + 15,
         bestVisualStreak: Math.max(prev.bestVisualStreak, nextStreak),
         masteredVisualIds: alreadyMastered
           ? prev.masteredVisualIds
           : [...prev.masteredVisualIds, cardId],
-      };
+      });
     });
   };
 
@@ -581,7 +772,7 @@ export function App() {
       );
       const xpGain = prevNewEnding ? ending.xpReward : 10;
 
-      return {
+      return recordDailyStudyActivity({
         ...prev,
         xp: prev.xp + xpGain,
         encounterProgress: {
@@ -592,18 +783,23 @@ export function App() {
             playMode
           ),
         },
-      };
+      });
     });
   };
 
   const handleResetProgress = () => {
     lastMistakeToastIdRef.current = null;
-    setProgress({ ...DEFAULT_PROGRESS, encounterProgress: {} });
+    setProgress({ ...DEFAULT_PROGRESS, studyDates: [], encounterProgress: {} });
   };
 
   const dueSrsCount = Object.values(progress.srsItems).filter((item) =>
     isSrsDue(item)
   ).length;
+  const todayDateKey = getLocalDateKey();
+  const effectiveDailyStreak = getEffectiveDailyStreak(progress, todayDateKey);
+  const studiedToday =
+    progress.lastStudyDate === todayDateKey ||
+    progress.studyDates.includes(todayDateKey);
 
   return (
     <KanjiPeekProvider lang={settings.lang} slowAudio={settings.slowAudio}>
@@ -639,6 +835,8 @@ export function App() {
           }
           xp={progress.xp}
           dueSrsCount={dueSrsCount}
+          dailyStreak={effectiveDailyStreak}
+          studiedToday={studiedToday}
         />
 
         <main className="main-content">
@@ -771,14 +969,21 @@ export function App() {
               onToggleTileGlosses={() =>
                 updateSettings({ showTileGlosses: !settings.showTileGlosses })
               }
+              settings={settings}
               progress={progress}
               onToggleSaveSrs={handleToggleSaveSrs}
               onGradeSrs={handleGradeSrs}
               onToggleSrsMastered={handleToggleSrsMastered}
               onChallengeResult={handleChallengeResult}
               onAwardXp={handleAwardXp}
-              onImportProgress={(next) => setProgress(next)}
+              onImportProgress={(next) => setProgress(sanitizeProgress(next))}
+              onMergeCloudProgress={handleMergeCloudProgress}
               onResetProgress={handleResetProgress}
+              cloudSyncStatus={cloudSyncStatus}
+              cloudSyncError={cloudSyncError}
+              onRequestManualCloudSync={
+                isCloudSyncConfigured ? handleManualCloudSync : undefined
+              }
               focusChapter={notebookFocusChapter}
               onConsumeFocusChapter={handleConsumeFocusChapter}
               initialVocabMode={initialNotebookVocabMode}
@@ -787,6 +992,11 @@ export function App() {
           )}
         </main>
       </div>
+
+      <AutoplayUnlockPill
+        lang={settings.lang}
+        audioEnabled={settings.audioEnabled}
+      />
 
       <OnboardingModal
         open={!settings.hasCompletedOnboarding}

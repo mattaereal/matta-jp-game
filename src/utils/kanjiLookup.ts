@@ -443,6 +443,16 @@ export function lookupKanjiInfo(
   }
 
   // 6. Always return reading + computed Hepburn romaji even for unindexed compounds
+  if (pairKey === '日本料理|にほんりょうり') {
+    return {
+      kanji,
+      reading,
+      romaji: 'Nihon ryouri',
+      meaning: { en: 'Japanese cuisine', es: 'comida japonesa' },
+      tts: '日本料理',
+    };
+  }
+
   return {
     kanji,
     reading,

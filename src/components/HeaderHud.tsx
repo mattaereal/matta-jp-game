@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  Flame,
   Gauge,
   Image as ImageIcon,
   Map as MapIcon,
@@ -56,6 +57,8 @@ export interface HeaderHudProps {
   onToggleSlow: () => void;
   xp: number;
   dueSrsCount: number;
+  dailyStreak?: number;
+  studiedToday?: boolean;
 }
 
 const SCRIPT_OPTIONS: {
@@ -108,6 +111,8 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
   onToggleSlow,
   xp,
   dueSrsCount,
+  dailyStreak = 0,
+  studiedToday = false,
 }) => {
   const [scriptMenuOpen, setScriptMenuOpen] = useState(false);
 
@@ -669,6 +674,30 @@ export const HeaderHud: React.FC<HeaderHudProps> = ({
                             </button>
                           );
                         })}
+                      </div>
+                    </div>
+
+                    <div className="hud-popover-section hud-popover-divider">
+                      <div
+                        id="hud-popover-daily-streak"
+                        className="hud-popover-streak-row"
+                      >
+                        <span className="hud-popover-streak-title">
+                          <Flame
+                            size={13}
+                            aria-hidden="true"
+                            className={`hud-popover-streak-icon ${studiedToday ? 'is-active' : ''}`}
+                          />
+                          <span>
+                            {t(UI_TEXT.dailyStreakHudLabel, lang)}:{' '}
+                            <strong className="hud-popover-streak-value">
+                              {dailyStreak}{' '}
+                              {dailyStreak === 1
+                                ? t(UI_TEXT.dailyStreakDaySingular, lang)
+                                : t(UI_TEXT.dailyStreakDayPlural, lang)}
+                            </strong>
+                          </span>
+                        </span>
                       </div>
                     </div>
                   </Popover.Popup>

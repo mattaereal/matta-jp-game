@@ -60,10 +60,16 @@ let keepAliveIdleTimer: number | null = null;
 let sharedAudio: HTMLAudioElement | null = null;
 let activeBlobUrl: string | null = null;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+interface BlockedSpeechRequest {
+  phraseOrText: JpPhrase | string;
+  options?: SpeakOptions;
+}
+
 let pendingPlayTimer: number | null = null;
 let pendingPlayCancel: (() => void) | null = null;
 let pendingWebSpeechTimer: number | null = null;
 let playRequestId = 0;
+let lastBlockedRequest: BlockedSpeechRequest | null = null;
 
 const listeners = new Set<() => void>();
 
@@ -101,6 +107,20 @@ function formatError(prefix: string, err: unknown): string {
     return `${prefix}: ${err}`;
   }
   return prefix;
+}
+
+function isAutoplayBlockedError(err: unknown): boolean {
+  if (err instanceof DOMException || err instanceof Error) {
+    if (err.name === 'NotAllowedError') return true;
+    if (
+      /notallowed|user didn't interact|autoplay|gesture|play\(\) failed because/i.test(
+        err.message
+      )
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function getAudioContextCtor(): AudioContextCtor | null {
@@ -740,6 +760,7 @@ function playDecodedBuffer(
     };
 
     source.start(startAt);
+    lastBlockedRequest = null;
     setSpeechState({
       isSpeaking: true,
       audioEngine: AUDIO_ENGINE_ID,
@@ -760,12 +781,26 @@ function playDecodedBuffer(
   }
 }
 
+function markAutoplayBlocked(
+  request: BlockedSpeechRequest,
+  ctxState?: string
+): void {
+  lastBlockedRequest = request;
+  setSpeechState({
+    isSpeaking: false,
+    autoplayBlocked: true,
+    lastError: null,
+    audioContextState: ctxState ?? audioCtx?.state,
+  });
+}
+
 function speakWithWebSpeech(
   text: string,
   options: SpeakOptions | undefined,
   reqId: number,
   fallbackReason?: string,
-  earliestPlayAt = 0
+  earliestPlayAt = 0,
+  request?: BlockedSpeechRequest
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (reqId === playRequestId) {
@@ -809,6 +844,7 @@ function speakWithWebSpeech(
 
       utterance.onstart = () => {
         if (reqId !== playRequestId) return;
+        lastBlockedRequest = null;
         setSpeechState({
           isSpeaking: true,
           audioEngine: 'webspeech',
@@ -828,6 +864,19 @@ function speakWithWebSpeech(
       utterance.onerror = (event: SpeechSynthesisErrorEvent) => {
         if (reqId !== playRequestId) return;
         activeUtterance = null;
+        if (event.error === 'not-allowed') {
+          if (request) {
+            markAutoplayBlocked(request);
+          } else {
+            setSpeechState({
+              isSpeaking: false,
+              autoplayBlocked: true,
+              lastError: null,
+              audioContextState: audioCtx?.state,
+            });
+          }
+          return;
+        }
         const ignored =
           event.error === 'canceled' || event.error === 'interrupted';
         setSpeechState({
@@ -880,7 +929,8 @@ function playWithBlobAudio(
   reqId: number,
   text: string,
   options: SpeakOptions | undefined,
-  priorReason?: string
+  priorReason: string | undefined,
+  request: BlockedSpeechRequest
 ): boolean {
   if (
     typeof Audio === 'undefined' ||
@@ -915,7 +965,7 @@ function playWithBlobAudio(
       lastError: combined,
       audioContextState: audioCtx?.state,
     });
-    speakWithWebSpeech(text, options, reqId, combined);
+    speakWithWebSpeech(text, options, reqId, combined, 0, request);
   };
 
   audio.onloadedmetadata = () => {
@@ -926,6 +976,7 @@ function playWithBlobAudio(
   audio.onplay = () => {
     if (reqId !== playRequestId) return;
     applyAudioPlaybackRate(audio, targetRate);
+    lastBlockedRequest = null;
     setSpeechState({
       isSpeaking: true,
       audioEngine: AUDIO_ENGINE_ID,
@@ -962,6 +1013,7 @@ function playWithBlobAudio(
         .then(() => {
           if (reqId !== playRequestId) return;
           applyAudioPlaybackRate(audio, targetRate);
+          lastBlockedRequest = null;
           setSpeechState({
             isSpeaking: true,
             audioEngine: AUDIO_ENGINE_ID,
@@ -978,18 +1030,13 @@ function playWithBlobAudio(
           if (errName === 'AbortError') {
             return;
           }
-          if (errName === 'NotAllowedError') {
+          if (isAutoplayBlockedError(err)) {
             detachBlobFromAudio(blobUrl);
             if (!activeSource) {
               scheduleKeepAliveIdleStop();
             }
-            // Autoplay before the first user gesture: fail quietly without wedging future clicks
-            setSpeechState({
-              isSpeaking: false,
-              autoplayBlocked: true,
-              lastError: null,
-              audioContextState: audioCtx?.state,
-            });
+            // Autoplay before the first user gesture: save request for 1-tap unlock & replay
+            markAutoplayBlocked(request);
             return;
           }
           fallbackToWebSpeech(formatError('Blob audio play failed', err));
@@ -997,6 +1044,14 @@ function playWithBlobAudio(
     }
     return true;
   } catch (err) {
+    if (isAutoplayBlockedError(err)) {
+      detachBlobFromAudio(blobUrl);
+      if (!activeSource) {
+        scheduleKeepAliveIdleStop();
+      }
+      markAutoplayBlocked(request);
+      return true;
+    }
     fallbackToWebSpeech(formatError('Blob audio play failed', err));
     return true;
   }
@@ -1010,7 +1065,8 @@ async function playBundledClipAsync(
   reqId: number,
   ctx: AudioContext | null,
   resumePromise: Promise<void> | null,
-  earliestPlayAt: number
+  earliestPlayAt: number,
+  request: BlockedSpeechRequest
 ): Promise<void> {
   const needsPitchPreserve = Math.abs(targetRate - 1.0) > 0.001;
 
@@ -1039,7 +1095,7 @@ async function playBundledClipAsync(
         lastError: msg,
         audioContextState: ctx?.state,
       });
-      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt);
+      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt, request);
       return;
     }
   }
@@ -1128,13 +1184,17 @@ async function playBundledClipAsync(
         return;
       }
       if (!activeSource) scheduleKeepAliveIdleStop();
+      if (ctx && ctx.state === 'suspended') {
+        markAutoplayBlocked(request, ctx.state);
+        return;
+      }
       const msg = formatError('Audio fetch failed', err);
       setSpeechState({
         isSpeaking: false,
         lastError: msg,
         audioContextState: ctx?.state,
       });
-      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt);
+      speakWithWebSpeech(text, options, reqId, msg, earliestPlayAt, request);
       return;
     }
   }
@@ -1160,7 +1220,8 @@ async function playBundledClipAsync(
     reqId,
     text,
     options,
-    webAudioReason
+    webAudioReason,
+    request
   );
   if (startedBlob) {
     return;
@@ -1170,13 +1231,27 @@ async function playBundledClipAsync(
     scheduleKeepAliveIdleStop();
   }
 
+  // If AudioContext is suspended (autoplay blocked before user gesture), surface the
+  // gentle unlock pill rather than falling back to Web Speech.
+  if (ctx && ctx.state === 'suspended') {
+    markAutoplayBlocked(request, ctx.state);
+    return;
+  }
+
   // Tier 3: Web Speech API fallback
   setSpeechState({
     isSpeaking: false,
     lastError: webAudioReason ?? 'Audio playback unavailable',
     audioContextState: ctx?.state,
   });
-  speakWithWebSpeech(text, options, reqId, webAudioReason, earliestPlayAt);
+  speakWithWebSpeech(
+    text,
+    options,
+    reqId,
+    webAudioReason,
+    earliestPlayAt,
+    request
+  );
 }
 
 export function speakJapanese(
@@ -1188,6 +1263,11 @@ export function speakJapanese(
 
   const text = resolveSpeechText(phraseOrText, options?.literalKana);
   if (!text) return;
+
+  const request: BlockedSpeechRequest = {
+    phraseOrText,
+    options: options ? { ...options } : undefined,
+  };
 
   const delayMs =
     typeof options?.delayMs === 'number' && Number.isFinite(options.delayMs)
@@ -1242,16 +1322,65 @@ export function speakJapanese(
       reqId,
       ctx,
       resumePromise,
-      earliestPlayAt
+      earliestPlayAt,
+      request
     );
     return;
   }
 
-  speakWithWebSpeech(text, options, reqId, undefined, earliestPlayAt);
+  speakWithWebSpeech(text, options, reqId, undefined, earliestPlayAt, request);
+}
+
+/**
+ * Unlocks AudioContext synchronously inside a user tap gesture and immediately replays
+ * the most recent autoplay-blocked speech request, if one is pending.
+ */
+export function unlockAndReplayBlockedSpeech(): boolean {
+  if (typeof window === 'undefined') {
+    lastBlockedRequest = null;
+    setSpeechState({ autoplayBlocked: false });
+    return false;
+  }
+
+  const ctx = getOrCreateAudioContext();
+  if (ctx && ctx.state === 'suspended') {
+    void ctx.resume().catch(() => undefined);
+  }
+
+  const req = lastBlockedRequest;
+  lastBlockedRequest = null;
+  setSpeechState({
+    autoplayBlocked: false,
+    lastError: null,
+    audioContextState: ctx?.state ?? audioCtx?.state,
+  });
+
+  if (!req) {
+    return false;
+  }
+
+  speakJapanese(req.phraseOrText, {
+    ...req.options,
+    delayMs: 0,
+    enabled: true,
+  });
+  return true;
+}
+
+/**
+ * Dismisses the autoplay-blocked prompt and forgets any pending blocked speech request.
+ */
+export function dismissAutoplayBlocked(): void {
+  lastBlockedRequest = null;
+  setSpeechState({
+    autoplayBlocked: false,
+    audioContextState: audioCtx?.state,
+  });
 }
 
 export function stopJapaneseSpeech(): void {
   playRequestId++;
+  lastBlockedRequest = null;
   clearPendingPlayTimer();
   stopWebAudio();
   stopHtmlAudio();
@@ -1259,6 +1388,7 @@ export function stopJapaneseSpeech(): void {
   scheduleKeepAliveIdleStop();
   setSpeechState({
     isSpeaking: false,
+    autoplayBlocked: false,
     audioContextState: audioCtx?.state,
   });
 }
