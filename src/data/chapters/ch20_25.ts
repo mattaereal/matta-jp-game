@@ -48,7 +48,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           kana: 'おつかれ！きょうは ともだちどうしだから、ふつうけいで はなさない？コーヒー、のむ？',
           romaji:
             'Otsukare! Kyou wa tomodachi doushi dakara, futsuukei de hanasanai? Koohii, nomu?',
-          tts: 'おつかれ！きょうは ともだちどうしだから、ふつうけいで はなさない？コーヒー、のむ？',
+          tts: 'おつかれ！今日は友達どうしだから、普通形で話さない？コーヒー、飲む？',
         },
         introTranslation: {
           en: 'Good work today! Since we are close friends, let’s talk in plain casual style tonight. Want some coffee?',
@@ -68,7 +68,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             kana: 'きんようびの よる、きっさてんで けんじくんと はなした。とうきょうの せいかつは いそがしいけど、とても たのしい。ふつうけいで はなす ことが できて、うれしかった。',
             romaji:
               'Kinyoubi no yoru, kissaten de Kenji-kun to hanashita. Toukyou no seikatsu wa isogashii kedo, totemo tanoshii. Futsuukei de hanasu koto ga dekite, ureshikatta.',
-            tts: 'きんようびの よる、きっさてんで けんじくんと はなした。とうきょうの せいかつは いそがしいけど、とても たのしい。ふつうけいで はなす ことが できて、うれしかった。',
+            tts: '金曜日の夜、喫茶店でけんじくんと話した。東京の生活は忙しいけど、とてもたのしい。普通形で話すことができて、うれしかった。',
           },
           translation: {
             en: 'On Friday night I chatted with Kenji at the kissaten. Life in Tokyo is busy, but super fun. I was happy I could speak in plain style.',
@@ -763,7 +763,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           ruby: 'きょうは たくさん 話[はな]して 楽[たの]しかったよ！気[き]を つけて 帰[かえ]ってね！',
           kana: 'きょうは たくさん はなして たのしかったよ！きを つけて かえってね！',
           romaji: 'Kyou wa takusan hanashite tanoshikatta yo! Ki o tsukete kaette ne!',
-          tts: 'きょうは たくさん はなして たのしかったよ！きを つけて かえってね！',
+          tts: 'きょうはたくさん話してたのしかったよ！気をつけて帰ってね！',
         },
         tr: {
           en: 'It was so fun chatting tonight! Get home safely!',
@@ -1001,7 +1001,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           kana: 'ちょっと やすみましょうか。おちゃでも のみませんか。きょうは いろいろな ことについて はなしましょう！',
           romaji:
             'Chotto yasumimashou ka. Ocha demo nomimasen ka. Kyou wa iroiro na koto ni tsuite hanashimashou!',
-          tts: 'ちょっと やすみましょうか。おちゃでも のみませんか。きょうは いろいろな ことについて はなしましょう！',
+          tts: 'ちょっと休みましょうか。お茶でも飲みませんか。きょうはいろいろなことについて話しましょう！',
         },
         introTranslation: {
           en: 'Shall we take a little break? How about having some tea or something? Let’s talk about all kinds of topics today!',
@@ -1021,7 +1021,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             kana: 'ごご、オフィスで はるかさんと とうきょうの せいかつについて はなしました。とうきょうは とても べんりだと おもいます。みかさんは らいしゅう きょうとへ いくと いいました。',
             romaji:
               'Gogo, ofisu de Haruka-san to Toukyou no seikatsu ni tsuite hanashimashita. Toukyou wa totemo benri da to omoimasu. Mika-san wa raishuu Kyouto e iku to iimashita.',
-            tts: 'ごご、オフィスで はるかさんと とうきょうの せいかつについて はなしました。とうきょうは とても べんりだと おもいます。みかさんは らいしゅう きょうとへ いくと いいました。',
+            tts: '午後、オフィスではるかさんと東京の生活について話しました。東京はとても便利だと思います。みかさんは来週京都へ行くと言いました。',
           },
           translation: {
             en: 'In the afternoon I talked with Haruka at the office about life in Tokyo. I think Tokyo is very convenient. Mika said she is going to Kyoto next week.',
@@ -1413,7 +1413,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ruby: 'けんじさんは きょう オフィスへ 来[き]ますか。',
               kana: 'けんじさんは きょう オフィスへ きますか。',
               romaji: 'Kenji-san wa kyou ofisu e kimasu ka.',
-              tts: 'けんじさんは きょう オフィスへ きますか。',
+              tts: 'けんじさんはきょうオフィスへ来ますか。',
             },
             npcTranslation: {
               en: 'Is Kenji coming to the office today?',
@@ -1702,7 +1702,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
           ruby: 'たのしい お茶[ちゃ]の 時間[じかん]でした！また いろいろな ことについて 話[はな]しましょうね。',
           kana: 'たのしい おちゃの じかんでした！また いろいろな ことについて はなしましょうね。',
           romaji: 'Tanoshii ocha no jikan deshita! Mata iroiro na koto ni tsuite hanashimashou ne.',
-          tts: 'たのしい おちゃの じかんでした！また いろいろな ことについて はなしましょうね。',
+          tts: 'たのしいお茶の時間でした！またいろいろなことについて話しましょうね。',
         },
         tr: {
           en: 'That was such a lovely tea break! Let’s share our thoughts again soon.',
@@ -2891,7 +2891,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             kana: 'あめの とき、よく バスで えきへ いきます。きょう けんじさんと あるきました。この かどを みぎへ まがると、おいしい パンやが あります。ボタンを おすと、すぐ おつりが でました！',
             romaji:
               'Ame no toki, yoku basu de eki e ikimasu. Kyou Kenji-san to arukimashita. Kono kado o migi e magaru to, oishii panya ga arimasu. Botan o osu to, sugu otsuri ga demashita!',
-            tts: 'あめの とき、よく バスで えきへ いきます。きょう けんじさんと あるきました。この かどを みぎへ まがると、おいしい パンやが あります。ボタンを おすと、すぐ おつりが でました！',
+            tts: '雨のとき、よくバスで駅へ行きます。きょうけんじさんと歩きました。このかどを右へ曲がると、おいしいパン屋があります。ボタンを押すと、すぐおつりが出ました！',
           },
           translation: {
             en: 'When it rains, I often go to the station by bus. Today I walked with Kenji. When you turn right at this corner, there is a delicious bakery. When you press the button, change comes right out!',
@@ -3026,6 +3026,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               ruby: 'この 角[かど]を 右[みぎ]へ 曲[ま]がると、パン屋[や]が あります。',
               kana: 'この かどを みぎへ まがると、パンやが あります。',
               romaji: 'Kono kado o migi e magaru to, panya ga arimasu.',
+              tts: 'このかどを右へ曲がると、パン屋があります。',
             },
             exampleTranslation: {
               en: 'If you turn right at this corner, there is a bakery.',
@@ -4779,7 +4780,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
             kana: 'なつまつりで みかさんと はるかさんと けんじさんに あいました。きれいな はなびを みました。いっかから にじゅうごかまで ぜんぶ べんきょうしました！いくら むずかしくても、これからも にほんごを がんばります！',
             romaji:
               'Natsumatsuri de Mika-san to Haruka-san to Kenji-san ni aimashita. Kirei na hanabi o mimashita. Ikka kara nijuugoka made zenbu benkyou shimashita! Ikura muzukashikutemo, kore kara mo Nihongo o ganbarimasu!',
-            tts: 'なつまつりで みかさんと はるかさんと けんじさんに あいました。きれいな はなびを みました。いっかから にじゅうごかまで ぜんぶ べんきょうしました！いくら むずかしくても、これからも にほんごを がんばります！',
+            tts: '夏祭りでみかさんとはるかさんとけんじさんに会いました。きれいな花火を見ました。いっかからにじゅうごかまで全部勉強しました！いくら難しくても、これからも日本語をがんばります！',
           },
           translation: {
             en: 'At the summer festival I met Mika, Haruka, and Kenji, and we watched the sparkling fireworks. I studied every chapter from 1 to 25! No matter how hard Japanese gets, I will keep doing my best!',
@@ -5004,7 +5005,7 @@ export const CHAPTERS_20_25: ChapterModule[] = [
               },
               {
                 id: 'uchie',
-                jp: { ruby: 'うちへ', kana: 'うちへ', romaji: 'uchi e' },
+                jp: { ruby: 'うちへ', kana: 'うちへ', romaji: 'uchi e', tts: 'うちえ' },
                 role: 'noun',
                 gloss: { en: 'home (toward)', es: 'a casa' },
               },

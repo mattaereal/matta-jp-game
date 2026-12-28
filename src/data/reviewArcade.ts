@@ -1781,6 +1781,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       en: 'Ch. 5: と marks the person you do an action with (友達と).',
       es: 'Cap. 5: と marca la persona con quien haces una acción (友達と).',
     },
+    tts: '友達と日本へ来ました。',
   },
   {
     id: 'pb-7',
@@ -1833,6 +1834,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       en: 'Ch. 7: に marks the recipient of あげます (母に あげました).',
       es: 'Cap. 7: に marca a quien recibe algo con あげます (母に あげました).',
     },
+    tts: '母に花をあげました。',
   },
   {
     id: 'pb-11',
@@ -1970,6 +1972,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       en: 'Ch. 14 directions: Use へ after the turn direction (右へ 曲がって ください).',
       es: 'Cap. 14 (direcciones): usa へ para indicar hacia dónde doblar (右へ 曲がって ください).',
     },
+    tts: 'あの信号を右へ曲がってください。',
   },
   {
     id: 'pb-21',
@@ -2006,6 +2009,7 @@ export const PARTICLE_BLITZ_ITEMS: ParticleBlitzItem[] = [
       en: 'Ch. 14 + Ch. 7: で marks the means/tool (電話で = by phone), paired with 話しています (am talking).',
       es: 'Cap. 14 + Cap. 7: で marca el medio (電話で = por teléfono), junto con 話しています (estoy hablando).',
     },
+    tts: '今、母と電話で話しています。',
   },
   {
     id: 'pb-23',

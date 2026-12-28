@@ -543,7 +543,7 @@ export const HIRAGANA_CHARS: KanaChar[] = [
     char: 'へ',
     romaji: 'he',
     example: {
-      jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya' },
+      jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya', tts: '部屋' },
       meaning: { en: 'Room', es: 'Habitación' },
     },
     mnemonic: {
@@ -4950,7 +4950,7 @@ export const KANJI_N5_ENTRIES: KanjiEntry[] = [
     primaryReading: 'なか / ちゅう',
     examples: [
       {
-        jp: { ruby: '箱[はこ]の 中[なか]', kana: 'はこの なか', romaji: 'hako no naka' },
+        jp: { ruby: '箱[はこ]の 中[なか]', kana: 'はこの なか', romaji: 'hako no naka', tts: '箱のなか' },
         meaning: { en: 'Inside the box', es: 'Adentro de la caja' },
       },
       {

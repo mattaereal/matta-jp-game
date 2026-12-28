@@ -48,6 +48,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
         kana: 'きょうは いい てんきでした。えきの まえで はるかさんと はなしました。のどが かわきましたから、つめたい おちゃを のみました。',
         romaji:
           'Kyou wa ii tenki deshita. Eki no mae de Haruka-san to hanashimashita. Nodo ga kawakimashita kara, tsumetai ocha o nomimashita.',
+        tts: 'きょうはいい天気でした。駅のまえではるかさんと話しました。のどがかわきましたから、冷たいお茶を飲みました。',
       },
       translation: {
         en: 'Today was lovely weather. I chatted with Haruka in front of the station. Because I was thirsty, I drank cold green tea.',
@@ -478,6 +479,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: '電車[でんしゃ]で 商店街[しょうてんがい]へ 買[か]い物[もの]に 行[い]きます。',
           kana: 'でんしゃで しょうてんがいへ かいものに いきます。',
           romaji: 'Densha de shoutengai e kaimono ni ikimasu.',
+          tts: '電車で商店街へ買い物に行きます。',
         },
         exampleTranslation: {
           en: 'I go to the shopping street by train to shop.',
@@ -898,6 +900,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             ruby: 'ははは、わかります！休[やす]みの 日[ひ]ですからね。',
             kana: 'ははは、わかります！やすみの ひですからね。',
             romaji: 'Hahaha, wakarimasu! Yasumi no hi desu kara ne.',
+            tts: 'ハハハ、わかります！休みの日ですからね。',
           },
           translation: {
             en: "Haha, I get it! After all, it's our day off.",
@@ -1642,7 +1645,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: 'もう 12時半[じゅうにじはん]ですね。おなかが すきませんでしたか。',
           kana: 'もう じゅうにじはんですね。おなかが すきませんでしたか。',
           romaji: 'Mou juuniji-han desu ne. Onaka ga sukimasen deshita ka.',
-          tts: 'もう じゅうにじはんですね。おなかが すきませんでしたか。',
+          tts: 'もう12時半ですね。おなかがすきませんでしたか。',
         },
         npcTranslation: {
           en: "It's already 12:30. Aren't you hungry?",
@@ -1830,7 +1833,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: 'そういえば、日本[にほん]へ 何[なん]の 勉強[べんきょう]に 来[き]ましたか。',
           kana: 'そういえば、にほんへ なんの べんきょうに きましたか。',
           romaji: 'Sou ieba, Nihon e nan no benkyou ni kimashita ka.',
-          tts: 'そういえば、にほんへ なんの べんきょうに きましたか。',
+          tts: 'そういえば、日本へなんの勉強に来ましたか。',
         },
         npcTranslation: {
           en: 'By the way, what did you come to Japan to study?',
@@ -2119,6 +2122,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
           ruby: 'あした 神社[じんじゃ]へ 写真[しゃしん]を とりに 行[い]きます。',
           kana: 'あした じんじゃへ しゃしんを とりに いきます。',
           romaji: 'Ashita jinja e shashin o tori ni ikimasu.',
+          tts: 'あした神社へ写真をとりにいきます。',
         },
         exampleTranslation: {
           en: 'Tomorrow I am going to the shrine to take photos.',
@@ -2712,6 +2716,7 @@ export const CHAPTER_13_ACTS: StoryAct[] = [
             ruby: 'あはは、わたしもです！また 一緒[いっしょ]に 出[で]かけましょうね！',
             kana: 'あはは、わたしもです！また いっしょに でかけましょうね！',
             romaji: 'Ahaha, watashi mo desu! Mata issho ni dekakemashou ne!',
+            tts: 'アハハ、わたしもです！また一緒に出かけましょうね！',
           },
           translation: {
             en: "Haha, me too! Let's go out together again soon!",

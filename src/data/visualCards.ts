@@ -1103,7 +1103,7 @@ export const VISUAL_CARDS: VisualCard[] = [
       ruby: '秋[あき]に 日本[にほん]の 温泉[おんせん]に 入[はい]ったことが あります。',
       kana: 'あきに にほんの おんせんに はいったことが あります。',
       romaji: 'Aki ni Nihon no onsen ni haitta koto ga arimasu.',
-      tts: 'あきに にほんの おんせんに はいったことが あります。',
+      tts: '秋に日本の温泉に入ったことがあります。',
     },
     exampleTranslation: {
       en: 'I have soaked in a Japanese hot spring in autumn.',

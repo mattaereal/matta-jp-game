@@ -294,6 +294,10 @@ export interface ParticleBlitzItem {
   choices: string[];
   translation: BilingualText;
   tip: BilingualText;
+  /** Optional explicit full-sentence TTS override (supports `{p}` placeholder for the chosen particle) */
+  tts?: string;
+  /** Optional per-particle explicit TTS overrides when multiple `correctParticles` are accepted */
+  ttsByParticle?: Record<string, string>;
 }
 
 export interface Ch14BridgeItem {

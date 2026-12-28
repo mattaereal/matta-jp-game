@@ -2981,7 +2981,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
               ruby: 'すみません、豚肉[ぶたにく]が 入[はい]っていない メニューは ありますか。',
               kana: 'すみません、ぶたにくが はいっていない メニューは ありますか。',
               romaji: 'Sumimasen, butaniku ga haitte inai menyuu wa arimasu ka.',
-              tts: 'すみません、ぶたにくが はいっていない メニューは ありますか。',
+              tts: 'すみません、豚肉が入っていないメニューはありますか。',
             },
             translation: {
               en: 'Excuse me, do you have a menu item that doesn’t contain pork?',
@@ -4422,7 +4422,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
           ruby: 'うちは 居酒屋[いざかや]だからね、ソフトドリンクでも 一杯[いっぱい] 頼[たの]んでくれると うれしいな！これ、お通[とお]しだよ。',
           kana: 'うちは いざかやだからね、ソフトドリンクでも いっぱい たのんでくれると うれしいな！これ、おとおしだよ。',
           romaji: 'Uchi wa izakaya dakara ne, sofutodorinku demo ippai tanonde kureru to ureshii na! Kore, otooshi da yo.',
-          tts: 'うちは いざかやだからね、ソフトドリンクでも いっぱい たのんでくれると うれしいな！これ、おとおしだよ。',
+          tts: 'うちは居酒屋だからね、ソフトドリンクでもいっぱい頼んでくれるとうれしいな！これ、お通しだよ。',
         },
         npcTranslation: {
           en: 'Since we’re an izakaya, we’d love it if you ordered at least one drink — even a soft drink! And here’s your otoshi.',
@@ -4993,7 +4993,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
           ruby: 'はい、お待[ま]たせ！焼[や]き鳥[とり]は 塩[しお]と タレ、どっちが 好[す]き？',
           kana: 'はい、おまたせ！やきとりは しおと タレ、どっちが すき？',
           romaji: 'Hai, omatase! Yakitori wa shio to tare, docchi ga suki?',
-          tts: 'はい、おまたせ！やきとりは しおと タレ、どっちが すき？',
+          tts: 'はい、お待たせ！焼き鳥は塩とタレ、どっちが好き？',
         },
         npcTranslation: {
           en: 'Here you go! For yakitori, do you prefer sea salt or sweet-savory tare sauce?',
@@ -5253,7 +5253,7 @@ export const FOOD_SCENARIOS: EncounterScenario[] = [
           ruby: 'ははは、社長[しゃちょう]さんみたいに 丁寧[ていねい]だなあ！ここでは 肩[かた]の 力[ちから]を 抜[ぬ]いて いいんだよ！',
           kana: 'ははは、しゃちょうさんみたいに ていねいだなあ！ここでは かたの ちからを ぬいて いいんだよ！',
           romaji: 'Hahaha, shachou-san mitai ni teinei da naa! Koko de wa kata no chikara o nuite ii n da yo!',
-          tts: 'ははは、しゃちょうさんみたいに ていねいだなあ！ここでは かたの ちからを ぬいて いいんだよ！',
+          tts: 'ハハハ、社長さんみたいに丁寧だなあ！ここでは肩の力を抜いていいんだよ！',
         },
         closingTranslation: {
           en: 'Hahaha, you’re polite like a company president! You can relax your shoulders in here!',

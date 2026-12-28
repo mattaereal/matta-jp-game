@@ -963,6 +963,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ruby: '雨[あめ]ですから、部屋[へや]の 中[なか]が ちょっと 暗[くら]いですね。',
           kana: 'あめですから、へやの なかが ちょっと くらいですね。',
           romaji: 'Ame desu kara, heya no naka ga chotto kurai desu ne.',
+          tts: '雨ですから、部屋のなかがちょっと暗いですね。',
         },
         npcTranslation: {
           en: 'Because of the rain, it is a bit dark inside the room.',
@@ -1093,6 +1094,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
         kana: 'ひるも あめが ふっています。けんじさんと タクシーで えきへ いきました。あの しんごうを みぎへ まがりました。けんじさんを てつだいました。',
         romaji:
           'Hiru mo ame ga futte imasu. Kenji-san to takushii de eki e ikimashita. Ano shingou o migi e magarimashita. Kenji-san o tetsudaimashita.',
+        tts: '昼も雨が降っています。けんじさんとタクシーで駅へ行きました。あの信号を右へ曲がりました。けんじさんを手伝いました。',
       },
       translation: {
         en: 'It is still raining at noon too. I went to the station with Kenji by taxi. We turned right at that traffic light, and I helped Kenji out.',
@@ -1495,6 +1497,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ruby: 'あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がって ください。',
           kana: 'あの しんごうを みぎへ まがって ください。',
           romaji: 'Ano shingou o migi e magatte kudasai.',
+          tts: 'あの信号を右へ曲がってください。',
         },
         exampleTranslation: {
           en: 'Please turn right at that traffic light.',
@@ -1514,6 +1517,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
             ruby: 'あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がって ください！',
             kana: 'あの しんごうを みぎへ まがって ください！',
             romaji: 'Ano shingou o migi e magatte kudasai!',
+            tts: 'あの信号を右へ曲がってください！',
           },
           options: [
             {
@@ -1523,6 +1527,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
                 ruby: '右[みぎ]へ 曲[ま]がります',
                 kana: 'みぎへ まがります',
                 romaji: 'migi e magarimasu',
+                tts: '右へ曲がります',
               },
               isCorrect: true,
               feedback: {
@@ -1537,6 +1542,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
                 ruby: '左[ひだり]へ 曲[ま]がります',
                 kana: 'ひだりへ まがります',
                 romaji: 'hidari e magarimasu',
+                tts: '左へ曲がります',
               },
               isCorrect: false,
               feedback: {
@@ -1690,6 +1696,7 @@ export const CHAPTER_14_ACTS: StoryAct[] = [
           ruby: 'まっすぐ 行[い]って、右[みぎ]へ 曲[ま]がって ください。',
           kana: 'まっすぐ いって、みぎへ まがって ください。',
           romaji: 'Massugu itte, migi e magatte kudasai.',
+          tts: 'まっすぐいって、右へ曲がってください。',
         },
         grammarNote: {
           en: 'Famous Group I exception! Even though 行きます ends in き, its て-form is 行って (never 行いて or 行きて). And pair directions with へ (右へ 曲がって)!',
@@ -2803,7 +2810,7 @@ export const ACT14_CLOSING_LINES: Record<
       kana: 'あめの ひも とても たのしかったですね！また いっしょに はなしましょうね。',
       romaji:
         'Ame no hi mo totemo tanoshikatta desu ne! Mata issho ni hanashimashou ne.',
-      tts: 'あめの ひも とても たのしかったですね！また いっしょに はなしましょうね。',
+      tts: '雨の日もとてもたのしかったですね！またいっしょに話しましょうね。',
     },
     tr: {
       en: 'Even a rainy day was truly wonderful! Let us chat together again soon.',
@@ -2935,6 +2942,7 @@ export const CH14_GRAMMAR_PATTERNS: GrammarPattern[] = [
       ruby: 'まっすぐ 行[い]って、あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がって ください。',
       kana: 'まっすぐ いって、あの しんごうを みぎへ まがって ください。',
       romaji: 'Massugu itte, ano shingou o migi e magatte kudasai.',
+      tts: 'まっすぐいって、あの信号を右へ曲がってください。',
     },
     exampleTranslation: {
       en: 'Please go straight and turn right at that traffic light.',

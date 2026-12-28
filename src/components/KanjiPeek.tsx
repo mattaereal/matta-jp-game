@@ -307,11 +307,13 @@ export const KanjiPeekProvider: React.FC<KanjiPeekProviderProps> = ({
           ruby: lookupInfo.matchedWord.ruby,
           kana: lookupInfo.matchedWord.kana,
           romaji: lookupInfo.matchedWord.romaji,
+          tts: lookupInfo.matchedWord.tts,
         }
       : {
           ruby: `${lookupInfo.kanji}[${lookupInfo.reading}]`,
           kana: lookupInfo.reading,
           romaji: lookupInfo.romaji,
+          tts: lookupInfo.tts,
         };
     speakJapanese(phrase, { slow: slowAudio, enabled: true });
   };

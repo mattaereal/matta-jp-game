@@ -517,7 +517,7 @@ export const EXTRA_VOCAB_CH13_25: Partial<Record<ChapterId, VocabItem[]>> = {
         ruby: '大学[だいがく]に 入[はい]ります',
         kana: 'だいがくに はいります',
         romaji: 'daigaku ni hairimasu',
-        tts: 'だいがくに はいります',
+        tts: '大学に入ります',
       },
       meaning: { en: 'to enter university', es: 'ingresar a la universidad' },
       tag: { en: 'Verb I', es: 'Verbo I' },
@@ -1938,7 +1938,7 @@ export const EXTRA_VOCAB_CH13_25: Partial<Record<ChapterId, VocabItem[]>> = {
     },
     {
       id: 'vx24-18',
-      jp: { ruby: '花束[はなたば]', kana: 'はなたば', romaji: 'hanataba', tts: 'はなたば' },
+      jp: { ruby: '花束[はなたば]', kana: 'はなたば', romaji: 'hanataba', tts: '花束' },
       meaning: { en: 'bouquet of flowers', es: 'ramo de flores' },
       tag: { en: 'Noun', es: 'Sustantivo' },
     },

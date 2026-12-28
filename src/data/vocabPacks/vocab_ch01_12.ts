@@ -456,7 +456,7 @@ export const EXTRA_VOCAB_CH01_12: Partial<Record<ChapterId, VocabItem[]>> = {
     },
     {
       id: 'vx03-7',
-      jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya', tts: 'へや' },
+      jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya', tts: '部屋' },
       meaning: { en: 'room', es: 'habitación / cuarto' },
       tag: { en: 'Place', es: 'Lugar' },
     },

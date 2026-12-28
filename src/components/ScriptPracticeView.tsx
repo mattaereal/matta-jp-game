@@ -1483,6 +1483,7 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
         slow: slowAudio,
         enabled: true,
         delayMs: 320,
+        literalKana: true,
       });
       return;
     }
@@ -1500,6 +1501,7 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
         slow: slowAudio,
         enabled: true,
         delayMs: 320,
+        literalKana: true,
       });
     }
   }, [
@@ -1755,7 +1757,11 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
 
   const handleTapKanaCell = (item: KanaChar) => {
     setSelectedKanaId(item.id);
-    speakJapanese(item.char, { slow: slowAudio, enabled: audioEnabled });
+    speakJapanese(item.char, {
+      slow: slowAudio,
+      enabled: audioEnabled,
+      literalKana: true,
+    });
   };
 
   /* ---------- Quiz Handlers ---------- */
@@ -1786,6 +1792,7 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
           speakJapanese(question.target.char, {
             slow: slowAudio,
             enabled: true,
+            literalKana: true,
           });
         } else {
           speakJapanese(getKanjiSpeechTarget(question.target), {
@@ -1872,6 +1879,7 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
       speakJapanese(currentQuestion.target.char, {
         slow: slowAudio,
         enabled: true,
+        literalKana: true,
       });
     } else {
       speakJapanese(getKanjiSpeechTarget(currentQuestion.target), {
@@ -1908,6 +1916,8 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
         speakJapanese(getTwinSpeechTarget(question.system, question.target), {
           slow: slowAudio,
           enabled: true,
+          literalKana:
+            question.system === 'hiragana' || question.system === 'katakana',
         });
       }
     },
@@ -1962,7 +1972,13 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
         currentTwinsQuestion.system,
         currentTwinsQuestion.target
       ),
-      { slow: slowAudio, enabled: true }
+      {
+        slow: slowAudio,
+        enabled: true,
+        literalKana:
+          currentTwinsQuestion.system === 'hiragana' ||
+          currentTwinsQuestion.system === 'katakana',
+      }
     );
   }, [currentTwinsQuestion, slowAudio]);
 
@@ -2696,6 +2712,7 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
                       speakJapanese(selectedKana.char, {
                         slow: slowAudio,
                         enabled: true,
+                        literalKana: true,
                       })
                     }
                   >
@@ -3737,7 +3754,13 @@ export const ScriptPracticeView: React.FC<ScriptPracticeViewProps> = ({
                                   currentTwinsQuestion.system,
                                   twin
                                 ),
-                                { slow: slowAudio, enabled: true }
+                                {
+                                  slow: slowAudio,
+                                  enabled: true,
+                                  literalKana:
+                                    currentTwinsQuestion.system === 'hiragana' ||
+                                    currentTwinsQuestion.system === 'katakana',
+                                }
                               )
                             }
                           >

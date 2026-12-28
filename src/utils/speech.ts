@@ -15,6 +15,12 @@ export interface SpeakOptions {
   enabled?: boolean;
   voiceGender?: VoiceGender;
   delayMs?: number;
+  /**
+   * When true, single-character kana such as は / へ / を are pronounced as
+   * literal kana sounds (/ha/, /he/, /wo/) rather than grammatical particles
+   * (/wa/, /e/, /o/).
+   */
+  literalKana?: boolean;
 }
 
 export interface SpeechState {
@@ -253,11 +259,28 @@ function getOrCreateAudioContext(): AudioContext | null {
   }
 }
 
-export function resolveSpeechText(phraseOrText: JpPhrase | string): string {
+export function resolveSpeechText(
+  phraseOrText: JpPhrase | string,
+  literalKana?: boolean
+): string {
   if (typeof phraseOrText !== 'string') {
+    if (literalKana) {
+      const literalSource = cleanSpeechText(
+        phraseOrText.tts ?? (phraseOrText.kana || phraseOrText.ruby)
+      );
+      if (literalSource === 'は') return 'ハ';
+      if (literalSource === 'へ') return 'ヘ';
+      if (literalSource === 'を') return 'ヲ';
+    }
     return toSpeechText(phraseOrText);
   }
   const cleaned = cleanSpeechText(phraseOrText);
+  if (literalKana) {
+    if (cleaned === 'は') return 'ハ';
+    if (cleaned === 'へ') return 'ヘ';
+    if (cleaned === 'を') return 'ヲ';
+    return cleaned;
+  }
   if (cleaned === 'は') return 'わ';
   if (cleaned === 'へ') return 'え';
   if (cleaned === 'を') return 'お';
@@ -1163,7 +1186,7 @@ export function speakJapanese(
   if (options?.enabled === false) return;
   if (typeof window === 'undefined') return;
 
-  const text = resolveSpeechText(phraseOrText);
+  const text = resolveSpeechText(phraseOrText, options?.literalKana);
   if (!text) return;
 
   const delayMs =

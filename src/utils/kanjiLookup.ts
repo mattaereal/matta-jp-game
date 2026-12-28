@@ -11,6 +11,7 @@ export interface KanjiLookupResult {
   romaji: string;
   meaning?: BilingualText;
   chapter?: number;
+  tts?: string;
   /**
    * Populated when a bare kanji stem (e.g. `行[い]`) resolved via a full
    * inflected vocabulary entry (e.g. `行きます`).
@@ -20,6 +21,7 @@ export interface KanjiLookupResult {
     kana: string;
     romaji: string;
     ruby: string;
+    tts?: string;
   };
 }
 
@@ -38,6 +40,7 @@ interface IndexedEntry {
   kana: string;
   romaji: string;
   ruby: string;
+  tts?: string;
   meaning: BilingualText;
   chapter?: number;
 }
@@ -257,6 +260,7 @@ function indexPhrase(
     kana: plainKana,
     romaji: jp.romaji.trim(),
     ruby: jp.ruby.trim(),
+    tts: jp.tts?.trim() || undefined,
     meaning,
     chapter,
   };
@@ -365,6 +369,7 @@ export function lookupKanjiInfo(
       romaji: exact.romaji || kanaToRomaji(reading),
       meaning: exact.meaning,
       chapter: exact.chapter,
+      tts: exact.tts,
     };
   }
 
@@ -384,6 +389,7 @@ export function lookupKanjiInfo(
               kana: stem.kana,
               romaji: stem.romaji,
               ruby: stem.ruby,
+              tts: stem.tts,
             }
           : undefined,
     };

@@ -3148,7 +3148,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             kana: 'きょうは もくようびです。まいあさ しちじに おきます。がっこうは くじから じゅうにじまでです。きのうの ばん はちじから じゅうじまで べんきょうしました。',
             romaji:
               'Kyou wa Mokuyoubi desu. Maiasa shichiji ni okimasu. Gakkou wa kuji kara juuniji made desu. Kinou no ban hachiji kara juuji made benkyou shimashita.',
-            tts: 'きょうは もくようびです。まいあさ しちじに おきます。がっこうは くじから じゅうにじまでです。きのうの ばん はちじから じゅうじまで べんきょうしました。',
+            tts: 'きょうは木曜日です。毎朝しちじに起きます。学校は9時から12時までです。きのうの晩、8時から10時まで勉強しました。',
           },
           translation: {
             en: 'Today is Thursday. Every morning I wake up at 7:00. School is from 9:00 to 12:00. Last night I studied from 8:00 to 10:00.',
@@ -3717,7 +3717,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ruby: 'きのう 何時[なんじ]まで 働[はたら]きましたか。',
               kana: 'きのう なんじまで はたらきましたか。',
               romaji: 'Kinou nanji made hatarakimashita ka.',
-              tts: 'きのう なんじまで はたらきましたか。',
+              tts: 'きのうなんじまで働きましたか。',
             },
             npcTranslation: {
               en: 'Until what time did you work yesterday?',
@@ -3791,7 +3791,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ruby: 'きのう 6時[ろくじ]まで 働[はたら]きました。',
               kana: 'きのう ろくじまで はたらきました。',
               romaji: 'Kinou rokuji made hatarakimashita.',
-              tts: 'きのう ろくじまで はたらきました。',
+              tts: 'きのう6時まで働きました。',
             },
             extraAcceptedInputs: [
               '昨日6時まで働きました',
@@ -4225,7 +4225,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           kana: 'おはようございます！きょうは じてんしゃで えきへ きました。あした きょうとへ いきますよ！',
           romaji:
             'Ohayou gozaimasu! Kyou wa jitensha de eki e kimashita. Ashita Kyouto e ikimasu yo!',
-          tts: 'おはようございます！きょうは じてんしゃで えきへ きました。あした きょうとへ いきますよ！',
+          tts: 'おはようございます！きょうは自転車で駅へ来ました。あした京都へ行きますよ！',
         },
         introTranslation: {
           en: 'Good morning! Today I came to the station by bicycle. Tomorrow I’m going to Kyoto!',
@@ -4245,7 +4245,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
             kana: 'きょう でんしゃで えきへ きました。あした ともだちと しんかんせんで きょうとへ いきます。にちようびに とうきょうへ かえります。',
             romaji:
               'Kyou densha de eki e kimashita. Ashita tomodachi to Shinkansen de Kyouto e ikimasu. Nichiyoubi ni Toukyou e kaerimasu.',
-            tts: 'きょう でんしゃで えきへ きました。あした ともだちと しんかんせんで きょうとへ いきます。にちようびに とうきょうへ かえります。',
+            tts: 'きょう電車で駅へ来ました。あした友達と新幹線で京都へ行きます。日曜日に東京へ帰ります。',
           },
           translation: {
             en: 'Today I came to the station by train. Tomorrow I will go to Kyoto by Shinkansen with my friend. On Sunday I will return to Tokyo.',
@@ -4315,7 +4315,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
               ruby: 'あした 9時[くじ]に 駅[えき]へ 来[き]ます。',
               kana: 'あした くじに えきへ きます。',
               romaji: 'Ashita kuji ni eki e kimasu.',
-              tts: 'あした くじに えきへ きます。',
+              tts: 'あした9時に駅へ来ます。',
             },
             exampleTranslation: {
               en: 'Tomorrow I will come to the station at 9:00.',
@@ -5001,7 +5001,7 @@ export const CHAPTERS_01_05: ChapterModule[] = [
           ruby: 'あした 9時[くじ]に 駅[えき]へ 来[き]ますね！じゃ、また あした！',
           kana: 'あした くじに えきへ きますね！じゃ、また あした！',
           romaji: 'Ashita kuji ni eki e kimasu ne! Ja, mata ashita!',
-          tts: 'あした くじに えきへ きますね！じゃ、また あした！',
+          tts: 'あした9時に駅へ来ますね！じゃ、またあした！',
         },
         tr: {
           en: 'I’ll come to the station at 9:00 tomorrow! See you tomorrow!',

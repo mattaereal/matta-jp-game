@@ -681,7 +681,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               ruby: 'えっ、もう 少[すこ]しだけ 話[はな]しましょうよ！',
               kana: 'えっ、もう すこしだけ はなしましょうよ！',
               romaji: 'E, mou sukoshi dake hanashimashou yo!',
-              tts: 'えっ、もうすこしだけはなしましょうよ！',
+              tts: 'えっ、もう少しだけ話しましょうよ！',
             },
             translation: {
               en: 'Wait, let’s just talk a tiny bit longer!',
@@ -1110,7 +1110,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
               ruby: 'よかったら、一緒[いっしょ]に 美術館[びじゅつかん]へ 行[い]きませんか。',
               kana: 'よかったら、いっしょに びじゅつかんへ いきませんか。',
               romaji: 'Yokattara, issho ni bijutsukan e ikimasen ka.',
-              tts: 'よかったら、いっしょにびじゅつかんへいきませんか。',
+              tts: 'よかったら、一緒に美術館へ行きませんか。',
             },
             translation: {
               en: 'If you’d like, would you want to go to an art museum together?',
@@ -1210,9 +1210,9 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             },
             tiles: [
               tile('is2a_1', '土曜日[どようび]の', 'どようびの', 'doyoubi no', 'time', 'Saturday’s', 'del sábado', 'どようびの'),
-              tile('is2a_2', '午後[ごご]は', 'ごごは', 'gogo wa', 'time', 'afternoon', 'por la tarde', 'ごごは'),
+              tile('is2a_2', '午後[ごご]は', 'ごごは', 'gogo wa', 'time', 'afternoon', 'por la tarde', '午後は'),
               tile('is2a_3', 'どうですか。', 'どうですか。', 'dou desu ka.', 'expr', 'how about?', '¿qué tal?'),
-              tile('is2a_d1', '午前[ごぜん]は', 'ごぜんは', 'gozen wa', 'time', 'morning', 'por la mañana', 'ごぜんは'),
+              tile('is2a_d1', '午前[ごぜん]は', 'ごぜんは', 'gozen wa', 'time', 'morning', 'por la mañana', '午前は'),
               tile('is2a_d2', 'いつですか。', 'いつですか。', 'itsu desu ka.', 'expr', 'when is it?', '¿cuándo es?'),
             ],
             acceptedTileSequences: [['is2a_1', 'is2a_2', 'is2a_3']],
@@ -1390,7 +1390,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
             tiles: [
               tile('is3a_1', 'そうなんですね！', 'そうなんですね！', 'sou nan desu ne!', 'expr', 'oh, I see!', '¡ah, ya veo!'),
               tile('is3a_2', 'じゃあ、', 'じゃあ、', 'jaa,', 'expr', 'well then', 'entonces'),
-              tile('is3a_3', '日曜日[にちようび]の 午後[ごご]は', 'にちようびの ごごは', 'nichiyoubi no gogo wa', 'time', 'Sunday afternoon', 'el domingo por la tarde', 'にちようびのごごは'),
+              tile('is3a_3', '日曜日[にちようび]の 午後[ごご]は', 'にちようびの ごごは', 'nichiyoubi no gogo wa', 'time', 'Sunday afternoon', 'el domingo por la tarde', '日曜日の午後は'),
               tile('is3a_4', 'どうですか。', 'どうですか。', 'dou desu ka.', 'expr', 'how about?', '¿qué tal?'),
               tile('is3a_d1', 'どうしてですか。', 'どうしてですか。', 'doushite desu ka.', 'expr', 'why?', '¿por qué?'),
             ],
@@ -1969,7 +1969,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
           ruby: 'あっ、雨[あめ]が 降[ふ]ってきましたね！きょうは たくさん 話[はな]せて 本当[ほんとう]に 楽[たの]しかったです。',
           kana: 'あっ、あめが ふってきましたね！きょうは たくさん はなせて ほんとうに たのしかったです。',
           romaji: 'A, ame ga futte kimashita ne! Kyou wa takusan hanasete hontou ni tanoshikatta desu.',
-          tts: 'あっ、あめがふってきましたね！きょうはたくさんはなせてほんとうにたのしかったです。',
+          tts: 'あっ、雨が降ってきましたね！きょうはたくさん話せて本当に楽しかったです。',
         },
         npcTranslation: {
           en: 'Oh, it started raining! I had so much fun chatting with you today.',
@@ -3424,7 +3424,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
           ruby: 'もっと いろいろ 話[はな]したいですね！ちょうど これから みんなで おすすめの 隠[かく]れ家[が]ラーメンに 行[い]くんです。よかったら、一緒[いっしょ]に 来[き]ませんか。',
           kana: 'もっと いろいろ はなしたいですね！ちょうど これから みんなで おすすめの かくれがラーメンに いくんです。よかったら、いっしょに きませんか。',
           romaji: 'Motto iroiro hanashitai desu ne! Choudo kore kara minna de osusume no kakurega raamen ni ikun desu. Yokattara, issho ni kimasen ka.',
-          tts: 'もっといろいろはなしたいですね！ちょうどこれからみんなでおすすめのかくれがラーメンにいくんです。よかったら、いっしょにきませんか。',
+          tts: 'もっといろいろ話したいですね！ちょうどこれからみんなでおすすめの隠れ家ラーメンに行くんです。よかったら、一緒にきませんか。',
         },
         npcTranslation: {
           en: 'I’d love to talk way more about all that! We’re actually just about to head to my favorite hidden ramen spot—if you’d like, won’t you come with us?',
@@ -3546,7 +3546,7 @@ export const SOCIAL_SCENARIOS: EncounterScenario[] = [
           ruby: 'そろそろ みんな 夜[よる]ごはんに 出[で]かけるみたいです。もう少し ここで ゆっくり 話[はな]しますか。',
           kana: 'そろそろ みんな よるごはんに でかけるみたいです。もうすこし ここで ゆっくり はなしますか。',
           romaji: 'Sorosoro minna yorugohan ni dekakeru mitai desu. Mou sukoshi koko de yukkuri hanashimasu ka.',
-          tts: 'そろそろみんなよるごはんにでかけるみたいです。もうすこしここでゆっくりはなしますか。',
+          tts: 'そろそろみんな夜ごはんに出かけるみたいです。もう少しここでゆっくり話しますか。',
         },
         npcTranslation: {
           en: 'Looks like everyone is about to head out for dinner. Want to stay and chat a bit more here?',

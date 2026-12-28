@@ -608,7 +608,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               },
               {
                 id: 'wadoko',
-                jp: { ruby: 'は どこ', kana: 'は どこ', romaji: 'wa doko' },
+                jp: { ruby: 'は どこ', kana: 'は どこ', romaji: 'wa doko', tts: 'わどこ' },
                 role: 'expr',
                 gloss: { en: 'where is (plain)', es: 'dónde queda (informal)' },
               },
@@ -1529,7 +1529,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               ruby: '渋谷[しぶや]へ 行[い]きたいです。ICカードは ありますか。',
               kana: 'しぶやへ いきたいです。アイシーカードは ありますか。',
               romaji: 'Shibuya e ikitai desu. Aishii kaado wa arimasu ka.',
-              tts: 'しぶやへ いきたいです。アイシーカードは ありますか。',
+              tts: '渋谷へ行きたいです。アイシーカードはありますか。',
             },
             translation: {
               en: 'I’d like to go to Shibuya. Do you have IC cards?',
@@ -2091,7 +2091,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
           ruby: '普通[ふつう]の 電車[でんしゃ]でしたら、ICカードで 乗[の]れますよ。行[い]き先[さき]の 駅[えき]は 決[き]まって いますか。',
           kana: 'ふつうの でんしゃでしたら、アイシーカードで のれますよ。いきさきの えきは きまって いますか。',
           romaji: 'Futsuu no densha deshitara, aishii kaado de noremasu yo. Ikisaki no eki wa kimatte imasu ka.',
-          tts: 'ふつうの でんしゃでしたら、アイシーカードで のれますよ。いきさきの えきは きまって いますか。',
+          tts: '普通の電車でしたら、アイシーカードで乗れますよ。いきさきの駅は決まっていますか。',
         },
         npcTranslation: {
           en: 'For regular trains, you can just tap an IC card. Do you know which destination station you’re headed to?',
@@ -4057,7 +4057,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               ruby: 'はい、予約[よやく]して います。ちょっと 早[はや]く 着[つ]きました。',
               kana: 'はい、よやくして います。ちょっと はやく つきました。',
               romaji: 'Hai, yoyaku shite imasu. Chotto hayaku tsukimashita.',
-              tts: 'はい、よやくして います。ちょっと はやく つきました。',
+              tts: 'はい、予約しています。ちょっと早く着きました。',
             },
             translation: {
               en: 'Yes, I have a reservation. I arrived a little early.',
@@ -4177,7 +4177,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               ruby: '早[はや]いけど、今[いま] 部屋[へや]に 入[はい]りたい。',
               kana: 'はやいけど、いま へやに はいりたい。',
               romaji: 'Hayai kedo, ima heya ni hairitai.',
-              tts: 'はやいけど、いま へやに はいりたい。',
+              tts: '早いけど、いま部屋に入りたい。',
             },
             translation: {
               en: 'It’s early, but I want to get into my room now.',
@@ -4198,7 +4198,7 @@ export const TRANSIT_SCENARIOS: EncounterScenario[] = [
               },
               {
                 id: 'heya',
-                jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya' },
+                jp: { ruby: '部屋[へや]', kana: 'へや', romaji: 'heya', tts: '部屋' },
                 role: 'noun',
                 gloss: { en: 'room', es: 'habitación' },
               },

@@ -1112,7 +1112,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
           kana: 'あっ、おきゃくさま、おそれいります！くつを ぬいで はいっていただけますか。',
           romaji:
             'A, okyakusama, osoreirimasu! Kutsu o nuide haitte itadakemasu ka.',
-          tts: 'あっ、おきゃくさま、おそれいります！くつをぬいではいっていただけますか。',
+          tts: 'あっ、お客様、恐れ入ります！靴を脱いで入っていただけますか。',
         },
         npcTranslation: {
           en: 'Oh, excuse me! Could you please take off your shoes before stepping inside?',
@@ -2114,7 +2114,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
           kana: 'あの とりいの すぐ みぎですよ！はしを あるくのが コツですね。',
           romaji:
             'Ano torii no sugu migi desu yo! Hashi o aruku no ga kotsu desu ne.',
-          tts: 'あのとりいのすぐみぎですよ！はしをあるくのがコツですね。',
+          tts: 'あの鳥居のすぐ右ですよ！端を歩くのがコツですね。',
         },
         npcTranslation: {
           en: 'It is right to the right of that torii gate! Walking along the side is the little local tip.',
@@ -2281,7 +2281,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
               },
               {
                 id: 'dist-hashi',
-                jp: { ruby: '端[はし]から', kana: 'はしから', romaji: 'hashi kara', tts: 'はしから' },
+                jp: { ruby: '端[はし]から', kana: 'はしから', romaji: 'hashi kara', tts: '端から' },
                 role: 'noun',
                 gloss: { en: 'from the side', es: 'por el costado' },
               },
@@ -2509,7 +2509,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
           kana: 'あはは、とりいの まんなかは かみさまの みちなんですよ。はしから とると きれいに うつりますよ！',
           romaji:
             'Ahaha, torii no mannaka wa kamisama no michi nan desu yo. Hashi kara toru to kirei ni utsurimasu yo!',
-          tts: 'あはは、とりいのまんなかはかみさまのみちなんですよ。はしからとるときれいにうつりますよ！',
+          tts: 'アハハ、鳥居の真ん中は神様の道なんですよ。端から撮るときれいに写りますよ！',
         },
         npcTranslation: {
           en: 'Haha, the center of the torii path is for the spirits! Stepping to the side actually gives a prettier photo angle too!',
@@ -4387,7 +4387,7 @@ export const DAILY_SCENARIOS: EncounterScenario[] = [
               },
               {
                 id: 'sharyou',
-                jp: { ruby: '車[しゃ]両[りょう]は', kana: 'しゃりょうは', romaji: 'sharyou wa' },
+                jp: { ruby: '車[しゃ]両[りょう]は', kana: 'しゃりょうは', romaji: 'sharyou wa', tts: '車両は' },
                 role: 'noun',
                 gloss: { en: 'train car (topic)', es: 'el vagón' },
               },

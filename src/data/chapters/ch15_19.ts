@@ -805,7 +805,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           kana: 'きれいな しゃしんを たくさん とりましたね！また きょうとへ きましょう。',
           romaji:
             'Kirei na shashin o takusan torimashita ne! Mata Kyouto e kimashou.',
-          tts: 'きれいな しゃしんを たくさん とりましたね！また きょうとへ きましょう。',
+          tts: 'きれいな写真をたくさん撮りましたね！また京都へ来ましょう。',
         },
         tr: {
           en: 'We took so many lovely photos! Let us come back to Kyoto again.',
@@ -1052,7 +1052,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
           kana: 'おはようございます！きょうは でんしゃに のって、だいがくへ けんがくに いきますね。えきの ちずを いっしょに みましょう。',
           romaji:
             'Ohayou gozaimasu! Kyou wa densha ni notte, daigaku e kengaku ni ikimasu ne. Eki no chizu o issho ni mimashou.',
-          tts: 'おはようございます！きょうは でんしゃに のって、だいがくへ けんがくに いきますね。えきの ちずを いっしょに みましょう。',
+          tts: 'おはようございます！きょうは電車に乗って、大学へ見学に行きますね。駅の地図をいっしょに見ましょう。',
         },
         introTranslation: {
           en: 'Good morning! Today we are taking the train to tour the university. Let us look at the station map together.',
@@ -1699,7 +1699,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ruby: 'あ、午後[ごご]は 大学[だいがく]へ 行[い]きますね。何[なに]か 質問[しつもん]が ありますか。',
               kana: 'あ、ごごは だいがくへ いきますね。なにか しつもんが ありますか。',
               romaji: 'A, gogo wa daigaku e ikimasu ne. Nanika shitsumon ga arimasu ka.',
-              tts: 'あ、ごごは だいがくへ いきますね。なにか しつもんが ありますか。',
+              tts: 'あ、午後は大学へ行きますね。なにか質問がありますか。',
             },
             npcTranslation: {
               en: 'Oh, this afternoon we are going to the university. Do you have any questions?',
@@ -2592,7 +2592,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ruby: 'あしたは 休日[きゅうじつ]ですね。あしたも 会社[かいしゃ]へ 来[き]ますか。',
               kana: 'あしたは きゅうじつですね。あしたも かいしゃへ きますか。',
               romaji: 'Ashita wa kyuujitsu desu ne. Ashita mo kaisha e kimasu ka.',
-              tts: 'あしたは きゅうじつですね。あしたも かいしゃへ きますか。',
+              tts: 'あしたは休日ですね。あしたも会社へ来ますか。',
             },
             npcTranslation: {
               en: 'Tomorrow is a holiday, right? Are you coming to the office tomorrow too?',
@@ -3092,7 +3092,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
             kana: 'きょう けんじさんが わたしの アパートへ きました。わたしの しゅみは しゃしんを とる ことです。すこし かんじを よむ ことが できます。ねる まえに、まいにち にっきを かきます。こんど ぜひ けんじさんの カフェへ いきたいです。',
             romaji:
               'Kyou Kenji-san ga watashi no apaato e kimashita. Watashi no shumi wa shashin o toru koto desu. Sukoshi kanji o yomu koto ga dekimasu. Neru mae ni, mainichi nikki o kakimasu. Kondo zehi Kenji-san no kafe e ikitai desu.',
-            tts: 'きょう けんじさんが わたしの アパートへ きました。わたしの しゅみは しゃしんを とる ことです。すこし かんじを よむ ことが できます。ねる まえに、まいにち にっきを かきます。こんど ぜひ けんじさんの カフェへ いきたいです。',
+            tts: 'きょうけんじさんがわたしのアパートへ来ました。わたしの趣味は写真を撮ることです。すこし漢字を読むことができます。寝るまえに、毎日日記を書きます。こんどぜひけんじさんのカフェへ行きたいです。',
           },
           translation: {
             en: 'Kenji visited my apartment today. My hobby is taking photos, and I can read a bit of kanji. Before going to bed, I write in my diary every day. Next time I definitely want to visit Kenji’s café.',
@@ -3259,7 +3259,7 @@ export const CHAPTERS_15_19: ChapterModule[] = [
               ruby: '1年[いちねん]まえに 東京[とうきょう]へ 来[き]ました。',
               kana: 'いちねんまえに とうきょうへ きました。',
               romaji: 'Ichinen mae ni Toukyou e kimashita.',
-              tts: 'いちねん まえに とうきょうへ きました。',
+              tts: 'いちねんまえに東京へ来ました。',
             },
             exampleTranslation: {
               en: 'I came to Tokyo one year ago.',

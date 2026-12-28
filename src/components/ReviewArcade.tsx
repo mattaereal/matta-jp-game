@@ -131,15 +131,53 @@ function shuffleArray<T>(items: readonly T[]): T[] {
   return arr;
 }
 
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededShuffleArray<T>(items: readonly T[], seed: number): T[] {
+  const arr = [...items];
+  let s = seed >>> 0 || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let tVal = Math.imul(s ^ (s >>> 15), 1 | s);
+    tVal = (tVal + Math.imul(tVal ^ (tVal >>> 7), 61 | tVal)) ^ tVal;
+    const rand = ((tVal ^ (tVal >>> 14)) >>> 0) / 4294967296;
+    const j = Math.floor(rand * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildShuffledBlitzDeck(
+  pool: readonly ParticleBlitzItem[]
+): ParticleBlitzItem[] {
+  return shuffleArray(pool).map((item) => ({
+    ...item,
+    choices: shuffleArray(item.choices),
+  }));
+}
+
 function buildBlitzSpeechPhrase(
   item: ParticleBlitzItem,
   particle: string
 ): JpPhrase {
+  const overrideTts =
+    item.ttsByParticle?.[particle] ??
+    (item.tts ? item.tts.replace(/\{p\}/g, () => particle) : undefined);
+
   return {
     ruby: `${item.before.ruby}${particle} ${item.after.ruby}`,
     kana: `${item.before.kana}${particle} ${item.after.kana}`,
     romaji: `${item.before.romaji} ${particle} ${item.after.romaji}`,
-    tts: `${item.before.tts ?? item.before.kana}${particle} ${item.after.tts ?? item.after.kana}`,
+    tts:
+      overrideTts ??
+      `${item.before.tts ?? item.before.kana}${particle} ${item.after.tts ?? item.after.kana}`,
   };
 }
 
@@ -318,6 +356,9 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   const [stemSolved, setStemSolved] = useState(false);
   const [stemWrongIds, setStemWrongIds] = useState<string[]>([]);
   const [stemFinished, setStemFinished] = useState(false);
+  const [stemVisitSeed, setStemVisitSeed] = useState<number>(() =>
+    Math.floor(Math.random() * 0x7fffffff)
+  );
 
   // Particle Rush 60s Blitz state (scoped to currentChapter by default)
   const [blitzScope, setBlitzScope] = useState<BlitzScope>('tailored');
@@ -334,7 +375,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   }, [activeBlitzPool]);
 
   const [blitzDeck, setBlitzDeck] = useState<ParticleBlitzItem[]>(() =>
-    shuffleArray(getBlitzPool('tailored', currentChapter))
+    buildShuffledBlitzDeck(getBlitzPool('tailored', currentChapter))
   );
   const [blitzIdx, setBlitzIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(BLITZ_DURATION_SECONDS);
@@ -436,6 +477,13 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
   const currentDrill = deck[index % deck.length];
   const activeForgeDrills = ALL_BOOK_FORGE_DRILLS[forgeDeck];
   const currentStem = activeForgeDrills[stemIndex % activeForgeDrills.length];
+  const shuffledStemOptions = useMemo(() => {
+    if (!currentStem) return [];
+    const seed = hashString(
+      `${stemVisitSeed}:${forgeDeck}:${stemIndex}:${currentStem.id}`
+    );
+    return seededShuffleArray(currentStem.endingOptions, seed);
+  }, [currentStem, forgeDeck, stemIndex, stemVisitSeed]);
   const currentBlitzItem = blitzDeck[blitzIdx % blitzDeck.length];
 
   const handleSwitchSubMode = (nextMode: ArcadeSubMode) => {
@@ -443,6 +491,14 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
       clearBlitzAdvanceTimer();
       setBlitzPhase('idle');
       setBlitzFeedback(null);
+    }
+    if (
+      nextMode === 'stem-forge' &&
+      subMode !== 'stem-forge' &&
+      !stemSolved &&
+      stemWrongIds.length === 0
+    ) {
+      setStemVisitSeed((prev) => prev + 1);
     }
     setSubMode(nextMode);
   };
@@ -463,6 +519,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     setStemSolved(false);
     setStemWrongIds([]);
     setStemFinished(false);
+    setStemVisitSeed((prev) => prev + 1);
   };
 
   // Stem Forge handlers
@@ -497,6 +554,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     setStemSolved(false);
     setStemWrongIds([]);
     setStemFinished(false);
+    setStemVisitSeed((prev) => prev + 1);
   };
 
   // Particle Rush handlers
@@ -505,7 +563,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     blitzBestBeforeRunRef.current = progress.bestBlitzScore;
     blitzScoreRef.current = 0;
     blitzEndAtRef.current = Date.now() + BLITZ_DURATION_SECONDS * 1000;
-    setBlitzDeck(shuffleArray(activeBlitzPoolRef.current));
+    setBlitzDeck(buildShuffledBlitzDeck(activeBlitzPoolRef.current));
     setBlitzIdx(0);
     setTimeLeft(BLITZ_DURATION_SECONDS);
     setBlitzScore(0);
@@ -551,14 +609,12 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
     blitzAdvanceTimerRef.current = window.setTimeout(() => {
       blitzAdvanceTimerRef.current = null;
       setBlitzFeedback(null);
-      setBlitzIdx((prev) => {
-        const next = prev + 1;
-        if (next >= blitzDeck.length) {
-          setBlitzDeck(shuffleArray(activeBlitzPoolRef.current));
-          return 0;
-        }
-        return next;
-      });
+      if (blitzIdx + 1 >= blitzDeck.length) {
+        setBlitzDeck(buildShuffledBlitzDeck(activeBlitzPoolRef.current));
+        setBlitzIdx(0);
+      } else {
+        setBlitzIdx(blitzIdx + 1);
+      }
     }, delayMs);
   };
 
@@ -1011,7 +1067,7 @@ export const ReviewArcade: React.FC<ReviewArcadeProps> = ({
                   </div>
 
                   <div className="stem-choices-grid">
-                    {currentStem.endingOptions.map((opt) => {
+                    {shuffledStemOptions.map((opt) => {
                       const isCorrectChoice =
                         stemSolved && opt.id === currentStem.targetEndingId;
                       const isWrongChoice = stemWrongIds.includes(opt.id);

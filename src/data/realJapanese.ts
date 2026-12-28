@@ -170,7 +170,7 @@ export const REAL_JP_EXPRESSIONS: RealJpExpression[] = [
       ruby: 'へえ〜',
       kana: 'へえ〜',
       romaji: 'Hee~',
-      tts: 'へえー',
+      tts: 'ヘエー',
     },
     meaning: {
       en: 'Whoa, really? / How interesting!',
@@ -195,7 +195,7 @@ export const REAL_JP_EXPRESSIONS: RealJpExpression[] = [
         ruby: 'へえ〜！おすすめのカフェ、教[おし]えて！',
         kana: 'へえ〜！おすすめのカフェ、おしえて！',
         romaji: 'Hee~! Osusume no kafe, oshiete!',
-        tts: 'へえー、おすすめのカフェ、おしえて',
+        tts: 'へえ、おすすめのカフェ、教えて！',
       },
       translation: {
         en: 'Whoa, really? Tell me your favorite cafés!',
@@ -318,7 +318,7 @@ export const REAL_JP_EXPRESSIONS: RealJpExpression[] = [
         ruby: 'しょうがないね。カフェに 入[はい]ろう！',
         kana: 'しょうがないね。カフェに はいろう！',
         romaji: 'Shouganai ne. Kafe ni hairou!',
-        tts: 'しょうがないね、カフェにはいろう',
+        tts: 'しょうがないね、カフェに入ろう',
       },
       translation: {
         en: 'Cannot be helped. Let us head into a café!',
@@ -1854,7 +1854,7 @@ export const REAL_JP_EXPRESSIONS: RealJpExpression[] = [
         ruby: 'どうぞ、入[はい]ってください。',
         kana: 'どうぞ、はいってください。',
         romaji: 'Douzo, haitte kudasai.',
-        tts: 'どうぞ、はいってください',
+        tts: 'どうぞ、入ってください',
       },
       speakerATr: {
         en: 'Please, come in.',
@@ -2075,7 +2075,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: 'へえ〜！おすすめの お店[みせ]、教[おし]えて！',
       kana: 'へえ〜！おすすめの おみせ、おしえて！',
       romaji: 'Hee~! Osusume no omise, oshiete!',
-      tts: 'へえー、おすすめのおみせ、おしえて',
+      tts: 'へえ、おすすめのお店、教えて！',
     },
     fullReplyTranslation: {
       en: 'Whoa, really? Tell me your favorite spots!',
@@ -2108,7 +2108,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: '！朝[あさ] 早[はや]く 行[い]けば よかった。',
       kana: '！あさ はやく いけば よかった。',
       romaji: '! Asa hayaku ikeba yokatta.',
-      tts: 'あさはやくいけばよかった',
+      tts: '朝早く行けばよかった',
     },
     correctExpressionId: 'rx_yappari',
     optionIds: ['rx_yappari', 'rx_yokatta', 'rx_sasuga', 'rx_maamaa'],
@@ -2116,7 +2116,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: 'やっぱり！朝[あさ] 早[はや]く 行[い]けば よかった。',
       kana: 'やっぱり！あさ はやく いけば よかった。',
       romaji: 'Yappari! Asa hayaku ikeba yokatta.',
-      tts: 'やっぱり、あさはやくいけばよかった',
+      tts: 'やっぱり、朝早く行けばよかった',
     },
     fullReplyTranslation: {
       en: 'Just as I thought! I should have gone early in the morning.',
@@ -2190,7 +2190,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: 'ね。カフェに 入[はい]ろう！',
       kana: 'ね。カフェに はいろう！',
       romaji: 'ne. Kafe ni hairou!',
-      tts: 'ね、カフェにはいろう',
+      tts: 'ね、カフェに入ろう',
     },
     correctExpressionId: 'rx_shouganai',
     optionIds: ['rx_shouganai', 'rx_yokatta', 'rx_sasuga', 'rx_sugoi'],
@@ -2198,7 +2198,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: 'しょうがないね。カフェに 入[はい]ろう！',
       kana: 'しょうがないね。カフェに はいろう！',
       romaji: 'Shouganai ne. Kafe ni hairou!',
-      tts: 'しょうがないね、カフェにはいろう',
+      tts: 'しょうがないね、カフェに入ろう',
     },
     fullReplyTranslation: {
       en: 'Oh well, it cannot be helped. Let us duck into a café!',
@@ -3031,7 +3031,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: '！素敵[すてき]な お部屋[へや]ですね。',
       kana: '！すてきな おへやですね。',
       romaji: '! Suteki na oheya desu ne.',
-      tts: 'すてきなおへやですね',
+      tts: '素敵なお部屋ですね',
     },
     correctExpressionId: 'tr_ojamashimasu',
     optionIds: [
@@ -3159,7 +3159,7 @@ export const REAL_JP_DRILLS: RealJpDrill[] = [
       ruby: 'はい、どうぞ。入[はい]ってください。',
       kana: 'はい、どうぞ。はいってください。',
       romaji: 'Hai, douzo. Haitte kudasai.',
-      tts: 'はい、どうぞ、はいってください',
+      tts: 'はい、どうぞ、入ってください',
     },
     leadTranslation: {
       en: 'Yes, please come in.',

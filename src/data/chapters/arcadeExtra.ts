@@ -790,6 +790,7 @@ export const EXTRA_ARCADE_DRILLS: ArcadeDrill[] = [
       ruby: 'あの 角[かど]を 右[みぎ]へ 曲[ま]がると、郵便局[ゆうびんきょく]が あります。',
       kana: 'あの かどを みぎへ まがると、ゆうびんきょくが あります。',
       romaji: 'Ano kado o migi e magaru to, yuubinkyoku ga arimasu.',
+      tts: 'あのかどを右へ曲がると、郵便局があります。',
     },
     grammarNote: {
       en: 'Ch. 23 directions: mark the corner with を and attach と to the dictionary form (曲がると) to state what lies right ahead.',

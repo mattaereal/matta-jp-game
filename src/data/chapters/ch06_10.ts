@@ -578,7 +578,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ruby: '今[いま] 12時半[じゅうにじはん]ですね！',
               kana: 'いま じゅうにじはんですね！',
               romaji: 'Ima juuniji-han desu ne!',
-              tts: 'いま じゅうにじはんですね！',
+              tts: 'いま12時半ですね！',
             },
             npcTranslation: {
               en: 'It is 12:30 already!',
@@ -1433,7 +1433,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ruby: '「ありがとう」は 英語[えいご]で 何[なん]ですか。',
               kana: '「ありがとう」は えいごで なんですか。',
               romaji: '“Arigatou” wa eigo de nan desu ka.',
-              tts: 'ありがとうは えいごで なんですか。',
+              tts: '「ありがとう」は英語でなんですか。',
             },
             grammarNote: {
               en: 'Languages count as tools/means too! Use 「Word」は [Language] で 何ですか (nan desu ka) to ask how to say a word in another language.',
@@ -4157,7 +4157,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
             kana: 'きょう はるかさんが わたしの へやへ きました。つくえの うえに パソコンや とけいなどが あります。かばんは たなの となりに あります。アパートの ちかくに こうえんが ありますから、とても べんりです。',
             romaji:
               'Kyou Haruka-san ga watashi no heya e kimashita. Tsukue no ue ni pasokon ya tokei nado ga arimasu. Kaban wa tana no tonari ni arimasu. Apaato no chikaku ni kouen ga arimasu kara, totemo benri desu.',
-            tts: 'きょう はるかさんが わたしの へやへ きました。つくえの うえに パソコンや とけいなどが あります。かばんは たなの となりに あります。アパートの ちかくに こうえんが ありますから、とても べんりです。',
+            tts: 'きょうはるかさんがわたしの部屋へ来ました。机のうえにパソコンや時計などがあります。かばんは棚のとなりにあります。アパートの近くに公園がありますから、とても便利です。',
           },
           translation: {
             en: 'Today Haruka came to my room. On the desk there are things like a laptop and a clock. My bag is next to the shelf. Because there is a park near the apartment, it is very convenient.',
@@ -4229,6 +4229,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ruby: '窓[まど]の 外[そと]に 花[はな]や 木[き]が あります。',
               kana: 'まどの そとに はなや きが あります。',
               romaji: 'Mado no soto ni hana ya ki ga arimasu.',
+              tts: '窓のそとに花や木があります。',
             },
             exampleTranslation: {
               en: 'Outside the window, there are flowers and trees.',
@@ -4782,6 +4783,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ruby: '本屋[ほんや]は 駅[えき]と 公園[こうえん]の 間[あいだ]に あります。',
               kana: 'ほんやは えきと こうえんの あいだに あります。',
               romaji: 'Honya wa eki to kouen no aida ni arimasu.',
+              tts: '本屋は駅と公園のあいだにあります。',
             },
             extraAcceptedInputs: [
               '本屋は公園と駅の間にあります',
@@ -4839,7 +4841,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
               ruby: 'あれ？けんじさんは 部屋[へや]の 中[なか]に いますか。',
               kana: 'あれ？けんじさんは へやの なかに いますか。',
               romaji: 'Are? Kenji-san wa heya no naka ni imasu ka.',
-              tts: 'あれ？けんじさんは へやの なかに いますか。',
+              tts: 'あれ？けんじさんは部屋のなかにいますか。',
             },
             npcTranslation: {
               en: 'Huh? Is Kenji inside the room?',
@@ -5036,6 +5038,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           ruby: '本屋[ほんや]は 駅[えき]と 公園[こうえん]の 間[あいだ]に あります。',
           kana: 'ほんやは えきと こうえんの あいだに あります。',
           romaji: 'Honya wa eki to kouen no aida ni arimasu.',
+          tts: '本屋は駅と公園のあいだにあります。',
         },
         exampleTranslation: {
           en: 'The bookstore is between the station and the park.',
@@ -5057,7 +5060,7 @@ export const CHAPTERS_06_10: ChapterModule[] = [
           ruby: '箱[はこ]の 中[なか]に 手紙[てがみ]や 写真[しゃしん]などが あります。',
           kana: 'はこの なかに てがみや しゃしんなどが あります。',
           romaji: 'Hako no naka ni tegami ya shashin nado ga arimasu.',
-          tts: 'はこの なかに てがみや しゃしんなどが あります。',
+          tts: '箱のなかに手紙や写真などがあります。',
         },
         exampleTranslation: {
           en: 'Inside the box, there are things like letters and photos.',

@@ -396,7 +396,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               kana: 'うちには じてんしゃが にだい ありますよ。さっき ゆうびんきょくで なにを かいましたか。',
               romaji:
                 'Uchi ni wa jitensha ga nidai arimasu yo. Sakki yuubinkyoku de nani o kaimashita ka.',
-              tts: 'うちには じてんしゃが にだい ありますよ。さっき ゆうびんきょくで なにを かいましたか。',
+              tts: 'うちには自転車がにだいありますよ。さっき郵便局でなにを買いましたか。',
             },
             npcTranslation: {
               en: 'We have two bicycles at home! By the way, what did you buy at the post office earlier?',
@@ -1155,7 +1155,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
             kana: 'にちようびの よる、みかさんと じんじゃの おまつりへ いきました。きのうは あめでしたが、きょうは てんきが よかったです。かきごおりは とても おいしかったです。ことしの はなびは きょねんより きれいでした。いちねんで なつまつりが いちばん たのしかったです！',
             romaji:
               'Nichiyoubi no yoru, Mika-san to jinja no omatsuri e ikimashita. Kinou wa ame deshita ga, kyou wa tenki ga yokatta desu. Kakigoori wa totemo oishikatta desu. Kotoshi no hanabi wa kyonen yori kirei deshita. Ichinen de natsumatsuri ga ichiban tanoshikatta desu!',
-            tts: 'にちようびの よる、みかさんと じんじゃの おまつりへ いきました。きのうは あめでしたが、きょうは てんきが よかったです。かきごおりは とても おいしかったです。ことしの はなびは きょねんより きれいでした。いちねんで なつまつりが いちばん たのしかったです！',
+            tts: '日曜日の夜、みかさんと神社のお祭りへ行きました。きのうは雨でしたが、きょうは天気がよかったです。かき氷はとてもおいしかったです。今年の花火は去年よりきれいでした。いちねんで夏祭りがいちばんたのしかったです！',
           },
           translation: {
             en: "On Sunday night I went to the shrine festival with Mika. Yesterday it was rainy, but today the weather was great. The shaved ice was so delicious! This year's fireworks were prettier than last year's. Out of the whole year, the summer festival was the most fun!",
@@ -1180,7 +1180,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
               ruby: '今年[ことし]の 花火[はなび]は 去年[きょねん]より きれいです。',
               kana: 'ことしの はなびは きょねんより きれいです。',
               romaji: 'Kotoshi no hanabi wa kyonen yori kirei desu.',
-              tts: 'ことしの はなびは きょねんより きれいです。',
+              tts: '今年の花火は去年よりきれいです。',
             },
             exampleTranslation: {
               en: "This year's fireworks are prettier than last year's.",
@@ -1463,7 +1463,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
                 ruby: 'そうですよね！お祭[まつ]りの 夜[よる]は とても にぎやかでした。',
                 kana: 'そうですよね！おまつりの よるは とても にぎやかでした。',
                 romaji: 'Sou desu yo ne! Omatsuri no yoru wa totemo nigiyaka deshita.',
-                tts: 'そうですよね！おまつりの よるは とても にぎやかでした。',
+                tts: 'そうですよね！お祭りの夜はとてもにぎやかでした。',
               },
               translation: {
                 en: 'Right! The festival night was super lively.',
@@ -1960,7 +1960,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           kana: 'きょうの なつまつりは とても たのしかったです！らいねんも また いっしょに はなびを みましょうね！',
           romaji:
             'Kyou no natsumatsuri wa totemo tanoshikatta desu! Rainen mo mata issho ni hanabi o mimashou ne!',
-          tts: 'きょうの なつまつりは とても たのしかったです！らいねんも また いっしょに はなびを みましょうね！',
+          tts: 'きょうの夏祭りはとてもたのしかったです！来年もまたいっしょに花火を見ましょうね！',
         },
         tr: {
           en: "Tonight's summer festival was so much fun! Let's watch the fireworks together again next year too!",
@@ -2172,7 +2172,7 @@ export const CHAPTERS_11_12: ChapterModule[] = [
           ruby: 'お祭[まつ]り・花火[はなび]',
           kana: 'おまつり・はなび',
           romaji: 'omatsuri / hanabi',
-          tts: 'おまつり、はなび',
+          tts: 'お祭り、花火',
         },
         meaning: {
           en: 'festival / fireworks',
