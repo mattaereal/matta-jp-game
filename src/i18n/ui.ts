@@ -205,6 +205,10 @@ export const UI_TEXT = {
     en: 'Click to remove, drag or press Left/Right arrows to reorder',
     es: 'Toca para quitar, arrastra o usa las flechas Izquierda/Derecha para reordenar',
   },
+  ariaMissingSlotHint: {
+    en: 'Missing a piece here — tap to insert',
+    es: 'Falta una ficha aquí — toca para insertar',
+  },
   typePlaceholder: {
     en: 'Type in Hiragana/Kanji or Romaji (e.g. kamera ga hoshii desu)...',
     es: 'Escribe en hiragana, kanji o romaji (ej. kamera ga hoshii desu)...',
@@ -262,8 +266,8 @@ export const UI_TEXT = {
     es: 'Tu respuesta:',
   },
   diagKeyCorrect: {
-    en: 'Right spot',
-    es: 'En su lugar',
+    en: 'In order',
+    es: 'En orden',
   },
   diagKeyMisplaced: {
     en: 'Wrong order',
@@ -272,6 +276,10 @@ export const UI_TEXT = {
   diagKeyExtra: {
     en: 'Wrong/extra',
     es: 'No va aquí',
+  },
+  diagKeyMissing: {
+    en: 'Missing here',
+    es: 'Falta aquí',
   },
   nextStep: {
     en: 'Continue',

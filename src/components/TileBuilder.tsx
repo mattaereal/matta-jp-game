@@ -1045,27 +1045,41 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
   const renderTraySlot = (slotIdx: number) => {
     const isCaretActive = !activeDrag && insertIndex === slotIdx;
     const isDropActive = Boolean(activeDrag) && dragDropIndex === slotIdx;
+    const isMissingGap =
+      status === 'wrong' &&
+      !isCaretActive &&
+      !isDropActive &&
+      Boolean(diagnosis?.missingSlotIndices?.includes(slotIdx));
     const isEdgeStart = slotIdx === 0;
     const isEdgeEnd = slotIdx === selectedTiles.length;
+    const slotLabel = isMissingGap
+      ? t(UI_TEXT.ariaMissingSlotHint, lang)
+      : getSlotAriaLabel(slotIdx);
 
     return (
       <button
         key={`slot-${slotIdx}`}
         type="button"
         data-tray-slot={slotIdx}
+        data-missing-gap={isMissingGap ? 'true' : undefined}
         className={`tray-drop-slot ${isEdgeStart ? 'is-edge-start' : ''} ${
           isEdgeEnd ? 'is-edge-end' : ''
         } ${isCaretActive ? 'is-caret-active' : ''} ${
           isDropActive ? 'is-drop-active' : ''
-        }`}
-        aria-label={getSlotAriaLabel(slotIdx)}
+        } ${isMissingGap ? 'is-missing-gap' : ''}`}
+        aria-label={slotLabel}
         aria-pressed={isCaretActive}
-        title={getSlotAriaLabel(slotIdx)}
+        title={slotLabel}
         onClick={() => handleTraySlotClick(slotIdx)}
       >
         {isCaretActive && <span className="tray-caret" aria-hidden="true" />}
         {isDropActive && (
           <span className="tray-drop-indicator" aria-hidden="true" />
+        )}
+        {isMissingGap && (
+          <span className="tray-missing-gap-badge" aria-hidden="true">
+            +
+          </span>
         )}
       </button>
     );
@@ -1325,6 +1339,7 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
                       draggable={false}
                       data-tray-tile-id={tile.id}
                       data-tray-tile-index={idx}
+                      data-tile-status={tileStatus}
                       className={`word-tile is-in-tray ${
                         isTrayEditable ? 'is-reorderable' : ''
                       } ${isDraggingThis ? 'is-dragging' : ''} ${
@@ -1620,24 +1635,65 @@ export const TileBuilder: React.FC<TileBuilderProps> = ({
             </span>
           </div>
 
-          {answerMode !== 'type' && diagnosis.tileStatuses && (
-            <div className="diag-tile-key" aria-hidden="true">
-              <span className="diag-key-item is-correct">
-                <span className="diag-key-dot">✓</span>
-                {t(UI_TEXT.diagKeyCorrect, lang)}
-              </span>
-              <span className="diag-key-sep">·</span>
-              <span className="diag-key-item is-misplaced">
-                <span className="diag-key-dot">⇄</span>
-                {t(UI_TEXT.diagKeyMisplaced, lang)}
-              </span>
-              <span className="diag-key-sep">·</span>
-              <span className="diag-key-item is-extra">
-                <span className="diag-key-dot">×</span>
-                {t(UI_TEXT.diagKeyExtra, lang)}
-              </span>
-            </div>
-          )}
+          {answerMode !== 'type' &&
+            diagnosis.tileStatuses &&
+            (() => {
+              const items: Array<{
+                key: string;
+                className: string;
+                glyph: string;
+                label: string;
+              }> = [];
+              if (diagnosis.tileStatuses.includes('correct')) {
+                items.push({
+                  key: 'correct',
+                  className: 'is-correct',
+                  glyph: '✓',
+                  label: t(UI_TEXT.diagKeyCorrect, lang),
+                });
+              }
+              if (diagnosis.tileStatuses.includes('misplaced')) {
+                items.push({
+                  key: 'misplaced',
+                  className: 'is-misplaced',
+                  glyph: '⇄',
+                  label: t(UI_TEXT.diagKeyMisplaced, lang),
+                });
+              }
+              if (diagnosis.tileStatuses.includes('extra')) {
+                items.push({
+                  key: 'extra',
+                  className: 'is-extra',
+                  glyph: '×',
+                  label: t(UI_TEXT.diagKeyExtra, lang),
+                });
+              }
+              if (
+                diagnosis.missingSlotIndices &&
+                diagnosis.missingSlotIndices.length > 0
+              ) {
+                items.push({
+                  key: 'missing',
+                  className: 'is-missing',
+                  glyph: '+',
+                  label: t(UI_TEXT.diagKeyMissing, lang),
+                });
+              }
+              if (items.length === 0) return null;
+              return (
+                <div className="diag-tile-key" aria-hidden="true">
+                  {items.map((item, idx) => (
+                    <React.Fragment key={item.key}>
+                      {idx > 0 && <span className="diag-key-sep">·</span>}
+                      <span className={`diag-key-item ${item.className}`}>
+                        <span className="diag-key-dot">{item.glyph}</span>
+                        {item.label}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              );
+            })()}
 
           {answerMode === 'type' && diagnosis.typedDiff && (
             <div className="typed-diff-preview">

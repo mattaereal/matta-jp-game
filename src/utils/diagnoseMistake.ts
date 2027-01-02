@@ -26,6 +26,8 @@ export interface MistakeDiagnosis {
   reasons: string[];
   /** Per-position tile statuses aligned with selectedIds (tile modes only) */
   tileStatuses?: TileFeedbackStatus[];
+  /** Insertion slot indices (0..selectedIds.length) where 1+ tiles are missing when all placed tiles are valid & in order */
+  missingSlotIndices?: number[];
   /** Matching vs diverging highlight of user's typed input (type mode only) */
   typedDiff?: TypedDiffHighlight;
 }
@@ -267,6 +269,100 @@ function pickBestTargetSequence(
   return best;
 }
 
+interface TileLcsAlignment {
+  matchedSelectedIndices: number[];
+  matchedTargetIndices: number[];
+  selectedToTarget: Map<number, number>;
+}
+
+/**
+ * Computes an optimal Longest Common Subsequence (LCS) alignment between
+ * `selectedIds` and `bestSeq` via suffix DP with deterministic tie-breaking:
+ * 1. Maximize LCS length `len`.
+ * 2. Maximize exact positional matches (`i === j`) so tiles already at their
+ *    final target index stay marked `'correct'`.
+ * 3. On tie: prefer matching `(i, j)` when equal; when unequal and tied on
+ *    `(len, exact)`, prefer skipping `selectedIds[i]` over skipping `bestSeq[j]`
+ *    so misplaced leading verbs/particles are cleanly flagged `'misplaced'`.
+ */
+function computeTileLcsAlignment(
+  selectedIds: string[],
+  bestSeq: string[]
+): TileLcsAlignment {
+  const m = selectedIds.length;
+  const n = bestSeq.length;
+
+  const dpLen: number[][] = Array.from({ length: m + 1 }, () =>
+    new Array<number>(n + 1).fill(0)
+  );
+  const dpExact: number[][] = Array.from({ length: m + 1 }, () =>
+    new Array<number>(n + 1).fill(0)
+  );
+  // 1 = match (i, j), 2 = skip selectedIds[i], 3 = skip bestSeq[j]
+  const choice: number[][] = Array.from({ length: m + 1 }, () =>
+    new Array<number>(n + 1).fill(0)
+  );
+
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      let bestLen = dpLen[i + 1][j];
+      let bestExact = dpExact[i + 1][j];
+      let bestChoice = 2;
+
+      const skipTargetLen = dpLen[i][j + 1];
+      const skipTargetExact = dpExact[i][j + 1];
+      if (
+        skipTargetLen > bestLen ||
+        (skipTargetLen === bestLen && skipTargetExact > bestExact)
+      ) {
+        bestLen = skipTargetLen;
+        bestExact = skipTargetExact;
+        bestChoice = 3;
+      }
+
+      if (selectedIds[i] === bestSeq[j]) {
+        const matchLen = 1 + dpLen[i + 1][j + 1];
+        const matchExact = (i === j ? 1 : 0) + dpExact[i + 1][j + 1];
+        if (
+          matchLen > bestLen ||
+          (matchLen === bestLen && matchExact >= bestExact)
+        ) {
+          bestLen = matchLen;
+          bestExact = matchExact;
+          bestChoice = 1;
+        }
+      }
+
+      dpLen[i][j] = bestLen;
+      dpExact[i][j] = bestExact;
+      choice[i][j] = bestChoice;
+    }
+  }
+
+  const matchedSelectedIndices: number[] = [];
+  const matchedTargetIndices: number[] = [];
+  const selectedToTarget = new Map<number, number>();
+
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    const c = choice[i][j];
+    if (c === 1) {
+      matchedSelectedIndices.push(i);
+      matchedTargetIndices.push(j);
+      selectedToTarget.set(i, j);
+      i++;
+      j++;
+    } else if (c === 2) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+
+  return { matchedSelectedIndices, matchedTargetIndices, selectedToTarget };
+}
+
 function findTileMistakeHint(
   selectedIds: string[],
   tileStatuses: TileFeedbackStatus[],
@@ -298,7 +394,7 @@ function findTileMistakeHint(
     }
   }
 
-  // Pass 3: triggerTileId match (prefer tiles flagged as extra in the current sequence)
+  // Pass 3: triggerTileId match (prefer tiles flagged as extra, and never trigger on a 'correct' tile)
   const extraIds = new Set(
     selectedIds.filter((_, idx) => tileStatuses[idx] === 'extra')
   );
@@ -307,8 +403,11 @@ function findTileMistakeHint(
       return t(mh.message, lang);
     }
   }
+  const nonCorrectIds = new Set(
+    selectedIds.filter((_, idx) => tileStatuses[idx] !== 'correct')
+  );
   for (const mh of hints) {
-    if (mh.triggerTileId && selectedIds.includes(mh.triggerTileId)) {
+    if (mh.triggerTileId && nonCorrectIds.has(mh.triggerTileId)) {
       return t(mh.message, lang);
     }
   }
@@ -339,6 +438,8 @@ type MissingRoleGroup =
   | 'time'
   | 'expr';
 
+type MissingSlotPosition = 'start' | 'middle' | 'end';
+
 function toMissingRoleGroup(role: GrammarRole): MissingRoleGroup {
   if (role === 'particle') return 'particle';
   if (role === 'verb' || role === 'desire') return 'verbEnding';
@@ -351,11 +452,28 @@ function toMissingRoleGroup(role: GrammarRole): MissingRoleGroup {
 function describeMissingTiles(
   missingTiles: WordTile[],
   lang: Lang,
-  isAdditional: boolean
+  isAdditional: boolean,
+  position?: MissingSlotPosition
 ): string {
   if (missingTiles.length === 1) {
-    const role = missingTiles[0].role;
+    const tile = missingTiles[0];
+    const role = tile.role;
     if (role === 'particle') {
+      if (!isAdditional && position === 'start') {
+        return lang === 'es'
+          ? 'Te falta una partícula al principio.'
+          : "You're missing 1 particle at the beginning of the sentence.";
+      }
+      if (!isAdditional && position === 'middle') {
+        return lang === 'es'
+          ? 'Te falta una partícula entre tus fichas.'
+          : "You're missing 1 particle between your tiles.";
+      }
+      if (!isAdditional && position === 'end') {
+        return lang === 'es'
+          ? 'Te falta una partícula al final de la oración.'
+          : "You're missing 1 particle at the end of the sentence.";
+      }
       return lang === 'es'
         ? isAdditional
           ? 'También te falta una partícula.'
@@ -364,7 +482,26 @@ function describeMissingTiles(
           ? "You're also missing 1 particle."
           : "You're missing 1 particle.";
     }
-    if (role === 'verb' || role === 'desire') {
+    if (
+      role === 'verb' ||
+      role === 'desire' ||
+      (role === 'expr' && position === 'end' && isSentenceEndingTile(tile))
+    ) {
+      if (!isAdditional && position === 'start') {
+        return lang === 'es'
+          ? 'Te falta un verbo o expresión al principio de la oración.'
+          : "You're missing a verb or expression at the beginning of the sentence.";
+      }
+      if (!isAdditional && position === 'middle') {
+        return lang === 'es'
+          ? 'Te falta un verbo o terminación entre tus fichas.'
+          : "You're missing a verb or ending between your tiles.";
+      }
+      if (!isAdditional && position === 'end') {
+        return lang === 'es'
+          ? 'Te falta el verbo o la terminación al final de la oración.'
+          : "You're missing the verb or sentence ending at the end.";
+      }
       return lang === 'es'
         ? isAdditional
           ? 'También te falta el verbo o la terminación de la oración.'
@@ -374,6 +511,21 @@ function describeMissingTiles(
           : "You're missing the verb or sentence ending.";
     }
     if (role === 'noun') {
+      if (!isAdditional && position === 'start') {
+        return lang === 'es'
+          ? 'Te falta un sustantivo al principio de la oración.'
+          : "You're missing a noun or key word at the beginning of the sentence.";
+      }
+      if (!isAdditional && position === 'middle') {
+        return lang === 'es'
+          ? 'Te falta un sustantivo o palabra clave entre tus fichas.'
+          : "You're missing a noun or key word between your tiles.";
+      }
+      if (!isAdditional && position === 'end') {
+        return lang === 'es'
+          ? 'Te falta un sustantivo al final de la oración.'
+          : "You're missing a noun or key word at the end of the sentence.";
+      }
       return lang === 'es'
         ? isAdditional
           ? 'También te falta un sustantivo o palabra clave.'
@@ -383,6 +535,21 @@ function describeMissingTiles(
           : "You're missing a noun or key word.";
     }
     if (role === 'adj') {
+      if (!isAdditional && position === 'start') {
+        return lang === 'es'
+          ? 'Te falta un adjetivo al principio de la oración.'
+          : "You're missing an adjective at the beginning of the sentence.";
+      }
+      if (!isAdditional && position === 'middle') {
+        return lang === 'es'
+          ? 'Te falta un adjetivo entre tus fichas.'
+          : "You're missing an adjective between your tiles.";
+      }
+      if (!isAdditional && position === 'end') {
+        return lang === 'es'
+          ? 'Te falta un adjetivo al final de la oración.'
+          : "You're missing an adjective at the end of the sentence.";
+      }
       return lang === 'es'
         ? isAdditional
           ? 'También te falta un adjetivo.'
@@ -392,6 +559,21 @@ function describeMissingTiles(
           : "You're missing an adjective.";
     }
     if (role === 'time') {
+      if (!isAdditional && position === 'start') {
+        return lang === 'es'
+          ? 'Te falta una expresión de tiempo al principio de la oración.'
+          : "You're missing a time expression at the beginning of the sentence.";
+      }
+      if (!isAdditional && position === 'middle') {
+        return lang === 'es'
+          ? 'Te falta una expresión de tiempo entre tus fichas.'
+          : "You're missing a time expression between your tiles.";
+      }
+      if (!isAdditional && position === 'end') {
+        return lang === 'es'
+          ? 'Te falta una expresión de tiempo al final de la oración.'
+          : "You're missing a time expression at the end of the sentence.";
+      }
       return lang === 'es'
         ? isAdditional
           ? 'También te falta una expresión de tiempo.'
@@ -399,6 +581,21 @@ function describeMissingTiles(
         : isAdditional
           ? "You're also missing a time expression."
           : "You're missing a time expression.";
+    }
+    if (!isAdditional && position === 'start') {
+      return lang === 'es'
+        ? 'Te falta una palabra o expresión al principio de la oración.'
+        : "You're missing a word or expression at the beginning of the sentence.";
+    }
+    if (!isAdditional && position === 'middle') {
+      return lang === 'es'
+        ? 'Te falta una palabra o expresión entre tus fichas.'
+        : "You're missing a word or expression between your tiles.";
+    }
+    if (!isAdditional && position === 'end') {
+      return lang === 'es'
+        ? 'Te falta una palabra o expresión al final de la oración.'
+        : "You're missing a word or expression at the end of the sentence.";
     }
     return lang === 'es'
       ? isAdditional
@@ -482,23 +679,23 @@ export function diagnoseTileMistake(
     challenge.acceptedTileSequences
   );
 
-  // Compute per-position tileStatuses respecting tile multiplicity:
-  // Pass 1 marks exact positional matches, Pass 2 distinguishes misplaced vs extra.
+  // Compute per-position tileStatuses via optimal LCS alignment respecting tile multiplicity:
+  // Pass 1 marks LCS-aligned tiles as 'correct'; Pass 2 distinguishes 'misplaced' vs 'extra'.
+  // Guaranteed invariant: misplacedTiles.length === 0 IFF isRelativeOrderCorrect === true.
   const remainingTargetCounts = new Map<string, number>();
   for (const id of bestSeq) {
     remainingTargetCounts.set(id, (remainingTargetCounts.get(id) ?? 0) + 1);
   }
 
+  const alignment = computeTileLcsAlignment(selectedIds, bestSeq);
   const tileStatuses: TileFeedbackStatus[] = new Array<TileFeedbackStatus>(
     selectedIds.length
   );
 
-  for (let i = 0; i < selectedIds.length; i++) {
+  for (const i of alignment.matchedSelectedIndices) {
     const id = selectedIds[i];
-    if (i < bestSeq.length && bestSeq[i] === id) {
-      tileStatuses[i] = 'correct';
-      remainingTargetCounts.set(id, (remainingTargetCounts.get(id) ?? 1) - 1);
-    }
+    tileStatuses[i] = 'correct';
+    remainingTargetCounts.set(id, (remainingTargetCounts.get(id) ?? 1) - 1);
   }
 
   for (let i = 0; i < selectedIds.length; i++) {
@@ -544,6 +741,36 @@ export function diagnoseTileMistake(
   // Relative order check: are all valid (non-extra) tiles placed in the same relative order as bestSeq?
   const isRelativeOrderCorrect =
     keptIds.length === 0 || isOrderedSubsequence(keptIds, bestSeq);
+
+  // Pure missing-only hinge case: every placed tile is valid and in order, only 1+ tiles are missing
+  const isPureMissingOnly =
+    extraTiles.length === 0 &&
+    misplacedTiles.length === 0 &&
+    missingTiles.length > 0 &&
+    keptIds.length > 0;
+
+  let missingSlotIndices: number[] | undefined;
+  if (
+    isPureMissingOnly &&
+    alignment.matchedTargetIndices.length === selectedIds.length
+  ) {
+    const matchedTargets = alignment.matchedTargetIndices;
+    const slots: number[] = [];
+    if (matchedTargets[0] > 0) {
+      slots.push(0);
+    }
+    for (let k = 1; k < matchedTargets.length; k++) {
+      if (matchedTargets[k] - matchedTargets[k - 1] > 1) {
+        slots.push(k);
+      }
+    }
+    if (matchedTargets[matchedTargets.length - 1] < bestSeq.length - 1) {
+      slots.push(selectedIds.length);
+    }
+    if (slots.length > 0) {
+      missingSlotIndices = slots;
+    }
+  }
 
   const reasons: string[] = [];
 
@@ -633,17 +860,77 @@ export function diagnoseTileMistake(
 
   // 3. Missing tiles (not already accounted for as a role-matched swap)
   if (unmatchedMissing.length > 0) {
+    let singleMissingPosition: MissingSlotPosition | undefined;
+    if (
+      isPureMissingOnly &&
+      unmatchedMissing.length === 1 &&
+      missingSlotIndices &&
+      missingSlotIndices.length === 1
+    ) {
+      const gapSlot = missingSlotIndices[0];
+      singleMissingPosition =
+        gapSlot === 0
+          ? 'start'
+          : gapSlot === selectedIds.length
+            ? 'end'
+            : 'middle';
+    }
+
     pushUniqueReason(
       reasons,
-      describeMissingTiles(unmatchedMissing, lang, extraTiles.length > 0)
+      describeMissingTiles(
+        unmatchedMissing,
+        lang,
+        extraTiles.length > 0,
+        singleMissingPosition
+      )
     );
-    if (extraTiles.length === 0 && keptIds.length > 0 && isRelativeOrderCorrect) {
-      pushUniqueReason(
-        reasons,
-        lang === 'es'
-          ? 'Lo que pusiste hasta ahora está en el orden correcto.'
-          : 'Everything placed so far is in the right order.'
-      );
+
+    if (isPureMissingOnly) {
+      if (keptIds.length === 1) {
+        pushUniqueReason(
+          reasons,
+          missingTiles.length === 1
+            ? lang === 'es'
+              ? 'La ficha que pusiste está bien; solo te falta agregar una más.'
+              : 'The piece you placed is right — you just need to add 1 more.'
+            : lang === 'es'
+              ? 'La ficha que pusiste está bien; solo te faltan las demás.'
+              : 'The piece you placed is right — just add the remaining ones.'
+        );
+      } else {
+        const hasInternalOrLeadingGap = Boolean(
+          missingSlotIndices?.some((slot) => slot < keptIds.length)
+        );
+        if (hasInternalOrLeadingGap) {
+          const hasMultipleGapSlots = (missingSlotIndices?.length ?? 0) >= 2;
+          pushUniqueReason(
+            reasons,
+            missingTiles.length === 1
+              ? lang === 'es'
+                ? 'Todas las fichas que pusiste están bien y en orden; toca el símbolo + para insertar la que falta.'
+                : 'All the pieces you placed are right and in order — tap the + slot to insert the missing one.'
+              : hasMultipleGapSlots
+                ? lang === 'es'
+                  ? 'Todas las fichas que pusiste están bien y en orden; toca los símbolos + para insertar las que faltan.'
+                  : 'All the pieces you placed are right and in order — tap the + slots to insert the missing ones.'
+                : lang === 'es'
+                  ? 'Todas las fichas que pusiste están bien y en orden; toca el símbolo + para insertar las que faltan.'
+                  : 'All the pieces you placed are right and in order — tap the + slot to insert the missing ones.'
+          );
+        } else {
+          pushUniqueReason(
+            reasons,
+            missingTiles.length === 1
+              ? lang === 'es'
+                ? 'Todas las fichas que pusiste están bien y en orden; solo agrega la que falta al final.'
+                : 'All the pieces you placed are right and in order — just add the missing piece at the end.'
+              : lang === 'es'
+                ? 'Todas las fichas que pusiste están bien y en orden; solo agrega las que faltan al final.'
+                : 'All the pieces you placed are right and in order — just add the missing pieces at the end.'
+          );
+        }
+      }
     }
   }
 
@@ -809,9 +1096,13 @@ export function diagnoseTileMistake(
       lang === 'es' ? 'Ficha incorrecta o de más' : 'Wrong or extra piece';
   } else if (missingTiles.length > 0 && !isRelativeOrderCorrect) {
     headline =
-      lang === 'es'
-        ? 'Faltan fichas y revisa el orden'
-        : 'Missing pieces & word order';
+      missingTiles.length === 1
+        ? lang === 'es'
+          ? 'Falta una ficha y revisa el orden'
+          : 'Missing a piece & word order'
+        : lang === 'es'
+          ? 'Faltan fichas y revisa el orden'
+          : 'Missing pieces & word order';
   } else if (missingTiles.length > 0) {
     headline =
       missingTiles.length === 1
@@ -832,6 +1123,7 @@ export function diagnoseTileMistake(
     headline,
     reasons: reasons.slice(0, 3),
     tileStatuses,
+    ...(missingSlotIndices ? { missingSlotIndices } : {}),
   };
 }
 
@@ -1528,6 +1820,11 @@ export function diagnoseTypedMistake(
     normUser.length < bestCand.norm.length &&
     bestCand.norm.startsWith(normUser);
 
+  const isSuffixIncomplete =
+    normUser.length > 0 &&
+    normUser.length < bestCand.norm.length &&
+    bestCand.norm.endsWith(normUser);
+
   const hasMeaningfulOverlap = (() => {
     if (typedDiff.matchingPrefix.length >= Math.min(4, Math.ceil(trimmedInput.length * 0.45))) {
       return true;
@@ -1556,7 +1853,8 @@ export function diagnoseTypedMistake(
     bestCand.norm.length > 0 &&
     normUser.length < bestCand.norm.length * 0.75 &&
     hasMeaningfulOverlap;
-  const isIncomplete = isPrefixIncomplete || isShortIncomplete;
+  const isIncomplete =
+    isPrefixIncomplete || isSuffixIncomplete || isShortIncomplete;
 
   const containsFullCandidate =
     bestCand.norm.length > 0 &&
@@ -1664,16 +1962,24 @@ export function diagnoseTypedMistake(
     );
   }
 
-  // 5. Incomplete / missing ending
+  // 5. Incomplete / missing part
   if (isIncomplete && !orderCheck.isOrderMismatch) {
     if (!particleCheck) {
       headline = lang === 'es' ? 'Respuesta incompleta' : 'Incomplete answer';
     }
     pushUniqueReason(
       reasons,
-      lang === 'es'
-        ? 'Tu respuesta está incompleta: parece que falta el final de la oración.'
-        : "Your answer is incomplete — it looks like you're missing the end of the sentence."
+      isPrefixIncomplete
+        ? lang === 'es'
+          ? 'Tu respuesta está incompleta: parece que falta el final de la oración.'
+          : "Your answer is incomplete — it looks like you're missing the end of the sentence."
+        : isSuffixIncomplete
+          ? lang === 'es'
+            ? 'Tu respuesta está en orden, pero parece que falta el principio de la oración.'
+            : "What you typed is in order, but it looks like you're missing the beginning of the sentence."
+          : lang === 'es'
+            ? 'Tu respuesta está incompleta: parece que falta una parte de la oración.'
+            : "Your answer is incomplete — it looks like part of the sentence is missing."
     );
   }
 
